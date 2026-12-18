@@ -12,7 +12,6 @@ import { SandField } from "../motion/SandField";
 import { triggerTectonicImpact } from "../../lib/tectonic";
 import type { Tx, Lang } from "../../types";
 import { UI_COPY } from "../../data/interface-translations";
-import { WELCOME_WORDS } from "../../data/welcome";
 import { useHeroCinematic } from "../../hooks/useHeroCinematic";
 import { useHeroCamera } from "../../hooks/useHeroCamera";
 
@@ -22,6 +21,8 @@ interface HeroProps {
   reduced: boolean;
   phase: string;
   lang?: Lang;
+  /** True once the "Bienvenido" overture has handed over to the hero. */
+  cinematicGo?: boolean;
   onIntroComplete: () => void;
 }
 
@@ -31,6 +32,7 @@ export function Hero({
   reduced,
   phase,
   lang = "es",
+  cinematicGo = true,
   onIntroComplete,
 }: HeroProps) {
   const ui = UI_COPY[lang];
@@ -38,13 +40,13 @@ export function Hero({
   const enabled = motion && !reduced;
   const heroRef = useRef<HTMLElement>(null);
   const intro = phase === "overture";
-  const playCinematic = intro && allowed && !reduced;
-  useHeroCinematic(heroRef, playCinematic, onIntroComplete);
+  const canPlay = allowed && !reduced;
+  useHeroCinematic(heroRef, intro && canPlay && cinematicGo, onIntroComplete);
   useHeroCamera(heroRef, enabled && !intro);
   // Without motion there is nothing to play: reveal the hero straight away.
   useEffect(() => {
-    if (intro && !playCinematic) onIntroComplete();
-  }, [intro, playCinematic, onIntroComplete]);
+    if (intro && !canPlay) onIntroComplete();
+  }, [intro, canPlay, onIntroComplete]);
   const enableSensor = useHeroLight(heroRef, enabled);
   const [sensor, setSensor] = useState<"idle" | "enabled" | "unavailable">(
     "idle",
@@ -81,15 +83,6 @@ export function Hero({
         <SandField stageRef={heroRef} enabled={enabled} />
       </div>
       <div className="hero-light" aria-hidden="true" />
-      {intro && (
-        <p
-          data-cine-welcome
-          aria-hidden="true"
-          className="hero-welcome pointer-events-none absolute inset-x-0 top-1/2 z-20 text-center text-[clamp(1.4rem,4vw,2.6rem)] font-semibold uppercase text-ink"
-        >
-          {WELCOME_WORDS[lang] ?? WELCOME_WORDS.en}
-        </p>
-      )}
       <div
         data-cine-ui
         className="relative z-30 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 border-b border-ink/10 pb-3 md:pb-4 shrink-0"

@@ -4,12 +4,19 @@ import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { sandCrack, triggerTectonicImpact, wakeSand } from "../lib/tectonic";
 
-const TREMOR_HITS = 7;
+const TREMOR_HITS = 5;
 
 /**
- * Opening shot, played on the hero itself: welcome card, tremor, a breach rips
- * open in the sand, the name rises out of it, impact, then the interface.
- * Any key, click, wheel or touch skips to the final frame.
+ * Hero shot, ≈ 2.8 s, played right after the "Bienvenido" overture fades:
+ *
+ *   crane — the camera, which starts looking across the sand towards the
+ *           horizon (same framing the overture faded onto, set in CSS), tilts
+ *           down onto the bed while a tremor runs through it;
+ *   breach — the sand splits along the title's line;
+ *   name  — the letters fly in from depth as the camera pushes in;
+ *   impact — shockwave, the breach seals, the interface arrives.
+ *
+ * Any key, click, wheel or touch jumps to the final frame.
  */
 export function useHeroCinematic(
   heroRef: RefObject<HTMLElement | null>,
@@ -22,15 +29,14 @@ export function useHeroCinematic(
     const title = hero.querySelector<HTMLElement>("h1");
     const chars = hero.querySelectorAll<HTMLElement>("h1 [data-kinetic-char]");
     const ui = hero.querySelectorAll<HTMLElement>("[data-cine-ui]");
-    const welcome = hero.querySelector<HTMLElement>("[data-cine-welcome]");
     const camera = hero.querySelector<HTMLElement>("[data-hero-camera]");
     const ground = hero.querySelector<HTMLElement>("[data-hero-ground]");
-    if (!title || chars.length === 0) {
+    if (!title || chars.length === 0 || !camera || !ground) {
       onDone();
       return;
     }
 
-    // The breach runs along the title's baseline zone.
+    // The breach runs along the title's line. Measure before any transform.
     const heroBox = hero.getBoundingClientRect();
     const titleBox = title.getBoundingClientRect();
     sandCrack.x = 0.5;
@@ -50,8 +56,7 @@ export function useHeroCinematic(
     };
 
     const tl = gsap.timeline({ onComplete: finish, onUpdate: wakeSand });
-    // Camera starts high, looking across the sand towards the horizon; the
-    // letters wait far back in depth, turned away from the lens.
+    // Same values as the CSS first frame, now owned by GSAP.
     tl.set(chars, {
       opacity: 0,
       y: 60,
@@ -62,20 +67,15 @@ export function useHeroCinematic(
     })
       .set(camera, { rotationX: 22, z: -420, transformOrigin: "50% 60%" })
       .set(ground, { rotationX: 62, scale: 1.9, transformOrigin: "50% 55%" })
-      .set(ui, { opacity: 0, y: 14 })
-      // The card sits on the breach line so it can fall into it.
-      .set(welcome, { top: `${sandCrack.y * 100}%`, yPercent: -50, opacity: 0, y: 8, letterSpacing: "0.35em" });
+      .set(ui, { opacity: 0, y: 14 });
 
-    // 1 · Stillness: the welcome card settles on calm sand.
-    tl.to(welcome, { opacity: 1, y: 0, letterSpacing: "0.12em", duration: 0.9, ease: "power3.out" }, 0.15);
+    // Crane: the camera tilts down onto the sand.
+    tl.to(ground, { rotationX: 0, scale: 1, duration: 1.3, ease: "power3.inOut" }, 0);
 
-    // 1b · Crane shot: the camera tilts down onto the sand.
-    tl.to(ground, { rotationX: 0, scale: 1, duration: 1.6, ease: "power3.inOut" }, 0.55);
-
-    // 2 · Tremor: grains jump, the frame shakes, the card loses its footing.
+    // Tremor: grains jump, the frame shakes.
     tl.add(() => {
       for (let i = 0; i < TREMOR_HITS; i++)
-        gsap.delayedCall(i * 0.11, () => {
+        gsap.delayedCall(i * 0.09, () => {
           const [x, y] = centre();
           triggerTectonicImpact(
             x + (Math.random() - 0.5) * heroBox.width * 0.5,
@@ -83,43 +83,41 @@ export function useHeroCinematic(
             0.22 + Math.random() * 0.15,
           );
         });
-    }, 1.05);
-    tl.to(hero, { x: 3, y: -2, duration: 0.05, repeat: 13, yoyo: true, ease: "none" }, 1.05)
-      .set(hero, { x: 0, y: 0 }, 1.8);
+    }, 0.3);
+    tl.to(hero, { x: 3, y: -2, duration: 0.04, repeat: 9, yoyo: true, ease: "none" }, 0.3)
+      .set(hero, { x: 0, y: 0 }, 0.72);
 
-    // 3 · The breach: it rips outward from the centre; the card falls into it.
-    tl.to(sandCrack, { open: 1, duration: 0.95, ease: "expo.out" }, 1.55)
-      .to(sandCrack, { glow: 1, duration: 0.7, ease: "power2.out" }, 1.65)
-      .to(welcome, { opacity: 0, y: 26, filter: "blur(6px)", duration: 0.45, ease: "power3.in" }, 1.6);
+    // Breach: rips outward from the centre.
+    tl.to(sandCrack, { open: 1, duration: 0.8, ease: "expo.out" }, 0.6)
+      .to(sandCrack, { glow: 1, duration: 0.6, ease: "power2.out" }, 0.7);
 
-    // 4 · The name climbs out of the breach, letter by letter.
-    tl.to(camera, { rotationX: 0, z: 70, duration: 0.9, ease: "power3.out" }, 2.0)
-      .to(camera, { z: 0, duration: 0.7, ease: "expo.out" }, 2.85);
-    tl.to(chars, {
-      opacity: 1,
-      y: 0,
-      z: 0,
-      rotationX: 0,
-      rotationY: 0,
-      duration: 1,
-      ease: "expo.out",
-      stagger: 0.065,
-    }, 2.05);
+    // Name: letters fly in from depth while the camera pushes in.
+    tl.to(camera, { rotationX: 0, z: 70, duration: 0.85, ease: "power3.out" }, 0.95)
+      .to(chars, {
+        opacity: 1,
+        y: 0,
+        z: 0,
+        rotationX: 0,
+        rotationY: 0,
+        duration: 0.9,
+        ease: "expo.out",
+        stagger: 0.05,
+      }, 1.0);
 
-    // 5 · Impact: shockwave from the breach, light surge, then it seals into a scar.
+    // Impact: shockwave, light surge, the breach seals into the bed.
     tl.add(() => {
       const [x, y] = centre();
       triggerTectonicImpact(x, y, 1.9);
-    }, 2.85)
-      .fromTo(title, { scale: 1.035 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 2.85)
-      .to(sandCrack, { glow: 1.7, duration: 0.12, ease: "power2.out" }, 2.85)
-      .to(sandCrack, { glow: 0, duration: 1.4, ease: "power2.inOut" }, 2.97)
-      .to(sandCrack, { open: 0, duration: 1.8, ease: "power2.inOut" }, 3.1);
+    }, 1.75)
+      .to(camera, { z: 0, duration: 0.7, ease: "expo.out" }, 1.75)
+      .fromTo(title, { scale: 1.035 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 1.75)
+      .to(sandCrack, { glow: 1.7, duration: 0.12, ease: "power2.out" }, 1.75)
+      .to(sandCrack, { glow: 0, duration: 1.1, ease: "power2.inOut" }, 1.87)
+      .to(sandCrack, { open: 0, duration: 1.3, ease: "power2.inOut" }, 1.95);
 
-    // 6 · The interface arrives once the ground is quiet.
-    // Inline styles are cleared in the cleanup, after the phase change removes
-    // the hiding CSS; clearing them here would blink everything out for a frame.
-    tl.to(ui, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.07 }, 3.05);
+    // Interface. Inline styles are cleared in the cleanup, after the phase
+    // change removes the hiding CSS, so nothing blinks for a frame.
+    tl.to(ui, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out", stagger: 0.06 }, 1.95);
 
     const skip = (event: Event) => {
       if (event instanceof KeyboardEvent && ["Tab", "Shift", "Alt", "Control", "Meta"].includes(event.key))
@@ -135,7 +133,9 @@ export function useHeroCinematic(
     return () => {
       for (const type of skipEvents) window.removeEventListener(type, skip);
       tl.kill();
-      gsap.set([chars, ui, title, welcome, hero, camera, ground].filter(Boolean), { clearProps: "transform,opacity,filter,letterSpacing" });
+      gsap.set([chars, ui, title, hero, camera, ground], {
+        clearProps: "transform,opacity",
+      });
       sandCrack.open = 0;
       sandCrack.glow = 0;
       wakeSand();

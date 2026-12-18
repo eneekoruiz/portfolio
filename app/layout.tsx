@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { SkipLink } from "./components/ui/SkipLink";
 import "./styles/globals.css";
 import "./styles/materia.css";
+import "./styles/overture.css";
 import "./styles/editorial.css";
 import "./styles/compact-sections.css";
 import "./styles/project-preview.css";
@@ -90,6 +91,7 @@ export default async function RootLayout({
                 .preloader-container, .splash-container, .identity-splash, #preloader, #splash, .cinematic-overture {
                   display: none !important;
                 }
+                #hero [data-hero-ground], #hero [data-hero-camera],
                 #hero [data-kinetic-char], #hero [data-cine-ui],
                 .title-char, .word-inner, .about-reveal, .animate-char {
                   opacity: 1 !important;

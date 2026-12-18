@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useCallback, useEffect, useRef, useState, useMemo } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -28,6 +28,7 @@ import { useActiveSection } from "./hooks/useActiveSection";
 import { useModalState } from "./hooks/useModalState";
 import { useMobileMenu } from "./hooks/useMobileMenu";
 import { useIntroPhase } from "./hooks/useIntroPhase";
+import { CinematicOverture } from "./components/motion/CinematicOverture";
 import { useDnaColors } from "./hooks/useDnaColors";
 import { useNavbarInteractions } from "./hooks/useNavbarInteractions";
 import { materia, setMateriaPalette } from "./lib/materia";
@@ -106,6 +107,16 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
   // Intro phase state machine hook
   const { phase, ready, onOvertureComplete } =
     useIntroPhase(mounted);
+  // The "Bienvenido" overture plays first; the hero's crane shot follows it.
+  // Skipping the overture skips the hero shot too.
+  const [overtureDone, setOvertureDone] = useState(false);
+  const handleOvertureEnd = useCallback(
+    (skipped: boolean) => {
+      setOvertureDone(true);
+      if (skipped) onOvertureComplete();
+    },
+    [onOvertureComplete],
+  );
 
   // Modal and menu state managers
   const [cmd, setCmd] = useModalState();
@@ -251,8 +262,12 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
           onNavContainerLeave={onNavContainerLeave}
         />
 
+        {phase === "overture" && !overtureDone && (
+          <CinematicOverture lang={lang} onComplete={handleOvertureEnd} />
+        )}
         <MemoHero
           t={t}
+          cinematicGo={overtureDone}
           greeting={greeting}
           reduced={reduced}
           phase={phase}

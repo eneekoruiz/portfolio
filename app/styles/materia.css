@@ -780,15 +780,29 @@ body::after {
 #hero[data-cinematic] h1 [data-kinetic-char],
 #hero[data-cinematic] [data-cine-ui] {
   opacity: 0;
-  animation: cine-failsafe 0.4s ease 9s forwards;
+  animation: cine-failsafe 0.4s ease 12s forwards;
 }
-#hero [data-cine-welcome] {
-  opacity: 0;
-  letter-spacing: 0.12em;
+/* First frame of the crane shot, so the overture fades onto it without a cut:
+   the camera looks across the sand towards the horizon. */
+@media (prefers-reduced-motion: no-preference) {
+  #hero[data-cinematic] [data-hero-ground] {
+    transform: rotateX(62deg) scale(1.9);
+    animation: cine-flatten 0.6s ease 12s forwards;
+  }
+  #hero[data-cinematic] [data-hero-camera] {
+    transform: translateZ(-420px) rotateX(22deg);
+    transform-origin: 50% 60%;
+    animation: cine-flatten 0.6s ease 12s forwards;
+  }
 }
 @keyframes cine-failsafe {
   to {
     opacity: 1;
+  }
+}
+@keyframes cine-flatten {
+  to {
+    transform: none;
   }
 }
 
