@@ -15,6 +15,7 @@ import { useSpringAccordion } from "../../../hooks/useSpringAccordion";
 import { useSpringHover } from "../../../hooks/useSpringHover";
 import { usePreferredMotion } from "../../../hooks/usePreferredMotion";
 import { useProjectTension } from "../../../hooks/useProjectTension";
+import { useSandRipple } from "../../../hooks/useSandRipple";
 import { useUmbral } from "../../motion/UmbralProvider";
 import { ProjectVisual } from "../../motion/ProjectVisual";
 import { triggerTectonicImpact } from "../../../lib/tectonic";
@@ -76,6 +77,7 @@ export function PremiumWorkRow({
   const actionRef = useSpringHover<HTMLAnchorElement>(enabled);
   useMateriaSurface(rowRef, theme.color, enabled);
   useProjectTension(rowRef, enabled, isExpanded, idx);
+  useSandRipple(rowRef, enabled);
   useSpringAccordion(bodyRef, contentRef, isExpanded, enabled, skipAnimation);
   const prefetch = () => {
     // Hover/focus signals navigation intent even when decorative motion is off.
@@ -130,6 +132,9 @@ export function PremiumWorkRow({
           onHoverProject(null);
       }}
     >
+      <span className="work-sand" aria-hidden="true">
+        <span className="work-sand-ripple" />
+      </span>
       <div className="work-surface-header relative z-10 flex flex-col gap-4 p-5 md:p-6 lg:p-7">
         {/* Top Metadata & Tech Badges */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 pb-3">

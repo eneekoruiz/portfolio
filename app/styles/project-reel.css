@@ -149,3 +149,40 @@
     display: none;
   }
 }
+
+/* ── Sand ripple on project cards (useSandRipple) ───────────────────────────
+   Concentric grooves like a finger pressed into the hero's sand. The ring is
+   drawn once; the hook only animates its transform and opacity. */
+.work-sand {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  contain: strict;
+}
+.work-sand-ripple {
+  position: absolute;
+  left: -170px;
+  top: -170px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  opacity: 0;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 13px,
+    color-mix(in srgb, var(--surface-color, var(--brand)) 30%, transparent) 14px
+      15px,
+    color-mix(in srgb, var(--page) 60%, transparent) 16px 17px,
+    transparent 18px 24px
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-sand {
+    display: none;
+  }
+}

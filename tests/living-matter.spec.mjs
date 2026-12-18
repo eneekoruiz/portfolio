@@ -158,7 +158,9 @@ test("contact magnet, letter lighting and project depth recover after interrupti
   await title.hover({ position: { x: 15, y: 20 } });
   await expect
     .poll(() =>
-      row.evaluate((el) => Number(el.style.getPropertyValue("--work-energy"))),
+      row
+        .locator(".project-visual-glint")
+        .evaluate((el) => Number(el.style.getPropertyValue("--work-energy"))),
     )
     .toBeGreaterThan(0.8);
   await row.dispatchEvent("pointercancel", { pointerType: "mouse" });

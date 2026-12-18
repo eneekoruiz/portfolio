@@ -176,6 +176,13 @@ export function Projects({
                   duration: { min: 0.25, max: 0.6 },
                   delay: 0.06,
                   ease: "power2.inOut",
+                  // The card the reel came to rest on ripples like settling sand.
+                  onComplete: (self: ScrollTrigger) => {
+                    const index = Math.round(self.progress * (count - 1));
+                    track.children[index]
+                      ?.querySelector(".work-surface")
+                      ?.dispatchEvent(new Event("reel-settle"));
+                  },
                 }
               : undefined,
           onUpdate: (self) => show(self.progress),
