@@ -23,7 +23,7 @@ Sitio web personal y portfolio de ingeniería de software desarrollado con Next.
 
 ### Prerrequisitos
 
-- Node.js 18+
+- Node.js 22+
 
 ### Instalación y Ejecución
 
@@ -40,5 +40,5 @@ npm run typecheck
 npm run lint
 
 # Pruebas End-to-End
-npm run test:fast
+npm run test:e2e
 ```

@@ -13,6 +13,7 @@ import { getFeaturedProjects } from "./lib/github";
 // ── Hooks ──────────────────────────────────────────────────────────────────
 import { usePreferredMotion } from "./hooks/usePreferredMotion";
 import { useMotionEnabled } from "./hooks/useMotionEnabled";
+import { useGreeting } from "./hooks/useGreeting";
 import { useTheme } from "next-themes";
 import { useTranslations } from "./hooks/useTranslations";
 import { useScrollReveal } from "./hooks/useScrollReveal";
@@ -27,6 +28,7 @@ import { useActiveSection } from "./hooks/useActiveSection";
 import { useModalState } from "./hooks/useModalState";
 import { useMobileMenu } from "./hooks/useMobileMenu";
 import { useIntroPhase } from "./hooks/useIntroPhase";
+import { CinematicOverture } from "./components/motion/CinematicOverture";
 import { useDnaColors } from "./hooks/useDnaColors";
 import { useNavbarInteractions } from "./hooks/useNavbarInteractions";
 import { materia, setMateriaPalette } from "./lib/materia";
@@ -48,7 +50,6 @@ import { ProjectPreviewFollower } from "./components/motion/ProjectPreviewFollow
 // ── Motion & Sections ──────────────────────────────────────────────────────
 
 import { Hero } from "./components/sections/Hero";
-import { Overture } from "./components/motion/Overture";
 import { About } from "./components/sections/About";
 import { Skills } from "./components/sections/Skills";
 import { Projects } from "./components/sections/Projects";
@@ -96,15 +97,6 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
     color: string;
   } | null>(null);
   const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
-  // The overture outlives the intro phase by the time its hole takes to clear.
-  const [overtureCleared, setOvertureCleared] = useState(false);
-  const clearOverture = useCallback(() => setOvertureCleared(true), []);
-  const [overtureBlasted, setOvertureBlasted] = useState(false);
-  useEffect(() => {
-    const onBlast = () => setOvertureBlasted(true);
-    window.addEventListener("overture-impact", onBlast);
-    return () => window.removeEventListener("overture-impact", onBlast);
-  }, []);
 
   const reduced = usePreferredMotion();
   const motionEnabled = useMotionEnabled();
@@ -115,6 +107,16 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
   // Intro phase state machine hook
   const { phase, ready, onOvertureComplete } =
     useIntroPhase(mounted);
+  // The "Bienvenido" overture plays first; the hero's crane shot follows it.
+  // Skipping the overture skips the hero shot too.
+  const [overtureDone, setOvertureDone] = useState(false);
+  const handleOvertureEnd = useCallback(
+    (skipped: boolean) => {
+      setOvertureDone(true);
+      if (skipped) onOvertureComplete();
+    },
+    [onOvertureComplete],
+  );
 
   // Modal and menu state managers
   const [cmd, setCmd] = useModalState();
@@ -142,6 +144,7 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
   // GSAP visuals & entry stagger sequences
   useGsapOrchestration(main, ready, reduced);
 
+  const greeting = useGreeting(t.times, t.greetingFn);
   const featuredProjects = useMemo(
     () => (t ? getFeaturedProjects(t) : initialGitHubData.top3),
     [t, initialGitHubData.top3],
@@ -241,10 +244,6 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
 
   return (
     <>
-      {/* Without an intro to play (reduced motion, a return) it never mounts past hydration. */}
-      {!overtureCleared && (phase === "overture" || overtureBlasted) && (
-        <Overture lang={lang} onCleared={clearOverture} />
-      )}
       {/* 🚀 Main Content — Middle Layer (Occludes DNA when sections have backgrounds) */}
       <main
         ref={main}
@@ -263,10 +262,16 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
           onNavContainerLeave={onNavContainerLeave}
         />
 
+        {phase === "overture" && !overtureDone && (
+          <CinematicOverture lang={lang} onComplete={handleOvertureEnd} />
+        )}
         <MemoHero
           t={t}
+          cinematicGo={overtureDone}
+          greeting={greeting}
           reduced={reduced}
           phase={phase}
+          lang={lang}
           onIntroComplete={onOvertureComplete}
         />
         <MemoProjects
@@ -280,6 +285,8 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
           BranchMergeBtn={BranchMergeBtn}
           onHoverProject={handleHoverProject}
           menu={menu}
+          expandedIdx={expandedIdx}
+          onToggleProject={setExpandedIdx}
           motionEnabled={motionEnabled}
         />
         <MemoAbout t={t} />
@@ -308,6 +315,7 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
       />
 
       {/* 🛠️ Masterclass Utilities */}
+      <div className="hud-vignette" aria-hidden="true" />
       <PortalTransition />
       <ProjectPreviewFollower activeProject={hoveredProject} />
     </>

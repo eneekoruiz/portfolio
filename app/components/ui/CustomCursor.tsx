@@ -62,6 +62,12 @@ export function CustomCursor() {
           "a,button,input,textarea,select,[role=button],[data-cursor-plus],[data-cursor-minus]",
         );
       element.dataset.hovering = String(hovering);
+      // Over the sand the cursor becomes a stylus.
+      element.dataset.draw = String(
+        !hovering &&
+          target instanceof Element &&
+          !!target.closest("[data-cursor-draw]"),
+      );
       if (!visible) {
         x = targetX;
         y = targetY;

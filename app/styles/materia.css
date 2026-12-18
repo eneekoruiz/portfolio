@@ -6,6 +6,44 @@
   font-stretch: 25% 151%;
   font-display: swap;
 }
+
+.kinetic-type {
+  font-family: "Materia Sans", var(--font-sans);
+  font-variation-settings:
+    "wdth" var(--type-width, 100),
+    "wght" var(--type-weight, 850);
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  text-wrap: balance;
+}
+.kinetic-type [data-kinetic-char] {
+  backface-visibility: hidden;
+}
+
+.kinetic-type [data-glyph] {
+  position: relative;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .kinetic-type [data-glyph]::after {
+    content: attr(data-glyph);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--type-light, 0);
+    color: transparent;
+    background: radial-gradient(
+      160px circle at var(--glyph-light-x, 50%) var(--glyph-light-y, 50%),
+      #e1f9ff 0%,
+      #35b8ff 32%,
+      transparent 72%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+}
+.kinetic-wrap {
+  text-wrap: balance;
+}
 [data-network-particles] {
   opacity: 0.55;
 }
@@ -78,10 +116,130 @@
     transparent 68%
   );
 }
+.work-project-title {
+  transform-origin: center;
+  transition: color 180ms;
+}
+.work-surface:focus-within .work-project-title,
+.work-surface[data-expanded="true"] .work-project-title {
+  color: var(--surface-color);
+}
+.work-lifecycle {
+  background: color-mix(in srgb, var(--surface-color) 7%, var(--page));
+  border-color: color-mix(in srgb, var(--surface-color) 25%, transparent);
+}
+.work-lens-panel {
+  animation: work-lens-in 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: 0 0;
+}
+@keyframes work-lens-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) rotateX(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-lens-panel {
+    animation: none;
+  }
+}
+.work-lifecycle-track li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 3px;
+  top: 12px;
+  height: calc(100% + 14px);
+  width: 1px;
+  background: color-mix(in srgb, var(--surface-color) 25%, transparent);
+}
+.work-project-action {
+  box-shadow: 0 10px 30px -15px var(--surface-color);
+}
+.work-orbit-mark {
+  position: absolute;
+  right: 14%;
+  top: 14px;
+  width: 150px;
+  height: 130px;
+  pointer-events: none;
+  opacity: calc(0.13 + var(--work-energy, 0) * 0.17);
+  transform: rotate(var(--work-turn, 0deg));
+  overflow: hidden;
+}
+.work-orbit-mark span {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--surface-color);
+  border-radius: 50%;
+  transform: rotate(-25deg) scaleX(0.45);
+}
+.work-orbit-mark span:nth-child(2) {
+  transform: rotate(35deg) scaleX(0.45);
+}
+.work-orbit-mark span:nth-child(3) {
+  transform: rotate(95deg) scaleX(0.45);
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-surface:hover .work-project-title {
+    color: var(--surface-color);
+  }
+}
+.work-surface-header {
+  -webkit-tap-highlight-color: transparent;
+}
 .work-preview .project-visual {
   height: clamp(140px, 20vw, 220px);
   max-height: 220px;
   aspect-ratio: auto;
+}
+.work-expand-icon {
+  transform: rotate(calc(var(--accordion-progress, 0) * 135deg));
+}
+.hero-prism {
+  margin-left: -5%;
+}
+.hero-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--hero-light-energy, 0);
+  background: radial-gradient(
+    430px circle at var(--hero-light-x, 50%) var(--hero-light-y, 40%),
+    color-mix(in srgb, var(--brand) 15%, transparent),
+    transparent 75%
+  );
+}
+.hero-portrait-frame {
+  width: min(calc(100% - 2.5rem), 250px);
+  max-height: calc(100% - 4.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #000;
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
+  box-shadow: 0 24px 48px -24px
+    color-mix(in srgb, var(--brand) 28%, transparent);
+  transform: translateY(-50%) perspective(900px)
+    rotateX(var(--hero-tilt-x, 0deg)) rotateY(var(--hero-tilt-y, 0deg));
+}
+.hero-portrait {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  /* Explicit video clipping prevents decoded frames bleeding outside the circle.
+     The outer frame keeps the original shadow and spring-driven tilt. */
+  clip-path: circle(50%);
+}
+.hero-sensor {
+  display: none;
+}
+@media (pointer: coarse) {
+  .hero-sensor {
+    display: inline-flex;
+  }
 }
 .umbral-surface {
   will-change: transform;
@@ -120,6 +278,14 @@ html[data-umbral]::view-transition-new(project-surface) {
   }
   .materia-button {
     transform: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-type,
+  .kinetic-type [data-kinetic-char] {
+    transform: none !important;
+    opacity: 1 !important;
+    will-change: auto !important;
   }
 }
 .dna-static {
@@ -235,6 +401,18 @@ html[data-lite="1"] .materia-surface {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
+@media print {
+  .materia-canvas,
+  .umbral-surface,
+  .hero-prism {
+    display: none !important;
+  }
+  .kinetic-type,
+  .kinetic-type [data-kinetic-char] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
 
 /* A shared object for the selected work, pointer preview and project entrance. */
 .project-visual {
@@ -349,7 +527,59 @@ html[data-lite="1"] .materia-surface {
 html[dir="rtl"] .text-left {
   text-align: start;
 }
+html[dir="rtl"] .kinetic-type {
+  transform-origin: right center;
+}
+html[dir="rtl"] [dir="ltr"] .kinetic-type {
+  transform-origin: left center;
+}
+html:lang(ar) :is(h1, h2, h3, p, button, a, .kinetic-type),
+html:lang(hi) :is(h1, h2, h3, p, button, a, .kinetic-type) {
+  letter-spacing: normal;
+}
+html:lang(ar) .kinetic-type {
+  font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  line-height: 1.35;
+}
+html:lang(hi) .kinetic-type {
+  font-family: "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+  line-height: 1.25;
+}
+html:lang(ja) .kinetic-type {
+  font-family:
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  line-height: 1.15;
+}
+html:lang(zh) .kinetic-type {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.15;
+}
+html:lang(ko) .kinetic-type {
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.15;
+}
+html:is(:lang(ar), :lang(hi), :lang(ja), :lang(zh), :lang(ko))
+  #hero
+  [dir="ltr"]
+  .kinetic-type {
+  font-family: "Materia Sans", var(--font-sans);
+  line-height: inherit;
+}
+#hero .kinetic-type {
+  text-wrap: nowrap;
+}
+html[dir="rtl"] .work-lifecycle-track {
+  text-align: start;
+}
+html[dir="rtl"] .hero-prism {
+  margin-left: 0;
+  margin-inline-start: -5%;
+}
 @media (max-width: 767px) {
+  .work-surface-header .project-visual {
+    max-height: 200px;
+    aspect-ratio: 1.85;
+  }
   .project-hero-art {
     top: 18vh;
     width: 90vw;
@@ -415,6 +645,12 @@ html[dir="rtl"] .text-left {
 #contact > .materia-surface,
 .materia-surface.philosophy-card {
   background: color-mix(in srgb, var(--page) 94%, transparent);
+}
+.hero-prism {
+  background-color: color-mix(in srgb, var(--page) 70%, transparent);
+}
+.hero-portrait-frame {
+  max-height: calc(100% - 8rem);
 }
 #hero > div:first-of-type + div {
   flex-wrap: wrap;
@@ -539,16 +775,190 @@ body::after {
   }
 }
 
-/* Opening: the interface waits for the impact. The failsafe reveals it if the
-   script never takes over. */
-#hero[data-cinematic] [data-cine-ui],
-html[data-intro="play"] [data-site-nav] {
+/* Hero cinematic: hidden from the first paint until the opening shot runs.
+   The failsafe reveals everything if the script never takes over. */
+#hero[data-cinematic] h1 [data-kinetic-char],
+#hero[data-cinematic] [data-cine-ui] {
   opacity: 0;
-  animation: cine-failsafe 0.4s ease 10s forwards;
+  animation: cine-failsafe 0.4s ease 12s forwards;
+}
+/* First frame of the crane shot, so the overture fades onto it without a cut:
+   the camera looks across the sand towards the horizon. */
+@media (prefers-reduced-motion: no-preference) {
+  #hero[data-cinematic] [data-hero-ground] {
+    transform: rotateX(62deg) scale(1.9);
+    animation: cine-flatten 0.6s ease 12s forwards;
+  }
 }
 @keyframes cine-failsafe {
   to {
     opacity: 1;
   }
 }
+@keyframes cine-flatten {
+  to {
+    transform: none;
+  }
+}
 
+/* ── Hero in 3D ─────────────────────────────────────────────────────────────
+   The hero is a small stage: the sand is a floor the camera can tilt, and the
+   name sits on a stand that follows the pointer. The intro (useHeroCinematic)
+   and the scroll exit (useHeroCamera) move the camera; the pointer
+   (useHeroLight) turns the stand and sets the extrusion direction. */
+#hero {
+  perspective: 1100px;
+  perspective-origin: 50% 42%;
+}
+.hero-ground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transform-origin: 50% 55%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
+}
+.hero-viewport {
+  perspective: 1300px;
+  perspective-origin: 50% 50%;
+}
+.hero-camera,
+.hero-stage,
+.hero-title,
+.hero-title > div {
+  transform-style: preserve-3d;
+}
+.hero-stage {
+  transform: rotateX(var(--hero-tilt-x, 0deg)) rotateY(var(--hero-tilt-y, 0deg));
+}
+/* Extruded letters: stacked shadows in one solid side colour read as the
+   depth of solid type, and turn with the pointer. */
+.hero-title > div:first-child {
+  --side: color-mix(in srgb, var(--brand) 38%, #05070c);
+}
+.hero-title > div:last-child {
+  --side: color-mix(in srgb, var(--brand) 58%, #02040a);
+}
+.dark .hero-title > div:first-child {
+  --side: color-mix(in srgb, currentColor 42%, var(--page));
+}
+.dark .hero-title > div:last-child {
+  --side: color-mix(in srgb, var(--brand) 55%, var(--page));
+}
+/* While the name rises out of the sand (useHeroCinematic) each letter carries
+   --name-dig, how far it stands out of the bed (0: flush, 1: full depth), and
+   --sand, how much sand still covers it (1: sand-coloured, 0: clean). */
+#hero {
+  --sand-tint: color-mix(in srgb, var(--page) 62%, #a8936a);
+}
+.dark #hero {
+  --sand-tint: color-mix(in srgb, var(--page) 62%, #8790a3);
+}
+.hero-title [data-kinetic-char] {
+  --dx: calc(var(--hero-depth-x, 0) * 0.008em * var(--name-dig, 1));
+  --dy: calc(var(--hero-depth-y, 0.6) * 0.008em * var(--name-dig, 1));
+  --side-live: color-mix(
+    in srgb,
+    var(--sand-tint) calc(var(--sand, 0) * 100%),
+    var(--side)
+  );
+  color: color-mix(
+    in srgb,
+    var(--sand-tint) calc(var(--sand, 0) * 100%),
+    currentColor
+  );
+  text-shadow:
+    var(--dx) var(--dy) 0 var(--side-live),
+    calc(var(--dx) * 2) calc(var(--dy) * 2) 0 var(--side-live),
+    calc(var(--dx) * 3) calc(var(--dy) * 3) 0 var(--side-live),
+    calc(var(--dx) * 4) calc(var(--dy) * 4) 0 var(--side-live),
+    calc(var(--dx) * 5) calc(var(--dy) * 5) 0 var(--side-live),
+    calc(var(--dx) * 6) calc(var(--dy) * 6) 0
+      color-mix(in srgb, var(--side-live) 80%, #000),
+    calc(var(--dx) * 10) calc(var(--dy) * 16) 0.25em
+      color-mix(in srgb, var(--side-live) 7%, transparent);
+}
+.hero-title [data-glyph]::after {
+  text-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage,
+  .hero-camera,
+  .hero-ground {
+    transform: none !important;
+  }
+}
+
+/* Variable-font proximity (useTypeProximity): per-letter offsets added to the
+   scroll tension axes of KineticText. */
+.hero-title [data-kinetic-char] {
+  font-variation-settings:
+    "wdth" calc(var(--type-width, 100) + var(--prox-w, 0)),
+    "wght" calc(var(--type-weight, 850) + var(--prox-g, 0));
+}
+
+/* "Draw in the sand" invitation: a grain that traces a small loop. */
+.hero-draw-hint {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.hero-draw-hint[data-hidden] {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.hero-draw-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  animation: draw-loop 2.4s ease-in-out infinite;
+}
+@keyframes draw-loop {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(4px, -3px);
+  }
+  50% {
+    transform: translate(0, -5px);
+  }
+  75% {
+    transform: translate(-4px, -2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-draw-dot {
+    animation: none;
+  }
+}
+
+/* Contextual cursor over the sand: a stylus ring instead of the dot. */
+[data-draw="true"] .custom-cursor-visual {
+  transform: scale(0.7);
+  background: radial-gradient(circle, white 0 2.5px, transparent 3px);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* Navbar name: hidden while the hero shows the big one, then each letter
+   rises out of a mask, a few ms apart; it sinks again on the way back. */
+.navbar-brand {
+  display: inline-flex;
+  overflow: hidden;
+  padding-block: 0.1em;
+}
+.navbar-brand-char {
+  display: inline-block;
+  transition:
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 35ms),
+    opacity 0.5s ease calc(var(--i, 0) * 35ms);
+}
+.navbar-brand[data-shown="false"] .navbar-brand-char {
+  transform: translateY(110%);
+  opacity: 0;
+  transition-duration: 0.35s, 0.25s;
+  transition-delay: 0s;
+}
+.navbar-brand[data-shown="false"] {
+  pointer-events: none;
+}

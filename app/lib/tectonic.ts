@@ -22,18 +22,8 @@ export function triggerTectonicImpact(
   );
 }
 
-/**
- * A burst of the opening: the sand cracks and collapses, sparks and earth fly,
- * and the name takes the letters the blast reaches. See useHeroCinematic.
- */
-export function triggerHeroBurst(
-  x: number,
-  y: number,
-  power: number,
-  options: { tint?: "ember" | "brand"; reveal?: boolean } = {},
-) {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(
-    new CustomEvent("hero-burst", { detail: { x, y, power, ...options } }),
-  );
+
+export function wakeSand() {
+  if (typeof window !== "undefined")
+    window.dispatchEvent(new Event("sand-wake"));
 }
