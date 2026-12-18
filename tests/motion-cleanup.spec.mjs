@@ -6,6 +6,7 @@ test.beforeEach(async ({ page }, info) => {
     "Fine pointer interruption coverage.",
   );
   await page.addInitScript(() => {
+    sessionStorage.setItem("portfolio_intro_seen_v5", "true");
     localStorage.setItem("portfolio_lang", "es");
     sessionStorage.setItem("portfolio-motion-enabled", "true");
     Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 16 });

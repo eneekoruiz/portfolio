@@ -874,3 +874,47 @@ body::after {
     transform: none !important;
   }
 }
+
+/* Variable-font proximity (useTypeProximity): per-letter offsets added to the
+   scroll tension axes of KineticText. */
+.hero-title [data-kinetic-char] {
+  font-variation-settings:
+    "wdth" calc(var(--type-width, 100) + var(--prox-w, 0)),
+    "wght" calc(var(--type-weight, 850) + var(--prox-g, 0));
+}
+
+/* "Draw in the sand" invitation: a grain that traces a small loop. */
+.hero-draw-hint {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.hero-draw-hint[data-hidden] {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.hero-draw-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  animation: draw-loop 2.4s ease-in-out infinite;
+}
+@keyframes draw-loop {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(4px, -3px);
+  }
+  50% {
+    transform: translate(0, -5px);
+  }
+  75% {
+    transform: translate(-4px, -2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-draw-dot {
+    animation: none;
+  }
+}

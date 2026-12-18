@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
-import { sandCrack } from "../../lib/tectonic";
 
 /**
  * SandField — the hero floor is a sand bed lit at a grazing angle.
@@ -23,10 +22,10 @@ import { sandCrack } from "../../lib/tectonic";
  */
 
 const MAX_IMPACTS = 8;
-const TRAIL = 24;
+const TRAIL = 32;
 const LIFE_S = 6;
-const TRAIL_LIFE_S = 2.6;
-const TRAIL_STEP_PX = 14;
+const TRAIL_LIFE_S = 3.4;
+const TRAIL_STEP_PX = 12;
 const AMBIENT_MS = 14_000;
 const IDLE_BEFORE_AMBIENT_MS = 5_000;
 const MIN_FRAME_MS = 1000 / 60 - 1;
@@ -58,9 +57,6 @@ uniform float uStrength;
 uniform float uGrain;
 uniform float uSpark;
 uniform vec4 uCalm;  // x, y, w, h (CSS px) of the title block
-uniform vec4 uCrack; // centre x, y (px), half length (px), open 0..1
-uniform float uGlow;
-uniform vec3 uEmber;
 
 const float LIFE = ${LIFE_S.toFixed(1)};
 const float TRAIL_LIFE = ${TRAIL_LIFE_S.toFixed(1)};
@@ -84,26 +80,6 @@ float vnoise(vec2 p) {
   vec2 u = f * f * (3.0 - 2.0 * f);
   return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
              mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
-}
-
-// Distance-based breach in the sand. depth: 0 at the lip, 1 on the centreline.
-float breach(vec2 p, out float lip, out float depth) {
-  lip = 0.0;
-  depth = 0.0;
-  if (uCrack.w <= 0.001) return 0.0;
-  vec2 q = p - uCrack.xy;
-  float along = abs(q.x) / uCrack.z;
-  float reach = 1.0 - smoothstep(uCrack.w * 1.1 - 0.12, uCrack.w * 1.1, along);
-  if (reach <= 0.0) return 0.0;
-  float centre = (vnoise(vec2(q.x * 0.016, 3.1)) - 0.5) * 54.0
-               + (vnoise(vec2(q.x * 0.075, 7.7)) - 0.5) * 12.0;
-  float width = uCrack.w * 24.0 * pow(max(0.0, 1.0 - along), 0.6) * reach
-              + (vnoise(vec2(q.x * 0.22, 1.3)) - 0.5) * 3.0 * uCrack.w;
-  float d = abs(q.y - centre);
-  float inside = 1.0 - smoothstep(width - 1.0, width + 1.0, d);
-  lip = exp(-pow((d - width - 7.0) / 7.0, 2.0)) * reach * uCrack.w;
-  depth = clamp(1.0 - d / max(width, 0.001), 0.0, 1.0) * inside;
-  return inside;
 }
 
 void main() {
@@ -140,25 +116,34 @@ void main() {
     extra += (front * 1.3 + ridges + crater) * k;
     disp += dir * front * k * 16.0;
   }
-  // Pointer trail: a groove with a rim. max() keeps overlapping points from
-  // digging deeper where they bunch up.
+  // Pointer trail: a continuous groove with a rim, built from segments between
+  // consecutive points (consecutive in the ring buffer and close in time).
+  // max() keeps overlapping segments from digging deeper where they cross.
   float groove = 0.0;
   float rim = 0.0;
+  vec3 prev = vec3(0.0);
   for (int j = 0; j < ${TRAIL}; j++) {
     vec3 tr = uTrail[j];
+    vec3 a = prev;
+    prev = tr;
     float age = uTime - tr.z;
     if (tr.z <= 0.0 || age < 0.0 || age > TRAIL_LIFE) continue;
+    // Segment from the previous point if it belongs to the same stroke.
+    vec2 b = tr.xy;
+    vec2 aa = (a.z > 0.0 && abs(tr.z - a.z) < 0.25) ? a.xy : b;
+    vec2 ba = b - aa;
+    float hseg = clamp(dot(p - aa, ba) / max(dot(ba, ba), 0.001), 0.0, 1.0);
+    vec2 dv = p - aa - ba * hseg;
+    float r = length(dv);
     float life = 1.0 - age / TRAIL_LIFE;
     life = life * life * (3.0 - 2.0 * life);
-    vec2 dv = p - tr.xy;
-    float r = length(dv);
-    float g = exp(-r * r / 512.0) * life;
+    float g = exp(-r * r / 800.0) * life;
     groove = max(groove, g);
-    rim = max(rim, exp(-pow((r - 24.0) / 9.0, 2.0)) * life);
-    disp += dv / max(r, 1.0) * g * 1.2;
+    rim = max(rim, exp(-pow((r - 30.0) / 10.0, 2.0)) * life);
+    disp += dv / max(r, 1.0) * g * 1.5;
   }
   rim *= 1.0 - groove;
-  extra += rim * 0.35 - groove * 0.8;
+  extra += rim * 0.55 - groove * 1.25;
   wave += rim * 0.25;
 
   // 2 · Wind ripples, sampled through the displacement so they bend and bulge.
@@ -169,15 +154,9 @@ void main() {
   float bed = sin(s) * 0.25 + (rough - 0.5) * 0.12;
   vec2 bedSlope = TAU * K * cos(s) * (1.0 + SKEW * cos(th)) * 0.25;
 
-  float lip;
-  float depth;
-  float inside = breach(p, lip, depth);
-  extra += lip * (1.6 + rough);
-  wave += lip * 0.7;
-
   // Smooth ripples use their exact slope; only the soft disturbances go
   // through screen derivatives.
-  vec2 slope = bedSlope + vec2(dFdx(extra), -dFdy(extra)) * uDpr * 1.8;
+  vec2 slope = bedSlope + vec2(dFdx(extra), -dFdy(extra)) * uDpr * 2.6;
   float h = bed + extra;
   vec3 n = normalize(vec3(-slope * 6.0, 1.0));
   vec3 L = normalize(vec3(-0.6, -0.55, 0.45)); // grazing, from the top left
@@ -209,11 +188,11 @@ void main() {
   col -= uShade * (1.0 - ao) * uStrength * 0.35 * k;
   col += uLit * (grain - dark) * uGrain * k;
   col += uAccent * min(wave, 1.0) * 0.03 * edge;
+  // Drawn strokes read on their own, not only through the light: disturbed
+  // sand in the groove is darker and cooler, the heaped rim catches light.
+  col -= uShade * groove * 0.09 * edge;
+  col += uLit * rim * 0.035 * edge;
   col += glint * uSpark * k;
-  // Inside the breach: deep shadow, lit from below by ember light.
-  vec3 abyss = mix(uBase * 0.12, uEmber * (0.35 + 0.65 * depth), uGlow * depth);
-  col = mix(col, abyss, inside);
-  col += uEmber * lip * uGlow * 0.18;
   // Dither against banding in the soft gradients.
   col += (hash(px + fract(uTime)) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);
@@ -247,8 +226,7 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
 
 const UNIFORMS = [
   "uRes", "uDpr", "uTime", "uClock", "uImpacts", "uTrail", "uBase", "uLit",
-  "uShade", "uAccent", "uStrength", "uGrain", "uSpark", "uCalm", "uCrack",
-  "uGlow", "uEmber",
+  "uShade", "uAccent", "uStrength", "uGrain", "uSpark", "uCalm",
 ] as const;
 type Uniforms = Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
 
@@ -377,7 +355,6 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       gl.uniform1f(u.uStrength, dark ? 0.085 : 0.11);
       gl.uniform1f(u.uGrain, dark ? 0.045 : 0.07);
       gl.uniform1f(u.uSpark, dark ? 0.24 : 0.09);
-      gl.uniform3fv(u.uEmber, readHex("--ember", [1, 0.3, 0.1]));
     };
 
     const measureCalm = () => {
@@ -449,17 +426,9 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       gl.uniform4fv(u.uImpacts, impacts);
       gl.uniform3fv(u.uTrail, trail);
       gl.uniform4f(u.uCalm, calm[0], calm[1], calm[2], calm[3]);
-      gl.uniform4f(
-        u.uCrack,
-        sandCrack.x * width,
-        sandCrack.y * height,
-        sandCrack.length * width,
-        sandCrack.open,
-      );
-      gl.uniform1f(u.uGlow, sandCrack.glow);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-      animating = keepGoing && (alive(t) || sandCrack.open > 0.001);
+      animating = keepGoing && alive(t);
       if (animating) frame = requestAnimationFrame(draw);
     };
     function wake() {

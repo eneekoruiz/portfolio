@@ -30,6 +30,7 @@ test.afterEach(async ({ page }, info) => {
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     if (window.top !== window) return;
+    sessionStorage.setItem("portfolio_intro_seen_v5", "true");
     localStorage.setItem("portfolio_lang", "es");
     Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 16 });
     Object.defineProperty(navigator, "deviceMemory", { get: () => 8 });

@@ -27,6 +27,7 @@ const projectRoutes = [
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
+    sessionStorage.setItem("portfolio_intro_seen_v5", "true");
     localStorage.setItem("portfolio_lang", "es");
     Object.defineProperty(navigator, "hardwareConcurrency", {
       get: () => 16,

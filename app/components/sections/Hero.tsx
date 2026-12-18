@@ -14,6 +14,31 @@ import type { Tx, Lang } from "../../types";
 import { UI_COPY } from "../../data/interface-translations";
 import { useHeroCinematic } from "../../hooks/useHeroCinematic";
 import { useHeroCamera } from "../../hooks/useHeroCamera";
+import { useTypeProximity } from "../../hooks/useTypeProximity";
+
+/** Invitation to play with the sand; hidden after the first touch. */
+const DRAW_HINT: Record<Lang, string> = {
+  es: "Dibuja en la arena",
+  en: "Draw in the sand",
+  eu: "Marraztu hondarrean",
+  fr: "Dessinez dans le sable",
+  it: "Disegna sulla sabbia",
+  de: "Zeichne in den Sand",
+  pt: "Desenhe na areia",
+  ca: "Dibuixa a la sorra",
+  gl: "Debuxa na area",
+  ja: "砂に描いてみて",
+  zh: "在沙上画画",
+  ar: "ارسم على الرمل",
+  ru: "Рисуйте на песке",
+  ko: "모래 위에 그려 보세요",
+  hi: "रेत पर चित्र बनाइए",
+  tr: "Kuma çiz",
+  nl: "Teken in het zand",
+  sv: "Rita i sanden",
+  pl: "Rysuj na piasku",
+  vi: "Vẽ trên cát",
+};
 
 interface HeroProps {
   t: Tx;
@@ -43,6 +68,26 @@ export function Hero({
   const canPlay = allowed && !reduced;
   useHeroCinematic(heroRef, intro && canPlay && cinematicGo, onIntroComplete);
   useHeroCamera(heroRef, enabled && !intro);
+  useTypeProximity(heroRef, enabled && !intro);
+  const [played, setPlayed] = useState(false);
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero || !enabled || intro || played) return;
+    let travelled = 0;
+    let last: [number, number] | null = null;
+    const move = (e: PointerEvent) => {
+      if (last) travelled += Math.hypot(e.clientX - last[0], e.clientY - last[1]);
+      last = [e.clientX, e.clientY];
+      if (travelled > 600) setPlayed(true);
+    };
+    const down = () => setPlayed(true);
+    hero.addEventListener("pointermove", move, { passive: true });
+    hero.addEventListener("pointerdown", down);
+    return () => {
+      hero.removeEventListener("pointermove", move);
+      hero.removeEventListener("pointerdown", down);
+    };
+  }, [enabled, intro, played]);
   // Without motion there is nothing to play: reveal the hero straight away.
   useEffect(() => {
     if (intro && !canPlay) onIntroComplete();
@@ -174,6 +219,17 @@ export function Hero({
           )}
         </div>
         <span className="hidden items-center gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-lead md:flex">
+          {enabled && (
+            <span
+              className="hero-draw-hint flex items-center gap-2"
+              data-hidden={played || undefined}
+              aria-hidden="true"
+            >
+              <span className="hero-draw-dot" />
+              {DRAW_HINT[lang] ?? DRAW_HINT.en}
+              <span className="opacity-40">·</span>
+            </span>
+          )}
           {t.scroll}
           <ArrowDown size={14} aria-hidden="true" />
         </span>
