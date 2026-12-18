@@ -14,6 +14,7 @@ import type { Tx, Lang } from "../../types";
 import { UI_COPY } from "../../data/interface-translations";
 import { WELCOME_WORDS } from "../../data/welcome";
 import { useHeroCinematic } from "../../hooks/useHeroCinematic";
+import { useHeroCamera } from "../../hooks/useHeroCamera";
 
 interface HeroProps {
   t: Tx;
@@ -39,6 +40,7 @@ export function Hero({
   const intro = phase === "overture";
   const playCinematic = intro && allowed && !reduced;
   useHeroCinematic(heroRef, playCinematic, onIntroComplete);
+  useHeroCamera(heroRef, enabled && !intro);
   // Without motion there is nothing to play: reveal the hero straight away.
   useEffect(() => {
     if (intro && !playCinematic) onIntroComplete();
@@ -75,7 +77,9 @@ export function Hero({
       data-cinematic={intro ? "" : undefined}
       className="materia-hero relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pt-24 pb-8 md:px-10 md:pt-28 md:pb-12"
     >
-      <SandField stageRef={heroRef} enabled={enabled} />
+      <div data-hero-ground className="hero-ground" aria-hidden="true">
+        <SandField stageRef={heroRef} enabled={enabled} />
+      </div>
       <div className="hero-light" aria-hidden="true" />
       {intro && (
         <p
@@ -96,10 +100,12 @@ export function Hero({
         <LiveStatus label={t.status} />
       </div>
       <div className="hero-composition relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center text-center py-2 md:py-3 my-auto">
-        <div className="relative z-10 flex flex-col items-center w-full">
+        <div data-sand-calm className="hero-viewport relative z-10 flex flex-col items-center w-full">
+          <div data-hero-camera className="hero-camera w-full">
+          <div className="hero-stage">
           <h1
             dir="ltr"
-            className="m-0 text-[clamp(3.8rem,18.5vw,5.2rem)] md:text-[clamp(5.2rem,21.5vh,18.5rem)] font-black leading-[0.80] tracking-[-0.035em] select-none text-center [overflow-wrap:anywhere] min-w-0"
+            className="hero-title m-0 text-[clamp(3.8rem,18.5vw,5.2rem)] md:text-[clamp(5.2rem,21.5vh,18.5rem)] font-black leading-[0.80] tracking-[-0.035em] select-none text-center [overflow-wrap:anywhere] min-w-0"
           >
             <div className="block text-ink">
               <KineticText
@@ -120,6 +126,8 @@ export function Hero({
               />
             </div>
           </h1>
+          </div>
+          </div>
 
           <div data-cine-ui className="hero-introduction mt-3 md:mt-5 flex flex-col items-center text-center max-w-xl px-4">
             <span

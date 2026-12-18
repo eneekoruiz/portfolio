@@ -33,6 +33,9 @@ export function useHeroLight(
       );
       element.style.setProperty("--hero-tilt-x", `${(y.value - 0.4) * -8}deg`);
       element.style.setProperty("--hero-tilt-y", `${(x.value - 0.5) * 10}deg`);
+      // Extrusion direction: the letters' sides show away from the pointer.
+      element.style.setProperty("--hero-depth-x", ((0.5 - x.value) * 2.4).toFixed(3));
+      element.style.setProperty("--hero-depth-y", (0.6 + (0.4 - y.value) * 1.6).toFixed(3));
       if (x.settled && y.settled && energy.settled) gsap.ticker.remove(tick);
     };
     const move = (event: PointerEvent) => {
@@ -92,6 +95,8 @@ export function useHeroLight(
         "--hero-light-energy",
         "--hero-tilt-x",
         "--hero-tilt-y",
+        "--hero-depth-x",
+        "--hero-depth-y",
       ].forEach((key) => element.style.removeProperty(key));
     };
   }, [enabled, ref]);

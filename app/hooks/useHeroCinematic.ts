@@ -23,6 +23,8 @@ export function useHeroCinematic(
     const chars = hero.querySelectorAll<HTMLElement>("h1 [data-kinetic-char]");
     const ui = hero.querySelectorAll<HTMLElement>("[data-cine-ui]");
     const welcome = hero.querySelector<HTMLElement>("[data-cine-welcome]");
+    const camera = hero.querySelector<HTMLElement>("[data-hero-camera]");
+    const ground = hero.querySelector<HTMLElement>("[data-hero-ground]");
     if (!title || chars.length === 0) {
       onDone();
       return;
@@ -48,13 +50,27 @@ export function useHeroCinematic(
     };
 
     const tl = gsap.timeline({ onComplete: finish, onUpdate: wakeSand });
-    tl.set(chars, { opacity: 0, y: 70, rotationX: -75, transformOrigin: "50% 100%" })
+    // Camera starts high, looking across the sand towards the horizon; the
+    // letters wait far back in depth, turned away from the lens.
+    tl.set(chars, {
+      opacity: 0,
+      y: 60,
+      z: -900,
+      rotationX: -80,
+      rotationY: (i: number) => (i % 2 ? 1 : -1) * 38,
+      transformOrigin: "50% 100%",
+    })
+      .set(camera, { rotationX: 22, z: -420, transformOrigin: "50% 60%" })
+      .set(ground, { rotationX: 62, scale: 1.9, transformOrigin: "50% 55%" })
       .set(ui, { opacity: 0, y: 14 })
       // The card sits on the breach line so it can fall into it.
       .set(welcome, { top: `${sandCrack.y * 100}%`, yPercent: -50, opacity: 0, y: 8, letterSpacing: "0.35em" });
 
     // 1 · Stillness: the welcome card settles on calm sand.
     tl.to(welcome, { opacity: 1, y: 0, letterSpacing: "0.12em", duration: 0.9, ease: "power3.out" }, 0.15);
+
+    // 1b · Crane shot: the camera tilts down onto the sand.
+    tl.to(ground, { rotationX: 0, scale: 1, duration: 1.6, ease: "power3.inOut" }, 0.55);
 
     // 2 · Tremor: grains jump, the frame shakes, the card loses its footing.
     tl.add(() => {
@@ -77,11 +93,15 @@ export function useHeroCinematic(
       .to(welcome, { opacity: 0, y: 26, filter: "blur(6px)", duration: 0.45, ease: "power3.in" }, 1.6);
 
     // 4 · The name climbs out of the breach, letter by letter.
+    tl.to(camera, { rotationX: 0, z: 70, duration: 0.9, ease: "power3.out" }, 2.0)
+      .to(camera, { z: 0, duration: 0.7, ease: "expo.out" }, 2.85);
     tl.to(chars, {
       opacity: 1,
       y: 0,
+      z: 0,
       rotationX: 0,
-      duration: 0.85,
+      rotationY: 0,
+      duration: 1,
       ease: "expo.out",
       stagger: 0.065,
     }, 2.05);
@@ -115,7 +135,7 @@ export function useHeroCinematic(
     return () => {
       for (const type of skipEvents) window.removeEventListener(type, skip);
       tl.kill();
-      gsap.set([chars, ui, title, welcome, hero], { clearProps: "transform,opacity,filter,letterSpacing" });
+      gsap.set([chars, ui, title, welcome, hero, camera, ground].filter(Boolean), { clearProps: "transform,opacity,filter,letterSpacing" });
       sandCrack.open = 0;
       sandCrack.glow = 0;
       wakeSand();

@@ -791,3 +791,72 @@ body::after {
     opacity: 1;
   }
 }
+
+/* ── Hero in 3D ─────────────────────────────────────────────────────────────
+   The hero is a small stage: the sand is a floor the camera can tilt, and the
+   name sits on a stand that follows the pointer. The intro (useHeroCinematic)
+   and the scroll exit (useHeroCamera) move the camera; the pointer
+   (useHeroLight) turns the stand and sets the extrusion direction. */
+#hero {
+  perspective: 1100px;
+  perspective-origin: 50% 42%;
+}
+.hero-ground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transform-origin: 50% 55%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
+}
+.hero-viewport {
+  perspective: 1300px;
+  perspective-origin: 50% 50%;
+}
+.hero-camera,
+.hero-stage,
+.hero-title,
+.hero-title > div {
+  transform-style: preserve-3d;
+}
+.hero-stage {
+  transform: rotateX(var(--hero-tilt-x, 0deg)) rotateY(var(--hero-tilt-y, 0deg));
+}
+/* Extruded letters: stacked shadows in one solid side colour read as the
+   depth of solid type, and turn with the pointer. */
+.hero-title > div:first-child {
+  --side: color-mix(in srgb, var(--brand) 38%, #05070c);
+}
+.hero-title > div:last-child {
+  --side: color-mix(in srgb, var(--brand) 58%, #02040a);
+}
+.dark .hero-title > div:first-child {
+  --side: color-mix(in srgb, currentColor 42%, var(--page));
+}
+.dark .hero-title > div:last-child {
+  --side: color-mix(in srgb, var(--brand) 55%, var(--page));
+}
+.hero-title [data-kinetic-char] {
+  --dx: calc(var(--hero-depth-x, 0) * 0.008em);
+  --dy: calc(var(--hero-depth-y, 0.6) * 0.008em);
+  text-shadow:
+    var(--dx) var(--dy) 0 var(--side),
+    calc(var(--dx) * 2) calc(var(--dy) * 2) 0 var(--side),
+    calc(var(--dx) * 3) calc(var(--dy) * 3) 0 var(--side),
+    calc(var(--dx) * 4) calc(var(--dy) * 4) 0 var(--side),
+    calc(var(--dx) * 5) calc(var(--dy) * 5) 0 var(--side),
+    calc(var(--dx) * 6) calc(var(--dy) * 6) 0
+      color-mix(in srgb, var(--side) 80%, #000),
+    calc(var(--dx) * 10) calc(var(--dy) * 16) 0.25em
+      color-mix(in srgb, var(--side) 14%, transparent);
+}
+.hero-title [data-glyph]::after {
+  text-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage,
+  .hero-camera,
+  .hero-ground {
+    transform: none !important;
+  }
+}
