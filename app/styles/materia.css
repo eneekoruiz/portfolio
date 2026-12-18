@@ -789,11 +789,6 @@ body::after {
     transform: rotateX(62deg) scale(1.9);
     animation: cine-flatten 0.6s ease 12s forwards;
   }
-  #hero[data-cinematic] [data-hero-camera] {
-    transform: translateZ(-420px) rotateX(22deg);
-    transform-origin: 50% 60%;
-    animation: cine-flatten 0.6s ease 12s forwards;
-  }
 }
 @keyframes cine-failsafe {
   to {
@@ -850,19 +845,38 @@ body::after {
 .dark .hero-title > div:last-child {
   --side: color-mix(in srgb, var(--brand) 55%, var(--page));
 }
+/* While the name rises out of the sand (useHeroCinematic) each letter carries
+   --name-dig, how far it stands out of the bed (0: flush, 1: full depth), and
+   --sand, how much sand still covers it (1: sand-coloured, 0: clean). */
+#hero {
+  --sand-tint: color-mix(in srgb, var(--page) 62%, #a8936a);
+}
+.dark #hero {
+  --sand-tint: color-mix(in srgb, var(--page) 62%, #8790a3);
+}
 .hero-title [data-kinetic-char] {
-  --dx: calc(var(--hero-depth-x, 0) * 0.008em);
-  --dy: calc(var(--hero-depth-y, 0.6) * 0.008em);
+  --dx: calc(var(--hero-depth-x, 0) * 0.008em * var(--name-dig, 1));
+  --dy: calc(var(--hero-depth-y, 0.6) * 0.008em * var(--name-dig, 1));
+  --side-live: color-mix(
+    in srgb,
+    var(--sand-tint) calc(var(--sand, 0) * 100%),
+    var(--side)
+  );
+  color: color-mix(
+    in srgb,
+    var(--sand-tint) calc(var(--sand, 0) * 100%),
+    currentColor
+  );
   text-shadow:
-    var(--dx) var(--dy) 0 var(--side),
-    calc(var(--dx) * 2) calc(var(--dy) * 2) 0 var(--side),
-    calc(var(--dx) * 3) calc(var(--dy) * 3) 0 var(--side),
-    calc(var(--dx) * 4) calc(var(--dy) * 4) 0 var(--side),
-    calc(var(--dx) * 5) calc(var(--dy) * 5) 0 var(--side),
+    var(--dx) var(--dy) 0 var(--side-live),
+    calc(var(--dx) * 2) calc(var(--dy) * 2) 0 var(--side-live),
+    calc(var(--dx) * 3) calc(var(--dy) * 3) 0 var(--side-live),
+    calc(var(--dx) * 4) calc(var(--dy) * 4) 0 var(--side-live),
+    calc(var(--dx) * 5) calc(var(--dy) * 5) 0 var(--side-live),
     calc(var(--dx) * 6) calc(var(--dy) * 6) 0
-      color-mix(in srgb, var(--side) 80%, #000),
+      color-mix(in srgb, var(--side-live) 80%, #000),
     calc(var(--dx) * 10) calc(var(--dy) * 16) 0.25em
-      color-mix(in srgb, var(--side) 14%, transparent);
+      color-mix(in srgb, var(--side-live) 7%, transparent);
 }
 .hero-title [data-glyph]::after {
   text-shadow: none;
@@ -917,4 +931,34 @@ body::after {
   .hero-draw-dot {
     animation: none;
   }
+}
+
+/* Contextual cursor over the sand: a stylus ring instead of the dot. */
+[data-draw="true"] .custom-cursor-visual {
+  transform: scale(0.7);
+  background: radial-gradient(circle, white 0 2.5px, transparent 3px);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* Navbar name: hidden while the hero shows the big one, then each letter
+   rises out of a mask, a few ms apart; it sinks again on the way back. */
+.navbar-brand {
+  display: inline-flex;
+  overflow: hidden;
+  padding-block: 0.1em;
+}
+.navbar-brand-char {
+  display: inline-block;
+  transition:
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 35ms),
+    opacity 0.5s ease calc(var(--i, 0) * 35ms);
+}
+.navbar-brand[data-shown="false"] .navbar-brand-char {
+  transform: translateY(110%);
+  opacity: 0;
+  transition-duration: 0.35s, 0.25s;
+  transition-delay: 0s;
+}
+.navbar-brand[data-shown="false"] {
+  pointer-events: none;
 }

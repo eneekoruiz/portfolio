@@ -88,6 +88,21 @@ export function Hero({
       hero.removeEventListener("pointerdown", down);
     };
   }, [enabled, intro, played]);
+  // The name lies engraved in the sand under the overture, ready for the crane.
+  useEffect(() => {
+    if (!intro || !canPlay) return;
+    const engrave = (detail: {
+      depth: number;
+      calm: boolean;
+      shadow: number;
+      instant?: boolean;
+    }) => {
+      window.dispatchEvent(new CustomEvent("sand-name", { detail }));
+    };
+    engrave({ depth: 1, calm: false, shadow: 0, instant: true });
+    // Skipping the overture never starts the hero shot: fill the mould in.
+    return () => engrave({ depth: 0, calm: true, shadow: 1 });
+  }, [intro, canPlay]);
   // Without motion there is nothing to play: reveal the hero straight away.
   useEffect(() => {
     if (intro && !canPlay) onIntroComplete();
@@ -122,6 +137,7 @@ export function Hero({
       id="hero"
       aria-label="Eneko Ruiz"
       data-cinematic={intro ? "" : undefined}
+      data-cursor-draw={enabled ? "" : undefined}
       className="materia-hero relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pt-24 pb-8 md:px-10 md:pt-28 md:pb-12"
     >
       <div data-hero-ground className="hero-ground" aria-hidden="true">
@@ -138,10 +154,11 @@ export function Hero({
         <LiveStatus label={t.status} />
       </div>
       <div className="hero-composition relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center text-center py-2 md:py-3 my-auto">
-        <div data-sand-calm className="hero-viewport relative z-10 flex flex-col items-center w-full">
+        <div className="hero-viewport relative z-10 flex flex-col items-center w-full">
           <div data-hero-camera className="hero-camera w-full">
           <div className="hero-stage">
           <h1
+            data-sand-name
             dir="ltr"
             className="hero-title m-0 text-[clamp(3.8rem,18.5vw,5.2rem)] md:text-[clamp(5.2rem,21.5vh,18.5rem)] font-black leading-[0.80] tracking-[-0.035em] select-none text-center [overflow-wrap:anywhere] min-w-0"
           >
@@ -167,7 +184,7 @@ export function Hero({
           </div>
           </div>
 
-          <div data-cine-ui className="hero-introduction mt-3 md:mt-5 flex flex-col items-center text-center max-w-xl px-4">
+          <div data-cine-ui data-sand-calm className="hero-introduction mt-3 md:mt-5 flex flex-col items-center text-center max-w-xl px-4">
             <span
               className="h-px w-10 bg-brand/50 mb-2.5"
               aria-hidden="true"

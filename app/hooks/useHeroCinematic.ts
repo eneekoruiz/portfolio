@@ -5,17 +5,30 @@ import gsap from "gsap";
 import { triggerTectonicImpact, wakeSand } from "../lib/tectonic";
 
 const GUST_HITS = 7;
+/** Seconds the rise takes to travel from the first letter to the last. */
+const SWEEP_S = 0.62;
+
+const sandName = (detail: {
+  depth?: number;
+  calm?: boolean;
+  shadow?: number;
+  instant?: boolean;
+}) =>
+  window.dispatchEvent(new CustomEvent("sand-name", { detail }));
 
 /**
- * Hero shot, ≈ 2.8 s, played right after the "Bienvenido" overture fades:
+ * Hero shot, ≈ 2.9 s, played right after the "Bienvenido" overture fades:
  *
  *   crane — the camera, which starts looking across the sand towards the
  *           horizon (same framing the overture faded onto, set in CSS), tilts
- *           down onto the bed;
+ *           down onto the bed, where the name is engraved (SandField);
  *   gust  — a line of soft ripples sweeps across the sand, left to right,
- *           as if the wind carried the name in;
- *   name  — the letters fly in from depth, following the gust, as the
- *           camera pushes in; one last ripple settles under the full stop;
+ *           bending the engraving as it passes;
+ *   rise  — following the wind, each letter stands up out of its mould: it
+ *           unfolds from the baseline, gains depth (the extrusion grows from
+ *           flush to full) and the sand slides off it, from sand colour to
+ *           ink. A small ripple rings under every letter, and the engraving
+ *           fills back in beneath them;
  *   ui    — the interface arrives.
  *
  * Any key, click, wheel or touch jumps to the final frame.
@@ -29,7 +42,9 @@ export function useHeroCinematic(
     const hero = heroRef.current;
     if (!run || !hero) return;
     const title = hero.querySelector<HTMLElement>("h1");
-    const chars = hero.querySelectorAll<HTMLElement>("h1 [data-kinetic-char]");
+    const chars = Array.from(
+      hero.querySelectorAll<HTMLElement>("h1 [data-kinetic-char]"),
+    );
     const ui = hero.querySelectorAll<HTMLElement>("[data-cine-ui]");
     const camera = hero.querySelector<HTMLElement>("[data-hero-camera]");
     const ground = hero.querySelector<HTMLElement>("[data-hero-ground]");
@@ -37,11 +52,21 @@ export function useHeroCinematic(
       onDone();
       return;
     }
+    // The engraving is already there on the first frame of the crane.
+    sandName({ depth: 1, calm: false, shadow: 0, instant: true });
 
-    // The gust travels along the title's line. The title block wrapper is not
-    // transformed by the camera, so its box is the resting position.
-    const titleBox = (hero.querySelector<HTMLElement>("[data-sand-calm]") ?? title).getBoundingClientRect();
-    const lineY = titleBox.top + titleBox.height * 0.55;
+    // Resting geometry, read before anything moves: the camera is at rest and
+    // the letters are only hidden.
+    const titleBox = title.getBoundingClientRect();
+    const lineY = titleBox.top + titleBox.height * 0.5;
+    const boxes = chars.map((char) => char.getBoundingClientRect());
+    const minX = Math.min(...boxes.map((b) => b.left));
+    const maxX = Math.max(...boxes.map((b) => b.right));
+    // Each letter rises when the wind reaches it: both lines at once, left
+    // to right, rather than one line after the other.
+    const delays = boxes.map(
+      (b) => ((b.left + b.width / 2 - minX) / Math.max(1, maxX - minX)) * SWEEP_S,
+    );
 
     let finished = false;
     const finish = () => {
@@ -52,64 +77,74 @@ export function useHeroCinematic(
 
     const tl = gsap.timeline({ onComplete: finish, onUpdate: wakeSand });
     // Same values as the CSS first frame, now owned by GSAP.
-    tl.set(chars, {
-      opacity: 0,
-      y: 60,
-      z: -900,
-      rotationX: -80,
-      rotationY: (i: number) => (i % 2 ? 1 : -1) * 38,
-      transformOrigin: "50% 100%",
-    })
-      .set(camera, { rotationX: 22, z: -420, transformOrigin: "50% 60%" })
-      .set(ground, { rotationX: 62, scale: 1.9, transformOrigin: "50% 55%" })
-      .set(ui, { opacity: 0, y: 14 });
+    tl.set(ground, { rotationX: 62, scale: 1.9, transformOrigin: "50% 55%" })
+      .set(camera, { z: -60 })
+      .set(ui, { opacity: 0, y: 14 })
+      .set(chars, {
+        opacity: 0,
+        rotationX: 72,
+        scale: 0.9,
+        yPercent: 6,
+        transformPerspective: 700,
+        transformOrigin: "50% 88%",
+        "--name-dig": 0,
+        "--sand": 1,
+      });
 
     // Crane: the camera tilts down onto the sand.
     tl.to(ground, { rotationX: 0, scale: 1, duration: 1.3, ease: "power3.inOut" }, 0);
 
-    // Gust: soft ripples sweep across the sand, ahead of the letters.
+    // Gust: soft ripples sweep across the sand, just ahead of the letters.
     tl.add(() => {
-      const left = titleBox.left - titleBox.width * 0.35;
-      const span = titleBox.width * 1.7;
+      const left = titleBox.left - titleBox.width * 0.3;
+      const span = titleBox.width * 1.6;
       for (let i = 0; i < GUST_HITS; i++)
-        gsap.delayedCall(i * 0.08, () =>
+        gsap.delayedCall(i * 0.07, () =>
           triggerTectonicImpact(
             left + (span * i) / (GUST_HITS - 1),
             lineY + Math.sin(i * 1.3) * 40,
-            0.32,
+            0.3,
           ),
         );
-    }, 0.55);
+    }, 0.62);
 
-    // Name: letters fly in from depth while the camera pushes in.
-    tl.to(camera, { rotationX: 0, z: 70, duration: 0.85, ease: "power3.out" }, 0.95)
-      .to(chars, {
-        opacity: 1,
-        y: 0,
-        z: 0,
-        rotationX: 0,
-        rotationY: 0,
-        duration: 0.9,
-        ease: "expo.out",
-        stagger: 0.05,
-      }, 1.0);
-
-    // Settle: one soft ripple under the full stop, the camera comes to rest.
-    tl.add(() => {
-      const box = title.getBoundingClientRect();
-      triggerTectonicImpact(box.right - box.width * 0.08, box.bottom - box.height * 0.2, 0.9);
-    }, 1.75)
-      .to(camera, { z: 0, duration: 0.7, ease: "expo.out" }, 1.75);
+    // Rise: every letter on its own clock, set by where the wind is.
+    const RISE = 1.12;
+    chars.forEach((char, i) => {
+      const at = RISE + delays[i];
+      const b = boxes[i];
+      tl.add(
+        () => triggerTectonicImpact(b.left + b.width / 2, b.bottom - b.height * 0.12, 0.26),
+        at,
+      )
+        .to(char, { opacity: 1, duration: 0.35, ease: "power1.out" }, at)
+        .to(char, {
+          rotationX: 0,
+          scale: 1,
+          yPercent: 0,
+          duration: 1.05,
+          ease: "expo.out",
+        }, at)
+        .to(char, { "--name-dig": 1, duration: 0.95, ease: "power2.out" }, at + 0.12)
+        .to(char, { "--sand": 0, duration: 0.8, ease: "power2.inOut" }, at + 0.3);
+    });
+    // The camera eases in as the name stands up; the mould fills back in.
+    tl.to(camera, { z: 0, duration: 1.8, ease: "power2.out" }, RISE)
+      .add(() => sandName({ shadow: 1 }), RISE + SWEEP_S * 0.4)
+      .add(() => sandName({ depth: 0, calm: true }), RISE + SWEEP_S);
 
     // Interface. Inline styles are cleared in the cleanup, after the phase
     // change removes the hiding CSS, so nothing blinks for a frame.
-    tl.to(ui, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out", stagger: 0.06 }, 1.95);
+    tl.to(ui, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out", stagger: 0.06 }, RISE + SWEEP_S + 0.35);
 
     const skip = (event: Event) => {
       if (event instanceof KeyboardEvent && ["Tab", "Shift", "Alt", "Control", "Meta"].includes(event.key))
         return;
-      tl.progress(1);
+      // Jump without replaying every ripple at once.
+      tl.progress(1, true);
+      sandName({ depth: 0, calm: true, shadow: 1 });
       wakeSand();
+      finish();
     };
     const skipEvents = ["keydown", "pointerdown", "wheel", "touchmove"] as const;
     for (const type of skipEvents) window.addEventListener(type, skip, { passive: true });
@@ -120,6 +155,12 @@ export function useHeroCinematic(
       gsap.set([chars, ui, title, hero, camera, ground], {
         clearProps: "transform,opacity",
       });
+      for (const char of chars) {
+        char.style.removeProperty("--name-dig");
+        char.style.removeProperty("--sand");
+      }
+      // If the shot was cut short, the engraving must not stay behind.
+      sandName({ depth: 0, calm: true, shadow: 1 });
       wakeSand();
     };
   }, [heroRef, run, onDone]);

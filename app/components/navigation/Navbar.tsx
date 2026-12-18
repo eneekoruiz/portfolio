@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useLayoutEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Search, Menu as MenuIcon } from "lucide-react";
 import { LangDD } from "../ui/LangDD";
 import { ThemeToggle } from "../ui/ThemeToggle";
@@ -36,6 +36,25 @@ export function Navbar({
   const shellRef = useRef<HTMLDivElement>(null);
   const controlsRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
+  // On the hero the name is already the whole stage, so the bar leaves it
+  // out; it rises into place once the big name has scrolled away. The slot
+  // keeps its width, so links and controls never move.
+  const [brandShown, setBrandShown] = useState(false);
+  useEffect(() => {
+    // Without the hero (no big name on the page) the observer reports the
+    // fallback element as never intersecting, so the name shows at once.
+    const name = document.querySelector("[data-sand-name]") ?? document.body;
+    const observer = new IntersectionObserver(
+      ([entry]) =>
+        setBrandShown(
+          entry.target === document.body ||
+            (!entry.isIntersecting && entry.boundingClientRect.top < 0),
+        ),
+      { rootMargin: "-72px 0px 0px 0px" },
+    );
+    observer.observe(name);
+    return () => observer.disconnect();
+  }, []);
   useLayoutEffect(() => {
     const shell = shellRef.current;
     const nav = navInnerRef.current;
@@ -96,10 +115,21 @@ export function Navbar({
         <a
           ref={logoRef}
           href="#hero"
-          className="n-el font-black text-[1rem] tracking-[-0.8px] text-ink no-underline shrink-0"
+          data-shown={brandShown}
+          inert={!brandShown}
+          aria-hidden={!brandShown || undefined}
+          className="navbar-brand n-el font-black text-[1rem] tracking-[-0.8px] text-ink no-underline shrink-0"
         >
-          <span className="hidden min-[380px]:inline">Eneko.</span>
-          <span className="inline min-[380px]:hidden">E.</span>
+          <span className="hidden min-[380px]:inline-flex">
+            {"Eneko.".split("").map((ch, i) => (
+              <span key={i} className="navbar-brand-char" style={{ "--i": i } as React.CSSProperties}>
+                {ch}
+              </span>
+            ))}
+          </span>
+          <span className="inline-flex min-[380px]:hidden">
+            <span className="navbar-brand-char">E.</span>
+          </span>
         </a>
 
         <nav

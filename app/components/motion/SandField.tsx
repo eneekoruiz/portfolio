@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
+import { drawGlyphs, measureName, offsetWithin } from "../../lib/name-glyphs";
 
 /**
  * SandField — the hero floor is a sand bed lit at a grazing angle.
@@ -16,13 +17,16 @@ import { useEffect, useRef, type RefObject } from "react";
  * glints only on grains that face the light, and a calm zone behind the title
  * so the type always keeps its contrast.
  *
+ * Name: the title is engraved in the bed (a small glyph texture), so the
+ * hero can ask visitors to dig it out; the reveal itself lives in the DOM.
+ *
  * Cost: renders on demand and sleeps when the sand is still, caps at 60 fps,
  * scales its resolution with the screen's pixel ratio and down when frames run
  * slow, recovers from a lost WebGL context and frees the GPU on unmount.
  */
 
 const MAX_IMPACTS = 8;
-const TRAIL = 32;
+const TRAIL = 40;
 const LIFE_S = 6;
 const TRAIL_LIFE_S = 3.4;
 const TRAIL_STEP_PX = 12;
@@ -30,6 +34,9 @@ const AMBIENT_MS = 14_000;
 const IDLE_BEFORE_AMBIENT_MS = 5_000;
 const MIN_FRAME_MS = 1000 / 60 - 1;
 const MIN_SCALE = 0.5;
+/** Engraving texture resolution, relative to CSS pixels. */
+const NAME_SCALE = 0.5;
+const NAME_PAD = 24;
 
 const VERTEX = `
 attribute vec2 aPos;
@@ -57,6 +64,12 @@ uniform float uStrength;
 uniform float uGrain;
 uniform float uSpark;
 uniform vec4 uCalm;  // x, y, w, h (CSS px) of the title block
+uniform sampler2D uName;
+uniform vec4 uNameRect;  // x, y, w, h (CSS px) the name texture covers
+uniform float uNameDepth;
+uniform float uNameShadow; // 0–1: the standing letters' shadow on the bed
+uniform vec2 uShadowOff;   // CSS px, away from the light
+uniform vec2 uLight;       // -1…1, where the pointer holds the light
 
 const float LIFE = ${LIFE_S.toFixed(1)};
 const float TRAIL_LIFE = ${TRAIL_LIFE_S.toFixed(1)};
@@ -64,9 +77,9 @@ const float SPEED = 950.0;
 const float DRAG = 1.15;
 const float WIDTH = 22.0;
 const float TAU = 6.2831853;
-const vec2 K = vec2(0.016, 0.006);   // ripple wave vector (cycles per px)
+const vec2 K = vec2(0.0152, 0.0072); // main ripple wave vector (cycles per px)
 const vec2 WIND = vec2(7.0, 2.6);    // drift, px per clock second
-const float SKEW = 0.7;              // gentle windward back, steep lee face
+const float STOSS = 0.72;            // share of a ripple that faces the wind
 
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -80,6 +93,27 @@ float vnoise(vec2 p) {
   vec2 u = f * f * (3.0 - 2.0 * f);
   return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
              mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+// Real ripple fields fork: here and there a crest splits in two (an edge
+// dislocation). Each cell of a coarse grid may hold a pair of opposite forks
+// a little way apart along the crests, which slips a short extra crest in
+// between them. Their phase jumps by exactly one period across the segment
+// joining them, which fract() hides, and a window keeps every pair inside
+// its own cell, so cells never meet at a seam. One atan per layer.
+float forks(vec2 q, float cellPx, float seed) {
+  vec2 cell = floor(q / cellPx);
+  float h = hash(cell + seed);
+  if (h < 0.3) return 0.0;
+  vec2 c = (cell + 0.25 + 0.5 * vec2(hash(cell + seed + 3.1), hash(cell + seed + 8.7))) * cellPx;
+  float tilt = (hash(cell + seed + 1.9) - 0.5) * 1.2;
+  vec2 t = normalize(vec2(-K.y, K.x));
+  t = t * cos(tilt) + vec2(-t.y, t.x) * sin(tilt);
+  vec2 a = q - c + t * cellPx * (0.05 + 0.06 * hash(cell + seed + 5.3));
+  vec2 b = q - c - t * cellPx * (0.05 + 0.06 * hash(cell + seed + 6.1));
+  float turn = atan(a.x * b.y - a.y * b.x, dot(a, b)) / TAU;
+  return (h < 0.65 ? turn : -turn)
+       * (1.0 - smoothstep(cellPx * 0.13, cellPx * 0.25, length(q - c)));
 }
 
 void main() {
@@ -146,28 +180,89 @@ void main() {
   extra += rim * 0.55 - groove * 1.25;
   wave += rim * 0.25;
 
-  // 2 · Wind ripples, sampled through the displacement so they bend and bulge.
-  vec2 q = p - disp + WIND * uClock;
-  float warp = vnoise(q * 0.0025) + vnoise(q * 0.011) * 0.25;
-  float th = TAU * (dot(q, K) + warp * 3.0);
-  float s = th + SKEW * sin(th);
-  float bed = sin(s) * 0.25 + (rough - 0.5) * 0.12;
-  vec2 bedSlope = TAU * K * cos(s) * (1.0 + SKEW * cos(th)) * 0.25;
+  // Engraved name: a trench in the shape of the letters with sloped walls
+  // (blue: softened letters) and a lip of pushed-out sand around it (green:
+  // a wide halo). One fetch; the disturbances bend it like the ripples.
+  float nameIn = 0.0;
+  if (uNameDepth > 0.001) {
+    vec2 uv = (p - disp * 0.6 - uNameRect.xy) / uNameRect.zw;
+    if (uv.x > 0.0 && uv.y > 0.0 && uv.x < 1.0 && uv.y < 1.0) {
+      vec3 nt = texture2D(uName, uv).rgb;
+      float n = nt.b;
+      nameIn = n * uNameDepth;
+      extra += (-n * 1.1 + max(nt.g - n, 0.0) * 0.45) * uNameDepth;
+    }
+  }
 
-  // Smooth ripples use their exact slope; only the soft disturbances go
-  // through screen derivatives.
-  vec2 slope = bedSlope + vec2(dFdx(extra), -dFdy(extra)) * uDpr * 2.6;
-  float h = bed + extra;
-  vec3 n = normalize(vec3(-slope * 6.0, 1.0));
+  // 2 · The bed, sampled through the displacement so it bends and bulges.
+  // Wind ripples are not stripes: their heading and spacing drift, crests
+  // break off and fork, some patches lie almost flat, and finer ripples cross
+  // the main set. Broad dune swells underneath carry the large, soft light.
+  vec2 q = p - disp + WIND * uClock;
+  // A slow warp of the phase bends the crests and makes their spacing and
+  // heading drift by about a fifth (rotating the wave vector itself would
+  // swirl into wood grain far from the origin).
+  float n1 = vnoise(q * 0.0019);
+  float n2 = vnoise(q * 0.006 + 7.3);
+  float phase0 = dot(q, K) + n1 * 1.7 + n2 * 0.45 + vnoise(q * 0.013 + 3.1) * 0.12;
+  float phase = phase0 + forks(q, 560.0, 17.0) + forks(q + vec2(271.0, 133.0), 640.0, 41.0);
+  // Each crest fades in and out along its length at its own places, so some
+  // end, some fork into the next; whole patches lie almost flat.
+  float along = dot(q, vec2(-K.y, K.x)) / length(K);
+  float amp = smoothstep(0.06, 0.42, vnoise(vec2(phase0, along * 0.0035)))
+            * (0.55 + 0.45 * smoothstep(0.15, 0.7, vnoise(q * 0.0026 + 11.0)));
+  // Depth of field: crisp across the band where the name sits, softer
+  // towards the top and bottom of the frame, like a macro lens.
+  float blurK = smoothstep(0.16, 0.55, abs(p.y / uRes.y - 0.47));
+  // The profile of a real ripple: a long, gentle windward face, a short
+  // steep lee face in shadow and a crisp crest between them; the troughs are
+  // rounded. The crest is softened over about a pixel (more out of focus) so
+  // it never aliases. The phase gradient comes from screen derivatives (the
+  // phase is smooth), so the light follows the crests where they curve.
+  float rip = 0.6 * amp * (1.0 - 0.45 * blurK);
+  float f = fract(phase);
+  // Screen derivatives of the phase, unwrapped across the forks' cuts.
+  vec2 dP = vec2(dFdx(phase), dFdy(phase));
+  dP -= floor(dP + 0.5);
+  float crestSoft = clamp((abs(dP.x) + abs(dP.y)) * 1.5 + blurK * 0.08, 0.004, 0.2);
+  float tri = min(f / STOSS, (1.0 - f) / (1.0 - STOSS));
+  float dTri = mix(1.0 / STOSS, -1.0 / (1.0 - STOSS),
+                   smoothstep(STOSS - crestSoft, STOSS + crestSoft, f));
+  float bed = (pow(tri, 1.6) - 0.5) * rip;
+  vec2 gPhase = vec2(dP.x, -dP.y) * uDpr;
+  // The very top of each crest catches the sun: a hairline of light.
+  float crestLine = exp(-pow((f - STOSS + 0.015) / max(crestSoft * 1.4, 0.012), 2.0)) * amp
+                  * (1.0 - 0.7 * blurK);
+  vec2 bedSlope = gPhase * dTri * 1.6 * pow(max(tri, 1e-4), 0.6) * rip;
+  vec2 K2 = vec2(0.0105, -0.0125);
+  float th2 = TAU * (dot(q, K2) + n2 * 1.3);
+  float rip2 = 0.045 * (1.0 - 0.6 * amp) * (1.0 - 0.7 * blurK);
+  bed += sin(th2) * rip2;
+  bedSlope += TAU * K2 * cos(th2) * rip2;
+  vec2 qd = p - disp * 0.3;
+  float dune = (vnoise(qd * 0.0011) - 0.5) * 22.0 + (vnoise(qd * 0.0029 + 5.0) - 0.5) * 5.0;
+
+  // Ripples use their exact slope; the broad swells and the soft
+  // disturbances are smooth enough for screen derivatives.
+  vec2 slope = bedSlope
+             + vec2(dFdx(dune), -dFdy(dune)) * uDpr
+             + vec2(dFdx(extra), -dFdy(extra)) * uDpr * 2.6;
+  float h = bed + (rough - 0.5) * 0.08 + extra;
+  vec3 n = normalize(vec3(-slope * 5.5, 1.0));
   vec3 L = normalize(vec3(-0.6, -0.55, 0.45)); // grazing, from the top left
   float diff = dot(n, L) - L.z;
-  vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
+  // Glints answer to the pointer, like grains catching the sun as you move
+  // your head; the broad light stays put.
+  vec3 Lg = normalize(vec3(-0.6 + uLight.x * 0.55, -0.55 + uLight.y * 0.55, 0.45));
+  vec3 H = normalize(Lg + vec3(0.0, 0.0, 1.0));
   float spec = max(pow(max(dot(n, H), 0.0), 48.0) - pow(H.z, 48.0), 0.0);
-  float ao = smoothstep(-0.32, 0.2, h);
+  float ao = smoothstep(-0.3, 0.18, h);
 
   // Calm zone: less relief and grain behind the title so it reads first.
   vec2 outside = max(max(uCalm.xy - p, p - uCalm.xy - uCalm.zw), 0.0);
   float calm = 1.0 - 0.5 * (1.0 - smoothstep(0.0, 90.0, length(outside))) * step(1.0, uCalm.z);
+  // The engraving keeps its relief even inside the calm zone.
+  calm = max(calm, min(nameIn * 3.0, 1.0));
 
   // Grains: one per render pixel at most, so they never shimmer when scaled.
   float cellScale = min(uDpr, 1.0);
@@ -175,9 +270,15 @@ void main() {
   float g1 = hash(cell);
   float jig = hash(cell + floor(uTime * 20.0) * 7.31);
   g1 = mix(g1, jig, clamp(wave * 1.4, 0.0, 1.0));
-  float grain = (g1 - 0.5) * 0.65 + (hash(floor(p * 0.5 * cellScale) + 17.0) - 0.5) * 0.35;
-  float dark = step(0.93, hash(cell + 5.7)) * 0.6;
-  float glint = smoothstep(0.985, 1.0, hash(cell + 3.1)) * (spec * 6.0 + max(diff, 0.0) * 0.6);
+  // Out of focus, single grains melt into a soft mottle.
+  float mottle = vnoise(p * 0.45) - 0.5;
+  float grain = mix((g1 - 0.5) * 0.7 + mottle * 0.45, mottle * 0.6, blurK);
+  float dark = step(0.94, hash(cell + 5.7)) * 0.5 * (1.0 - blurK);
+  // Not every grain is the same mineral: a little warmth or coolness each.
+  float tint = (hash(cell + 9.4) - 0.5) * (1.0 - blurK);
+  // Freshly heaped sand (stroke rims, the engraving's lip) sparkles more.
+  float glint = smoothstep(0.985 - rim * 0.03, 1.0, hash(cell + 3.1))
+              * (spec * 6.0 + max(diff, 0.0) * 0.6) * (1.0 - 0.8 * blurK);
 
   // Fade the bed into the flat page colour before the next section.
   float edge = smoothstep(uRes.y, uRes.y * 0.78, p.y);
@@ -187,11 +288,26 @@ void main() {
   col -= uShade * max(-diff, 0.0) * uStrength * 1.2 * k;
   col -= uShade * (1.0 - ao) * uStrength * 0.35 * k;
   col += uLit * (grain - dark) * uGrain * k;
+  col += uLit * crestLine * uStrength * 0.3 * k;
+  col += (uLit - uShade) * tint * uGrain * 0.4 * k;
   col += uAccent * min(wave, 1.0) * 0.03 * edge;
   // Drawn strokes read on their own, not only through the light: disturbed
   // sand in the groove is darker and cooler, the heaped rim catches light.
   col -= uShade * groove * 0.09 * edge;
   col += uLit * rim * 0.035 * edge;
+  // Damp sand at the bottom of the letters is a shade darker.
+  col -= uShade * nameIn * 0.05 * edge;
+  // The standing letters cast a soft, cool shadow away from the light. It
+  // falls across the ripples, so it reads darker on the faces turned to the
+  // light and bends with the bed.
+  if (uNameShadow > 0.001) {
+    vec2 uvS = (p - disp * 0.4 - uShadowOff - uNameRect.xy) / uNameRect.zw;
+    if (uvS.x > 0.0 && uvS.y > 0.0 && uvS.x < 1.0 && uvS.y < 1.0) {
+      float sh = texture2D(uName, uvS).g * uNameShadow;
+      sh *= 0.75 + 0.25 * clamp(0.5 + diff * 6.0, 0.0, 1.0);
+      col = mix(col, col * vec3(0.8, 0.83, 0.9), sh * edge);
+    }
+  }
   col += glint * uSpark * k;
   // Dither against banding in the soft gradients.
   col += (hash(px + fract(uTime)) - 0.5) / 255.0;
@@ -200,6 +316,37 @@ void main() {
 `;
 
 type RGB = readonly [number, number, number];
+
+/** Separable box blur with zero outside the edges; three passes approach a
+ *  Gaussian. Runs once per layout on a small texture. */
+function blur(src: Float32Array, w: number, h: number, r: number, passes = 3) {
+  // Each pass: rows from a into b, then columns from b back into a.
+  const a = src.slice();
+  const b = new Float32Array(w * h);
+  const norm = 1 / (2 * r + 1);
+  for (let pass = 0; pass < passes; pass++) {
+    for (let y = 0; y < h; y++) {
+      const row = y * w;
+      let acc = 0;
+      for (let x = 0; x <= r && x < w; x++) acc += a[row + x];
+      for (let x = 0; x < w; x++) {
+        b[row + x] = acc * norm;
+        if (x + r + 1 < w) acc += a[row + x + r + 1];
+        if (x - r >= 0) acc -= a[row + x - r];
+      }
+    }
+    for (let x = 0; x < w; x++) {
+      let acc = 0;
+      for (let y = 0; y <= r && y < h; y++) acc += b[y * w + x];
+      for (let y = 0; y < h; y++) {
+        a[y * w + x] = acc * norm;
+        if (y + r + 1 < h) acc += b[(y + r + 1) * w + x];
+        if (y - r >= 0) acc -= b[(y - r) * w + x];
+      }
+    }
+  }
+  return a;
+}
 
 function readHex(name: string, fallback: RGB): RGB {
   const value = getComputedStyle(document.documentElement)
@@ -226,7 +373,8 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
 
 const UNIFORMS = [
   "uRes", "uDpr", "uTime", "uClock", "uImpacts", "uTrail", "uBase", "uLit",
-  "uShade", "uAccent", "uStrength", "uGrain", "uSpark", "uCalm",
+  "uShade", "uAccent", "uStrength", "uGrain", "uSpark", "uCalm", "uName",
+  "uNameRect", "uNameDepth", "uNameShadow", "uShadowOff", "uLight",
 ] as const;
 type Uniforms = Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
 
@@ -234,6 +382,7 @@ interface Resources {
   program: WebGLProgram;
   shaders: WebGLShader[];
   buffer: WebGLBuffer | null;
+  texture: WebGLTexture | null;
   u: Uniforms;
 }
 
@@ -260,12 +409,23 @@ function createResources(gl: WebGLRenderingContext): Resources | null {
   gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
   const u = {} as Uniforms;
   for (const name of UNIFORMS) u[name] = gl.getUniformLocation(program, name);
-  return { program, shaders: [vs, fs], buffer, u };
+  // Name engraving: empty until the fonts are ready and the title measured.
+  const texture = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+  gl.uniform1i(u.uName, 0);
+  return { program, shaders: [vs, fs], buffer, texture, u };
 }
 
 function disposeResources(gl: WebGLRenderingContext, res: Resources | null) {
   if (!res || gl.isContextLost()) return;
   gl.deleteBuffer(res.buffer);
+  gl.deleteTexture(res.texture);
   for (const shader of res.shaders) {
     gl.detachShader(res.program, shader);
     gl.deleteShader(shader);
@@ -281,8 +441,20 @@ interface SandFieldProps {
 
 export function SandField({ stageRef, enabled }: SandFieldProps) {
   const hostRef = useRef<HTMLDivElement>(null);
+  // Motion turns off and on during the page's life (the overture locks the
+  // scroll, which pauses motion site-wide). Read it live instead of rebuilding
+  // the GL context: a rebuild means a shader compile, and it used to land
+  // exactly when the hero shot starts.
+  const enabledRef = useRef(enabled);
+  const wakeRef = useRef<() => void>(() => {});
 
   useEffect(() => {
+    enabledRef.current = enabled;
+    wakeRef.current();
+  }, [enabled]);
+
+  useEffect(() => {
+    const isOn = () => enabledRef.current;
     const host = hostRef.current;
     const stage = stageRef.current;
     if (!host || !stage) return;
@@ -343,6 +515,24 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
     // jumps after a long sleep.
     let clock = 0;
     let calm = [0, 0, 0, 0];
+    let calmOn = true;
+    // Engraved name: depth eases towards its target in the frame loop.
+    let nameDepth = 0;
+    let nameTarget = 0;
+    let nameSize = "";
+    let fontPx = 0;
+    // The letters' cast shadow: on by default, off while they are still
+    // under the sand, faded out once the hero starts to scroll away.
+    let shadow = 1;
+    let shadowTarget = 1;
+    let scrollFade = 1;
+    let lastScroll = window.scrollY;
+    // Light position from the pointer (0–1 in the stage), eased.
+    let lightX = 0.5;
+    let lightY = 0.4;
+    let lightTX = 0.5;
+    let lightTY = 0.4;
+    const nameCanvas = document.createElement("canvas");
 
     const applyTheme = () => {
       if (!res) return;
@@ -352,20 +542,78 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       gl.uniform3fv(u.uAccent, readHex("--brand", [0.12, 0.29, 1]));
       gl.uniform3fv(u.uLit, dark ? [0.8, 0.86, 1] : [0.95, 0.9, 0.78]);
       gl.uniform3fv(u.uShade, dark ? [0.55, 0.55, 0.45] : [0.8, 0.74, 0.55]);
-      gl.uniform1f(u.uStrength, dark ? 0.085 : 0.11);
+      gl.uniform1f(u.uStrength, dark ? 0.095 : 0.125);
       gl.uniform1f(u.uGrain, dark ? 0.045 : 0.07);
       gl.uniform1f(u.uSpark, dark ? 0.24 : 0.09);
     };
 
+    // The calm zone hugs the ink, not the layout boxes: the letters of the
+    // name and whatever is marked [data-sand-calm], so the sand around a
+    // short title keeps its full relief.
     const measureCalm = () => {
-      const target = stage.querySelector<HTMLElement>("[data-sand-calm]");
-      if (!target) return;
-      const s = stage.getBoundingClientRect();
-      const r = target.getBoundingClientRect();
-      calm = [r.left - s.left, r.top - s.top, r.width, r.height];
+      // Layout boxes (offsets), so the intro's 3D transforms never skew it.
+      const boxes = stage.querySelectorAll<HTMLElement>(
+        "[data-sand-name] [data-kinetic-char], [data-sand-calm]",
+      );
+      let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+      for (const el of boxes) {
+        if (!el.offsetWidth) continue;
+        const [x, y] = offsetWithin(el, stage);
+        l = Math.min(l, x); t = Math.min(t, y);
+        r = Math.max(r, x + el.offsetWidth); b = Math.max(b, y + el.offsetHeight);
+      }
+      if (r > l) calm = [l, t, r - l, b - t];
+    };
+
+    // Draws the title's letters into the engraving texture. Runs once the
+    // web font is ready and again whenever the stage changes size.
+    const buildName = () => {
+      if (!res || lost) return;
+      const title = stage.querySelector<HTMLElement>("[data-sand-name]");
+      const layout = title && measureName(title, stage);
+      const ctx = layout && nameCanvas.getContext("2d");
+      if (!layout || !ctx) return;
+      const b = layout.bounds;
+      fontPx = layout.size;
+      const x = b.x - NAME_PAD;
+      const y = b.y - NAME_PAD;
+      const w = b.w + NAME_PAD * 2;
+      const h = b.h + NAME_PAD * 2;
+      nameCanvas.width = Math.max(1, Math.ceil(w * NAME_SCALE));
+      nameCanvas.height = Math.max(1, Math.ceil(h * NAME_SCALE));
+      // Opaque black: the red channel is the letter coverage, with no
+      // premultiplied-alpha surprises at the antialiased edges.
+      const cw = nameCanvas.width;
+      const ch = nameCanvas.height;
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, cw, ch);
+      drawGlyphs(ctx, layout, x, y, NAME_SCALE);
+      const image = ctx.getImageData(0, 0, cw, ch);
+      const px = image.data;
+      const sharp = new Float32Array(cw * ch);
+      for (let i = 0; i < sharp.length; i++) sharp[i] = px[i * 4] / 255;
+      // Blue: the letters softened by ~3 px, the trench with sloped walls.
+      // Green: a wide halo, for the lip of sand pushed out around it.
+      const soft = blur(sharp, cw, ch, Math.max(1, Math.round(3 * NAME_SCALE)));
+      const wide = blur(sharp, cw, ch, Math.max(2, Math.round(10 * NAME_SCALE)));
+      for (let i = 0; i < sharp.length; i++) {
+        px[i * 4 + 1] = Math.min(255, wide[i] * 255);
+        px[i * 4 + 2] = Math.min(255, soft[i] * 255);
+      }
+      const { u } = res;
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, res.texture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      gl.uniform4f(u.uNameRect, x, y, w, h);
+      // The canvas only fed the upload; drop its pixels.
+      nameCanvas.width = nameCanvas.height = 1;
+      wake();
     };
 
     const alive = (t: number) => {
+      if (Math.abs(nameTarget - nameDepth) > 0.003) return true;
+      if (Math.abs(shadowTarget - shadow) > 0.003) return true;
+      if (Math.abs(lightTX - lightX) + Math.abs(lightTY - lightY) > 0.002) return true;
       for (let i = 0; i < MAX_IMPACTS; i++) {
         if (impacts[i * 4 + 3] > 0 && t - impacts[i * 4 + 2] < LIFE_S) return true;
       }
@@ -382,6 +630,11 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       gl.uniform2f(res.u.uRes, width, height);
       gl.uniform1f(res.u.uDpr, scale);
       measureCalm();
+      const size = `${width}x${height}`;
+      if (size !== nameSize) {
+        nameSize = size;
+        buildName();
+      }
       wake();
     };
 
@@ -408,7 +661,7 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
     const draw = (ts: number) => {
       frame = 0;
       if (lost || !res) return;
-      const keepGoing = enabled && visible && !document.hidden;
+      const keepGoing = isOn() && visible && !document.hidden;
       // 60 fps cap: high refresh screens would otherwise double the work.
       if (animating && ts - lastFrameTs < MIN_FRAME_MS) {
         if (keepGoing) frame = requestAnimationFrame(draw);
@@ -418,6 +671,13 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       if (animating) adapt(dt);
       lastFrameTs = ts;
       clock += Math.min(dt, 50) / 1000;
+      const ease = (rate: number) => 1 - Math.exp((-rate * Math.min(dt, 50)) / 1000);
+      nameDepth += (nameTarget - nameDepth) * ease(3.2);
+      if (!isOn() || Math.abs(nameTarget - nameDepth) < 0.003) nameDepth = nameTarget;
+      shadow += (shadowTarget - shadow) * ease(3.2);
+      if (!isOn() || Math.abs(shadowTarget - shadow) < 0.003) shadow = shadowTarget;
+      lightX += (lightTX - lightX) * ease(7);
+      lightY += (lightTY - lightY) * ease(7);
 
       const t = now();
       const { u } = res;
@@ -425,7 +685,15 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       gl.uniform1f(u.uClock, clock);
       gl.uniform4fv(u.uImpacts, impacts);
       gl.uniform3fv(u.uTrail, trail);
-      gl.uniform4f(u.uCalm, calm[0], calm[1], calm[2], calm[3]);
+      gl.uniform4f(u.uCalm, calm[0], calm[1], calmOn ? calm[2] : 0, calm[3]);
+      gl.uniform1f(u.uNameDepth, nameDepth);
+      // Same direction as the letters' extrusion (useHeroLight), so the
+      // sides and the shadow agree: both fall away from the pointer.
+      const depthX = (0.5 - lightX) * 2.4;
+      const depthY = 0.6 + (0.4 - lightY) * 1.6;
+      gl.uniform2f(u.uShadowOff, depthX * 0.08 * fontPx, depthY * 0.128 * fontPx);
+      gl.uniform2f(u.uLight, (lightX - 0.5) * 2, (lightY - 0.4) * 2);
+      gl.uniform1f(u.uNameShadow, shadow * scrollFade);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
       animating = keepGoing && alive(t);
@@ -444,7 +712,7 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
     };
 
     const impact = (x: number, y: number, amplitude: number) => {
-      if (!enabled) return;
+      if (!isOn()) return;
       const o = nextImpact * 4;
       impacts[o] = x;
       impacts[o + 1] = y;
@@ -460,9 +728,9 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       impact(point[0], point[1], amplitude);
     };
 
-    const onPointerMove = (e: PointerEvent) => {
+    const addTrail = (clientX: number, clientY: number) => {
       if (!visible) return;
-      const point = toStage(e.clientX, e.clientY);
+      const point = toStage(clientX, clientY);
       if (!point) return;
       const [x, y] = point;
       if (Math.hypot(x - lastTrailX, y - lastTrailY) < TRAIL_STEP_PX) return;
@@ -473,6 +741,42 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       trail[o + 2] = lastTrailT = t;
       nextTrail = (nextTrail + 1) % TRAIL;
       lastUserAction = Date.now();
+      wake();
+    };
+    const onPointerMove = (e: PointerEvent) => {
+      if (!isOn()) return;
+      if (width > 0 && height > 0) {
+        const rect = stage.getBoundingClientRect();
+        lightTX = (e.clientX - rect.left) / rect.width;
+        lightTY = (e.clientY - rect.top) / rect.height;
+      }
+      addTrail(e.clientX, e.clientY);
+    };
+    // Scrolling stirs a breeze across the bed and lifts the letters' shadow
+    // as they leave with the camera.
+    const onScroll = () => {
+      const y = window.scrollY;
+      const dy = Math.abs(y - lastScroll);
+      lastScroll = y;
+      scrollFade = Math.max(0, 1 - y / Math.max(1, height * 0.3));
+      if (!visible || !isOn()) return;
+      clock += Math.min(dy, 200) * 0.006;
+      wake();
+    };
+    const onName = (e: Event) => {
+      const { depth, calm: keepCalm, instant } =
+        (e as CustomEvent<{ depth?: number; calm?: boolean; instant?: boolean }>).detail ?? {};
+      if (typeof depth === "number") nameTarget = Math.max(0, Math.min(1, depth));
+      if (instant) nameDepth = nameTarget;
+      const { shadow: castShadow } = (e as CustomEvent<{ shadow?: number }>).detail ?? {};
+      if (typeof castShadow === "number") {
+        shadowTarget = Math.max(0, Math.min(1, castShadow));
+        if (instant) shadow = shadowTarget;
+      }
+      if (typeof keepCalm === "boolean") {
+        calmOn = keepCalm;
+        measureCalm();
+      }
       wake();
     };
     const onPointerDown = (e: PointerEvent) => {
@@ -500,6 +804,7 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       if (!res) return;
       lost = false;
       applyTheme();
+      nameSize = "";
       resize();
     };
 
@@ -532,24 +837,28 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       if (visible) wake();
     });
     visibilityObserver.observe(stage);
-    if (enabled) {
-      stage.addEventListener("pointerdown", onPointerDown);
-      stage.addEventListener("pointermove", onPointerMove, { passive: true });
-    }
+    stage.addEventListener("pointerdown", onPointerDown);
+    stage.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("tectonic-impact", onTectonic);
     window.addEventListener("sand-wake", onWake);
+    window.addEventListener("sand-name", onName);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    let fontsPending = true;
+    document.fonts?.ready.then(() => {
+      if (!fontsPending) return;
+      nameSize = "";
+      resize();
+    });
     document.addEventListener("visibilitychange", wake);
     canvas.addEventListener("webglcontextlost", onLost);
     canvas.addEventListener("webglcontextrestored", onRestored);
 
-    let ambient: ReturnType<typeof setInterval> | undefined;
-    if (enabled) {
-      ambient = setInterval(() => {
-        if (!visible || document.hidden) return;
-        if (Date.now() - lastUserAction < IDLE_BEFORE_AMBIENT_MS) return;
-        impact(width * (0.3 + Math.random() * 0.4), height * (0.35 + Math.random() * 0.3), 0.3);
-      }, AMBIENT_MS);
-    }
+    const ambient = setInterval(() => {
+      if (!isOn() || !visible || document.hidden) return;
+      if (Date.now() - lastUserAction < IDLE_BEFORE_AMBIENT_MS) return;
+      impact(width * (0.3 + Math.random() * 0.4), height * (0.35 + Math.random() * 0.3), 0.3);
+    }, AMBIENT_MS);
+    wakeRef.current = wake;
 
     return () => {
       cancelAnimationFrame(frame);
@@ -562,6 +871,9 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       stage.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("tectonic-impact", onTectonic);
       window.removeEventListener("sand-wake", onWake);
+      window.removeEventListener("sand-name", onName);
+      window.removeEventListener("scroll", onScroll);
+      fontsPending = false;
       document.removeEventListener("visibilitychange", wake);
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
@@ -571,8 +883,9 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       gl.getExtension("WEBGL_lose_context")?.loseContext();
       canvas.width = canvas.height = 1;
       canvas.remove();
+      wakeRef.current = () => {};
     };
-  }, [stageRef, enabled]);
+  }, [stageRef]);
 
   return (
     <div
