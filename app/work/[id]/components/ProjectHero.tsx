@@ -189,6 +189,18 @@ export function ProjectHero({
 
   const enterStudio = () => {
     if (!canInteract || document.visibilityState !== "visible") return;
+    // The studio fills the pinned hero. Opened from anywhere else (the hero
+    // already scrolled partly away), it would sit off-screen with its top
+    // bar hidden: first settle the page inside the pin, then open.
+    const pin = ScrollTrigger.getById(`studio-${projectId}`);
+    if (pin) {
+      const y = Math.round(pin.start + (pin.end - pin.start) * 0.97);
+      if (Math.abs(window.scrollY - y) > 1) {
+        if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true });
+        else window.scrollTo(0, y);
+        ScrollTrigger.update();
+      }
+    }
     setIframeLoaded(false);
     shouldLoadRef.current = true;
     setShouldLoad(true);
@@ -987,7 +999,7 @@ export function ProjectHero({
         data-umbral-destination={projectId}
         data-studio-phase="intro"
         data-studio-progress="0"
-        className="relative h-[100dvh] w-full overflow-hidden flex flex-col items-center justify-center bg-transparent"
+        className="relative h-[100dvh] supports-[height:100lvh]:h-[100lvh] w-full overflow-hidden flex flex-col items-center justify-center bg-transparent"
         style={{
           perspective: isInteracting || !allowed ? "none" : "2000px",
         }}
@@ -1116,28 +1128,24 @@ export function ProjectHero({
           </div>
         )}
 
-        {/* Dynamic Scroll HUD Indicator */}
+        {/* Scroll cue: a small wheel, no words. It sits on the visible
+            bottom edge even while the mobile toolbar covers part of the
+            (large-viewport) hero. */}
         {!disableStudio && motionEnabled && (
           <div
             ref={scrollProgressRef}
             data-hero-role="scroll-hint-rail"
-            className="absolute left-1/2 -translate-x-1/2 z-[40] flex items-center justify-center pointer-events-none transition-opacity duration-300 w-[min(220px,88vw)] px-3 py-2 rounded-full bg-black/55 backdrop-blur-lg border border-white/[0.09] shadow-[0_8px_24px_rgba(0,0,0,0.28)]"
+            aria-hidden="true"
+            className="absolute left-1/2 -translate-x-1/2 z-[40] pointer-events-none transition-opacity duration-300"
             style={{
               opacity: 1,
-              bottom: "calc(env(safe-area-inset-bottom, 0px) + 0.75rem)",
+              bottom:
+                "calc(env(safe-area-inset-bottom, 0px) + 1.25rem + (100lvh - 100dvh))",
             }}
           >
-            {/* Layout 1: Default hint before scroll */}
-            <div ref={scrollHintDefaultRef} className="flex items-center gap-2">
-              {/* Elegant scroll wheel animation pill */}
-              <div className="w-3 h-5 rounded-full border border-white/25 flex justify-center pt-1 relative overflow-hidden bg-white/[0.02]">
-                <div className="w-1 h-1 rounded-full bg-white/75 animate-scroll-dot" />
-              </div>
-              <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-white/65 text-center leading-relaxed">
-                {s.deepScroll}
-              </p>
+            <div ref={scrollHintDefaultRef} className="w-[18px] h-7 rounded-full border border-current flex justify-center pt-1.5 opacity-40" style={{ color: darkMode ? "#fff" : "#000" }}>
+              <div className="w-1 h-1.5 rounded-full bg-current animate-scroll-dot" />
             </div>
-
           </div>
         )}
       </div>

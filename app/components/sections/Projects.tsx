@@ -219,26 +219,22 @@ export function Projects({
       >
         <div className="projects-reel-stage">
         <div className="projects-header mb-5 md:mb-8">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="h-[1px] w-8 md:w-10 bg-ink opacity-12" />
-            <p className="font-mono text-[10px] font-bold tracking-[0.25em] uppercase text-lead">
-              {t.woLb || "PORTFOLIO DE INGENIERÍA"}
-            </p>
-          </div>
+          <p className="mb-3 text-sm font-semibold tracking-[-0.01em] text-brand md:text-base">
+            {t.woLb || "Proyectos"}
+          </p>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
             <h2
-              className="font-black text-[clamp(2.2rem,7vw,7rem)] tracking-tight leading-[0.95] text-ink uppercase perspective-1000"
+              className="font-black text-[clamp(2.25rem,5.6vw,5.5rem)] tracking-[-0.035em] leading-[0.98] text-ink perspective-1000"
               aria-label={t.woH}
             >
               <KineticText text={t.woH} enabled={motionEnabled && !reduced} />
             </h2>
-            <span className="mb-1 flex items-center gap-4 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-lead">
+            <span className="mb-1 flex items-center text-base font-semibold text-lead">
               <span className="tabular-nums" aria-hidden="true">
                 <span ref={counterRef} className="text-brand">01</span>
                 <span className="opacity-40"> / </span>
                 {String(Math.max(count, 1)).padStart(2, "0")}
               </span>
-              <span className="text-[10px]">{UI_COPY[lang].workHint} →</span>
             </span>
           </div>
         </div>
@@ -283,12 +279,9 @@ export function Projects({
         className="border-t border-black/7 dark:border-white/10 py-8 md:py-14 px-5 md:px-8 max-w-[1200px] mx-auto relative z-10"
       >
         <div className="flex items-end justify-between pb-4 border-b border-black/7 dark:border-white/10 mb-1">
-          <p className="text-[9px] font-bold tracking-[0.22em] uppercase text-lead/60">
-            {t.ghLb || "ACTIVIDAD"}
-          </p>
-          <span className="font-mono text-[9px] text-lead/40">
-            {offline ? "offline" : `${repos?.length || 0}_repos`}
-          </span>
+          <h2 className="text-xl font-black tracking-[-0.03em] text-ink md:text-2xl">
+            {t.ghLb || "Actividad"}
+          </h2>
         </div>
 
         <div className="min-h-[200px]">
@@ -361,9 +354,8 @@ export function Projects({
                   lineRef={(el) => {
                     lineRefs.current[i] = el;
                   }}
-                  isMobile={isMobile}
                   menu={menu}
-                  actionLabel={UI_COPY[lang]?.source || "Ver código"}
+                  lang={lang}
                 />
               ))}
             </div>

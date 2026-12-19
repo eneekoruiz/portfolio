@@ -897,42 +897,6 @@ body::after {
     "wght" calc(var(--type-weight, 850) + var(--prox-g, 0));
 }
 
-/* "Draw in the sand" invitation: a grain that traces a small loop. */
-.hero-draw-hint {
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.hero-draw-hint[data-hidden] {
-  opacity: 0;
-  transform: translateY(4px);
-}
-.hero-draw-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--brand);
-  animation: draw-loop 2.4s ease-in-out infinite;
-}
-@keyframes draw-loop {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(4px, -3px);
-  }
-  50% {
-    transform: translate(0, -5px);
-  }
-  75% {
-    transform: translate(-4px, -2px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-draw-dot {
-    animation: none;
-  }
-}
-
 /* Contextual cursor over the sand: a stylus ring instead of the dot. */
 [data-draw="true"] .custom-cursor-visual {
   transform: scale(0.7);
@@ -961,4 +925,121 @@ body::after {
 }
 .navbar-brand[data-shown="false"] {
   pointer-events: none;
+}
+
+/* GitHub activity: a line that opens into a card on click. */
+.repo-card {
+  border-radius: 0;
+  transition: background-color 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease;
+}
+.repo-card-head {
+  cursor: pointer;
+  padding-inline: 0.25rem;
+}
+.repo-card-head:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+  border-radius: 1rem;
+}
+.repo-card-name {
+  transition: color 0.2s ease;
+}
+.repo-card-head:hover .repo-card-name,
+.repo-card[data-open] .repo-card-name {
+  color: var(--repo-accent);
+}
+.repo-card-toggle {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+.repo-card-head:hover .repo-card-toggle {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.repo-card[data-open] .repo-card-toggle {
+  transform: rotate(45deg);
+}
+.repo-card[data-open] {
+  border-radius: 1.25rem;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--repo-accent) 6%, var(--page));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--repo-accent) 22%, transparent),
+    0 18px 40px -28px color-mix(in srgb, var(--repo-accent) 60%, transparent);
+  margin-block: 0.5rem;
+  padding-inline: 0.5rem;
+}
+.repo-card-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.repo-card[data-open] .repo-card-panel {
+  grid-template-rows: 1fr;
+}
+.repo-card-body {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.repo-card[data-open] .repo-card-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.08s;
+}
+.repo-card-primary {
+  background: color-mix(in srgb, var(--repo-accent) 78%, #111);
+  box-shadow: 0 8px 20px -10px var(--repo-accent);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.repo-card-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+.repo-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.repo-card-action:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  border-color: color-mix(in srgb, var(--repo-accent) 50%, transparent);
+}
+
+/* "Beyond the code" cards: an icon badge that tips up and a brand line
+   that draws across the top on hover. */
+.philosophy-card {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.5s ease;
+}
+.philosophy-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.philosophy-card:hover {
+  border-color: color-mix(in srgb, var(--brand) 35%, transparent);
+  box-shadow: 0 24px 48px -34px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+.philosophy-card:hover::after {
+  transform: scaleX(1);
+}
+.philosophy-icon {
+  background: color-mix(in srgb, var(--brand) 10%, var(--page));
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, color 0.3s ease;
+}
+.philosophy-card:hover .philosophy-icon {
+  transform: translateY(-3px) rotate(-6deg);
+  background: var(--brand);
+  color: #fff;
 }

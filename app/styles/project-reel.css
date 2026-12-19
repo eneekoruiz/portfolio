@@ -186,3 +186,19 @@
     display: none;
   }
 }
+
+/* Phones, details open: the header keeps its natural height (the title no
+   longer slides under the buttons) and the details take all the room left,
+   scrolling inside the card if they need more. */
+@media (max-width: 767px) {
+  .projects-reel-item [data-expanded="true"] .work-surface-header,
+  .projects-reel-item [data-expanded="true"] .work-story {
+    flex: 0 0 auto;
+  }
+  .projects-reel-item [data-expanded="true"] [data-project-body] {
+    flex: 1 1 auto;
+  }
+  .projects-reel-item [data-expanded="true"] .work-tech {
+    display: none;
+  }
+}
