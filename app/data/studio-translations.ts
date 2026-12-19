@@ -15,7 +15,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
       "Desplaza hacia abajo para inicializar la vista previa del sistema.",
     auditDesc:
       "Este proyecto está siendo auditado para su despliegue final en el entorno de pruebas.",
-    deepScroll: "Desplaza para Entrar",
+    deepScroll: "Desplaza para ver",
     keepScrolling: "Sigue desplazándote",
   },
   en: {
@@ -31,7 +31,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     scrollDownInit: "Scroll down to initialize the system preview.",
     auditDesc:
       "This project is being audited for final deployment in the test environment.",
-    deepScroll: "Deep Scroll to Enter",
+    deepScroll: "Scroll to see",
     keepScrolling: "Keep scrolling",
   },
   eu: {
@@ -47,7 +47,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     scrollDownInit: "Mugitu behera sistemaren aurrebista kargatzeko.",
     auditDesc:
       "Proiektu hau proba-ingurunean azken hedapenerako ikuskatzen ari da.",
-    deepScroll: "Mugitu Gehiago Sartzeko",
+    deepScroll: "Korritu ikusteko",
     keepScrolling: "Jarraitu mugitzen",
   },
   fr: {
@@ -63,7 +63,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     scrollDownInit: "Faites défiler vers le bas pour initialiser l'aperçu.",
     auditDesc:
       "Ce projet est en cours d'audit pour déploiement final dans l'environnement de test.",
-    deepScroll: "Défiler pour Entrer",
+    deepScroll: "Faites défiler pour voir",
     keepScrolling: "Continuez à défiler",
   },
   it: {
@@ -79,7 +79,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     scrollDownInit: "Scorri verso il basso per inizializzare l'anteprima.",
     auditDesc:
       "Questo progetto è in fase di verifica per il rilascio finale nell'ambiente di test.",
-    deepScroll: "Scorri per Entrare",
+    deepScroll: "Scorri per vedere",
     keepScrolling: "Continua a scorrere",
   },
   de: {
@@ -95,7 +95,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     scrollDownInit: "Nach unten scrollen, um die Systemvorschau zu laden.",
     auditDesc:
       "Dieses Projekt wird für die endgültige Bereitstellung in der Testumgebung geprüft.",
-    deepScroll: "Scrollen zum Betreten",
+    deepScroll: "Scrollen zum Ansehen",
     keepScrolling: "Weiter scrollen",
   },
   pt: {
@@ -111,7 +111,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     scrollDownInit: "Role para baixo para inicializar a pré-visualização.",
     auditDesc:
       "Este projeto está sendo auditado para implantação final no ambiente de testes.",
-    deepScroll: "Rolar para Entrar",
+    deepScroll: "Role para ver",
     keepScrolling: "Continue a rolar",
   },
   ca: {
@@ -127,7 +127,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     scrollDownInit: "Desplaça cap avall per inicialitzar la vista prèvia.",
     auditDesc:
       "Aquest projecte està sent auditat per al seu desplegament final a l'entorn de proves.",
-    deepScroll: "Desplaça per Entrar",
+    deepScroll: "Desplaça per veure",
     keepScrolling: "Continua desplaçant-te",
   },
   gl: {
@@ -143,7 +143,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     scrollDownInit: "Despraza cara a baixo para inicializar a vista previa.",
     auditDesc:
       "Este proxecto está sendo auditado para o seu despregue final no contorno de probas.",
-    deepScroll: "Desprazar para Entrar",
+    deepScroll: "Despraza para ver",
     keepScrolling: "Continúa desprazándote",
   },
   ja: {
@@ -159,7 +159,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     scrollDownInit: "下へスクロールしてシステムプレビューを起動してください。",
     auditDesc:
       "このプロジェクトは、テスト環境への最終デプロイに向けて監査中です。",
-    deepScroll: "スクロールして入場",
+    deepScroll: "スクロールして見る",
     keepScrolling: "スクロールを続けてください",
   },
   zh: {
@@ -174,7 +174,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     comingSoon: "即将推出",
     scrollDownInit: "向下滚动以启动系统预览。",
     auditDesc: "该项目正在进行审计，以进行测试环境의 最终部署。",
-    deepScroll: "向下滚动以进入",
+    deepScroll: "滚动查看",
     keepScrolling: "请继续滚动",
   },
   ar: {
@@ -189,7 +189,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     comingSoon: "قريباً",
     scrollDownInit: "مرر لأسفل لتهيئة معاينة النظام.",
     auditDesc: "يتم تدقيق هذا المشروع من أجل النشر النهائي في بيئة الاختبار.",
-    deepScroll: "مرر للدخول",
+    deepScroll: "مرّر للمشاهدة",
     keepScrolling: "استمر في التمرير",
   },
   ru: {
@@ -206,7 +206,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
       "Прокрутите вниз для инициализации предварительного просмотра системы.",
     auditDesc:
       "Этот проект проходит аудит для окончательного развертывания в тестовой среде.",
-    deepScroll: "Прокрутите для входа",
+    deepScroll: "Прокрутите, чтобы увидеть",
     keepScrolling: "Продолжайте прокручивать",
   },
   ko: {
@@ -222,7 +222,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     scrollDownInit: "시스템 미리보기를 초기화하려면 아래로 스크롤하세요.",
     auditDesc:
       "이 프로젝트는 테스트 환경에서의 최종 배포를 위해 감사(audit) 중입니다.",
-    deepScroll: "들어가려면 스크롤하세요",
+    deepScroll: "스크롤하여 보기",
     keepScrolling: "계속 스크롤하세요",
   },
   hi: {
@@ -238,7 +238,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     scrollDownInit: "सिस्टम पूर्वावलोकन शुरू करने के लिए नीचे स्क्रॉल करें।",
     auditDesc:
       "परीक्षण वातावरण में अंतिम परिनियोजन के लिए इस परियोजना का ऑडिट किया जा रहा है।",
-    deepScroll: "प्रवेश करने के लिए स्क्रॉल करें",
+    deepScroll: "देखने के लिए स्क्रॉल करें",
     keepScrolling: "स्क्रॉल करते रहें",
   },
   tr: {
@@ -253,7 +253,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     comingSoon: "Çok Yakında",
     scrollDownInit: "Sistem önizlemesini başlatmak için aşağı kaydırın.",
     auditDesc: "Bu proje, test ortamında nihai dağıtım için denetlenmektedir.",
-    deepScroll: "Girmek için Aşağı Kaydır",
+    deepScroll: "Görmek için kaydırın",
     keepScrolling: "Kaydırmaya devam et",
   },
   nl: {
@@ -270,7 +270,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
       "Scroll naar beneden om de systeemvoorbeeldweergave te initialiseren.",
     auditDesc:
       "Dit project wordt geaudit voor uiteindelijke implementatie in de testomgeving.",
-    deepScroll: "Scroll om Binnen te Gaan",
+    deepScroll: "Scroll om te zien",
     keepScrolling: "Blijf scrollen",
   },
   sv: {
@@ -285,7 +285,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     comingSoon: "Kommer snart",
     scrollDownInit: "Scrolla ner for att initiera systemförhandsgranskningen.",
     auditDesc: "Detta projekt granskas för slutlig driftsättning i testmiljön.",
-    deepScroll: "Scrolla för att gå in",
+    deepScroll: "Scrolla för att se",
     keepScrolling: "Fortsätt scrolla",
   },
   pl: {
@@ -301,7 +301,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     scrollDownInit: "Przewiń w dół, aby zainicjować podgląd systemu.",
     auditDesc:
       "Ten projekt jest poddawany audytowi w celu końcowego wdrożenia w środowisku testowym.",
-    deepScroll: "Przewiń, aby Wejść",
+    deepScroll: "Przewiń, aby zobaczyć",
     keepScrolling: "Przewijaj dalej",
   },
   vi: {
@@ -317,7 +317,7 @@ export const STUDIO_TX: Record<Lang, StudioTx> = {
     scrollDownInit: "Cuộn xuống để khởi chạy xem trước hệ thống.",
     auditDesc:
       "Dự án này đang được kiểm tra (audit) để triển khai cuối cùng trên môi trường thử nghiệm.",
-    deepScroll: "Cuộn để vào",
+    deepScroll: "Cuộn để xem",
     keepScrolling: "Tiếp tục cuộn",
   },
 };

@@ -4,19 +4,75 @@ import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { triggerTectonicImpact } from "../lib/tectonic";
 
-/** Faces a letter flickers through before it lands back on the block. */
-const FACES: Partial<CSSStyleDeclaration>[] = [
+type Face = Partial<CSSStyleDeclaration>;
+
+interface Stage {
+  /** null: the brutalist block itself (every inline override removed). */
+  face: Face | null;
+  /** How long the name rests in this face before the next change. */
+  hold: number;
+  /** How the name arrives in this face. */
+  enter: "burst" | "wave";
+  /** Each letter leans and drops a little: an irregular, eroded line. */
+  jitter?: boolean;
+  /** Optical size match for faces that read small at the same font size. */
+  scale?: number;
+  /** A blinking cursor after the last letter. */
+  caret?: boolean;
+}
+
+/**
+ * The name's four selves, in order, a small story about who it belongs to:
+ * the brutalist block (identity) erodes into sand (irregular letters, the
+ * hero's own material), resolves into an editorial serif (design), then
+ * into code (engineering), and blows back into the block.
+ */
+const STAGES: Stage[] = [
+  { face: null, hold: 2600, enter: "burst" },
   {
-    fontFamily: 'Georgia, "Times New Roman", Times, serif',
-    fontStyle: "italic",
-    fontWeight: "700",
-    fontVariationSettings: "normal",
-    textTransform: "none",
+    face: {
+      fontFamily: '"Name Eroded", "Materia Sans", sans-serif',
+      fontStyle: "normal",
+      fontWeight: "400",
+      fontVariationSettings: "normal",
+    },
+    hold: 2200,
+    enter: "burst",
+    jitter: true,
   },
   {
-    fontFamily: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
+    face: {
+      fontFamily: '"Name Serif", Georgia, "Times New Roman", serif',
+      fontStyle: "italic",
+      fontWeight: "400",
+      fontVariationSettings: "normal",
+      textTransform: "none",
+    },
+    hold: 2300,
+    enter: "wave",
+    scale: 1.14,
+  },
+  {
+    face: {
+      fontFamily: '"Name Mono", ui-monospace, "SF Mono", Menlo, monospace',
+      fontStyle: "normal",
+      fontWeight: "700",
+      fontVariationSettings: "normal",
+      textTransform: "lowercase",
+    },
+    hold: 2300,
+    enter: "wave",
+    caret: true,
+  },
+];
+
+/** Faces a letter flashes through in flight, on top of the four selves. */
+const FLASH: Face[] = [
+  ...STAGES.flatMap((s) => (s.face ? [s.face] : [])),
+  {
+    fontFamily: 'Georgia, "Times New Roman", Times, serif',
     fontStyle: "normal",
-    fontWeight: "800",
+    fontWeight: "400",
     fontVariationSettings: "normal",
   },
   {
@@ -24,56 +80,46 @@ const FACES: Partial<CSSStyleDeclaration>[] = [
     fontStyle: "normal",
     fontVariationSettings: '"wdth" 25, "wght" 120',
   },
-  {
-    fontFamily: 'Georgia, "Times New Roman", Times, serif',
-    fontStyle: "normal",
-    fontWeight: "400",
-    fontVariationSettings: "normal",
-  },
 ];
+
 const FONT_PROPS = [
   "font-family",
   "font-style",
   "font-weight",
   "font-variation-settings",
   "text-transform",
-  "width",
-  "text-align",
-  "will-change",
 ];
-const FIRST_BURST_MS = 900;
-const STEP_MS = 85;
+const POSE_PROPS = ["--sr", "--sy", "--ss"];
+const FONTS = ['1em "Name Eroded"', 'italic 1em "Name Serif"', '700 1em "Name Mono"'];
+const FIRST_CHANGE_MS = 1300;
+const STEP_MS = 80;
 const FLIGHT_STEP_MS = 70;
-/** Rest between two metamorphoses while the name is on screen. */
-const CYCLE_MS = 4800;
-/** How far behind its left neighbour each letter catches the type wave. */
+/** How far behind its left neighbour each letter catches the wave. */
 const WAVE_GAP_MS = 55;
 
 /**
- * Typographic metamorphosis for the hero name, which rests as a solid
- * brutalist block.
+ * Typographic metamorphosis for the hero name.
  *
- *   burst  — the letters fly together into a tight ball in the middle, the
- *            ball trembles, the sand takes the hit (a tectonic ring, no
- *            flash), and the letters blow out past their places and spring
- *            back in, changing typeface every few frames in flight (serif
- *            italic, mono, a hairline condensed cut…) until they land as the
- *            block again;
- *   wave   — a band of typefaces sweeps across the name from left to right,
- *            every letter lifting a little as the band passes it;
- *   hover  — a letter the pointer reaches flickers through two faces.
+ * Every two or three seconds the name becomes its next self (STAGES):
  *
- * The burst plays once the intro has landed and on every click or tap on
- * the name. After that the name keeps changing on its own: a wave, a rest, a
- * burst, a rest, again, for as long as the whole name is on screen, the tab
- * is visible and the pointer is not over it (then the hover takes over).
+ *   burst — the letters fly together into a tight ball in the middle, the
+ *           ball trembles, the sand takes the hit (a tectonic ring, no
+ *           flash), and the letters blow out and spring back, flashing
+ *           through typefaces in flight until they land in the new face;
+ *   wave  — a band of typefaces sweeps across the name from left to right,
+ *           each letter lifting a little as it passes and settling in the
+ *           new face.
  *
- * The flight uses the individual transform properties (translate, rotate,
- * scale) through CSS variables, so it composes with KineticText's own
- * per-letter transform instead of fighting it. Each letter's box is frozen
- * at its resting width while it changes face, so the line never reflows and
- * the sand engraving under it stays true. No render loop of its own: GSAP
- * drives the flight and sleeps when it ends.
+ * A click or a tap moves on to the next self at once; the pointer resting
+ * on the name pauses the cycle and makes each letter it touches flicker.
+ * The cycle runs only while the hero is at the top of the page and the tab
+ * is visible; scrolling away puts the block back, so the scroll shot and
+ * the sand always see the real name. While the name wears another face its
+ * shadow on the sand fades, since the sand only knows the block's shape.
+ *
+ * Letters fly on the individual transform properties (translate, rotate,
+ * scale) through CSS variables, composing with KineticText's own transform.
+ * No render loop of its own: timers and GSAP, asleep between changes.
  */
 export function useTypeMorph(
   titleRef: RefObject<HTMLElement | null>,
@@ -87,60 +133,76 @@ export function useTypeMorph(
       title.querySelectorAll<HTMLElement>("[data-kinetic-char]"),
     ).filter((c) => c.textContent?.trim());
     if (chars.length === 0) return;
+    const last = chars[chars.length - 1];
+
+    // The other faces are tiny subsets: ask for them now, well before the
+    // first change, so no letter ever lands in a fallback.
+    for (const font of FONTS) document.fonts?.load(font).catch(() => {});
 
     const timers = new Set<ReturnType<typeof setTimeout>>();
     const intervals = new Set<ReturnType<typeof setInterval>>();
-    const busy = new WeakSet<HTMLElement>();
-    let visible = true;
-    let inFull = true;
-    let hovering = false;
-    let lastMorph = performance.now();
     const later = (fn: () => void, ms: number) => {
       const id = setTimeout(() => {
         timers.delete(id);
         fn();
       }, ms);
       timers.add(id);
+      return id;
+    };
+    const cancel = (id: ReturnType<typeof setTimeout> | null) => {
+      if (id === null) return;
+      clearTimeout(id);
+      timers.delete(id);
     };
 
+    let stage = 0;
+    let moving = false;
+    let hovering = false;
+    let visible = true;
+    let burstTl: gsap.core.Timeline | null = null;
+    let next: ReturnType<typeof setTimeout> | null = null;
+
+    const atTop = () => visible && scrollY < innerHeight * 0.35;
+    const sand = (shadow: number) =>
+      window.dispatchEvent(new CustomEvent("sand-name", { detail: { shadow } }));
+
     const freeze = (char: HTMLElement) => {
-      busy.add(char);
       char.style.width = `${char.offsetWidth}px`;
       char.style.textAlign = "center";
     };
-    const rest = (char: HTMLElement) => {
+    const unfreeze = (char: HTMLElement) => {
+      char.style.removeProperty("width");
+      char.style.removeProperty("text-align");
+    };
+    const clearFace = (char: HTMLElement) => {
       for (const prop of FONT_PROPS) char.style.removeProperty(prop);
-      busy.delete(char);
     };
-    const setFace = (char: HTMLElement, face: number) => {
-      Object.assign(char.style, FACES[face % FACES.length]);
-    };
-    const pickFace = (char: HTMLElement, last: number) => {
-      let face = Math.floor(Math.random() * FACES.length);
-      if (face === last) face = (face + 1) % FACES.length;
-      Object.assign(char.style, FACES[face]);
+    const flash = (char: HTMLElement, previous: number) => {
+      let face = Math.floor(Math.random() * FLASH.length);
+      if (face === previous) face = (face + 1) % FLASH.length;
+      clearFace(char);
+      Object.assign(char.style, FLASH[face]);
       return face;
     };
-
-    const flicker = (char: HTMLElement, steps: number) => {
-      if (busy.has(char)) return;
-      freeze(char);
-      let last = -1;
-      for (let s = 0; s < steps; s++)
-        later(() => {
-          last = pickFace(char, last);
-        }, s * STEP_MS);
-      later(() => rest(char), steps * STEP_MS);
+    /** Dress one letter in a stage's face and resting pose. */
+    const wear = (char: HTMLElement, index: number) => {
+      const { face, jitter, scale, caret } = STAGES[index];
+      unfreeze(char);
+      clearFace(char);
+      for (const prop of POSE_PROPS) char.style.removeProperty(prop);
+      if (face) Object.assign(char.style, face);
+      if (jitter) {
+        char.style.setProperty("--sr", `${gsap.utils.random(-7, 7)}deg`);
+        char.style.setProperty("--sy", `${gsap.utils.random(-0.05, 0.05)}em`);
+        char.style.setProperty("--ss", `${gsap.utils.random(0.92, 1.08)}`);
+      } else if (scale) char.style.setProperty("--ss", String(scale));
+      if (char === last) {
+        if (caret) char.dataset.caret = "on";
+        else delete char.dataset.caret;
+      }
     };
 
-    let bursting = false;
-    let waving = false;
-    let waveCount = 0;
-    let burstTl: gsap.core.Timeline | null = null;
-    const burst = () => {
-      if (bursting || waving || !visible || document.hidden) return;
-      bursting = true;
-      lastMorph = performance.now();
+    const burst = (target: number, done: () => void) => {
       const tb = title.getBoundingClientRect();
       const cx = tb.left + tb.width / 2;
       const cy = tb.top + tb.height / 2;
@@ -162,14 +224,14 @@ export function useTypeMorph(
           spin: gsap.utils.random(-220, 220),
         };
       });
-      // Faces change on their own clock while the letters travel.
+      // In flight each letter keeps its box (no reflow under the others)
+      // and flashes through faces on its own clock.
       const flickers = flights.map(({ char }) => {
         freeze(char);
-        // Own layer for the flight: moving it composites, never repaints.
         char.style.willChange = "translate, rotate, scale";
-        let last = -1;
+        let previous = -1;
         const id = setInterval(() => {
-          last = pickFace(char, last);
+          previous = flash(char, previous);
         }, FLIGHT_STEP_MS + Math.random() * 30);
         intervals.add(id);
         return id;
@@ -180,7 +242,7 @@ export function useTypeMorph(
         landed.add(i);
         clearInterval(flickers[i]);
         intervals.delete(flickers[i]);
-        rest(flights[i].char);
+        wear(flights[i].char, target);
       };
       const tl = gsap.timeline({
         onComplete: () => {
@@ -189,13 +251,11 @@ export function useTypeMorph(
             char.style.removeProperty("will-change");
             gsap.set(char, { clearProps: "--bx,--by,--br,--bs" });
           });
-          bursting = false;
           burstTl = null;
-          lastMorph = performance.now();
+          done();
         },
       });
       burstTl = tl;
-      // Gather into the ball.
       flights.forEach((f, i) => {
         tl.to(
           f.char,
@@ -204,21 +264,19 @@ export function useTypeMorph(
             "--by": `${f.inY}px`,
             "--br": `${f.spin}deg`,
             "--bs": 0.34,
-            duration: 0.55,
+            duration: 0.5,
             ease: "power3.in",
           },
-          i * 0.025,
+          i * 0.022,
         );
       });
-      // The ball trembles, then the sand takes the hit.
       tl.to(chars, {
         "--bs": 0.28,
-        duration: 0.12,
+        duration: 0.11,
         ease: "sine.inOut",
         yoyo: true,
         repeat: 1,
       }).call(() => triggerTectonicImpact(cx, cy, 1.5));
-      // Blow out past their places, then spring back in and land.
       const out = tl.duration();
       flights.forEach((f, i) => {
         tl.to(
@@ -228,7 +286,7 @@ export function useTypeMorph(
             "--by": `${f.outY}px`,
             "--br": `${-f.spin * 0.15}deg`,
             "--bs": 1.12,
-            duration: 0.3,
+            duration: 0.28,
             ease: "power3.out",
           },
           out,
@@ -240,36 +298,29 @@ export function useTypeMorph(
               "--by": "0px",
               "--br": "0deg",
               "--bs": 1,
-              duration: 0.75,
+              duration: 0.7,
               ease: "elastic.out(1, 0.55)",
             },
-            out + 0.3 + i * 0.03,
+            out + 0.28 + i * 0.03,
           )
-          // Land on the block a beat before the spring settles.
-          .call(() => land(i), undefined, out + 0.68 + i * 0.03);
+          .call(() => land(i), undefined, out + 0.62 + i * 0.03);
       });
     };
 
-    // A band of three faces travels across the name. Every letter goes
-    // through the same faces in the same order, a beat after its left
-    // neighbour, so the eye reads one wave, not noise. The order rotates
-    // from one wave to the next.
-    const wave = () => {
-      if (bursting || waving || !visible || document.hidden) return;
-      waving = true;
-      lastMorph = performance.now();
-      const first = waveCount++;
+    // A band of faces travels across the name: every letter flashes through
+    // two faces a beat after its left neighbour, then settles in the new
+    // one, so the eye reads one wave, not noise.
+    const wave = (target: number, done: () => void) => {
       const size = parseFloat(getComputedStyle(chars[0]).fontSize) || 120;
       const lift = size * 0.07;
       const box = chars[0].getBoundingClientRect();
       triggerTectonicImpact(box.left, box.top + box.height / 2, 0.55);
       chars.forEach((char, i) => {
         later(() => {
-          if (busy.has(char)) return;
           freeze(char);
-          for (let s = 0; s < 3; s++)
-            later(() => setFace(char, first + s), s * STEP_MS);
-          later(() => rest(char), 3 * STEP_MS);
+          let previous = flash(char, -1);
+          later(() => (previous = flash(char, previous)), STEP_MS);
+          later(() => wear(char, target), 2 * STEP_MS);
           gsap.fromTo(
             char,
             { "--by": "0px" },
@@ -286,85 +337,119 @@ export function useTypeMorph(
           );
         }, i * WAVE_GAP_MS);
       });
-      later(
-        () => {
-          waving = false;
-          lastMorph = performance.now();
-        },
-        chars.length * WAVE_GAP_MS + 3 * STEP_MS + 60,
-      );
+      later(done, chars.length * WAVE_GAP_MS + 2 * STEP_MS + 280);
     };
 
-    // The loop: wave, rest, burst, rest… It only moves while the whole name
-    // is in view, the tab is visible and nobody is hovering it; otherwise it
-    // checks back shortly. A burst started by a click counts as a turn, so
-    // the loop never fires right on top of one.
-    let turn = 0;
-    const tick = () => {
-      const idle = performance.now() - lastMorph;
-      if (
-        !inFull ||
-        hovering ||
-        document.hidden ||
-        bursting ||
-        waving ||
-        idle < CYCLE_MS
-      ) {
-        later(tick, Math.max(400, CYCLE_MS - idle));
+    const schedule = (ms: number) => {
+      cancel(next);
+      next = later(tick, ms);
+    };
+
+    /** Move on to the next self, by the way that self arrives. */
+    const advance = () => {
+      if (moving) return;
+      moving = true;
+      cancel(next);
+      next = null;
+      const target = (stage + 1) % STAGES.length;
+      // The sand only knows the block: its shadow leaves with it.
+      if (STAGES[stage].face === null) sand(0);
+      const done = () => {
+        stage = target;
+        moving = false;
+        if (STAGES[target].face === null) sand(1);
+        schedule(STAGES[target].hold);
+      };
+      if (STAGES[target].enter === "burst") burst(target, done);
+      else wave(target, done);
+    };
+
+    /** Put the block back at once and drop whatever was under way. */
+    const reset = () => {
+      for (const id of timers) clearTimeout(id);
+      timers.clear();
+      next = null;
+      burstTl?.kill();
+      burstTl = null;
+      for (const id of intervals) clearInterval(id);
+      intervals.clear();
+      for (const char of chars) {
+        gsap.killTweensOf(char);
+        wear(char, 0);
+        char.style.removeProperty("will-change");
+        gsap.set(char, { clearProps: "--bx,--by,--br,--bs" });
+      }
+      if (stage !== 0 || moving) sand(1);
+      stage = 0;
+      moving = false;
+    };
+
+    function tick() {
+      next = null;
+      if (!atTop() || document.hidden) {
+        // Off the top or tab hidden: the real name, and check back soon.
+        if (stage !== 0 || moving) reset();
+        schedule(600);
         return;
       }
-      if (turn++ % 2 === 0) wave();
-      else burst();
-      later(tick, CYCLE_MS);
-    };
-
-    later(burst, FIRST_BURST_MS);
-    later(tick, FIRST_BURST_MS + CYCLE_MS);
+      if (hovering || moving) {
+        schedule(500);
+        return;
+      }
+      advance();
+    }
+    schedule(FIRST_CHANGE_MS);
 
     let lastLetter: Element | null = null;
+    const flickering = new WeakSet<HTMLElement>();
     const onMove = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
       hovering = true;
-      if (bursting || waving) return;
+      if (moving) return;
       const letter = (event.target as Element).closest<HTMLElement>(
         "[data-kinetic-char]",
       );
-      if (!letter || letter === lastLetter) return;
+      if (!letter || letter === lastLetter || flickering.has(letter)) return;
       lastLetter = letter;
-      flicker(letter, 2);
+      flickering.add(letter);
+      freeze(letter);
+      let previous = flash(letter, -1);
+      later(() => (previous = flash(letter, previous)), STEP_MS);
+      later(() => {
+        flickering.delete(letter);
+        if (!moving) wear(letter, stage);
+      }, 2 * STEP_MS);
     };
     const onLeave = () => {
       lastLetter = null;
       hovering = false;
     };
-    // A click or a tap on the name sends it through the burst again.
-    const onTap = () => (waving ? later(burst, 450) : burst());
+    // A click or a tap: the next self, now.
+    const onTap = () => {
+      if (!moving && atTop()) advance();
+    };
+    const onScroll = () => {
+      if (!atTop() && (stage !== 0 || moving)) {
+        reset();
+        schedule(600);
+      }
+    };
     title.addEventListener("pointermove", onMove, { passive: true });
     title.addEventListener("pointerleave", onLeave);
     title.addEventListener("pointerup", onTap);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        inFull = entry.intersectionRatio > 0.85;
-      },
-      { threshold: [0, 0.85, 1] },
-    );
+    addEventListener("scroll", onScroll, { passive: true });
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    });
     observer.observe(title);
 
     return () => {
-      burstTl?.kill();
-      for (const id of timers) clearTimeout(id);
-      for (const id of intervals) clearInterval(id);
-      timers.clear();
-      intervals.clear();
       observer.disconnect();
       title.removeEventListener("pointermove", onMove);
       title.removeEventListener("pointerleave", onLeave);
       title.removeEventListener("pointerup", onTap);
-      for (const char of chars) {
-        rest(char);
-        gsap.set(char, { clearProps: "--bx,--by,--br,--bs" });
-      }
+      removeEventListener("scroll", onScroll);
+      reset();
     };
   }, [titleRef, enabled]);
 }

@@ -32,6 +32,7 @@ import {
   ExternalLink,
   MoveUp,
   GithubIcon,
+  ArrowDown,
 } from "lucide-react";
 import { useMotionPolicy } from "../../../hooks/useMotionEnabled";
 import type { Lang } from "../../../types";
@@ -1088,15 +1089,19 @@ export function ProjectHero({
             ref={screenRef}
             data-studio-screen="cinematic"
             data-studio-role="safe-frame"
+            data-open={isInteracting || undefined}
             className={
               isInteracting
-                ? "absolute inset-0 z-[9999] w-full h-[100dvh] bg-[#0d0d0d] flex flex-col pointer-events-auto shadow-none"
+                ? "fixed inset-0 z-[9999] w-full h-[100dvh] bg-[#0d0d0d] flex flex-col pointer-events-auto shadow-none"
                 : "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-auto transition-shadow duration-500 overflow-hidden bg-black flex items-center justify-center shadow-2xl border border-white/10 opacity-0"
             }
             style={
               isInteracting
                 ? {
-                    position: "absolute",
+                    // Fixed to the screen itself, not to the pinned hero: the
+                    // pin moves the hero with a transform, which would carry
+                    // the studio off the top (see .studio-active in CSS).
+                    position: "fixed",
                     left: 0,
                     top: 0,
                     width: "100%",
@@ -1128,9 +1133,9 @@ export function ProjectHero({
           </div>
         )}
 
-        {/* Scroll cue: a small wheel, no words. It sits on the visible
-            bottom edge even while the mobile toolbar covers part of the
-            (large-viewport) hero. */}
+        {/* Scroll cue: one short sentence and an arrow that keeps falling,
+            on a glass pill. It sits on the visible bottom edge even while
+            the mobile toolbar covers part of the (large-viewport) hero. */}
         {!disableStudio && motionEnabled && (
           <div
             ref={scrollProgressRef}
@@ -1143,8 +1148,15 @@ export function ProjectHero({
                 "calc(env(safe-area-inset-bottom, 0px) + 1.25rem + (100lvh - 100dvh))",
             }}
           >
-            <div ref={scrollHintDefaultRef} className="w-[18px] h-7 rounded-full border border-current flex justify-center pt-1.5 opacity-40" style={{ color: darkMode ? "#fff" : "#000" }}>
-              <div className="w-1 h-1.5 rounded-full bg-current animate-scroll-dot" />
+            <div
+              ref={scrollHintDefaultRef}
+              className="study-scroll-cue"
+              data-tone={darkMode ? "dark" : "light"}
+            >
+              <span>{s.deepScroll}</span>
+              <span className="study-scroll-cue-arrow">
+                <ArrowDown size={15} strokeWidth={2.25} />
+              </span>
             </div>
           </div>
         )}
@@ -1156,6 +1168,7 @@ export function ProjectHero({
           <div
             ref={screenRef}
             data-studio-screen="static"
+            data-open={isInteracting || undefined}
             className={
               isInteracting
                 ? "fixed inset-0 z-[9999] w-full h-[100dvh] bg-[#0d0d0d] flex flex-col pointer-events-auto shadow-none"

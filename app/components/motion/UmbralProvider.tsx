@@ -50,12 +50,19 @@ export function UmbralProvider({ children }: { children: ReactNode }) {
   const reduced = usePreferredMotion();
 
   /**
-   * Card → case study. A panel in the project's colour opens out of the card
-   * (clip-path, so nothing is scaled or distorted), the project's name rises
-   * through a mask exactly where the case study prints it, and Next mounts
-   * the page underneath meanwhile. When the page is there, the name glides
-   * onto the real heading and the panel dissolves into the page: no cut, no
-   * loading screen. Touch screens get the same journey.
+   * Card → case study, as a colour wipe:
+   *
+   *   open   — a panel in the project's own colour opens out of the card
+   *            (clip-path, so nothing is scaled or distorted) and the
+   *            project's name rises through a mask, letter by letter, in
+   *            white, where the case study prints it. Next mounts the page
+   *            underneath meanwhile;
+   *   reveal — once the page is there the colour wipes away upwards,
+   *            uncovering it, while the name glides onto the real heading
+   *            and takes its colour; then it hands over to the heading.
+   *
+   * No cut and no pale, empty screen while the route loads: the colour is
+   * the waiting. Touch screens get the same journey.
    */
   const navigate = useCallback<Navigate>(
     ({ source, id, color, url }) => {
@@ -76,7 +83,26 @@ export function UmbralProvider({ children }: { children: ReactNode }) {
       mask.className = "umbral-title-mask";
       const title = document.createElement("div");
       title.className = "umbral-title";
-      title.textContent = name;
+      title.setAttribute("aria-hidden", "true");
+      // One span per letter, words kept whole so a long name wraps cleanly.
+      const letters: HTMLElement[] = [];
+      name.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          title.append(" ");
+          return;
+        }
+        const word = document.createElement("span");
+        word.className = "umbral-word";
+        for (const ch of part) {
+          const letter = document.createElement("span");
+          letter.className = "umbral-letter";
+          letter.textContent = ch;
+          word.appendChild(letter);
+          letters.push(letter);
+        }
+        title.appendChild(word);
+      });
       mask.appendChild(title);
       shell.replaceChildren(veil, mask);
       shell.style.setProperty("--umbral-accent", color);
@@ -144,23 +170,40 @@ export function UmbralProvider({ children }: { children: ReactNode }) {
         );
         destinationTitle = destination?.querySelector<HTMLElement>("h1") ?? null;
         if (content) content.style.opacity = "1";
+        // Stop the drift where it is; the glide takes the name from there.
+        for (const tl of timelines) tl.kill();
         const handoff = gsap.timeline({ onComplete: finishFocus });
         timelines.push(handoff);
         if (destinationTitle) {
-          // Glide onto the real heading, then let the page show through.
-          mask.style.overflow = "visible";
+          // Glide onto the real heading while the colour leaves.
+          for (const word of title.children) (word as HTMLElement).style.overflow = "visible";
           const a = title.getBoundingClientRect();
           const b = destinationTitle.getBoundingClientRect();
-          const scale = a.height ? Math.min(1.3, Math.max(0.75, b.height / a.height)) : 1;
-          handoff.to(title, {
-            x: b.left + b.width / 2 - (a.left + a.width / 2),
-            y: b.top + b.height / 2 - (a.top + a.height / 2),
-            scale,
-            duration: 0.45,
-            ease: "expo.inOut",
-          });
+          const scale = a.height ? Math.min(1.4, Math.max(0.7, b.height / a.height)) : 1;
+          handoff.to(
+            title,
+            {
+              x: b.left + b.width / 2 - (a.left + a.width / 2),
+              y: b.top + b.height / 2 - (a.top + a.height / 2),
+              scale,
+              duration: 0.8,
+              ease: "expo.inOut",
+              overwrite: "auto",
+            },
+            0,
+          );
+        } else {
+          handoff.to(title, { opacity: 0, duration: 0.3 }, 0);
         }
-        handoff.to(shell, { opacity: 0, duration: 0.4, ease: "power2.out" }, 0.25);
+        // The colour wipes away upwards and uncovers the page.
+        handoff.to(
+          veil,
+          { clipPath: "inset(0% 0% 100% 0%)", duration: 0.8, ease: "expo.inOut" },
+          0,
+        );
+        handoff.to(title, { color: color, duration: 0.45, ease: "power2.out" }, 0.2);
+        // The real heading is underneath, in place: hand over to it.
+        handoff.to(title, { opacity: 0, duration: 0.18, ease: "power1.out" }, 0.72);
       };
       const journey: Journey = {
         url,
@@ -180,13 +223,25 @@ export function UmbralProvider({ children }: { children: ReactNode }) {
       });
       timelines.push(open);
       open
-        .to(shell, { clipPath: inset(0, 0, 0, 0, 0), duration: 0.75, ease: "expo.inOut" }, 0)
+        .to(shell, { clipPath: inset(0, 0, 0, 0, 0), duration: 0.7, ease: "expo.inOut" }, 0)
         .fromTo(
-          title,
-          { yPercent: 115, rotate: 2 },
-          { yPercent: 0, rotate: 0, duration: 0.8, ease: "expo.out" },
-          0.42,
+          letters,
+          { yPercent: 118, rotate: 8 },
+          {
+            yPercent: 0,
+            rotate: 0,
+            duration: 0.75,
+            ease: "expo.out",
+            stagger: Math.min(0.03, 0.45 / Math.max(1, letters.length)),
+          },
+          0.32,
         );
+      // While the route loads the name keeps drifting closer, so the wait
+      // reads as a camera move rather than a frozen frame. Its own timeline:
+      // the panel counts as open as soon as it covers the screen.
+      const drift = gsap.timeline({ delay: 0.9 });
+      drift.to(title, { scale: 1.06, duration: 2.4, ease: "sine.out" });
+      timelines.push(drift);
       if (content)
         open.to(content, { opacity: 0, duration: 0.3, ease: "power1.out" }, 0.45);
       // Next navigates during the expansion, rather than waiting behind a

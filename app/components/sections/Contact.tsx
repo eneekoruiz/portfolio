@@ -1,8 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  FileText,
+  Github,
+  Linkedin,
+  Mail,
+  type LucideIcon,
+} from "lucide-react";
 import type { Lang, Tx } from "../../types";
 import { SectionFrame } from "./SectionFrame";
 import { UI_COPY } from "../../data/interface-translations";
@@ -33,11 +48,17 @@ const AVAILABILITY: Record<Lang, string> = {
   vi: "Sẵn sàng thực tập từ tháng 3/2027 · Donostia hoặc từ xa",
 };
 
-/** One channel: a full-width typographic line that fills with ink on hover. */
+/**
+ * One channel: a full-width typographic line in the channel's own colour.
+ * Its logo sits in a tinted badge; on hover the line fills with the colour.
+ */
 function ContactRow({
   label,
   value,
   href,
+  icon: Icon,
+  color,
+  ink = "#ffffff",
   external = false,
   ariaLabel,
   children,
@@ -45,20 +66,34 @@ function ContactRow({
   label: string;
   value: string;
   href: string;
+  icon: LucideIcon;
+  /** The channel's colour: badge, arrow, glow and hover fill. */
+  color: string;
+  /** Text colour on the filled line (dark on light fills). */
+  ink?: string;
   external?: boolean;
   ariaLabel: string;
   children?: ReactNode;
 }) {
   const content = (
     <>
-      <span className="contact-row-label">{label}</span>
+      <span className="contact-row-label">
+        <span className="contact-row-icon" aria-hidden="true">
+          <Icon size={20} strokeWidth={2} />
+        </span>
+        {label}
+      </span>
       <span className="contact-row-value">{value}</span>
     </>
   );
   const impact = (e: React.MouseEvent) =>
     triggerTectonicImpact(e.clientX, e.clientY, 1.1);
   return (
-    <li className="contact-row" data-section-reveal>
+    <li
+      className="contact-row"
+      data-section-reveal
+      style={{ "--row-color": color, "--row-ink": ink } as CSSProperties}
+    >
       {href.startsWith("/") ? (
         <Link href={href} className="contact-row-link" aria-label={ariaLabel} onClick={impact}>
           {content}
@@ -126,6 +161,8 @@ export function Contact({ t, lang = "es" }: { t: Tx; lang?: Lang }) {
           label="Email"
           value={EMAIL}
           href={`mailto:${EMAIL}`}
+          icon={Mail}
+          color="#d93025"
           ariaLabel={`${ui.email}: ${EMAIL}`}
         >
           <button
@@ -148,6 +185,8 @@ export function Contact({ t, lang = "es" }: { t: Tx; lang?: Lang }) {
           label="LinkedIn"
           value="in/eneekoruiz"
           href="https://linkedin.com/in/eneekoruiz"
+          icon={Linkedin}
+          color="#0a66c2"
           external
           ariaLabel={`${ui.connect}: LinkedIn`}
         />
@@ -155,10 +194,20 @@ export function Contact({ t, lang = "es" }: { t: Tx; lang?: Lang }) {
           label="GitHub"
           value="eneekoruiz"
           href="https://github.com/eneekoruiz"
+          icon={Github}
+          color="#8250df"
           external
           ariaLabel={`${ui.profile}: GitHub`}
         />
-        <ContactRow label="CV" value={t.ctaCv} href="/curriculum" ariaLabel={t.ctaCv} />
+        <ContactRow
+          label="CV"
+          value={t.ctaCv}
+          href="/curriculum"
+          icon={FileText}
+          color="var(--ember)"
+          ink="#111317"
+          ariaLabel={t.ctaCv}
+        />
       </ul>
       <p role="status" aria-live="polite" className="contact-copy-status">
         {status === "failed" ? ui.copyFailed : status === "copied" ? ui.copied : ""}
