@@ -44,19 +44,29 @@ const FONT_PROPS = [
 const FIRST_BURST_MS = 900;
 const STEP_MS = 85;
 const FLIGHT_STEP_MS = 70;
+/** Rest between two metamorphoses while the name is on screen. */
+const CYCLE_MS = 4800;
+/** How far behind its left neighbour each letter catches the type wave. */
+const WAVE_GAP_MS = 55;
 
 /**
  * Typographic metamorphosis for the hero name, which rests as a solid
  * brutalist block.
  *
- *   burst  — once the intro has landed, and again on every click or tap on
- *            the name: the letters fly together into a tight ball in the
- *            middle, the ball trembles, the sand takes the hit (a tectonic
- *            ring, no flash), and the letters blow out past their places and
- *            spring back in, changing typeface every few frames in flight
- *            (serif italic, mono, a hairline condensed cut…) until they
- *            land as the block again;
+ *   burst  — the letters fly together into a tight ball in the middle, the
+ *            ball trembles, the sand takes the hit (a tectonic ring, no
+ *            flash), and the letters blow out past their places and spring
+ *            back in, changing typeface every few frames in flight (serif
+ *            italic, mono, a hairline condensed cut…) until they land as the
+ *            block again;
+ *   wave   — a band of typefaces sweeps across the name from left to right,
+ *            every letter lifting a little as the band passes it;
  *   hover  — a letter the pointer reaches flickers through two faces.
+ *
+ * The burst plays once the intro has landed and on every click or tap on
+ * the name. After that the name keeps changing on its own: a wave, a rest, a
+ * burst, a rest, again, for as long as the whole name is on screen, the tab
+ * is visible and the pointer is not over it (then the hover takes over).
  *
  * The flight uses the individual transform properties (translate, rotate,
  * scale) through CSS variables, so it composes with KineticText's own
@@ -82,6 +92,9 @@ export function useTypeMorph(
     const intervals = new Set<ReturnType<typeof setInterval>>();
     const busy = new WeakSet<HTMLElement>();
     let visible = true;
+    let inFull = true;
+    let hovering = false;
+    let lastMorph = performance.now();
     const later = (fn: () => void, ms: number) => {
       const id = setTimeout(() => {
         timers.delete(id);
@@ -98,6 +111,9 @@ export function useTypeMorph(
     const rest = (char: HTMLElement) => {
       for (const prop of FONT_PROPS) char.style.removeProperty(prop);
       busy.delete(char);
+    };
+    const setFace = (char: HTMLElement, face: number) => {
+      Object.assign(char.style, FACES[face % FACES.length]);
     };
     const pickFace = (char: HTMLElement, last: number) => {
       let face = Math.floor(Math.random() * FACES.length);
@@ -118,10 +134,13 @@ export function useTypeMorph(
     };
 
     let bursting = false;
+    let waving = false;
+    let waveCount = 0;
     let burstTl: gsap.core.Timeline | null = null;
     const burst = () => {
-      if (bursting || !visible || document.hidden) return;
+      if (bursting || waving || !visible || document.hidden) return;
       bursting = true;
+      lastMorph = performance.now();
       const tb = title.getBoundingClientRect();
       const cx = tb.left + tb.width / 2;
       const cy = tb.top + tb.height / 2;
@@ -172,6 +191,7 @@ export function useTypeMorph(
           });
           bursting = false;
           burstTl = null;
+          lastMorph = performance.now();
         },
       });
       burstTl = tl;
@@ -230,11 +250,82 @@ export function useTypeMorph(
       });
     };
 
+    // A band of three faces travels across the name. Every letter goes
+    // through the same faces in the same order, a beat after its left
+    // neighbour, so the eye reads one wave, not noise. The order rotates
+    // from one wave to the next.
+    const wave = () => {
+      if (bursting || waving || !visible || document.hidden) return;
+      waving = true;
+      lastMorph = performance.now();
+      const first = waveCount++;
+      const size = parseFloat(getComputedStyle(chars[0]).fontSize) || 120;
+      const lift = size * 0.07;
+      const box = chars[0].getBoundingClientRect();
+      triggerTectonicImpact(box.left, box.top + box.height / 2, 0.55);
+      chars.forEach((char, i) => {
+        later(() => {
+          if (busy.has(char)) return;
+          freeze(char);
+          for (let s = 0; s < 3; s++)
+            later(() => setFace(char, first + s), s * STEP_MS);
+          later(() => rest(char), 3 * STEP_MS);
+          gsap.fromTo(
+            char,
+            { "--by": "0px" },
+            {
+              "--by": `${-lift}px`,
+              duration: 0.13,
+              ease: "power2.out",
+              yoyo: true,
+              repeat: 1,
+              onComplete: () => {
+                gsap.set(char, { clearProps: "--by" });
+              },
+            },
+          );
+        }, i * WAVE_GAP_MS);
+      });
+      later(
+        () => {
+          waving = false;
+          lastMorph = performance.now();
+        },
+        chars.length * WAVE_GAP_MS + 3 * STEP_MS + 60,
+      );
+    };
+
+    // The loop: wave, rest, burst, rest… It only moves while the whole name
+    // is in view, the tab is visible and nobody is hovering it; otherwise it
+    // checks back shortly. A burst started by a click counts as a turn, so
+    // the loop never fires right on top of one.
+    let turn = 0;
+    const tick = () => {
+      const idle = performance.now() - lastMorph;
+      if (
+        !inFull ||
+        hovering ||
+        document.hidden ||
+        bursting ||
+        waving ||
+        idle < CYCLE_MS
+      ) {
+        later(tick, Math.max(400, CYCLE_MS - idle));
+        return;
+      }
+      if (turn++ % 2 === 0) wave();
+      else burst();
+      later(tick, CYCLE_MS);
+    };
+
     later(burst, FIRST_BURST_MS);
+    later(tick, FIRST_BURST_MS + CYCLE_MS);
 
     let lastLetter: Element | null = null;
     const onMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch" || bursting) return;
+      if (event.pointerType === "touch") return;
+      hovering = true;
+      if (bursting || waving) return;
       const letter = (event.target as Element).closest<HTMLElement>(
         "[data-kinetic-char]",
       );
@@ -244,15 +335,20 @@ export function useTypeMorph(
     };
     const onLeave = () => {
       lastLetter = null;
+      hovering = false;
     };
     // A click or a tap on the name sends it through the burst again.
-    const onTap = () => burst();
+    const onTap = () => (waving ? later(burst, 450) : burst());
     title.addEventListener("pointermove", onMove, { passive: true });
     title.addEventListener("pointerleave", onLeave);
     title.addEventListener("pointerup", onTap);
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        inFull = entry.intersectionRatio > 0.85;
+      },
+      { threshold: [0, 0.85, 1] },
+    );
     observer.observe(title);
 
     return () => {

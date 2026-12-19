@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import type { Lang, Tx } from "../../types";
 import { SectionFrame } from "./SectionFrame";
-import { useSpringHover } from "../../hooks/useSpringHover";
-import { useMotionEnabled } from "../../hooks/useMotionEnabled";
-import { ContactTile } from "./ContactTile";
 import { UI_COPY } from "../../data/interface-translations";
 import { triggerTectonicImpact } from "../../lib/tectonic";
 
@@ -35,12 +33,61 @@ const AVAILABILITY: Record<Lang, string> = {
   vi: "Sẵn sàng thực tập từ tháng 3/2027 · Donostia hoặc từ xa",
 };
 
+/** One channel: a full-width typographic line that fills with ink on hover. */
+function ContactRow({
+  label,
+  value,
+  href,
+  external = false,
+  ariaLabel,
+  children,
+}: {
+  label: string;
+  value: string;
+  href: string;
+  external?: boolean;
+  ariaLabel: string;
+  children?: ReactNode;
+}) {
+  const content = (
+    <>
+      <span className="contact-row-label">{label}</span>
+      <span className="contact-row-value">{value}</span>
+    </>
+  );
+  const impact = (e: React.MouseEvent) =>
+    triggerTectonicImpact(e.clientX, e.clientY, 1.1);
+  return (
+    <li className="contact-row" data-section-reveal>
+      {href.startsWith("/") ? (
+        <Link href={href} className="contact-row-link" aria-label={ariaLabel} onClick={impact}>
+          {content}
+        </Link>
+      ) : (
+        <a
+          href={href}
+          className="contact-row-link"
+          aria-label={ariaLabel}
+          onClick={impact}
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {content}
+        </a>
+      )}
+      <span className="contact-row-actions">
+        {children}
+        <span className="contact-row-arrow" aria-hidden="true">
+          <ArrowUpRight size={22} strokeWidth={2.25} />
+        </span>
+      </span>
+    </li>
+  );
+}
+
 export function Contact({ t, lang = "es" }: { t: Tx; lang?: Lang }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const alive = useRef(true);
-  const motion = useMotionEnabled();
-  const mailRef = useSpringHover<HTMLAnchorElement>(motion);
   const ui = UI_COPY[lang];
 
   useEffect(() => {
@@ -51,9 +98,8 @@ export function Contact({ t, lang = "es" }: { t: Tx; lang?: Lang }) {
     };
   }, []);
 
-  const copy = async (e?: React.MouseEvent) => {
-    if (e) triggerTectonicImpact(e.clientX, e.clientY, 1.25);
-    else triggerTectonicImpact(undefined, undefined, 1.25);
+  const copy = async (e: React.MouseEvent) => {
+    triggerTectonicImpact(e.clientX, e.clientY, 1.25);
     try {
       await navigator.clipboard.writeText(EMAIL);
       if (!alive.current) return;
@@ -68,76 +114,55 @@ export function Contact({ t, lang = "es" }: { t: Tx; lang?: Lang }) {
 
   return (
     <SectionFrame id="contact" index="05" label={t.coLb} title={t.coH}>
-      {/* The address is the poster: huge, it fills with colour from the
-          left under the pointer and copies itself on click. One sentence and
-          one action beside it; the channels follow as tiles. */}
-      <div data-section-reveal className="contact-intro">
-        <p className="max-w-2xl text-pretty text-lg font-medium leading-relaxed tracking-[-0.015em] text-ink/80 md:text-2xl md:leading-snug">
-          {t.coP}
-        </p>
-        <p className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-emerald-600/20 bg-emerald-500/[0.07] px-4 py-2 text-sm font-semibold text-emerald-800 dark:text-emerald-300">
-          <span className="contact-pulse h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
-          {AVAILABILITY[lang] ?? AVAILABILITY.en}
-        </p>
-        <button
-          type="button"
-          onClick={copy}
-          className="contact-address group mt-8 md:mt-12 block w-full text-left"
-          aria-label={`${ui.copyEmail}: ${EMAIL}`}
-        >
-          <span className="contact-address-text" data-text={EMAIL}>
-            {EMAIL}
-          </span>
-          <span className="contact-address-hint" aria-hidden="true">
-            {status === "copied" ? <Check size={14} /> : <Copy size={14} />}
-            {status === "copied" ? ui.copied : ui.copyEmail}
-          </span>
-        </button>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <a
-            ref={mailRef}
-            href={`mailto:${EMAIL}`}
-            className="materia-button contact-primary !min-h-12 !px-6"
-          >
-            <Mail size={16} aria-hidden="true" />
-            {ui.email}
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-          <p role="status" aria-live="polite" className="contact-copy-status text-sm text-lead">
-            {status === "failed" ? ui.copyFailed : ""}
-          </p>
-        </div>
-      </div>
+      {/* One sentence that says when and where, then the channels as big
+          typographic lines: no cards, no repeated address, nothing small. */}
+      <p data-section-reveal className="contact-status">
+        <span className="contact-pulse" aria-hidden="true" />
+        {AVAILABILITY[lang] ?? AVAILABILITY.en}
+      </p>
 
-      <div className="contact-tiles grid mt-8 md:mt-12">
-        <ContactTile
-          label="Gmail"
+      <ul className="contact-list">
+        <ContactRow
+          label="Email"
           value={EMAIL}
-          action={ui.copyEmail}
-          color="#d83c30"
-          icon={status === "copied" ? Check : Mail}
-          onClick={copy}
-          motion={motion}
-        />
-        <ContactTile
-          label="GitHub"
-          value="github.com/eneekoruiz"
-          action={ui.profile}
-          color="#747a88"
-          icon={Github}
-          href="https://github.com/eneekoruiz"
-          motion={motion}
-        />
-        <ContactTile
+          href={`mailto:${EMAIL}`}
+          ariaLabel={`${ui.email}: ${EMAIL}`}
+        >
+          <button
+            type="button"
+            onClick={copy}
+            className="contact-row-copy"
+            aria-label={status === "copied" ? ui.copied : ui.copyEmail}
+          >
+            {status === "copied" ? (
+              <Check size={16} aria-hidden="true" />
+            ) : (
+              <Copy size={16} aria-hidden="true" />
+            )}
+            <span className="contact-row-copy-text">
+              {status === "copied" ? ui.copied.replace(/\.$/, "") : ui.copyEmail}
+            </span>
+          </button>
+        </ContactRow>
+        <ContactRow
           label="LinkedIn"
-          value="linkedin.com/in/eneekoruiz"
-          action={ui.connect}
-          color="#0077b5"
-          icon={Linkedin}
+          value="in/eneekoruiz"
           href="https://linkedin.com/in/eneekoruiz"
-          motion={motion}
+          external
+          ariaLabel={`${ui.connect}: LinkedIn`}
         />
-      </div>
+        <ContactRow
+          label="GitHub"
+          value="eneekoruiz"
+          href="https://github.com/eneekoruiz"
+          external
+          ariaLabel={`${ui.profile}: GitHub`}
+        />
+        <ContactRow label="CV" value={t.ctaCv} href="/curriculum" ariaLabel={t.ctaCv} />
+      </ul>
+      <p role="status" aria-live="polite" className="contact-copy-status">
+        {status === "failed" ? ui.copyFailed : status === "copied" ? ui.copied : ""}
+      </p>
     </SectionFrame>
   );
 }

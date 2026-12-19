@@ -63,6 +63,18 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
   // Mobile URL-bar show/hide must not re-measure the pinned reel mid-scroll.
   ScrollTrigger.config({ ignoreMobileResize: true });
+  // A refresh unpins everything for a moment, which shortens the page, and
+  // then puts the scroll back. With the page's CSS smooth scrolling that
+  // "put back" became an animation the browser could lose, most of all on
+  // iOS, leaving the reader near the top: right back at the hero after
+  // opening a card's details. Scroll jumps are instant during a refresh.
+  const root = document.documentElement;
+  ScrollTrigger.addEventListener("refreshInit", () => {
+    root.style.scrollBehavior = "auto";
+  });
+  ScrollTrigger.addEventListener("refresh", () => {
+    root.style.removeProperty("scroll-behavior");
+  });
 }
 
 interface ProjectsProps {
@@ -252,6 +264,21 @@ export function Projects({
       clearNavState();
     }
     onToggleProject(next);
+    // In the swipe reel a card growing taller can make the browser re-snap
+    // to another card: keep the one that was tapped where it is.
+    const track = trackRef.current;
+    const item = track?.children[idx] as HTMLElement | undefined;
+    if (pinned || !track || !item) return;
+    const settle = () => {
+      const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+      const dx =
+        item.getBoundingClientRect().left -
+        track.getBoundingClientRect().left -
+        pad;
+      if (Math.abs(dx) > 4) track.scrollBy({ left: dx, behavior: "instant" });
+    };
+    requestAnimationFrame(settle);
+    setTimeout(settle, 360);
   };
 
   return (

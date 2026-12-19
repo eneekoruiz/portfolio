@@ -283,25 +283,6 @@ html[data-umbral]::view-transition-new(project-surface) {
 .dna-static {
   opacity: 0.85;
 }
-.contact-flip-visual {
-  transform-style: preserve-3d;
-}
-.contact-flip-face {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  background:
-    radial-gradient(
-      ellipse at 0% 0%,
-      color-mix(in srgb, var(--surface-color) 18%, transparent),
-      transparent 80%
-    ),
-    var(--page);
-  border-color: color-mix(in srgb, var(--surface-color) 40%, transparent);
-  box-shadow: 0 20px 40px -32px var(--surface-color);
-}
-.contact-flip-back {
-  transform: rotateY(180deg);
-}
 .signature-stream {
   position: absolute;
   inset: 0;
