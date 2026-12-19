@@ -499,6 +499,8 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       );
     })();
     const software = /swiftshader|llvmpipe|software|softpipe|basic render/i.test(renderer);
+    // The name's sand changes read this to size their grain budget.
+    document.documentElement.dataset.renderer = software ? "software" : "gpu";
     const maxScale = () =>
       software
         ? MIN_SCALE * 0.7

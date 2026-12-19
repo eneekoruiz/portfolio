@@ -24,3 +24,18 @@ export function safeHomepage(value: unknown): string | null {
     return null;
   }
 }
+
+/**
+ * The game's backend sleeps on Render's free plan and takes about a minute to
+ * start. Knock once per visit, early (projects in view, or its case study
+ * opened), so it is awake by the time someone clicks through. The answer is
+ * opaque and ignored; failures don't matter.
+ */
+let woke = false;
+export function wakeSleepingDeployments() {
+  if (woke || typeof window === "undefined") return;
+  woke = true;
+  const game = LIVE_URLS["who-are-ya-backend"];
+  if (!game) return;
+  fetch(`${game}/health`, { mode: "no-cors", cache: "no-store", keepalive: true }).catch(() => {});
+}

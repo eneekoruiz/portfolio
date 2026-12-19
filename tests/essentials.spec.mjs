@@ -1,0 +1,95 @@
+import { test, expect } from "@playwright/test";
+
+/**
+ * Essentials: what a visitor (or a recruiter) sees first must work. These run
+ * on every pull request as a required check, on desktop and on an iPhone.
+ */
+
+const LIVE = ["ana-peluquera", "recordatorios", "passwordmanager", "regla", "who-are-ya-backend"];
+
+async function home(page) {
+  // Skip the welcome overture: it plays once per tab.
+  await page.addInitScript(() => sessionStorage.setItem("overture-seen", "1"));
+  await page.goto("/");
+  await page.keyboard.press("Escape");
+}
+
+test("the hero shows the name and the role", async ({ page }) => {
+  await home(page);
+  const title = page.locator("#hero .hero-title");
+  await expect(title).toBeVisible();
+  await expect(title).toContainText(/eneko/i);
+  await expect(page.locator("#hero")).toContainText("DevOps");
+});
+
+test("about splits the manifesto into a lead and short claims", async ({ page }) => {
+  await home(page);
+  const claims = page.locator("#about .about-claim");
+  await expect(claims).toHaveCount(3);
+  await expect(claims.first()).toHaveText("Backend sólido");
+  // The claims are no longer repeated inside the lead paragraph.
+  await expect(page.locator("#about .about-copy")).not.toContainText("Sin dogmas");
+});
+
+test("project previews are real captures, with a phone-sized one", async ({ page }) => {
+  await home(page);
+  for (const id of LIVE) {
+    const visual = page.locator(`#work [data-project-visual="${id}"]`).first();
+    await expect(visual, id).toHaveAttribute("data-preview-kind", "capture");
+    await expect(visual.locator('source[media="(max-width: 767px)"]'), id).toHaveCount(1);
+  }
+  // The capture actually loads (no broken image) once it is on screen.
+  await page.locator("#work").scrollIntoViewIfNeeded();
+  const first = page.locator('#work [data-project-visual="ana-peluquera"] img').first();
+  await expect
+    .poll(() => first.evaluate((img) => img.complete && img.naturalWidth > 0), { timeout: 20000 })
+    .toBe(true);
+});
+
+test("cards carry their own tag and mark the deployed ones", async ({ page }) => {
+  await home(page);
+  const work = page.locator("#work");
+  // Tags were once assigned by position: Recordatorios read "API de juego".
+  await expect(work.locator(".projects-reel-item", { hasText: "Recordatorios" }).first()).not.toContainText(
+    "API de juego",
+  );
+  await expect(work.locator(".work-live")).toHaveCount(LIVE.length);
+});
+
+test("arrow keys move the projects reel", async ({ page, isMobile }) => {
+  test.skip(isMobile, "keyboard navigation is a desktop interaction");
+  await home(page);
+  await page.evaluate(() => document.getElementById("work").scrollIntoView({ block: "start" }));
+  await page.waitForTimeout(800);
+  const counter = page.locator(".projects-reel-count");
+  await expect(counter).toHaveText(/^01 \//);
+  await page.keyboard.press("ArrowRight");
+  await expect(counter).toHaveText(/^02 \//);
+  await page.keyboard.press("ArrowLeft");
+  await expect(counter).toHaveText(/^01 \//);
+});
+
+test("the reel arrows move between projects", async ({ page }) => {
+  await home(page);
+  await page.evaluate(() => document.getElementById("work").scrollIntoView({ block: "start" }));
+  await page.waitForTimeout(800);
+  const counter = page.locator(".projects-reel-count");
+  await page.locator(".projects-reel-arrow").last().click();
+  await expect(counter).toHaveText(/^02 \//);
+});
+
+test("the share image and the CV are served", async ({ request }) => {
+  const og = await request.get("/og.jpg");
+  expect(og.status()).toBe(200);
+  expect(og.headers()["content-type"]).toContain("image/jpeg");
+  const cv = await request.get("/curriculum");
+  expect(cv.status()).toBe(200);
+});
+
+test("the page does not overflow sideways", async ({ page }) => {
+  await home(page);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

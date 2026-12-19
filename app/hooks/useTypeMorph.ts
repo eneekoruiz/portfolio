@@ -88,7 +88,13 @@ export function useTypeMorph(
 
     const phone = innerWidth < 768;
     const cores = navigator.hardwareConcurrency || 4;
-    const maxGrains = cores <= 2 ? 3500 : phone ? 7000 : 16000;
+    // Grain budget: by device, then halved down if a change ran heavy (each
+    // change reports what a frame cost). A software renderer (no GPU, as on
+    // the machines that score PageSpeed) starts low and drops the shadows.
+    const software = () => document.documentElement.dataset.renderer === "software";
+    let maxGrains = cores <= 2 ? 3500 : phone ? 7000 : 16000;
+    const budget = () => (software() ? Math.min(maxGrains, 2200) : maxGrains);
+    const FRAME_BUDGET_MS = 12;
 
     let stage = 0;
     let hovering = false;
@@ -133,7 +139,7 @@ export function useTypeMorph(
     const layoutKey = () => {
       const box = title.getBoundingClientRect();
       const origin = host.getBoundingClientRect();
-      return [stage, box.left - origin.left, box.top - origin.top, box.width, box.height]
+      return [stage, budget(), box.left - origin.left, box.top - origin.top, box.width, box.height]
         .map(Math.round)
         .join(",");
     };
@@ -150,7 +156,7 @@ export function useTypeMorph(
       next = null;
       const target = (stage + 1) % STAGES.length;
       const mode = STAGES[target].enter;
-      const step = grainStep(chars, maxGrains);
+      const step = grainStep(chars, budget());
       const origin = host.getBoundingClientRect();
       const source =
         cached && cached.key === layoutKey()
@@ -175,6 +181,8 @@ export function useTypeMorph(
           step,
           size,
           colors: colors(),
+          shadow: !software(),
+          maxDpr: software() ? 1 : 2,
           swap: () => setFace(target),
           sampleTarget: () => {
             const box = host.getBoundingClientRect();
@@ -184,9 +192,16 @@ export function useTypeMorph(
           show,
           ripple: (x, y, strength) => triggerTectonicImpact(x, y, strength),
           done: (cloud) => {
+            const heavy = (morph?.cost ?? 0) > FRAME_BUDGET_MS;
             morph = null;
             finish();
-            cached = { cloud, key: layoutKey() };
+            if (heavy && maxGrains > 1500) {
+              // Too slow for this device: fewer grains next time, resampled.
+              maxGrains = Math.max(1500, Math.round(maxGrains * 0.6));
+              cached = null;
+            } else {
+              cached = { cloud, key: layoutKey() };
+            }
           },
         });
       } catch {

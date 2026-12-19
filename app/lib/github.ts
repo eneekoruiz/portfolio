@@ -104,12 +104,28 @@ const FALLBACK_DESCS: Record<string, string> = {
     "Interfaz web altamente accesible cumpliendo con estándares WCAG 2.1 AA.",
 };
 
+/**
+ * The translated tags in `projectTags` were written for these projects, in
+ * this order. Map them by id: the reel's order changed since, and indexing by
+ * position labelled Recordatorios "API de juego".
+ */
+const TRANSLATED_TAG_INDEX: Record<string, number> = {
+  "ana-peluquera": 0,
+  "who-are-ya-backend": 1,
+  rides24ofiziala: 2,
+  "spotshare-parking": 3,
+  "pke-web": 4,
+};
+
 /** Curated work is independent of GitHub uptime and request latency. */
 export function getFeaturedProjects(t: Tx): ProjectCard[] {
   return PROJECT_IDS.map((id, index) => ({
     n: String(index + 1).padStart(2, "0"),
     name: id,
-    tag: t.projectTags[index] ?? FALLBACK_TAGS[id] ?? "Software Engineering",
+    tag:
+      (id in TRANSLATED_TAG_INDEX ? t.projectTags[TRANSLATED_TAG_INDEX[id]] : undefined) ??
+      FALLBACK_TAGS[id] ??
+      "Software Engineering",
     year: "2026",
     size: "—",
     desc: FALLBACK_DESCS[id] ?? "",

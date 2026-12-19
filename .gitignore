@@ -48,3 +48,6 @@ test-npm/
 # agent config and local docs
 .claude/
 *.pdf
+
+# Lighthouse CI reports
+.lighthouseci/

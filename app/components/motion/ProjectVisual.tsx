@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import type { CSSProperties } from "react";
 import { PROJ_THEMES } from "../../data/config";
-import { PROJECT_MEDIA } from "../../data/project-media";
+import { PROJECT_MEDIA, type ProjectMedia } from "../../data/project-media";
 import { CODE_SNIPPETS } from "../../data/projects";
 import { useTranslations } from "../../hooks/useTranslations";
 import "../../styles/project-visuals.css";
@@ -228,6 +228,41 @@ function ProjectStudy({ id }: { id: string }) {
   );
 }
 
+/**
+ * A capture with art direction: the phone-width screen on phones, the desktop
+ * one from 768px up (next/image getImageProps, as its docs recommend).
+ */
+function CaptureImage({
+  media,
+  alt,
+  sizes,
+  priority,
+}: {
+  media: ProjectMedia;
+  alt: string;
+  sizes: string;
+  priority: boolean;
+}) {
+  const common = { alt, sizes, preload: priority };
+  const {
+    props: { srcSet: desktop, ...rest },
+  } = getImageProps({ ...common, src: media.src, width: 1440, height: 900, quality: 75 });
+  const mobile = media.mobile
+    ? getImageProps({ ...common, src: media.mobile, width: 585, height: 1266, quality: 75 }).props.srcSet
+    : null;
+  return (
+    <picture>
+      {mobile && <source media="(max-width: 767px)" srcSet={mobile} />}
+      <source media="(min-width: 768px)" srcSet={desktop} />
+      <img
+        {...rest}
+        alt={alt}
+        className="absolute inset-0 h-full w-full object-cover object-top"
+      />
+    </picture>
+  );
+}
+
 /** Shared source-grounded plate; the work list adds a local studio treatment. */
 export function ProjectVisual({
   id,
@@ -272,21 +307,16 @@ export function ProjectVisual({
         <div className="project-visual-content project-plate-content">
           {media ? (
             <div className="project-capture project-parallax-wrapper">
-              <Image
-                src={media.src}
+              <CaptureImage
+                media={media}
                 alt={`${ui.preview}: ${media.title}`}
-                fill
+                priority={priority}
                 sizes={
                   presentation === "studio"
                     ? "(max-width: 767px) 80vw, (max-width: 1023px) 35vw, 520px"
                     : "(max-width: 768px) 90vw, 520px"
                 }
-                preload={priority}
-                className="object-cover object-top"
               />
-              <span className="project-capture-label" aria-hidden="true">
-                AG / BEAUTY SALON
-              </span>
             </div>
           ) : code && !unavailable ? (
             <pre dir="ltr" className="preview-source" data-project-source={id}>

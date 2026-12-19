@@ -6,7 +6,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import { LIVE_URLS } from "../../data/live-urls";
+import { LIVE_URLS, wakeSleepingDeployments } from "../../data/live-urls";
 import { useRef, useState, useEffect } from "react";
 import { notFound, useParams, useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
@@ -373,6 +373,9 @@ export default function ProjectPage() {
   };
 
   const liveUrl = LIVE_URLS[safeId] ?? null;
+  useEffect(() => {
+    if (safeId === "who-are-ya-backend") wakeSleepingDeployments();
+  }, [safeId]);
   const githubUrl = GITHUB_URLS[safeId] ?? null;
   const videoUrl = isJava ? "/loginjsf.mp4" : null;
 

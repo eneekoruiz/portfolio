@@ -159,6 +159,10 @@ export interface MorphOptions {
   /** Font size of the letters, for distances that scale with the name. */
   size: number;
   colors: { ink: string; light: string; dark: string; shadow: string };
+  /** Draw each grain's shadow (a second pass). Off on a software renderer. */
+  shadow?: boolean;
+  /** Canvas pixel ratio cap; 1 on a software renderer. */
+  maxDpr?: number;
   /** Put the letters in their new face; they are all hidden when it runs. */
   swap: () => void;
   /** The letters in the new face, sampled right after swap. */
@@ -312,7 +316,7 @@ export class SandMorph {
     this.originY = box.top;
     this.width = host.clientWidth;
     this.height = host.clientHeight;
-    this.dpr = Math.min(2, devicePixelRatio || 1);
+    this.dpr = Math.min(this.o.maxDpr ?? 2, devicePixelRatio || 1);
     this.canvas.width = Math.max(1, Math.round(this.width * this.dpr));
     this.canvas.height = Math.max(1, Math.round(this.height * this.dpr));
   }
@@ -411,8 +415,12 @@ export class SandMorph {
     this.arrive = arrive;
   }
 
+  /** Average time one frame took to compute and draw (ms, smoothed). */
+  cost = 0;
+
   private frame = (now: number) => {
     if (this.finished) return;
+    const began = performance.now();
     const t = (now - this.start) / 1000;
     const { chars, mode, size, colors } = this.o;
 
@@ -446,7 +454,7 @@ export class SandMorph {
 
     // Two passes, shadow first, each colour as one path.
     const palette = [colors.ink, colors.light, colors.dark];
-    for (let pass = 0; pass < 2; pass++) {
+    for (let pass = this.o.shadow === false ? 1 : 0; pass < 2; pass++) {
       for (let c = 0; c < 3; c++) {
         ctx.beginPath();
         const dx = pass === 0 ? shadowX : 0;
@@ -514,6 +522,9 @@ export class SandMorph {
         ctx.fill();
       }
     }
+
+    const spent = performance.now() - began;
+    this.cost = this.cost === 0 ? spent : this.cost * 0.85 + spent * 0.15;
 
     if (t >= this.endAt) {
       const target = this.target;

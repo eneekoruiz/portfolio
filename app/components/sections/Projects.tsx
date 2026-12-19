@@ -11,6 +11,7 @@
  * scroll-snap reel instead.
  */
 
+import { wakeSleepingDeployments } from "../../data/live-urls";
 import { useRef, useEffect, useMemo, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -146,6 +147,24 @@ export function Projects({
       return { ...r, langs: merged };
     });
   }, [repos, top3]);
+
+  // Wake the game's sleeping backend while the visitor is still scrolling
+  // towards the projects, so it answers by the time they click through.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          wakeSleepingDeployments();
+          io.disconnect();
+        }
+      },
+      { rootMargin: "150% 0px" },
+    );
+    io.observe(section);
+    return () => io.disconnect();
+  }, []);
 
   // 2. Navigation persistence handling on mount / return
   const isReturning = useRef(false);
@@ -434,6 +453,28 @@ export function Projects({
   }, [pinned, count]);
 
   // 3. Bind GSAP entrance reveals
+  // ← / → move the reel while the section fills most of the screen, unless
+  // focus is in a field or a dialog is open.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable='true'], [role='dialog']")) return;
+      const section = sectionRef.current;
+      if (!section || !reelApi.current) return;
+      const rect = section.getBoundingClientRect();
+      const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
+      if (visible < innerHeight * 0.6) return;
+      event.preventDefault();
+      const rtl = getComputedStyle(section).direction === "rtl";
+      const forward = event.key === "ArrowRight" ? !rtl : rtl;
+      reelApi.current.go(forward ? 1 : -1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   useProjectsAnimations({ sectionRef, load, expandedIdx, motionEnabled });
 
   const handleToggle = (idx: number) => {

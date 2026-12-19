@@ -279,3 +279,35 @@
     flex-basis: calc(100vw - 4.5rem);
   }
 }
+
+/* "En producción" next to the year: a live dot, same type as the kicker. */
+.work-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-inline-start: 0.85em;
+  color: color-mix(in srgb, #16a34a 82%, var(--ink));
+  font-weight: 600;
+}
+.work-live-dot {
+  position: relative;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 999px;
+  background: #22c55e;
+}
+.work-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: work-live-pulse 2.4s ease-out infinite;
+}
+@keyframes work-live-pulse {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-live-dot::after { animation: none; }
+}

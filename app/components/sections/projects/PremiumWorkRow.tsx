@@ -3,7 +3,6 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { UI_COPY } from "../../../data/interface-translations";
-import { TX } from "../../../data/translations";
 import { PROJECTS_CONTENT } from "../../../data/projects";
 import { ArrowUpRight, ArrowRight, Plus, Github } from "lucide-react";
 import { getTechColor } from "../../../lib/constants";
@@ -19,6 +18,31 @@ import { useSandRipple } from "../../../hooks/useSandRipple";
 import { useUmbral } from "../../motion/UmbralProvider";
 import { ProjectVisual } from "../../motion/ProjectVisual";
 import { triggerTectonicImpact } from "../../../lib/tectonic";
+import { LIVE_URLS } from "../../../data/live-urls";
+
+/** "In production": the project is deployed and in use, not just a repo. */
+const LIVE_LABEL: Record<Lang, string> = {
+  es: "En producción",
+  en: "In production",
+  eu: "Produkzioan",
+  fr: "En production",
+  it: "In produzione",
+  de: "In Produktion",
+  pt: "Em produção",
+  ca: "En producció",
+  gl: "En produción",
+  ja: "本番稼働中",
+  zh: "已上线",
+  ar: "قيد التشغيل",
+  ru: "В продакшене",
+  ko: "운영 중",
+  hi: "प्रोडक्शन में",
+  tr: "Yayında",
+  nl: "In productie",
+  sv: "I produktion",
+  pl: "Na produkcji",
+  vi: "Đang vận hành",
+};
 
 interface WorkRowProps {
   proj: ProjectCard;
@@ -140,10 +164,16 @@ export function PremiumWorkRow({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm font-medium text-lead">
             <span className="font-semibold" style={{ color: theme.color }}>
-              {TX[lang].projectTags[idx] ?? proj.tag}
+              {proj.tag}
             </span>
             <span className="mx-2 text-lead/40" aria-hidden="true">·</span>
             {proj.year}
+            {LIVE_URLS[safeId] && (
+              <span className="work-live">
+                <span className="work-live-dot" aria-hidden="true" />
+                {LIVE_LABEL[lang] ?? LIVE_LABEL.en}
+              </span>
+            )}
           </p>
 
           <div

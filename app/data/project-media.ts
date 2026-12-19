@@ -1,7 +1,34 @@
-/** Actual capture of the published project; see docs/PROJECT-MEDIA.md. */
-export const PROJECT_MEDIA: Record<string, { src: string; title: string }> = {
+/**
+ * Captures of the published projects, taken inside each app; see
+ * docs/PROJECT-MEDIA.md for how each one was made. `mobile` is the same
+ * screen at phone width, shown on phones.
+ */
+export type ProjectMedia = { src: string; mobile?: string; title: string };
+
+export const PROJECT_MEDIA: Record<string, ProjectMedia> = {
   "ana-peluquera": {
     src: "/projects/ana-peluquera.jpg",
+    mobile: "/projects/ana-peluquera-mobile.jpg",
     title: "AG Beauty Salon",
+  },
+  recordatorios: {
+    src: "/projects/recordatorios.jpg",
+    mobile: "/projects/recordatorios-mobile.jpg",
+    title: "Recordatorios",
+  },
+  passwordmanager: {
+    src: "/projects/passwordmanager.jpg",
+    mobile: "/projects/passwordmanager-mobile.jpg",
+    title: "Contras",
+  },
+  regla: {
+    src: "/projects/regla.jpg",
+    mobile: "/projects/regla-mobile.jpg",
+    title: "Aura",
+  },
+  "who-are-ya-backend": {
+    src: "/projects/who-are-ya-backend.jpg",
+    mobile: "/projects/who-are-ya-backend-mobile.jpg",
+    title: "Who Are Ya?",
   },
 };
