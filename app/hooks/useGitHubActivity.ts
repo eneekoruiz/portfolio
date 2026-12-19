@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { RepoFull } from "../types";
+import { safeHomepage } from "../data/live-urls";
 
 const OWNER = "eneekoruiz";
 function parseRepository(value: unknown): RepoFull | null {
@@ -58,6 +59,7 @@ function parseRepository(value: unknown): RepoFull | null {
     pushed_at: row.pushed_at,
     size: Number(row.size),
     stargazers_count: Number(row.stargazers_count),
+    homepage: safeHomepage(row.homepage),
     languages_url: `https://api.github.com/repos/${OWNER}/${encodeURIComponent(row.name)}/languages`,
     langs: languages.length
       ? [...new Set(languages)]
@@ -67,7 +69,7 @@ function parseRepository(value: unknown): RepoFull | null {
   };
 }
 
-const CACHE_KEY = "gh-activity-v1";
+const CACHE_KEY = "gh-activity-v2";
 const CACHE_MS = 30 * 60 * 1000;
 
 function readCache(): RepoFull[] | null {

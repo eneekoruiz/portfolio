@@ -22,12 +22,14 @@ interface Stage {
 /**
  * The name's three selves, a small story about who it belongs to: carved
  * in the hero's own sand (identity), then an editorial serif (design), then
- * code (engineering), and back into the sand with a burst.
+ * code (engineering), and back into the sand. Each change travels its own
+ * way: the wind erodes the carving into the serif, a gentle ball of sand
+ * pours out as code, and a tight ball bursts back into the carving.
  */
 const STAGES: Stage[] = [
   { face: "eroded", hold: 3400, enter: "vortex" },
   { face: "serif", hold: 2900, enter: "wind" },
-  { face: "mono", hold: 2600, enter: "wind" },
+  { face: "mono", hold: 2600, enter: "pour" },
 ];
 
 const FIRST_CHANGE_MS = 2200;
@@ -200,7 +202,7 @@ export function useTypeMorph(
         burst = setTimeout(() => {
           burst = null;
           if (morph)
-            triggerTectonicImpact(box.left + box.width / 2, box.top + box.height / 2, 1.4);
+            triggerTectonicImpact(box.left + box.width / 2, box.top + box.height / 2, 1.8);
         }, BURST_MS);
       }
     };

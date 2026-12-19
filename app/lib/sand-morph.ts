@@ -10,7 +10,10 @@
  *            its left edge, a gust lifts the grains and carries them a
  *            little to the right, and they settle into the new letters,
  *            left to right, as the wind drops;
- *   vortex — the grains swirl into a tight ball in the middle, the ball
+ *   pour   — the gentle ball: the grains drift together into a loose,
+ *            slowly turning cloud, which then pours out, left to right,
+ *            each grain spiralling into its place in the new letters;
+ *   vortex — the marked ball: the grains swirl into a tight ball in the middle, the ball
  *            trembles, the sand below takes the hit, and the ball bursts:
  *            every grain flies out past its place and falls back into the
  *            new letters.
@@ -28,7 +31,7 @@
 
 import { applyCase } from "./name-faces";
 
-export type MorphMode = "wind" | "vortex";
+export type MorphMode = "wind" | "pour" | "vortex";
 
 export interface GrainCloud {
   x: Float32Array;
@@ -176,6 +179,9 @@ const SETTLE = 0.66;
 const GATHER_END = 0.58;
 const BURST_AT = 0.8;
 const BURST = 0.78;
+/** Pour: when the cloud starts to unwind, and how long a grain takes. */
+const POUR_AT = 0.72;
+const POUR = 0.78;
 
 export class SandMorph {
   private o: MorphOptions;
@@ -329,12 +335,16 @@ export class SandMorph {
     // sand, which trembles, then draws in just before it bursts.
     const span = Math.max(0.05, GATHER_END + 0.08 - this.detach[i]);
     const k = easeIn(clamp01(tau / span));
-    const charge = 1 - 0.2 * clamp01((t - (BURST_AT - 0.16)) / 0.16);
-    const tremble = t > GATHER_END ? 1 + Math.sin(t * 46 + r1 * 20) * 0.05 : 1;
-    const radius = this.ballR * charge * tremble;
+    // The gentle ball (pour) is a loose cloud that only turns; the marked
+    // one (vortex) is a tight shell that trembles and draws in to burst.
+    const soft = mode === "pour";
+    const charge = soft ? 1 : 1 - 0.3 * clamp01((t - (BURST_AT - 0.18)) / 0.18);
+    const tremble = !soft && t > GATHER_END ? 1 + Math.sin(t * 46 + r1 * 20) * 0.08 : 1;
+    const depth = soft ? Math.cbrt(r2) * 1.3 : 1;
+    const radius = this.ballR * charge * tremble * depth;
     const cosPhi = this.r3[i] * 2 - 1;
     const sinPhi = Math.sqrt(1 - cosPhi * cosPhi);
-    const theta = r1 * 6.2832 + tau * 2.6;
+    const theta = r1 * 6.2832 + tau * (soft ? 1.3 : 2.6);
     const bx = sinPhi * Math.cos(theta) * radius;
     const by = cosPhi * radius * 0.94;
     const turn = k * 2.4;
@@ -378,7 +388,7 @@ export class SandMorph {
     const letters = this.o.chars.length;
     const lastArrival = new Array<number>(letters).fill(0);
     let maxDist = 1;
-    if (mode === "vortex")
+    if (mode !== "wind")
       for (let j = 0; j < m; j++)
         maxDist = Math.max(maxDist, Math.hypot(target.x[j] - this.cx, target.y[j] - this.cy));
     for (let j = 0; j < m; j++) {
@@ -386,12 +396,14 @@ export class SandMorph {
       const at =
         mode === "wind"
           ? this.swapAt + clamp01((target.x[j] - (this.cx - this.spread / 2)) / this.spread) * 0.32 + r * 0.1
-          : BURST_AT + (Math.hypot(target.x[j] - this.cx, target.y[j] - this.cy) / maxDist) * 0.08 + r * 0.05;
+          : mode === "pour"
+            ? POUR_AT + clamp01((target.x[j] - (this.cx - this.spread / 2)) / this.spread) * 0.45 + r * 0.08
+            : BURST_AT + (Math.hypot(target.x[j] - this.cx, target.y[j] - this.cy) / maxDist) * 0.08 + r * 0.05;
       arrive[j] = at;
       const l = target.letter[j];
       lastArrival[l] = Math.max(lastArrival[l], at);
     }
-    const duration = mode === "wind" ? SETTLE : BURST;
+    const duration = mode === "wind" ? SETTLE : mode === "pour" ? POUR : BURST;
     this.revealAt = lastArrival.map((at) => at + duration * 0.86);
     this.revealed = lastArrival.map(() => false);
     this.endAt = Math.max(...this.revealAt) + LETTER_FADE + 0.12;
@@ -475,13 +487,22 @@ export class SandMorph {
                 const swirl = Math.sin(Math.PI * e) * size * 0.12 * (this.r2[i] - 0.5);
                 p[0] += (tx - p[0]) * e;
                 p[1] += (ty - p[1]) * e + swirl;
+              } else if (mode === "pour") {
+                const e = easeInOut(clamp01((t - at) / POUR));
+                // Spiral in: the offset to its place turns as it shrinks.
+                const ox = p[0] - tx;
+                const oy = p[1] - ty;
+                const turn = e * 1.6 * (this.r2[i] < 0.5 ? 1 : -1);
+                const keep = 1 - e;
+                p[0] = tx + (ox * Math.cos(turn) - oy * Math.sin(turn)) * keep;
+                p[1] = ty + (ox * Math.sin(turn) + oy * Math.cos(turn)) * keep;
               } else {
                 const e = easeOutExpo(clamp01((t - at) / BURST));
                 // Out past its place, then back: the burst overshoots.
                 const ox = tx - this.cx;
                 const oy = ty - this.cy;
                 const len = Math.max(1, Math.hypot(ox, oy));
-                const kick = Math.sin(Math.PI * Math.min(1, e * 1.15)) * size * (0.16 + this.r2[i] * 0.22);
+                const kick = Math.sin(Math.PI * Math.min(1, e * 1.15)) * size * (0.22 + this.r2[i] * 0.38);
                 p[0] += (tx - p[0]) * e + (ox / len) * kick;
                 p[1] += (ty - p[1]) * e + (oy / len) * kick;
               }

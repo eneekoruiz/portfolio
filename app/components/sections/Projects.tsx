@@ -3,17 +3,18 @@
 /**
  * PROJECTS SECTION — Selected Works & GitHub Activity
  * ─────────────────────────────────────────────────────────────────────────────
- * Selected works run as a horizontal reel. With a mouse or trackpad, vertical
- * scroll pins the section and pans through every card (horizontal gestures
- * pan it too). On touch screens the cards peek in from the side, so a finger
- * swipes them sideways: native scroll-snap, and vertical scroll simply passes
- * by. Reduced motion gets the same native reel.
+ * Selected works run as a horizontal reel. Vertical scroll pins the section
+ * and pans through the cards before the page moves on, so every visitor sees
+ * several projects in a row, on phones too. Sideways gestures pan the same
+ * reel (trackpad, shift + wheel, a finger swiping across), so either
+ * direction works and nobody has to guess. Reduced motion gets a native
+ * scroll-snap reel instead.
  */
 
-import { useRef, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useRef, useEffect, useMemo, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ProjectCard, RepoFull, Tx, Lang } from "../../types";
 import { KineticText } from "../motion/KineticText";
 import { usePreferredMotion } from "../../hooks/usePreferredMotion";
@@ -44,20 +45,32 @@ const PROJECT_NAV_NAMES: Record<string, string> = {
   "pke-web": "PKE Web",
 };
 
-const TOUCH_QUERY = "(hover: none) and (pointer: coarse), (max-width: 767px)";
-const subscribeTouch = (notify: () => void) => {
-  const query = matchMedia(TOUCH_QUERY);
-  query.addEventListener("change", notify);
-  return () => query.removeEventListener("change", notify);
+/** Labels of the reel's arrows. */
+const REEL_COPY: Record<string, { prev: string; next: string }> = {
+  es: { prev: "Proyecto anterior", next: "Proyecto siguiente" },
+  en: { prev: "Previous project", next: "Next project" },
+  eu: { prev: "Aurreko proiektua", next: "Hurrengo proiektua" },
+  fr: { prev: "Projet précédent", next: "Projet suivant" },
+  it: { prev: "Progetto precedente", next: "Progetto successivo" },
+  de: { prev: "Vorheriges Projekt", next: "Nächstes Projekt" },
+  pt: { prev: "Projeto anterior", next: "Próximo projeto" },
+  ca: { prev: "Projecte anterior", next: "Projecte següent" },
+  gl: { prev: "Proxecto anterior", next: "Seguinte proxecto" },
+  ja: { prev: "前のプロジェクト", next: "次のプロジェクト" },
+  zh: { prev: "上一个项目", next: "下一个项目" },
+  ar: { prev: "المشروع السابق", next: "المشروع التالي" },
+  ru: { prev: "Предыдущий проект", next: "Следующий проект" },
+  ko: { prev: "이전 프로젝트", next: "다음 프로젝트" },
+  hi: { prev: "पिछला प्रोजेक्ट", next: "अगला प्रोजेक्ट" },
+  tr: { prev: "Önceki proje", next: "Sonraki proje" },
+  nl: { prev: "Vorig project", next: "Volgend project" },
+  sv: { prev: "Föregående projekt", next: "Nästa projekt" },
+  pl: { prev: "Poprzedni projekt", next: "Następny projekt" },
+  vi: { prev: "Dự án trước", next: "Dự án tiếp theo" },
 };
-/** Touch screens swipe the reel; the server renders the pinned layout. */
-function useTouchReel() {
-  return useSyncExternalStore(
-    subscribeTouch,
-    () => matchMedia(TOUCH_QUERY).matches,
-    () => false,
-  );
-}
+
+/** Cards the vertical scroll pans through before the page moves on. */
+const PIN_CARDS = 4;
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -116,10 +129,7 @@ export function Projects({
   const progressRef = useRef<HTMLDivElement>(null);
 
   const reduced = usePreferredMotion();
-  const touch = useTouchReel();
-  // Pinned only where scroll means "move the reel" unambiguously: a finger
-  // that sees cards side by side swipes sideways, so touch gets native snap.
-  const pinned = !reduced && !touch;
+  const pinned = !reduced;
   const count = top3.length;
   // GitHub's language breakdown is a second request per repository and is
   // the first thing to go when the API is rate-limited, leaving one language.
@@ -156,18 +166,34 @@ export function Projects({
     return () => cancelAnimationFrame(raf);
   }, [expandedIdx]);
 
-  // Counter and progress are written to the DOM: re-rendering every card per scroll frame is wasteful.
+  // Reel position: the first PIN_CARDS cards ride the vertical scroll (the
+  // section pins, the page waits), then the page moves on and the rest of
+  // the cards are a swipe, a sideways gesture or an arrow away. Counter and
+  // progress are written to the DOM: no re-render per scroll frame.
+  const reelApi = useRef<{ go: (step: number) => void } | null>(null);
   useEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
-    if (!section || !track || count === 0) return;
-    const show = (progress: number) => {
-      const index = Math.min(count - 1, Math.round(progress * (count - 1)));
+    const viewport = track?.parentElement;
+    if (!section || !track || !viewport || count === 0) return;
+    const show = (index: number, progress: number) => {
       if (counterRef.current)
-        counterRef.current.textContent = String(index + 1).padStart(2, "0");
+        counterRef.current.textContent = `${String(index + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
       if (progressRef.current)
         progressRef.current.style.transform = `scaleX(${progress})`;
+      section.dataset.reelAt = index === 0 ? "start" : index === count - 1 ? "end" : "mid";
     };
+    /** Each card's offset from the first, capped at the reel's travel. */
+    const stops = () => {
+      const total = Math.max(0, track.scrollWidth - viewport.clientWidth);
+      const first = (track.firstElementChild as HTMLElement | null)?.offsetLeft ?? 0;
+      return Array.from(track.children, (el) =>
+        Math.min(total, (el as HTMLElement).offsetLeft - first),
+      );
+    };
+    const nearest = (list: number[], x: number) =>
+      list.reduce((best, stop, i) => (Math.abs(stop - x) < Math.abs(list[best] - x) ? i : best), 0);
+
     if (!pinned) {
       let frame = 0;
       const onScroll = () => {
@@ -175,38 +201,180 @@ export function Projects({
         frame = requestAnimationFrame(() => {
           frame = 0;
           const max = track.scrollWidth - track.clientWidth;
-          show(max > 0 ? track.scrollLeft / max : 0);
+          show(nearest(stops(), track.scrollLeft), max > 0 ? track.scrollLeft / max : 0);
         });
       };
-      show(0);
+      show(0, 0);
       track.addEventListener("scroll", onScroll, { passive: true });
+      reelApi.current = {
+        go: (step) => {
+          const list = stops();
+          const index = Math.max(0, Math.min(count - 1, nearest(list, track.scrollLeft) + step));
+          track.scrollTo({ left: list[index], behavior: "smooth" });
+        },
+      };
       return () => {
         cancelAnimationFrame(frame);
         track.removeEventListener("scroll", onScroll);
+        reelApi.current = null;
       };
     }
-    // A sideways trackpad swipe (or shift + wheel) pans the reel as well:
-    // it is translated into the vertical scroll that drives it.
+
+    const last = Math.min(count, PIN_CARDS) - 1;
+    /** How far the vertical scroll pans: up to the last pinned card. */
+    const pinnedTravel = () => stops()[last] ?? 0;
+    const setRunway = () =>
+      section.style.setProperty("--reel-distance", `${pinnedTravel()}px`);
+    setRunway();
+
+    // Past the pinned cards the viewport itself slides on, card by card.
+    let extra = last;
+    let pinProgress = 0;
+    const position = () => {
+      const list = stops();
+      if (extra > last) return extra;
+      return nearest(list.slice(0, last + 1), pinProgress * pinnedTravel());
+    };
+    const report = () => {
+      const list = stops();
+      const total = list[list.length - 1] || 1;
+      const x = extra > last ? list[extra] : pinProgress * pinnedTravel();
+      show(position(), Math.min(1, x / total));
+    };
+    const slide = (index: number) => {
+      extra = Math.max(last, Math.min(count - 1, index));
+      const list = stops();
+      gsap.to(viewport, {
+        x: -(list[extra] - pinnedTravel()),
+        duration: 0.6,
+        ease: "power3.out",
+        overwrite: true,
+      });
+      report();
+      if (extra > last)
+        track.children[extra]?.querySelector(".work-surface")?.dispatchEvent(new Event("reel-settle"));
+    };
+    const sectionTop = () => section.getBoundingClientRect().top + scrollY;
+    // Scrolls the page by tween, instant steps: native smooth scrolling
+    // stalls for a moment midway and the reel's snap takes that for the end.
+    const scroller = { y: 0 };
+    const scrollToY = (top: number) => {
+      scroller.y = scrollY;
+      gsap.to(scroller, {
+        y: top,
+        duration: 0.75,
+        ease: "power2.inOut",
+        overwrite: true,
+        onUpdate: () => window.scrollTo({ top: scroller.y, behavior: "instant" }),
+      });
+    };
+    /** Bring card `index` into view, by scroll for the pinned ones. */
+    const goTo = (index: number) => {
+      const target = Math.max(0, Math.min(count - 1, index));
+      if (target <= last) {
+        if (extra > last) slide(last);
+        scrollToY(sectionTop() + (stops()[target] ?? 0));
+        return;
+      }
+      if (pinProgress < 0.995) scrollToY(sectionTop() + pinnedTravel());
+      slide(target);
+    };
+    reelApi.current = { go: (step) => goTo(position() + step) };
+
+    const covering = () => {
+      const box = section.getBoundingClientRect();
+      return box.top <= 2 && box.bottom >= innerHeight - 2;
+    };
+    /** A sideways gesture of `dx` px: pan by scroll while pinned cards remain. */
+    const panBy = (dx: number) => {
+      const forwardInPin = dx > 0 && pinProgress < 0.995;
+      const backInPin = dx < 0 && extra === last && pinProgress > 0.005;
+      if (covering() && (forwardInPin || backInPin)) {
+        window.scrollBy({ top: dx, behavior: "instant" });
+        return true;
+      }
+      return false;
+    };
+    // Discrete steps past the pinned cards, one per gesture.
+    let stepLock = 0;
+    const stepBy = (dx: number) => {
+      const now = performance.now();
+      if (now < stepLock) return;
+      if (dx > 0 && pinProgress >= 0.995 && extra < count - 1) slide(extra + 1);
+      else if (dx < 0 && extra > last) slide(extra - 1);
+      else return;
+      stepLock = now + 450;
+    };
+
+    let wheelSum = 0;
+    let wheelTimer = 0;
     const onWheel = (event: WheelEvent) => {
       const dx = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
       if (Math.abs(dx) <= Math.abs(event.shiftKey ? 0 : event.deltaY)) return;
-      const box = section.getBoundingClientRect();
-      if (box.top > 1 || box.bottom < innerHeight - 1) return;
-      const room = dx > 0 ? box.bottom - innerHeight : -box.top;
-      if (Math.abs(room) < 1) return;
-      event.preventDefault();
-      window.scrollBy({ top: dx, behavior: "instant" });
+      if (panBy(dx)) {
+        event.preventDefault();
+        return;
+      }
+      if ((dx > 0 && pinProgress >= 0.995 && extra < count - 1) || (dx < 0 && extra > last)) {
+        event.preventDefault();
+        wheelSum += dx;
+        clearTimeout(wheelTimer);
+        wheelTimer = window.setTimeout(() => (wheelSum = 0), 160);
+        if (Math.abs(wheelSum) > 40) {
+          stepBy(wheelSum);
+          wheelSum = 0;
+        }
+      }
     };
     section.addEventListener("wheel", onWheel, { passive: false });
+
+    // A finger swiping across the reel moves it too. The first few pixels
+    // decide the axis, so a vertical swipe keeps the page's own scroll.
+    let startX = 0;
+    let startY = 0;
+    let lastX = 0;
+    let axis: "x" | "y" | null = null;
+    let stepping = false;
+    const onTouchStart = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      startX = lastX = touch.clientX;
+      startY = touch.clientY;
+      axis = null;
+      stepping = false;
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      if (event.touches.length !== 1) return;
+      const touch = event.touches[0];
+      if (!axis) {
+        const dx = touch.clientX - startX;
+        const dy = touch.clientY - startY;
+        if (Math.hypot(dx, dy) < 8) return;
+        axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? "x" : "y";
+      }
+      if (axis !== "x") return;
+      const dx = (lastX - touch.clientX) * 1.3;
+      lastX = touch.clientX;
+      if (!stepping && panBy(dx)) {
+        event.preventDefault();
+        return;
+      }
+      if ((dx > 0 && pinProgress >= 0.995 && extra < count - 1) || (dx < 0 && extra > last)) {
+        stepping = true;
+        event.preventDefault();
+      }
+    };
+    const onTouchEnd = () => {
+      if (stepping && Math.abs(lastX - startX) > 36) stepBy(startX - lastX);
+      stepping = false;
+    };
+    section.addEventListener("touchstart", onTouchStart, { passive: true });
+    section.addEventListener("touchmove", onTouchMove, { passive: false });
+    section.addEventListener("touchend", onTouchEnd, { passive: true });
+
     // CSS sticky holds the stage (compositor, no pin jump); the section height is the scroll runway.
-    const distance = () =>
-      Math.max(0, track.scrollWidth - track.parentElement!.clientWidth);
-    const setRunway = () =>
-      section.style.setProperty("--reel-distance", `${distance()}px`);
-    setRunway();
     const ctx = gsap.context(() => {
       gsap.to(track, {
-        x: () => -distance(),
+        x: () => -pinnedTravel(),
         ease: "none",
         scrollTrigger: {
           trigger: section,
@@ -217,16 +385,15 @@ export function Projects({
           onRefreshInit: setRunway,
           // Never rest between two cards: settle on the nearest one.
           snap:
-            count > 1
+            last > 0
               ? {
                   // Exact card offsets: equal fractions drift off the cards when gaps exist.
                   snapTo: (value: number) => {
-                    const max = distance() || 1;
-                    const first = (track.firstElementChild as HTMLElement).offsetLeft;
-                    const stops = Array.from(track.children, (el) =>
-                      Math.min(1, ((el as HTMLElement).offsetLeft - first) / max),
-                    );
-                    return stops.reduce((best, stop) =>
+                    const travel = pinnedTravel() || 1;
+                    const list = stops()
+                      .slice(0, last + 1)
+                      .map((stop) => Math.min(1, stop / travel));
+                    return list.reduce((best, stop) =>
                       Math.abs(stop - value) < Math.abs(best - value) ? stop : best,
                     );
                   },
@@ -234,22 +401,35 @@ export function Projects({
                   delay: 0.06,
                   ease: "power2.inOut",
                   // The card the reel came to rest on ripples like settling sand.
-                  onComplete: (self: ScrollTrigger) => {
-                    const index = Math.round(self.progress * (count - 1));
-                    track.children[index]
+                  onComplete: () => {
+                    track.children[position()]
                       ?.querySelector(".work-surface")
                       ?.dispatchEvent(new Event("reel-settle"));
                   },
                 }
               : undefined,
-          onUpdate: (self) => show(self.progress),
+          onUpdate: (self) => {
+            pinProgress = self.progress;
+            // Scrolling back into the pinned cards brings the slid ones home.
+            if (pinProgress < 0.995 && extra > last) slide(last);
+            report();
+          },
         },
       });
     }, section);
+    report();
     return () => {
       ctx.revert();
+      gsap.killTweensOf([viewport, scroller]);
+      gsap.set(viewport, { clearProps: "transform" });
+      clearTimeout(wheelTimer);
       section.removeEventListener("wheel", onWheel);
+      section.removeEventListener("touchstart", onTouchStart);
+      section.removeEventListener("touchmove", onTouchMove);
+      section.removeEventListener("touchend", onTouchEnd);
       section.style.removeProperty("--reel-distance");
+      delete section.dataset.reelAt;
+      reelApi.current = null;
     };
   }, [pinned, count]);
 
@@ -333,8 +513,29 @@ export function Projects({
               ))}
         </div>
         </div>
-        <div className="projects-reel-progress" aria-hidden="true">
-          <div ref={progressRef} />
+        <div className="projects-reel-nav">
+          <div className="projects-reel-progress" aria-hidden="true">
+            <div ref={progressRef} />
+          </div>
+          <span ref={counterRef} className="projects-reel-count" aria-hidden="true" />
+          <button
+            type="button"
+            className="projects-reel-arrow"
+            data-dir="prev"
+            aria-label={REEL_COPY[lang]?.prev ?? REEL_COPY.en.prev}
+            onClick={() => reelApi.current?.go(-1)}
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="projects-reel-arrow"
+            data-dir="next"
+            aria-label={REEL_COPY[lang]?.next ?? REEL_COPY.en.next}
+            onClick={() => reelApi.current?.go(1)}
+          >
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
         </div>
         </div>
       </section>

@@ -871,8 +871,10 @@ body::after {
 #hero {
   --sand-tint: color-mix(in srgb, var(--page) 62%, #a8936a);
 }
+/* Dark sand is pale grey-blue in the light of the scene: the name rising
+   out of it has to read against the dark page, not melt into it. */
 .dark #hero {
-  --sand-tint: color-mix(in srgb, var(--page) 62%, #8790a3);
+  --sand-tint: color-mix(in srgb, var(--page) 22%, #b4b8c4);
 }
 .hero-title [data-kinetic-char] {
   --dx: calc(var(--hero-depth-x, 0) * 0.008em * var(--name-dig, 1));
@@ -1149,12 +1151,14 @@ body::after {
 /* Each word is its own mask, so on a name of two lines the letters of the
    first never show through the space of the second while they rise. The
    padding keeps italic overhangs inside the mask. */
+/* The mask has to clear the italic's lean on both sides and the heavy
+   strokes above and below, or the last letter shows cut for a moment. */
 .umbral-word {
   display: inline-block;
   overflow: hidden;
   white-space: nowrap;
-  padding: 0.06em 0.14em 0.1em 0.06em;
-  margin: -0.06em -0.14em -0.1em -0.06em;
+  padding: 0.14em 0.32em 0.18em 0.16em;
+  margin: -0.14em -0.32em -0.18em -0.16em;
   vertical-align: top;
 }
 .umbral-letter {
@@ -1306,4 +1310,20 @@ body.studio-active [data-umbral-destination] {
   border-radius: 0 !important;
   opacity: 1 !important;
   filter: none !important;
+}
+
+/* GitHub card actions: the repository in its main language's colour, the
+   live site outlined in the same colour. */
+.repo-card-action {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease, background-color 0.25s ease;
+}
+.repo-card-action:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.repo-card-live {
+  border-color: color-mix(in srgb, var(--repo-accent, var(--ink)) 60%, transparent);
+}
+.repo-card-live:hover {
+  background: color-mix(in srgb, var(--repo-accent, var(--ink)) 12%, transparent);
 }

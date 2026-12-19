@@ -1,31 +1,44 @@
 import React, { memo } from "react";
-import { ArrowUpRight, Plus, Star } from "lucide-react";
+import { ArrowUpRight, Github, Plus, Star } from "lucide-react";
 import { getTechColor } from "../../../lib/constants";
+import { LIVE_URLS } from "../../../data/live-urls";
 import type { Lang, RepoFull } from "../../../types";
 
 /** Labels of the open card. */
-const CARD_COPY: Record<Lang, { open: string; empty: string; updated: string }> = {
-  es: { open: "Ver repositorio", empty: "Sin descripción todavía.", updated: "Actualizado" },
-  en: { open: "View repository", empty: "No description yet.", updated: "Updated" },
-  eu: { open: "Ikusi biltegia", empty: "Deskribapenik ez oraindik.", updated: "Eguneratua" },
-  fr: { open: "Voir le dépôt", empty: "Pas encore de description.", updated: "Mis à jour" },
-  it: { open: "Vedi repository", empty: "Nessuna descrizione per ora.", updated: "Aggiornato" },
-  de: { open: "Repository ansehen", empty: "Noch keine Beschreibung.", updated: "Aktualisiert" },
-  pt: { open: "Ver repositório", empty: "Ainda sem descrição.", updated: "Atualizado" },
-  ca: { open: "Veure el repositori", empty: "Encara sense descripció.", updated: "Actualitzat" },
-  gl: { open: "Ver repositorio", empty: "Aínda sen descrición.", updated: "Actualizado" },
-  ja: { open: "リポジトリを見る", empty: "説明はまだありません。", updated: "更新" },
-  zh: { open: "查看仓库", empty: "暂无描述。", updated: "更新于" },
-  ar: { open: "عرض المستودع", empty: "لا يوجد وصف بعد.", updated: "آخر تحديث" },
-  ru: { open: "Открыть репозиторий", empty: "Описания пока нет.", updated: "Обновлено" },
-  ko: { open: "저장소 보기", empty: "아직 설명이 없습니다.", updated: "업데이트" },
-  hi: { open: "रिपॉज़िटरी देखें", empty: "अभी कोई विवरण नहीं।", updated: "अपडेट" },
-  tr: { open: "Depoyu gör", empty: "Henüz açıklama yok.", updated: "Güncellendi" },
-  nl: { open: "Repository bekijken", empty: "Nog geen beschrijving.", updated: "Bijgewerkt" },
-  sv: { open: "Visa repository", empty: "Ingen beskrivning än.", updated: "Uppdaterad" },
-  pl: { open: "Zobacz repozytorium", empty: "Brak opisu.", updated: "Zaktualizowano" },
-  vi: { open: "Xem kho mã", empty: "Chưa có mô tả.", updated: "Cập nhật" },
+const CARD_COPY: Record<Lang, { open: string; live: string; empty: string; updated: string }> = {
+  es: { open: "Ver repositorio", live: "Ver despliegue", empty: "Sin descripción todavía.", updated: "Actualizado" },
+  en: { open: "View repository", live: "View live site", empty: "No description yet.", updated: "Updated" },
+  eu: { open: "Ikusi biltegia", live: "Ikusi webgunea", empty: "Deskribapenik ez oraindik.", updated: "Eguneratua" },
+  fr: { open: "Voir le dépôt", live: "Voir le site", empty: "Pas encore de description.", updated: "Mis à jour" },
+  it: { open: "Vedi repository", live: "Vedi il sito", empty: "Nessuna descrizione per ora.", updated: "Aggiornato" },
+  de: { open: "Repository ansehen", live: "Live-Seite ansehen", empty: "Noch keine Beschreibung.", updated: "Aktualisiert" },
+  pt: { open: "Ver repositório", live: "Ver site", empty: "Ainda sem descrição.", updated: "Atualizado" },
+  ca: { open: "Veure el repositori", live: "Veure el web", empty: "Encara sense descripció.", updated: "Actualitzat" },
+  gl: { open: "Ver repositorio", live: "Ver a web", empty: "Aínda sen descrición.", updated: "Actualizado" },
+  ja: { open: "リポジトリを見る", live: "公開サイトを見る", empty: "説明はまだありません。", updated: "更新" },
+  zh: { open: "查看仓库", live: "查看线上版本", empty: "暂无描述。", updated: "更新于" },
+  ar: { open: "عرض المستودع", live: "عرض الموقع", empty: "لا يوجد وصف بعد.", updated: "آخر تحديث" },
+  ru: { open: "Открыть репозиторий", live: "Открыть сайт", empty: "Описания пока нет.", updated: "Обновлено" },
+  ko: { open: "저장소 보기", live: "사이트 보기", empty: "아직 설명이 없습니다.", updated: "업데이트" },
+  hi: { open: "रिपॉज़िटरी देखें", live: "लाइव साइट देखें", empty: "अभी कोई विवरण नहीं।", updated: "अपडेट" },
+  tr: { open: "Depoyu gör", live: "Siteyi gör", empty: "Henüz açıklama yok.", updated: "Güncellendi" },
+  nl: { open: "Repository bekijken", live: "Live site bekijken", empty: "Nog geen beschrijving.", updated: "Bijgewerkt" },
+  sv: { open: "Visa repository", live: "Visa sajten", empty: "Ingen beskrivning än.", updated: "Uppdaterad" },
+  pl: { open: "Zobacz repozytorium", live: "Zobacz stronę", empty: "Brak opisu.", updated: "Zaktualizowano" },
+  vi: { open: "Xem kho mã", live: "Xem trang web", empty: "Chưa có mô tả.", updated: "Cập nhật" },
 };
+
+/** Black or white, whichever reads better on a language colour. */
+function readableOn(hex: string) {
+  const m = /^#?([\da-f]{6})$/i.exec(hex.trim());
+  if (!m) return "#ffffff";
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(m[1].slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return lum > 0.36 ? "#111317" : "#ffffff";
+}
 
 interface RepoRowProps {
   r: RepoFull;
@@ -42,8 +55,8 @@ interface RepoRowProps {
 /**
  * One repository. Closed, it is a single line: name, up to four languages
  * and when it was last touched. A click or Enter opens it into a card with
- * the description and one action, open the repository. One card is open
- * at a time.
+ * the description, every language, and the actions: the repository, and the
+ * published site when there is one. One card is open at a time.
  */
 function RepoRowComponent({
   r,
@@ -63,6 +76,12 @@ function RepoRowComponent({
     return list;
   }, []);
   const accent = getTechColor(languages[0]);
+  const accentInk = readableOn(accent);
+  const live = r.homepage || LIVE_URLS[r.name.toLowerCase()] || null;
+  // Closed, a phone shows three languages and a desktop four, then "+N";
+  // open, the card shows them all.
+  const hiddenMobile = Math.max(0, languages.length - 3);
+  const hiddenDesktop = Math.max(0, languages.length - 4);
   const pushed = new Date(r.pushed_at);
   const updated = Number.isNaN(pushed.getTime())
     ? r.pushed_at.split("-")[0]
@@ -89,10 +108,10 @@ function RepoRowComponent({
             {r.name}
           </span>
           <span className="flex flex-wrap gap-1.5">
-            {languages.slice(0, 4).map((l) => (
+            {languages.map((l, i) => (
               <span
                 key={l}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-medium text-lead"
+                className={`${open ? "" : i >= 4 ? "hidden" : i >= 3 ? "hidden md:inline-flex" : ""} inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-medium text-lead`}
               >
                 <span
                   className="h-1.5 w-1.5 rounded-full"
@@ -102,6 +121,16 @@ function RepoRowComponent({
                 {l}
               </span>
             ))}
+            {!open && hiddenMobile > 0 && (
+              <span className="repo-card-more inline-flex items-center whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-semibold text-lead md:hidden">
+                +{hiddenMobile}
+              </span>
+            )}
+            {!open && hiddenDesktop > 0 && (
+              <span className="repo-card-more hidden items-center whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-semibold text-lead md:inline-flex">
+                +{hiddenDesktop}
+              </span>
+            )}
           </span>
         </span>
         <span className="hidden shrink-0 text-sm text-lead md:inline">{updated}</span>
@@ -117,14 +146,26 @@ function RepoRowComponent({
               {r.description || copy.empty}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              {/* In the colour of the repository's main language. */}
               <a
                 href={r.html_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="materia-button bg-ink text-page !min-h-10 !py-2 !px-5 text-sm font-semibold"
+                className="repo-card-action materia-button !min-h-10 !py-2 !px-5 text-sm font-semibold"
+                style={{ background: accent, color: accentInk }}
               >
-                {copy.open} <ArrowUpRight size={15} aria-hidden="true" />
+                <Github size={15} aria-hidden="true" /> {copy.open}
               </a>
+              {live && (
+                <a
+                  href={live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="repo-card-action repo-card-live materia-button border !min-h-10 !py-2 !px-5 text-sm font-semibold text-ink"
+                >
+                  {copy.live} <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
               {r.stargazers_count > 0 && (
                 <span className="ml-1 inline-flex items-center gap-1 text-sm text-lead">
                   <Star size={14} aria-hidden="true" /> {r.stargazers_count}

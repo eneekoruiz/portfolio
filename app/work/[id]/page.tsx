@@ -6,6 +6,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
+import { LIVE_URLS } from "../../data/live-urls";
 import { useRef, useState, useEffect } from "react";
 import { notFound, useParams, useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
@@ -360,17 +361,6 @@ export default function ProjectPage() {
     ? (projectData[lang] ?? projectData["en"] ?? projectData["es"])
     : undefined;
   const snippet = CODE_SNIPPETS[safeId as keyof typeof CODE_SNIPPETS];
-  const LIVE_URLS: Record<string, string | null> = {
-    "ana-peluquera": "https://agpeluqueria.vercel.app",
-    recordatorios: "https://recordatorios-delta.vercel.app",
-    passwordmanager: "https://passwordmanager-alpha.vercel.app",
-    regla: "https://ayudandonos.vercel.app",
-    "who-are-ya-backend": "https://who-are-ya-backend.onrender.com",
-    "pke-web": null,
-    rides24ofiziala: null,
-    "spotshare-parking": null,
-  };
-
   const GITHUB_URLS: Record<string, string | null> = {
     "ana-peluquera": null,
     recordatorios: "https://github.com/eneekoruiz/recordatorios",

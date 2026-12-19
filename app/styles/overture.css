@@ -46,16 +46,21 @@
   display: flex;
   perspective: 700px;
 }
+/* Each mask reaches past its letter (the B's bowl, the o's overshoot, the
+   lean of the 3D tip) and gives the room back with a negative margin, so no
+   letter shows cut while it rises. */
 .overture-mask {
   display: inline-block;
   overflow: hidden;
-  padding: 0 0.01em 0.08em;
+  font-size: clamp(3.2rem, 9vw, 7.5rem);
+  padding: 0.12em 0.08em 0.16em;
+  margin: -0.12em -0.08em -0.16em;
 }
 .overture-char {
   display: inline-block;
   font-family: "Materia Sans", var(--font-sans);
   font-weight: 900;
-  font-size: clamp(3.2rem, 9vw, 7.5rem);
+  font-size: 1em;
   line-height: 0.95;
   letter-spacing: -0.04em;
   color: var(--ink);

@@ -88,9 +88,51 @@
   scroll-snap-align: start;
 }
 
-.projects-reel-progress {
-  height: 2px;
+/* Under the reel: progress, "03 / 08" and two arrows, so the way to the
+   other cards is always in sight, whatever the device. */
+.projects-reel-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin-top: 1rem;
+}
+.projects-reel-count {
+  min-width: 4.5ch;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--lead);
+}
+.projects-reel-arrow {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 999px;
+  color: var(--ink);
+  transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.projects-reel-arrow:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.projects-reel-arrow:active {
+  transform: scale(0.94);
+}
+.projects-reel-arrow:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+[data-reel-at="start"] .projects-reel-arrow[data-dir="prev"],
+[data-reel-at="end"] .projects-reel-arrow[data-dir="next"] {
+  opacity: 0.3;
+  pointer-events: none;
+}
+.projects-reel-progress {
+  flex: 1;
+  height: 2px;
   overflow: hidden;
   border-radius: 999px;
   background: color-mix(in srgb, var(--ink) 10%, transparent);
@@ -108,7 +150,8 @@
 }
 @media (max-width: 767px) {
   .projects-reel-item {
-    flex-basis: calc(100vw - 2.5rem);
+    /* The next card peeks in: there is more to the side. */
+    flex-basis: calc(100vw - 3.75rem);
     height: min(calc(100svh - 10.5rem), 620px);
   }
   .projects-reel-item [data-expanded="true"] .work-preview {

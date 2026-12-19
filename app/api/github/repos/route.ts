@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { safeHomepage } from "../../../data/live-urls";
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || process.env.GITHUB_API_TOKEN;
 const GITHUB_USER = "eneekoruiz";
@@ -98,6 +99,7 @@ function parseRepository(value: unknown): GitHubRepo | null {
         : row.pushed_at,
     size: Number(row.size),
     stargazers_count: Number(row.stargazers_count),
+    homepage: safeHomepage(row.homepage),
     forks_count:
       Number.isSafeInteger(row.forks_count) && Number(row.forks_count) >= 0
         ? Number(row.forks_count)
@@ -267,6 +269,7 @@ export async function GET(request: NextRequest) {
           size: repo.size,
           stargazers_count: repo.stargazers_count,
           languages_url: repo.languages_url,
+          homepage: repo.homepage,
         }))
       : await enrichRepositories(repos, headers, budget);
     return NextResponse.json(finalData, {
