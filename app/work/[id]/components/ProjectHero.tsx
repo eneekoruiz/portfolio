@@ -850,20 +850,17 @@ export function ProjectHero({
                 <ProjectVisual id={projectId} className="!h-full !w-full" />
               </div>
               <div className="flex min-h-0 flex-col items-center justify-center gap-3 px-4 py-4 text-center sm:gap-5 sm:px-6">
-                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/60">
-                  {ui.preview}
-                </span>
                 <p className="text-xl font-semibold tracking-tight sm:text-2xl">
                   {title}
                 </p>
-                <p className="max-w-xs text-xs leading-relaxed text-white/70 sm:text-sm">
+                <p className="max-w-xs text-sm leading-relaxed text-white/75 sm:text-base">
                   {subtitle}
                 </p>
                 <a
                   href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="materia-button bg-white text-black !min-h-11 !px-4 !py-2.5 !text-xs focus-visible:outline-white"
+                  className="materia-button bg-white text-black !min-h-11 !px-5 !py-2.5 !text-sm focus-visible:outline-white"
                 >
                   {TX[lang].openDirect}
                   <ExternalLink size={16} aria-hidden="true" />
@@ -1043,13 +1040,6 @@ export function ProjectHero({
               ref={titleRef}
               className="relative flex flex-col items-center justify-center will-change-transform pointer-events-none"
             >
-              <span
-                className="font-mono text-[clamp(0.65rem,1vw,0.8rem)] opacity-75 mb-2 tracking-[0.32em]"
-                style={{ color: accent }}
-              >
-                PROJECT // {index.toString().padStart(2, "0")}
-              </span>
-
               <h1
                 className="font-black uppercase italic tracking-[-0.05em] leading-[0.85] text-center max-w-[1200px]"
                 style={{
@@ -1070,12 +1060,19 @@ export function ProjectHero({
             {subtitle}
           </p>
 
-          <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-center">
-            {langs.slice(0, 3).map((lang) => (
+          {/* The stack as plain, readable chips: no tiny letter-spaced mono. */}
+          <div className="flex items-center gap-2 flex-wrap justify-center">
+            {langs.slice(0, 4).map((lang) => (
               <div
                 key={lang}
-                className="font-mono text-[9px] uppercase tracking-[0.18em] px-3 py-1.5 rounded-full border bg-black/5 backdrop-blur-sm"
-                style={{ borderColor: `${accent}40`, color: accent }}
+                className="text-sm font-medium px-3.5 py-1.5 rounded-full border backdrop-blur-sm"
+                style={{
+                  borderColor: `${accent}40`,
+                  color: darkMode ? "#fff" : "#16181d",
+                  backgroundColor: darkMode
+                    ? "rgba(0,0,0,0.4)"
+                    : "rgba(255,255,255,0.6)",
+                }}
               >
                 {lang}
               </div>

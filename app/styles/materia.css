@@ -977,12 +977,13 @@ body::after {
 .repo-card[data-open] .repo-card-toggle {
   transform: rotate(45deg);
 }
+/* Open: a soft surface tinted by the repository's main language, no border.
+   The negative margin keeps the text exactly where it was when closed. */
 .repo-card[data-open] {
   border-radius: 1.25rem;
   border-color: transparent;
-  background: color-mix(in srgb, var(--ink) 3%, var(--page));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent);
-  margin-block: 0.5rem;
+  background: color-mix(in srgb, var(--repo-accent, var(--ink)) 7%, var(--page));
+  margin: 0.5rem -1rem;
   padding-inline: 1rem;
 }
 .repo-card-panel {

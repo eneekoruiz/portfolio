@@ -1,33 +1,30 @@
-import React, { memo, useState } from "react";
-import { ArrowUpRight, Check, Copy, Plus, Star } from "lucide-react";
+import React, { memo } from "react";
+import { ArrowUpRight, Plus, Star } from "lucide-react";
 import { getTechColor } from "../../../lib/constants";
 import type { Lang, RepoFull } from "../../../types";
 
-/** Labels of the open card; README and commits read the same everywhere. */
-const CARD_COPY: Record<
-  Lang,
-  { open: string; clone: string; copied: string; empty: string; updated: string }
-> = {
-  es: { open: "Ver repositorio", clone: "Copiar git clone", copied: "Copiado", empty: "Sin descripción todavía.", updated: "Actualizado" },
-  en: { open: "View repository", clone: "Copy git clone", copied: "Copied", empty: "No description yet.", updated: "Updated" },
-  eu: { open: "Ikusi biltegia", clone: "Kopiatu git clone", copied: "Kopiatuta", empty: "Deskribapenik ez oraindik.", updated: "Eguneratua" },
-  fr: { open: "Voir le dépôt", clone: "Copier git clone", copied: "Copié", empty: "Pas encore de description.", updated: "Mis à jour" },
-  it: { open: "Vedi repository", clone: "Copia git clone", copied: "Copiato", empty: "Nessuna descrizione per ora.", updated: "Aggiornato" },
-  de: { open: "Repository ansehen", clone: "git clone kopieren", copied: "Kopiert", empty: "Noch keine Beschreibung.", updated: "Aktualisiert" },
-  pt: { open: "Ver repositório", clone: "Copiar git clone", copied: "Copiado", empty: "Ainda sem descrição.", updated: "Atualizado" },
-  ca: { open: "Veure el repositori", clone: "Copia git clone", copied: "Copiat", empty: "Encara sense descripció.", updated: "Actualitzat" },
-  gl: { open: "Ver repositorio", clone: "Copiar git clone", copied: "Copiado", empty: "Aínda sen descrición.", updated: "Actualizado" },
-  ja: { open: "リポジトリを見る", clone: "git clone をコピー", copied: "コピーしました", empty: "説明はまだありません。", updated: "更新" },
-  zh: { open: "查看仓库", clone: "复制 git clone", copied: "已复制", empty: "暂无描述。", updated: "更新于" },
-  ar: { open: "عرض المستودع", clone: "نسخ git clone", copied: "تم النسخ", empty: "لا يوجد وصف بعد.", updated: "آخر تحديث" },
-  ru: { open: "Открыть репозиторий", clone: "Копировать git clone", copied: "Скопировано", empty: "Описания пока нет.", updated: "Обновлено" },
-  ko: { open: "저장소 보기", clone: "git clone 복사", copied: "복사됨", empty: "아직 설명이 없습니다.", updated: "업데이트" },
-  hi: { open: "रिपॉज़िटरी देखें", clone: "git clone कॉपी करें", copied: "कॉपी हो गया", empty: "अभी कोई विवरण नहीं।", updated: "अपडेट" },
-  tr: { open: "Depoyu gör", clone: "git clone kopyala", copied: "Kopyalandı", empty: "Henüz açıklama yok.", updated: "Güncellendi" },
-  nl: { open: "Repository bekijken", clone: "git clone kopiëren", copied: "Gekopieerd", empty: "Nog geen beschrijving.", updated: "Bijgewerkt" },
-  sv: { open: "Visa repository", clone: "Kopiera git clone", copied: "Kopierat", empty: "Ingen beskrivning än.", updated: "Uppdaterad" },
-  pl: { open: "Zobacz repozytorium", clone: "Kopiuj git clone", copied: "Skopiowano", empty: "Brak opisu.", updated: "Zaktualizowano" },
-  vi: { open: "Xem kho mã", clone: "Sao chép git clone", copied: "Đã sao chép", empty: "Chưa có mô tả.", updated: "Cập nhật" },
+/** Labels of the open card. */
+const CARD_COPY: Record<Lang, { open: string; empty: string; updated: string }> = {
+  es: { open: "Ver repositorio", empty: "Sin descripción todavía.", updated: "Actualizado" },
+  en: { open: "View repository", empty: "No description yet.", updated: "Updated" },
+  eu: { open: "Ikusi biltegia", empty: "Deskribapenik ez oraindik.", updated: "Eguneratua" },
+  fr: { open: "Voir le dépôt", empty: "Pas encore de description.", updated: "Mis à jour" },
+  it: { open: "Vedi repository", empty: "Nessuna descrizione per ora.", updated: "Aggiornato" },
+  de: { open: "Repository ansehen", empty: "Noch keine Beschreibung.", updated: "Aktualisiert" },
+  pt: { open: "Ver repositório", empty: "Ainda sem descrição.", updated: "Atualizado" },
+  ca: { open: "Veure el repositori", empty: "Encara sense descripció.", updated: "Actualitzat" },
+  gl: { open: "Ver repositorio", empty: "Aínda sen descrición.", updated: "Actualizado" },
+  ja: { open: "リポジトリを見る", empty: "説明はまだありません。", updated: "更新" },
+  zh: { open: "查看仓库", empty: "暂无描述。", updated: "更新于" },
+  ar: { open: "عرض المستودع", empty: "لا يوجد وصف بعد.", updated: "آخر تحديث" },
+  ru: { open: "Открыть репозиторий", empty: "Описания пока нет.", updated: "Обновлено" },
+  ko: { open: "저장소 보기", empty: "아직 설명이 없습니다.", updated: "업데이트" },
+  hi: { open: "रिपॉज़िटरी देखें", empty: "अभी कोई विवरण नहीं।", updated: "अपडेट" },
+  tr: { open: "Depoyu gör", empty: "Henüz açıklama yok.", updated: "Güncellendi" },
+  nl: { open: "Repository bekijken", empty: "Nog geen beschrijving.", updated: "Bijgewerkt" },
+  sv: { open: "Visa repository", empty: "Ingen beskrivning än.", updated: "Uppdaterad" },
+  pl: { open: "Zobacz repozytorium", empty: "Brak opisu.", updated: "Zaktualizowano" },
+  vi: { open: "Xem kho mã", empty: "Chưa có mô tả.", updated: "Cập nhật" },
 };
 
 interface RepoRowProps {
@@ -45,8 +42,8 @@ interface RepoRowProps {
 /**
  * One repository. Closed, it is a single line: name, up to four languages
  * and when it was last touched. A click or Enter opens it into a card with
- * the description and two actions, open the repository or copy the clone
- * command. One card is open at a time.
+ * the description and one action, open the repository. One card is open
+ * at a time.
  */
 function RepoRowComponent({
   r,
@@ -59,7 +56,6 @@ function RepoRowComponent({
 }: RepoRowProps) {
   const open = activeRepo === idx && !menu;
   const copy = CARD_COPY[lang] ?? CARD_COPY.en;
-  const [copied, setCopied] = useState(false);
   const languages = (r.langs ?? []).reduce<string[]>((list, value) => {
     const language = value.trim();
     if (language && !list.some((l) => l.toLowerCase() === language.toLowerCase()))
@@ -72,16 +68,6 @@ function RepoRowComponent({
     ? r.pushed_at.split("-")[0]
     : new Intl.DateTimeFormat(lang, { month: "short", year: "numeric" }).format(pushed);
   const panelId = `repo-panel-${r.id}`;
-
-  const copyClone = async () => {
-    try {
-      await navigator.clipboard.writeText(`git clone ${r.html_url}.git`);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {
-      /* The command stays visible in the card to select by hand. */
-    }
-  };
 
   return (
     <div
@@ -139,14 +125,6 @@ function RepoRowComponent({
               >
                 {copy.open} <ArrowUpRight size={15} aria-hidden="true" />
               </a>
-              <button
-                type="button"
-                onClick={copyClone}
-                className="materia-button border border-ink/15 text-ink hover:border-ink/30 !min-h-10 !py-2 !px-4 text-sm font-medium"
-              >
-                {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-                <span aria-live="polite">{copied ? copy.copied : copy.clone}</span>
-              </button>
               {r.stargazers_count > 0 && (
                 <span className="ml-1 inline-flex items-center gap-1 text-sm text-lead">
                   <Star size={14} aria-hidden="true" /> {r.stargazers_count}
