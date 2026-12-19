@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { UI_COPY } from "../../../data/interface-translations";
 import { TX } from "../../../data/translations";
 import { PROJECTS_CONTENT } from "../../../data/projects";
-import { ArrowUpRight, ArrowRight, Plus } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Plus, Github } from "lucide-react";
 import { getTechColor } from "../../../lib/constants";
 import type { ProjectCard, Lang } from "../../../types";
 import { PROJ_THEMES, DEFAULT_THEME } from "../../../data/config";
@@ -167,7 +167,7 @@ export function PremiumWorkRow({
         </div>
 
         {/* Content Body: Title + Description on left, Studio Preview on right */}
-        <div className="work-story grid gap-5 md:grid-cols-[1.25fr_0.75fr] md:items-center">
+        <div className="work-story grid gap-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-center">
           <div className="work-copy min-w-0 flex flex-col justify-center">
             <h3
               data-project-title
@@ -252,7 +252,7 @@ export function PremiumWorkRow({
               }}
               aria-expanded={isExpanded}
               aria-controls={panelId}
-              className="materia-button border border-ink/15 text-ink hover:border-ink/30 !min-h-10 !py-2 !px-4 text-xs font-medium"
+              className="materia-button border border-ink/15 text-ink hover:border-ink/30 !min-h-10 !py-2 !px-4 text-sm font-medium"
             >
               {copy.details}
               <Plus
@@ -262,20 +262,20 @@ export function PremiumWorkRow({
                 aria-hidden="true"
               />
             </button>
+            {theme.hasAudit && (
+              <a
+                href={`https://github.com/eneekoruiz/${proj.name}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => triggerTectonicImpact(e.clientX, e.clientY, 0.9)}
+                aria-label={`${copy.source} · GitHub`}
+                className="work-source-button materia-button border border-ink/15 text-ink hover:border-ink/30 !min-h-10 !py-2 !px-4 text-sm font-medium"
+              >
+                <Github size={15} aria-hidden="true" />
+                <span className="work-source-label">{copy.source}</span>
+              </a>
+            )}
           </div>
-
-          {theme.hasAudit && (
-            <a
-              href={`https://github.com/eneekoruiz/${proj.name}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={copy.source}
-              className="flex items-center gap-1.5 text-sm font-medium text-lead hover:text-ink transition-colors"
-            >
-              <span>{copy.source}</span>
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
-          )}
         </div>
       </div>
       <div

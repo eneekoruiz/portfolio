@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || process.env.GITHUB_API_TOKEN;
 const GITHUB_USER = "eneekoruiz";
 const CACHE_TTL = 3600;
-const REQUEST_BUDGET_MS = 7000;
+const REQUEST_BUDGET_MS = 4500;
 const ALLOWED_SORT = ["updated", "pushed", "created", "full_name"] as const;
 const ALLOWED_DIRECTION = ["asc", "desc"] as const;
 type SortOption = (typeof ALLOWED_SORT)[number];
@@ -144,7 +144,7 @@ async function enrichRepoLanguages(
     const response = await fetch(repo.languages_url, {
       headers,
       next: { revalidate: CACHE_TTL },
-      signal: AbortSignal.any([budget, AbortSignal.timeout(3000)]),
+      signal: AbortSignal.any([budget, AbortSignal.timeout(2000)]),
     });
     if (!response.ok) return fallback;
     const data: unknown = await response.json();
@@ -180,15 +180,13 @@ async function enrichRepositories(
   headers: HeadersInit,
   budget: AbortSignal,
 ) {
+  // All at once: eight small requests in parallel cost one round trip
+  // instead of three, which is most of the wait on a cold cache.
   const selected = repos.filter((repo) => !repo.fork).slice(0, 8);
   const enriched = new Map<number, GitHubRepo>();
-  let nextIndex = 0;
   await Promise.all(
-    Array.from({ length: Math.min(3, selected.length) }, async () => {
-      while (nextIndex < selected.length) {
-        const repo = selected[nextIndex++];
-        enriched.set(repo.id, await enrichRepoLanguages(repo, headers, budget));
-      }
+    selected.map(async (repo) => {
+      enriched.set(repo.id, await enrichRepoLanguages(repo, headers, budget));
     }),
   );
   return repos.map((repo) => enriched.get(repo.id) ?? repo);
@@ -274,7 +272,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(finalData, {
       status: 200,
       headers: {
-        "Cache-Control": `public, s-maxage=${CACHE_TTL}, stale-while-revalidate=${CACHE_TTL / 2}`,
+        // Served from the CDN for an hour, then stale for up to a day while
+        // it refreshes in the background: visitors never wait for GitHub.
+        "Cache-Control": `public, s-maxage=${CACHE_TTL}, stale-while-revalidate=86400`,
         "X-Content-Type-Options": "nosniff",
       },
     });

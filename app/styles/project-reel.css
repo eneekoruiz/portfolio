@@ -28,8 +28,8 @@
   min-height: 0;
 }
 .projects-reel-item .work-preview .project-visual {
-  height: clamp(110px, 30svh, 300px);
-  max-height: 300px;
+  height: clamp(150px, 36svh, 380px);
+  max-height: 380px;
 }
 .projects-reel-item [data-project-body] {
   flex: 0 1 auto;
@@ -136,9 +136,23 @@
     min-height: 0;
     overflow: hidden;
   }
+  /* The preview fills every pixel the card leaves it, instead of a short
+     window floating in an empty box. */
+  .projects-reel-item .work-preview {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 8px;
+  }
+  .projects-reel-item .work-preview-object {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+  }
   .projects-reel-item .work-preview .project-visual {
-    height: 100%;
+    flex: 1 1 auto;
+    height: auto;
     max-height: none;
+    min-height: 0;
   }
   .projects-reel-item .work-tech {
     flex-wrap: nowrap;
@@ -198,7 +212,27 @@
   .projects-reel-item [data-expanded="true"] [data-project-body] {
     flex: 1 1 auto;
   }
-  .projects-reel-item [data-expanded="true"] .work-tech {
-    display: none;
+}
+/* Narrow phones: the code button keeps its icon and drops the words so the
+   three actions stay on one line. */
+@media (max-width: 400px) {
+  .work-source-button {
+    padding-inline: 0.75rem !important;
+  }
+  .work-source-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Touch reel: the next card peeks in from the right, so it reads as
+   "swipe sideways" at a glance. */
+@media (max-width: 767px) {
+  .projects-reel-section[data-reel="snap"] .projects-reel-item {
+    flex-basis: calc(100vw - 4.5rem);
   }
 }

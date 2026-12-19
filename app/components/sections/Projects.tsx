@@ -3,11 +3,14 @@
 /**
  * PROJECTS SECTION — Selected Works & GitHub Activity
  * ─────────────────────────────────────────────────────────────────────────────
- * Selected works run as a horizontal reel: vertical scroll pins the section and
- * pans through every card, then resumes. Reduced motion gets native scroll-snap.
+ * Selected works run as a horizontal reel. With a mouse or trackpad, vertical
+ * scroll pins the section and pans through every card (horizontal gestures
+ * pan it too). On touch screens the cards peek in from the side, so a finger
+ * swipes them sideways: native scroll-snap, and vertical scroll simply passes
+ * by. Reduced motion gets the same native reel.
  */
 
-import { useRef, useEffect, useMemo, useState } from "react";
+import { useRef, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
@@ -17,7 +20,6 @@ import { usePreferredMotion } from "../../hooks/usePreferredMotion";
 import { UI_COPY } from "../../data/interface-translations";
 
 // Custom Hooks & Utilities
-import { useMobile } from "../../hooks/useMobile";
 import { useProjectsAnimations } from "../../hooks/useProjectsAnimations";
 import {
   loadNavState,
@@ -41,6 +43,21 @@ const PROJECT_NAV_NAMES: Record<string, string> = {
   "spotshare-parking": "Spotshare",
   "pke-web": "PKE Web",
 };
+
+const TOUCH_QUERY = "(hover: none) and (pointer: coarse), (max-width: 767px)";
+const subscribeTouch = (notify: () => void) => {
+  const query = matchMedia(TOUCH_QUERY);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+};
+/** Touch screens swipe the reel; the server renders the pinned layout. */
+function useTouchReel() {
+  return useSyncExternalStore(
+    subscribeTouch,
+    () => matchMedia(TOUCH_QUERY).matches,
+    () => false,
+  );
+}
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -86,11 +103,11 @@ export function Projects({
   const counterRef = useRef<HTMLSpanElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
 
-  // 1. Mobile view detection
-  const isMobile = useMobile();
   const reduced = usePreferredMotion();
-  // The reel is driven by the visitor's own scroll, so only the OS reduced-motion preference opts out.
-  const pinned = !reduced;
+  const touch = useTouchReel();
+  // Pinned only where scroll means "move the reel" unambiguously: a finger
+  // that sees cards side by side swipes sideways, so touch gets native snap.
+  const pinned = !reduced && !touch;
   const count = top3.length;
   // GitHub's language breakdown is a second request per repository and is
   // the first thing to go when the API is rate-limited, leaving one language.
@@ -156,6 +173,19 @@ export function Projects({
         track.removeEventListener("scroll", onScroll);
       };
     }
+    // A sideways trackpad swipe (or shift + wheel) pans the reel as well:
+    // it is translated into the vertical scroll that drives it.
+    const onWheel = (event: WheelEvent) => {
+      const dx = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
+      if (Math.abs(dx) <= Math.abs(event.shiftKey ? 0 : event.deltaY)) return;
+      const box = section.getBoundingClientRect();
+      if (box.top > 1 || box.bottom < innerHeight - 1) return;
+      const room = dx > 0 ? box.bottom - innerHeight : -box.top;
+      if (Math.abs(room) < 1) return;
+      event.preventDefault();
+      window.scrollBy({ top: dx, behavior: "instant" });
+    };
+    section.addEventListener("wheel", onWheel, { passive: false });
     // CSS sticky holds the stage (compositor, no pin jump); the section height is the scroll runway.
     const distance = () =>
       Math.max(0, track.scrollWidth - track.parentElement!.clientWidth);
@@ -206,6 +236,7 @@ export function Projects({
     }, section);
     return () => {
       ctx.revert();
+      section.removeEventListener("wheel", onWheel);
       section.style.removeProperty("--reel-distance");
     };
   }, [pinned, count]);
@@ -321,7 +352,7 @@ export function Projects({
                       {errorMsg}
                     </code>
                   )}
-                  <p className="text-[12px] leading-relaxed text-lead/60 mb-4">
+                  <p className="text-sm leading-relaxed text-lead mb-4">
                     Para ver mis últimos repositorios, visita mi perfil de
                     GitHub directamente.
                   </p>
@@ -329,7 +360,7 @@ export function Projects({
                     href="https://github.com/eneekoruiz"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-page text-[10px] font-bold uppercase tracking-[0.2em] hover:scale-105 active:scale-95 transition-transform shadow-md"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-page text-xs font-bold uppercase tracking-[0.14em] hover:scale-105 active:scale-95 transition-transform shadow-md"
                   >
                     Ver perfil en GitHub
                     <ArrowUpRight size={12} />

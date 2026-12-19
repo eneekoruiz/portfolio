@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useSpringHover } from "../../hooks/useSpringHover";
 import { useMotionPolicy } from "../../hooks/useMotionEnabled";
@@ -10,10 +10,11 @@ import { KineticText } from "../motion/KineticText";
 import { SandField } from "../motion/SandField";
 import { triggerTectonicImpact } from "../../lib/tectonic";
 import type { Tx, Lang } from "../../types";
-import { UI_COPY } from "../../data/interface-translations";
 import { useHeroCinematic } from "../../hooks/useHeroCinematic";
 import { useHeroCamera } from "../../hooks/useHeroCamera";
 import { useTypeProximity } from "../../hooks/useTypeProximity";
+import { useNameFit } from "../../hooks/useNameFit";
+import { useTypeMorph } from "../../hooks/useTypeMorph";
 
 interface HeroProps {
   t: Tx;
@@ -35,7 +36,6 @@ export function Hero({
   cinematicGo = true,
   onIntroComplete,
 }: HeroProps) {
-  const ui = UI_COPY[lang];
   const { enabled: motion, allowed } = useMotionPolicy();
   const enabled = motion && !reduced;
   const heroRef = useRef<HTMLElement>(null);
@@ -63,10 +63,21 @@ export function Hero({
   useEffect(() => {
     if (intro && !canPlay) onIntroComplete();
   }, [intro, canPlay, onIntroComplete]);
-  const enableSensor = useHeroLight(heroRef, enabled);
-  const [sensor, setSensor] = useState<"idle" | "enabled" | "unavailable">(
-    "idle",
-  );
+  useHeroLight(heroRef, enabled);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useNameFit(titleRef);
+  useTypeMorph(titleRef, enabled && !intro);
+  // Each letter the pointer reaches presses a soft ring into the sand at its
+  // foot, so the name and the ground feel like one material.
+  const lastLetter = useRef<Element | null>(null);
+  const touchLetter = (event: React.PointerEvent<HTMLHeadingElement>) => {
+    if (!enabled || intro || event.pointerType === "touch") return;
+    const letter = (event.target as Element).closest("[data-kinetic-char]");
+    if (!letter || letter === lastLetter.current) return;
+    lastLetter.current = letter;
+    const box = letter.getBoundingClientRect();
+    triggerTectonicImpact(box.left + box.width / 2, box.bottom - box.height * 0.12, 0.28);
+  };
   const contactRef = useSpringHover<HTMLAnchorElement>(enabled, 6);
 
   const scrollTo = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -105,11 +116,16 @@ export function Hero({
           <div data-hero-camera className="hero-camera w-full">
           <div className="hero-stage">
           <h1
+            ref={titleRef}
+            onPointerMove={touchLetter}
+            onPointerLeave={() => {
+              lastLetter.current = null;
+            }}
             data-sand-name
             dir="ltr"
-            className="hero-title m-0 text-[clamp(3.8rem,18.5vw,5.2rem)] md:text-[clamp(5.2rem,21.5vh,18.5rem)] font-black leading-[0.80] tracking-[-0.035em] select-none text-center [overflow-wrap:anywhere] min-w-0"
+            className="hero-title m-0 text-ink text-[clamp(4.4rem,25vw,8rem)] md:text-[clamp(5.6rem,27vh,21rem)] font-black uppercase leading-[0.82] tracking-[-0.02em] select-none text-center min-w-0"
           >
-            <div className="block text-ink">
+            <div className="block">
               <KineticText
                 text="Eneko"
                 enabled={enabled && !intro}
@@ -118,7 +134,7 @@ export function Hero({
                 className="inline-block"
               />
             </div>
-            <div className="block mt-1 md:mt-2 text-brand">
+            <div className="block">
               <KineticText
                 text="Ruiz."
                 enabled={enabled && !intro}
@@ -131,13 +147,16 @@ export function Hero({
           </div>
           </div>
 
-          <div data-cine-ui data-sand-calm className="hero-introduction mt-3 md:mt-5 flex flex-col items-center text-center max-w-xl px-4">
-            <span
-              className="h-px w-10 bg-brand/50 mb-2.5"
-              aria-hidden="true"
-            />
-            <p className="text-sm md:text-lg font-semibold tracking-tight text-ink">
-              {t.role}
+          <div data-cine-ui data-sand-calm className="hero-introduction mt-4 md:mt-6 flex flex-col items-center text-center max-w-2xl px-4">
+            {/* Each half of the role stays whole, so a line never starts with
+                the separator. */}
+            <p className="text-base md:text-lg font-semibold tracking-tight text-ink">
+              {t.role.split(" · ").map((part, i, all) => (
+                <span key={part} className="inline-block">
+                  {part}
+                  {i < all.length - 1 && <span aria-hidden="true">&nbsp;·&nbsp;</span>}
+                </span>
+              ))}
             </p>
           </div>
         </div>
@@ -162,23 +181,8 @@ export function Hero({
             {t.ctaContact}
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>
-          {enabled && (
-            <button
-              type="button"
-              className="hero-sensor materia-button border border-ink/15 text-lead"
-              onClick={async () =>
-                setSensor((await enableSensor()) ? "enabled" : "unavailable")
-              }
-            >
-              {sensor === "enabled"
-                ? ui.tiltEnabled
-                : sensor === "unavailable"
-                  ? ui.tiltTouch
-                  : ui.tiltEnable}
-            </button>
-          )}
         </div>
-        <span className="hidden items-center gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-lead md:flex">
+        <span className="hidden items-center gap-2.5 text-sm font-medium text-lead md:flex">
           {t.scroll}
           <ArrowDown size={14} aria-hidden="true" />
         </span>

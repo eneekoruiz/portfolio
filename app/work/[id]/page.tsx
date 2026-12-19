@@ -309,7 +309,7 @@ export default function ProjectPage() {
   // Force scroll to top on mount and when motion is toggled (prevents layout snap)
   useEffect(() => {
     // Immediate synchronous reset
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
 
@@ -319,7 +319,7 @@ export default function ProjectPage() {
 
     // Delayed verification to handle lazy loading elements and recalculate GSAP positions
     const timeout = setTimeout(() => {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
       if (window.__lenis) {
@@ -415,7 +415,7 @@ export default function ProjectPage() {
     const overlay = document.getElementById("project-transition-layer");
 
     const forceScrollReset = () => {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
       if (window.__lenis) {

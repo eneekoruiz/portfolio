@@ -1,5 +1,5 @@
 import React, { memo, useState } from "react";
-import { ArrowUpRight, BookOpen, Check, Copy, GitCommitHorizontal, Plus, Star } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Plus, Star } from "lucide-react";
 import { getTechColor } from "../../../lib/constants";
 import type { Lang, RepoFull } from "../../../types";
 
@@ -43,10 +43,10 @@ interface RepoRowProps {
 }
 
 /**
- * One repository. Closed, it is a single line (name, languages, year); a
- * click or Enter opens it into a card with the description, every language,
- * stars and the last push, and the actions: open the repository, its README,
- * its commit history, or copy the clone command. One card is open at a time.
+ * One repository. Closed, it is a single line: name, up to four languages
+ * and when it was last touched. A click or Enter opens it into a card with
+ * the description and two actions, open the repository or copy the clone
+ * command. One card is open at a time.
  */
 function RepoRowComponent({
   r,
@@ -96,86 +96,62 @@ function RepoRowComponent({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setActiveRepo(open ? null : idx)}
-        className="repo-card-head group flex w-full items-center gap-4 md:gap-5 py-[18px] md:py-5 text-left"
+        className="repo-card-head group flex w-full items-center gap-4 py-4 md:py-5 text-left"
       >
-        <span className="font-mono text-[10px] text-lead/40 w-6 shrink-0 tabular-nums">
-          {String(idx + 1).padStart(2, "0")}
-        </span>
-        <span className="flex min-w-0 flex-1 flex-col md:flex-row md:items-center gap-y-2 gap-x-3">
-          <span className="repo-card-name font-mono text-[13px] font-bold md:font-medium tracking-[-0.01em] text-ink truncate">
+        <span className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:items-center md:gap-4">
+          <span className="repo-card-name truncate text-base font-semibold tracking-[-0.01em] text-ink md:text-lg">
             {r.name}
           </span>
-          <span className="flex flex-wrap gap-[0.3rem]">
-            {languages.slice(0, 4).map((l) => {
-              const color = getTechColor(l);
-              return (
+          <span className="flex flex-wrap gap-1.5">
+            {languages.slice(0, 4).map((l) => (
+              <span
+                key={l}
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-medium text-lead"
+              >
                 <span
-                  key={l}
-                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[9px] font-bold border whitespace-nowrap"
-                  style={{ background: color + "24", borderColor: color + "90", color }}
-                >
-                  <span className="w-[5px] h-[5px] rounded-full" style={{ background: color }} />
-                  {l}
-                </span>
-              );
-            })}
+                  className="h-1.5 w-1.5 rounded-full"
+                  style={{ background: getTechColor(l) }}
+                  aria-hidden="true"
+                />
+                {l}
+              </span>
+            ))}
           </span>
         </span>
-        <span className="hidden md:inline font-mono text-[10px] text-lead/40 shrink-0">
-          {r.pushed_at.split("-")[0]}
-        </span>
-        <span className="repo-card-toggle flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-black/10 dark:border-white/15 text-lead">
-          <Plus size={14} aria-hidden="true" />
+        <span className="hidden shrink-0 text-sm text-lead md:inline">{updated}</span>
+        <span className="repo-card-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/10 text-lead">
+          <Plus size={15} aria-hidden="true" />
         </span>
       </button>
 
       <div id={panelId} className="repo-card-panel" aria-hidden={!open} inert={!open}>
         <div className="overflow-hidden">
-          <div className="repo-card-body pb-5 pl-10 md:pl-11 pr-2">
-            <p className={`max-w-2xl text-sm leading-relaxed ${r.description ? "text-ink/80" : "text-lead/60 italic"}`}>
+          <div className="repo-card-body pb-5 pr-2 md:pb-6">
+            <p className={`max-w-2xl text-base leading-relaxed ${r.description ? "text-ink/85" : "italic text-lead"}`}>
               {r.description || copy.empty}
             </p>
-
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.14em] text-lead/70">
-              {languages.length > 4 && <span>{languages.slice(4).join(" · ")}</span>}
-              <span className="inline-flex items-center gap-1">
-                <Star size={11} aria-hidden="true" /> {r.stargazers_count}
-              </span>
-              <span>
-                {copy.updated} {updated}
-              </span>
-              <span>{(r.size / 1024).toFixed(1)} MB</span>
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center gap-2">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <a
                 href={r.html_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="repo-card-primary inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-bold text-white"
+                className="materia-button bg-ink text-page !min-h-10 !py-2 !px-5 text-sm font-semibold"
               >
-                {copy.open} <ArrowUpRight size={13} aria-hidden="true" />
+                {copy.open} <ArrowUpRight size={15} aria-hidden="true" />
               </a>
-              <a
-                href={`${r.html_url}#readme`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="repo-card-action"
+              <button
+                type="button"
+                onClick={copyClone}
+                className="materia-button border border-ink/15 text-ink hover:border-ink/30 !min-h-10 !py-2 !px-4 text-sm font-medium"
               >
-                <BookOpen size={13} aria-hidden="true" /> README
-              </a>
-              <a
-                href={`${r.html_url}/commits`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="repo-card-action"
-              >
-                <GitCommitHorizontal size={13} aria-hidden="true" /> Commits
-              </a>
-              <button type="button" onClick={copyClone} className="repo-card-action">
-                {copied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+                {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
                 <span aria-live="polite">{copied ? copy.copied : copy.clone}</span>
               </button>
+              {r.stargazers_count > 0 && (
+                <span className="ml-1 inline-flex items-center gap-1 text-sm text-lead">
+                  <Star size={14} aria-hidden="true" /> {r.stargazers_count}
+                </span>
+              )}
             </div>
           </div>
         </div>

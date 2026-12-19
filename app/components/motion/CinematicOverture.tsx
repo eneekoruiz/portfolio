@@ -51,14 +51,12 @@ interface CinematicOvertureProps {
 /**
  * CinematicOverture — the "Bienvenido" prologue, ≈ 4 s, one GSAP timeline.
  *
- *   Act 1 · Awakening — film grain, a filament of light on the horizon,
- *           a soft bloom.
+ *   Act 1 · Awakening — film grain and a soft bloom, nothing else.
  *   Act 2 · Presence  — the welcome word rises letter by letter through a
  *           mask, holds a breath and lifts away. Nothing else on screen.
- *   Act 3 · Transfer  — the filament stretches across the screen and becomes
- *           the horizon of the sand; the curtain fades onto the hero, which is
- *           already framed looking across the sand, so its crane shot
- *           continues the movement without a cut.
+ *   Act 3 · Transfer  — the bloom opens and the curtain fades onto the hero,
+ *           which is already framed looking across the sand, so its crane
+ *           shot continues the movement without a cut.
  *
  * Performance: only transform, opacity and clip-path are animated (no layout,
  * no animated blur radius); the bloom is a pre-blurred gradient that only
@@ -119,7 +117,6 @@ export function CinematicOverture({ lang, onComplete }: CinematicOvertureProps) 
       container.querySelector<T>(selector);
     const grain = q<HTMLElement>(".overture-grain");
     const bloom = q<HTMLElement>(".overture-bloom");
-    const horizon = q<HTMLElement>(".overture-horizon");
     const chars = container.querySelectorAll<HTMLElement>(".overture-char");
 
     const tl = gsap.timeline({
@@ -132,27 +129,22 @@ export function CinematicOverture({ lang, onComplete }: CinematicOvertureProps) 
     });
     tlRef.current = tl;
 
-    // Act 1 · Awakening. The filament grows with scaleX (compositor only).
+    // Act 1 · Awakening (compositor-only: opacity and scale).
     tl.to(grain, { opacity: 0.05, duration: 0.9, ease: "power2.inOut" }, 0)
-      .to(horizon, { opacity: 0.8, scaleX: 0.12, duration: 0.7, ease: "expo.out" }, 0.15)
-      .to(horizon, { scaleX: 0.18, opacity: 1, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.7)
-      .to(bloom, { opacity: 1, scale: 1, duration: 1.6, ease: "expo.out" }, 0.3);
+      .to(bloom, { opacity: 1, scale: 1, duration: 1.6, ease: "expo.out" }, 0.2);
 
-    // Act 2 · Presence. The word rises through a mask under the filament.
-    tl.to(horizon, { scaleX: 0.06, opacity: 0.4, duration: 0.4, ease: "power3.inOut" }, 1.2)
-      .fromTo(
-        chars,
-        { y: 0, yPercent: 105, rotationX: -60 },
-        { yPercent: 0, rotationX: 0, duration: 0.75, stagger: 0.05, ease: "expo.out" },
-        1.3,
-      )
-      .to(chars, { yPercent: -60, opacity: 0, duration: 0.5, stagger: 0.025, ease: "power3.in" }, 2.85);
+    // Act 2 · Presence. The word rises through a mask.
+    tl.fromTo(
+      chars,
+      { y: 0, yPercent: 105, rotationX: -60 },
+      { yPercent: 0, rotationX: 0, duration: 0.8, stagger: 0.05, ease: "expo.out" },
+      0.75,
+    ).to(chars, { yPercent: -60, opacity: 0, duration: 0.5, stagger: 0.025, ease: "power3.in" }, 2.4);
 
-    // Act 3 · Transfer. The filament spans the screen and becomes the horizon.
-    tl.to(horizon, { scaleX: 1, opacity: 0.55, y: "-22vh", duration: 0.7, ease: "expo.inOut" }, 3.2)
-      .to(bloom, { opacity: 0, scale: 1.4, duration: 0.6, ease: "power2.in" }, 3.3)
-      .set(container, { pointerEvents: "none" }, 3.5)
-      .to(container, { opacity: 0, duration: 0.55, ease: "power2.inOut" }, 3.55);
+    // Act 3 · Transfer. The bloom opens and the curtain lifts onto the hero.
+    tl.to(bloom, { opacity: 0, scale: 1.4, duration: 0.6, ease: "power2.in" }, 2.8)
+      .set(container, { pointerEvents: "none" }, 3.0)
+      .to(container, { opacity: 0, duration: 0.55, ease: "power2.inOut" }, 3.05);
 
     return () => {
       unlock();
@@ -172,7 +164,6 @@ export function CinematicOverture({ lang, onComplete }: CinematicOvertureProps) 
     >
       <div className="overture-grain" aria-hidden="true" />
       <div className="overture-bloom" aria-hidden="true" />
-      <div className="overture-horizon" aria-hidden="true" />
 
       <div className="relative z-10 flex flex-col items-center">
         <div className="overture-word" aria-hidden="true" dir="auto">

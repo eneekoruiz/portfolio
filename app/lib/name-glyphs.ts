@@ -20,6 +20,9 @@ export interface NameLayout {
   size: number;
   family: string;
   letterSpacing: number;
+  /** Resting weight from the "wght" axis (canvas cannot set the axis). */
+  weight: number;
+  upper: boolean;
   /** Union of the letter boxes, in root coordinates. */
   bounds: { x: number; y: number; w: number; h: number };
 }
@@ -52,6 +55,8 @@ export function measureName(
   const style = getComputedStyle(chars[0]);
   const size = parseFloat(style.fontSize) || 160;
   const letterSpacing = parseFloat(style.letterSpacing) || 0;
+  const wght = /"wght"\s+([\d.]+)/.exec(style.fontVariationSettings);
+  const weight = Math.max(100, Math.min(1000, wght ? parseFloat(wght[1]) : 850));
   const glyphs = chars.map((char) => {
     const [x, y] = offsetWithin(char, root);
     return {
@@ -71,6 +76,8 @@ export function measureName(
     size,
     family: style.fontFamily,
     letterSpacing,
+    weight,
+    upper: style.textTransform === "uppercase",
     bounds: { x: minX, y: minY, w: maxX - minX, h: maxY - minY },
   };
 }
@@ -90,14 +97,16 @@ export function drawGlyphs(
   ctx.fillStyle = "#fff";
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
-  // The resting weight of the name (the variable axes are not reachable from
-  // canvas, and wdth 100 / wght 850 is what the page shows at rest).
-  ctx.font = `850 ${size}px ${layout.family}`;
+  // Canvas cannot reach the variable axes: the weight comes from the "wght"
+  // axis, and each glyph is stretched to the width the page gives it, which
+  // stands in for the "wdth" axis.
+  ctx.font = `${Math.round(layout.weight)} ${size}px ${layout.family}`;
   const metrics = ctx.measureText("Hg");
   const ascent = metrics.fontBoundingBoxAscent ?? size * 0.93;
   const descent = metrics.fontBoundingBoxDescent ?? size * 0.24;
   for (const g of layout.glyphs) {
     if (!g.ch.trim()) continue;
+    const ch = layout.upper ? g.ch.toUpperCase() : g.ch;
     // A negative letter-spacing trims the box after the glyph: its ink centre
     // sits half the spacing to the right of the box centre.
     const cx = (g.x - ox + (g.w - layout.letterSpacing) / 2) * scale;
@@ -105,6 +114,13 @@ export function drawGlyphs(
     const h = g.h * scale;
     // Half-leading: the em box is centred in the letter's line box.
     const baseline = top + (h - (ascent + descent)) / 2 + ascent;
-    ctx.fillText(g.ch, cx, baseline);
+    const natural = ctx.measureText(ch).width;
+    const target = (g.w - layout.letterSpacing) * scale;
+    const sx = natural > 0 ? Math.max(0.3, Math.min(3, target / natural)) : 1;
+    ctx.save();
+    ctx.translate(cx, 0);
+    ctx.scale(sx, 1);
+    ctx.fillText(ch, 0, baseline);
+    ctx.restore();
   }
 }

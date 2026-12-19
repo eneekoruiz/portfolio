@@ -40,7 +40,7 @@ export function ContactTile({
         <span className="contact-tile-label text-lg sm:text-xl font-bold text-ink">
           {label}
         </span>
-        <span className="contact-tile-value break-all font-mono text-[11px] text-lead">
+        <span className="contact-tile-value break-all font-mono text-xs text-lead">
           {value}
         </span>
         <span className="contact-tile-action mt-auto flex items-center gap-2 text-xs font-bold text-ink">
@@ -56,7 +56,7 @@ export function ContactTile({
           <Icon size={30} style={{ color }} />
         </span>
         <span className="text-sm sm:text-base font-bold text-ink">{action}</span>
-        <span className="break-all text-center font-mono text-[10px] sm:text-xs text-lead">
+        <span className="break-all text-center font-mono text-xs sm:text-sm text-lead">
           {value}
         </span>
       </span>

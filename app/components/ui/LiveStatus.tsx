@@ -30,7 +30,7 @@ export function LiveStatus({ label }: { label: string }) {
   }, []);
 
   return (
-    <div className="inline-flex items-center gap-[.45rem] text-[11px] font-semibold px-[.9rem] py-[.38rem] rounded-full bg-black/5 dark:bg-white/[0.04] border border-black/[.06] dark:border-white/10 text-lead w-fit tracking-[.04em] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none">
+    <div className="inline-flex items-center gap-[.45rem] text-xs font-semibold px-[.9rem] py-[.38rem] rounded-full bg-black/5 dark:bg-white/[0.04] border border-black/[.06] dark:border-white/10 text-lead w-fit tracking-[.04em] focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none">
       <MapPin size={10} aria-hidden="true" />
       <span>Donostia</span>
       {time && (
@@ -42,7 +42,7 @@ export function LiveStatus({ label }: { label: string }) {
       )}
       <span>·</span>
       <span className="w-[6px] h-[6px] rounded-full bg-[#34c759] shadow-[0_0_7px_#34c759] shrink-0" />
-      <span className="text-[#1a7a2e] dark:text-[#34c759] font-bold">
+      <span className="text-[#156525] dark:text-[#4ade80] font-bold">
         {label}
       </span>
     </div>

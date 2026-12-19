@@ -460,11 +460,13 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       canvas.remove();
       return;
     }
-    let res = createResources(gl);
-    if (!res) {
-      canvas.remove();
-      return;
-    }
+    // Compiling the shader is the most expensive thing the page does on
+    // load (hundreds of ms on weak GPUs). Doing it inside this effect used
+    // to block hydration, so it waits for the first idle moment instead; the
+    // overture covers the hero meanwhile. The canvas stays invisible until it
+    // has drawn once, so no black frame shows through.
+    let res: Resources | null = null;
+    canvas.style.opacity = "0";
 
     // x, y (CSS px in the stage), start time (s), amplitude. Ring buffers.
     const impacts = new Float32Array(MAX_IMPACTS * 4);
@@ -486,8 +488,21 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
     // Resolution: follows the pixel ratio, lower on touch devices, and steps
     // down if the GPU cannot keep up.
     const coarse = matchMedia("(pointer: coarse)").matches;
+    // A software rasteriser (no GPU: SwiftShader, llvmpipe, some VMs and the
+    // machines that score PageSpeed) pays for every pixel on the CPU: it
+    // gets a quarter of the pixels and no ambient ripples, only the ones the
+    // visitor makes.
+    const renderer = (() => {
+      const info = gl.getExtension("WEBGL_debug_renderer_info");
+      return String(
+        gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "",
+      );
+    })();
+    const software = /swiftshader|llvmpipe|software|softpipe|basic render/i.test(renderer);
     const maxScale = () =>
-      Math.max(MIN_SCALE, coarse ? 0.85 : Math.min(window.devicePixelRatio || 1, 1.5) * 0.75);
+      software
+        ? MIN_SCALE * 0.7
+        : Math.max(MIN_SCALE, coarse ? 0.85 : Math.min(window.devicePixelRatio || 1, 1.5) * 0.75);
     let scale = maxScale();
     let lastFrameTs = 0;
     let animating = false;
@@ -523,9 +538,9 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       const { u } = res;
       const dark = document.documentElement.classList.contains("dark");
       gl.uniform3fv(u.uBase, readHex("--page", dark ? [0.04, 0.05, 0.06] : [0.95, 0.94, 0.91]));
-      gl.uniform3fv(u.uLit, dark ? [0.8, 0.86, 1] : [0.95, 0.9, 0.78]);
-      gl.uniform3fv(u.uShade, dark ? [0.55, 0.55, 0.45] : [0.8, 0.74, 0.55]);
-      gl.uniform1f(u.uStrength, dark ? 0.095 : 0.125);
+      gl.uniform3fv(u.uLit, dark ? [0.74, 0.82, 1] : [0.95, 0.9, 0.78]);
+      gl.uniform3fv(u.uShade, dark ? [0.42, 0.44, 0.5] : [0.8, 0.74, 0.55]);
+      gl.uniform1f(u.uStrength, dark ? 0.11 : 0.125);
       gl.uniform1f(u.uGrain, dark ? 0.045 : 0.07);
     };
 
@@ -629,7 +644,13 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
         fastFrames++;
         slowFrames = 0;
       }
-      if (slowFrames > 45 && scale > MIN_SCALE) {
+      // Very slow frames (no GPU, a weak phone) drop the resolution at once
+      // instead of easing down over seconds of janky frames.
+      if (frameEma > 45 && slowFrames > 4 && scale > MIN_SCALE * 0.7) {
+        scale = Math.max(MIN_SCALE * 0.7, scale * 0.65);
+        slowFrames = 0;
+        resize();
+      } else if (slowFrames > 45 && scale > MIN_SCALE) {
         scale = Math.max(MIN_SCALE, scale - 0.15);
         slowFrames = 0;
         resize();
@@ -744,6 +765,11 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       clock += Math.min(dy, 200) * 0.006;
       wake();
     };
+    // The hero refits the name (line widths) after fonts load and on resize.
+    const onGlyphs = () => {
+      nameSize = "";
+      resize();
+    };
     const onName = (e: Event) => {
       const { depth, calm: keepCalm, instant } =
         (e as CustomEvent<{ depth?: number; calm?: boolean; instant?: boolean }>).detail ?? {};
@@ -823,6 +849,7 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
     window.addEventListener("tectonic-impact", onTectonic);
     window.addEventListener("sand-wake", onWake);
     window.addEventListener("sand-name", onName);
+    window.addEventListener("sand-glyphs", onGlyphs);
     window.addEventListener("scroll", onScroll, { passive: true });
     let fontsPending = true;
     document.fonts?.ready.then(() => {
@@ -836,12 +863,37 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
 
     const ambient = setInterval(() => {
       if (!isOn() || !visible || document.hidden) return;
-      if (Date.now() - lastUserAction < IDLE_BEFORE_AMBIENT_MS) return;
+      if (software || Date.now() - lastUserAction < IDLE_BEFORE_AMBIENT_MS) return;
       impact(width * (0.3 + Math.random() * 0.4), height * (0.35 + Math.random() * 0.3), 0.3);
     }, AMBIENT_MS);
     wakeRef.current = wake;
 
+    let initTimer = 0;
+    const init = () => {
+      initTimer = 0;
+      if (lost) return;
+      res = createResources(gl);
+      if (!res) {
+        canvas.remove();
+        return;
+      }
+      applyTheme();
+      nameSize = "";
+      resize();
+      requestAnimationFrame(() => {
+        canvas.style.transition = "opacity 400ms ease";
+        canvas.style.opacity = "";
+      });
+    };
+    const idle = "requestIdleCallback" in window;
+    if (idle) initTimer = window.requestIdleCallback(init, { timeout: 900 });
+    else initTimer = window.setTimeout(init, 120);
+
     return () => {
+      if (initTimer) {
+        if (idle) window.cancelIdleCallback(initTimer);
+        else clearTimeout(initTimer);
+      }
       cancelAnimationFrame(frame);
       clearInterval(ambient);
       resizeObserver.disconnect();
@@ -853,6 +905,7 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       window.removeEventListener("tectonic-impact", onTectonic);
       window.removeEventListener("sand-wake", onWake);
       window.removeEventListener("sand-name", onName);
+      window.removeEventListener("sand-glyphs", onGlyphs);
       window.removeEventListener("scroll", onScroll);
       fontsPending = false;
       document.removeEventListener("visibilitychange", wake);

@@ -11,17 +11,9 @@ import {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
-import { Flip } from "gsap/Flip";
-import {
-  materia,
-  setMateriaPalette,
-  type OpticalSurface,
-} from "../../lib/materia";
-import { SpringValue } from "../../lib/spring";
+import { materia, setMateriaPalette } from "../../lib/materia";
 import { useMotionEnabled } from "../../hooks/useMotionEnabled";
 import { usePreferredMotion } from "../../hooks/usePreferredMotion";
-
-gsap.registerPlugin(Flip);
 
 interface Request {
   source: HTMLElement;
@@ -57,50 +49,50 @@ export function UmbralProvider({ children }: { children: ReactNode }) {
   const enabled = useMotionEnabled();
   const reduced = usePreferredMotion();
 
+  /**
+   * Card → case study. A panel in the project's colour opens out of the card
+   * (clip-path, so nothing is scaled or distorted), the project's name rises
+   * through a mask exactly where the case study prints it, and Next mounts
+   * the page underneath meanwhile. When the page is there, the name glides
+   * onto the real heading and the panel dissolves into the page: no cut, no
+   * loading screen. Touch screens get the same journey.
+   */
   const navigate = useCallback<Navigate>(
     ({ source, id, color, url }) => {
       if (journeyRef.current) return;
       const shell = shellRef.current;
-      if (
-        !shell ||
-        !enabled ||
-        reduced ||
-        matchMedia("(pointer: coarse)").matches
-      ) {
+      if (!shell || !enabled || reduced) {
         router.push(url, { scroll: false });
         return;
       }
       const rect = source.getBoundingClientRect();
-      const clone = source.cloneNode(true) as HTMLElement;
-      clone.removeAttribute("id");
-      clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-      clone.setAttribute("data-umbral-clone", "");
-      clone.style.height = "100%";
-      const heading = clone.querySelector<HTMLElement>("[data-project-title]");
-      const visual = clone.querySelector<HTMLElement>("[data-project-visual]");
-      shell.replaceChildren(clone);
+      const vw = document.documentElement.clientWidth;
+      const vh = window.innerHeight;
+      const name =
+        source.querySelector("[data-project-title]")?.textContent?.trim() ?? "";
+      const veil = document.createElement("div");
+      veil.className = "umbral-veil";
+      const mask = document.createElement("div");
+      mask.className = "umbral-title-mask";
+      const title = document.createElement("div");
+      title.className = "umbral-title";
+      title.textContent = name;
+      mask.appendChild(title);
+      shell.replaceChildren(veil, mask);
+      shell.style.setProperty("--umbral-accent", color);
       shell.hidden = false;
-      Object.assign(shell.style, {
-        top: `${rect.top}px`,
-        left: `${rect.left}px`,
-        width: `${rect.width}px`,
-        height: `${rect.height}px`,
-        opacity: "1",
-        borderRadius: "20px",
-        background: "transparent",
+      const inset = (t: number, r: number, b: number, l: number, round: number) =>
+        `inset(${t}px ${r}px ${b}px ${l}px round ${round}px)`;
+      gsap.set(shell, {
+        opacity: 1,
+        clipPath: inset(
+          Math.max(0, rect.top),
+          Math.max(0, vw - rect.right),
+          Math.max(0, vh - rect.bottom),
+          Math.max(0, rect.left),
+          18,
+        ),
       });
-      const optical: OpticalSurface = {
-        element: shell,
-        color,
-        radius: 20,
-        visible: true,
-        hover: new SpringValue(0.8),
-        x: new SpringValue(0.5),
-        y: new SpringValue(0.5),
-        tangentX: new SpringValue(0),
-        tangentY: new SpringValue(-1),
-      };
-      materia.surfaces.add(optical);
       setMateriaPalette(color, materia.secondary);
       materia.warp.target = 1;
       umbral.active = true;
@@ -109,45 +101,26 @@ export function UmbralProvider({ children }: { children: ReactNode }) {
       window.__lenis?.stop();
       document.documentElement.dataset.umbral = "active";
       const content = contentRef.current;
-      if (content) {
-        content.inert = true;
-        gsap.to(content, { opacity: 0, duration: 0.18, overwrite: true });
-      }
+      if (content) content.inert = true;
+
       let disposed = false;
       let handingOff = false;
-      let transition: ViewTransition | undefined;
-      let destination: HTMLElement | null = null;
       let destinationTitle: HTMLElement | null = null;
-      let destinationVisual: HTMLElement | null = null;
-      let animation: gsap.core.Timeline | undefined;
       let timeout: ReturnType<typeof setTimeout>;
-      let frame = 0;
+      const timelines: gsap.core.Timeline[] = [];
       const dispose = () => {
         if (disposed) return;
         disposed = true;
         clearTimeout(timeout);
-        cancelAnimationFrame(frame);
-        animation?.kill();
-        gsap.killTweensOf(shell);
+        for (const tl of timelines) tl.kill();
         if (content) {
           gsap.killTweensOf(content);
           content.style.removeProperty("opacity");
           content.inert = false;
         }
-        gsap.killTweensOf(clone.querySelectorAll("[data-project-body]"));
-        if (transition) {
-          try {
-            transition.skipTransition();
-          } catch {}
-          transition = undefined;
-        }
         shell.hidden = true;
         shell.replaceChildren();
         shell.removeAttribute("style");
-        destination?.style.removeProperty("view-transition-name");
-        destinationTitle?.style.removeProperty("view-transition-name");
-        destinationVisual?.style.removeProperty("view-transition-name");
-        materia.surfaces.delete(optical);
         materia.warp.target = 0;
         umbral.active = false;
         journeyRef.current = null;
@@ -164,52 +137,30 @@ export function UmbralProvider({ children }: { children: ReactNode }) {
         const journey = journeyRef.current;
         if (disposed || handingOff || !journey?.arrived || !journey.expanded)
           return;
-        destination = document.querySelector<HTMLElement>(
+        handingOff = true;
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        const destination = document.querySelector<HTMLElement>(
           `[data-umbral-destination="${CSS.escape(id)}"]`,
         );
-        destinationTitle =
-          destination?.querySelector<HTMLElement>("h1") ?? null;
-        destinationVisual =
-          destination?.querySelector<HTMLElement>("[data-project-visual]") ??
-          null;
-        if (!destination) {
-          dispose();
-          return;
-        }
-        handingOff = true;
-        // FLIP keeps the surface live while Next mounts. Native snapshots only own the final handoff.
-        if (document.startViewTransition && !document.hidden) {
-          shell.style.viewTransitionName = "project-surface";
-          if (heading) heading.style.viewTransitionName = "project-title";
-          if (visual && destinationVisual)
-            visual.style.viewTransitionName = "project-image";
-          try {
-            const vt = document.startViewTransition(() => {
-              shell.hidden = true;
-              if (content) content.style.opacity = "1";
-              if (destination)
-                destination.style.viewTransitionName = "project-surface";
-              if (destinationTitle)
-                destinationTitle.style.viewTransitionName = "project-title";
-              if (destinationVisual)
-                destinationVisual.style.viewTransitionName = "project-image";
-            });
-            transition = vt;
-            vt.ready.catch(() => {});
-            vt.updateCallbackDone.catch(() => {});
-            vt.finished.then(finishFocus, finishFocus);
-          } catch {
-            finishFocus();
-          }
-        } else {
-          if (content) content.style.opacity = "1";
-          gsap.to(shell, {
-            opacity: 0,
-            duration: 0.2,
-            ease: "expo.out",
-            onComplete: finishFocus,
+        destinationTitle = destination?.querySelector<HTMLElement>("h1") ?? null;
+        if (content) content.style.opacity = "1";
+        const handoff = gsap.timeline({ onComplete: finishFocus });
+        timelines.push(handoff);
+        if (destinationTitle) {
+          // Glide onto the real heading, then let the page show through.
+          mask.style.overflow = "visible";
+          const a = title.getBoundingClientRect();
+          const b = destinationTitle.getBoundingClientRect();
+          const scale = a.height ? Math.min(1.3, Math.max(0.75, b.height / a.height)) : 1;
+          handoff.to(title, {
+            x: b.left + b.width / 2 - (a.left + a.width / 2),
+            y: b.top + b.height / 2 - (a.top + a.height / 2),
+            scale,
+            duration: 0.45,
+            ease: "expo.inOut",
           });
         }
+        handoff.to(shell, { opacity: 0, duration: 0.4, ease: "power2.out" }, 0.25);
       };
       const journey: Journey = {
         url,
@@ -220,62 +171,31 @@ export function UmbralProvider({ children }: { children: ReactNode }) {
         dispose,
       };
       journeyRef.current = journey;
-      const state = Flip.getState([
-        shell,
-        ...(heading ? [heading] : []),
-        ...(visual ? [visual] : []),
-      ]);
-      Object.assign(shell.style, {
-        top: "0px",
-        left: "0px",
-        width: "100vw",
-        height: "100dvh",
-        borderRadius: "0px",
-      });
-      if (visual) {
-        clone.appendChild(visual);
-        Object.assign(visual.style, {
-          position: "absolute",
-          insetInlineEnd: "-2vw",
-          top: "10vh",
-          width: "min(65vw, 900px)",
-          height: "auto",
-          opacity: "0.22",
-          transform: "none",
-          pointerEvents: "none",
-        });
-      }
-      if (heading)
-        Object.assign(heading.style, {
-          position: "absolute",
-          left: "50%",
-          top: "40vh",
-          transform: "translate(-50%, -50%)",
-          width: "min(90vw, 1200px)",
-          margin: "0",
-          textAlign: "center",
-          fontSize: "clamp(3rem, 11vw, 9rem)",
-          lineHeight: "0.85",
-          letterSpacing: "-0.05em",
-          color,
-        });
-      animation = Flip.from(state, {
-        duration: 0.72,
-        ease: "expo.inOut",
-        scale: true,
-        nested: true,
+
+      const open = gsap.timeline({
         onComplete: () => {
           journey.expanded = true;
           complete();
         },
       });
-      gsap.to(clone.querySelectorAll("[data-project-body]"), {
-        opacity: 0,
-        duration: 0.18,
-        overwrite: true,
-      });
-      // Next navigates during the expansion, rather than waiting behind a loading screen.
-      frame = requestAnimationFrame(() => router.push(url, { scroll: false }));
+      timelines.push(open);
+      open
+        .to(shell, { clipPath: inset(0, 0, 0, 0, 0), duration: 0.75, ease: "expo.inOut" }, 0)
+        .fromTo(
+          title,
+          { yPercent: 115, rotate: 2 },
+          { yPercent: 0, rotate: 0, duration: 0.8, ease: "expo.out" },
+          0.42,
+        );
+      if (content)
+        open.to(content, { opacity: 0, duration: 0.3, ease: "power1.out" }, 0.45);
+      // Next navigates during the expansion, rather than waiting behind a
+      // loading screen, but only once the panel covers the card's
+      // surroundings, so the old page never swaps under a half-open panel.
+      // The case study must open at its top, on its title: the home page's
+      // scroll position would land it mid-way through its pinned studio.
+      router.prefetch(url);
+      open.call(() => router.push(url), undefined, 0.5);
       timeout = setTimeout(dispose, 8000);
     },
     [enabled, reduced, router],
@@ -296,13 +216,21 @@ export function UmbralProvider({ children }: { children: ReactNode }) {
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") skip();
     };
+    // Phones resize the viewport's height when the URL bar slides; only a
+    // real width change cancels the journey.
+    let width = window.innerWidth;
+    const resize = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      skip();
+    };
     window.addEventListener("popstate", skip);
-    window.addEventListener("resize", skip);
+    window.addEventListener("resize", resize);
     window.addEventListener("keydown", escape);
     return () => {
       skip();
       window.removeEventListener("popstate", skip);
-      window.removeEventListener("resize", skip);
+      window.removeEventListener("resize", resize);
       window.removeEventListener("keydown", escape);
     };
   }, []);
@@ -315,7 +243,7 @@ export function UmbralProvider({ children }: { children: ReactNode }) {
       <div ref={contentRef}>{children}</div>
       <div
         ref={shellRef}
-        className="umbral-surface fixed z-[99990] overflow-hidden pointer-events-auto"
+        className="umbral-surface fixed inset-0 z-[99990] overflow-hidden pointer-events-auto"
         hidden
         inert
         aria-hidden="true"

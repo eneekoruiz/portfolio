@@ -233,14 +233,6 @@
      The outer frame keeps the original shadow and spring-driven tilt. */
   clip-path: circle(50%);
 }
-.hero-sensor {
-  display: none;
-}
-@media (pointer: coarse) {
-  .hero-sensor {
-    display: inline-flex;
-  }
-}
 .umbral-surface {
   will-change: transform;
 }
@@ -815,8 +807,30 @@ body::after {
   inset: 0;
   z-index: 0;
   transform-origin: 50% 55%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
+}
+/* The sand dissolves at both ends: under the navbar, and into the next
+   chapter, where the page's grain carries the texture on. Two static
+   gradients over the canvas, not a CSS mask: a mask over a canvas that
+   redraws every frame makes the browser re-composite the whole layer each
+   frame, which costs seconds of main thread on machines without a GPU. */
+.hero-ground::before,
+.hero-ground::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero-ground::before {
+  top: 0;
+  height: 14%;
+  background: linear-gradient(to bottom, var(--page), transparent);
+}
+.hero-ground::after {
+  bottom: 0;
+  height: 20%;
+  background: linear-gradient(to top, var(--page), transparent);
 }
 .hero-viewport {
   perspective: 1300px;
@@ -833,17 +847,17 @@ body::after {
 }
 /* Extruded letters: stacked shadows in one solid side colour read as the
    depth of solid type, and turn with the pointer. */
-.hero-title > div:first-child {
-  --side: color-mix(in srgb, var(--brand) 38%, #05070c);
+/* One ink, one side colour: the name is a single slab, not two words in two
+   colours. Every line is stretched to the first line's width (useNameFit). */
+.hero-title {
+  --name-w: 86;
+  --side: color-mix(in srgb, var(--ink) 55%, #000);
 }
-.hero-title > div:last-child {
-  --side: color-mix(in srgb, var(--brand) 58%, #02040a);
+.dark .hero-title {
+  --side: color-mix(in srgb, currentColor 38%, var(--page));
 }
-.dark .hero-title > div:first-child {
-  --side: color-mix(in srgb, currentColor 42%, var(--page));
-}
-.dark .hero-title > div:last-child {
-  --side: color-mix(in srgb, var(--brand) 55%, var(--page));
+.hero-title > div + div {
+  margin-top: 0.02em;
 }
 /* While the name rises out of the sand (useHeroCinematic) each letter carries
    --name-dig, how far it stands out of the bed (0: flush, 1: full depth), and
@@ -893,8 +907,8 @@ body::after {
    scroll tension axes of KineticText. */
 .hero-title [data-kinetic-char] {
   font-variation-settings:
-    "wdth" calc(var(--type-width, 100) + var(--prox-w, 0)),
-    "wght" calc(var(--type-weight, 850) + var(--prox-g, 0));
+    "wdth" calc(var(--name-w, 100) + var(--type-width, 100) - 100 + var(--prox-w, 0)),
+    "wght" calc(var(--type-weight, 850) + 150 + var(--prox-g, 0));
 }
 
 /* Contextual cursor over the sand: a stylus ring instead of the dot. */
@@ -946,7 +960,7 @@ body::after {
 }
 .repo-card-head:hover .repo-card-name,
 .repo-card[data-open] .repo-card-name {
-  color: var(--repo-accent);
+  color: var(--brand);
 }
 .repo-card-toggle {
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
@@ -960,12 +974,10 @@ body::after {
 .repo-card[data-open] {
   border-radius: 1.25rem;
   border-color: transparent;
-  background: color-mix(in srgb, var(--repo-accent) 6%, var(--page));
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--repo-accent) 22%, transparent),
-    0 18px 40px -28px color-mix(in srgb, var(--repo-accent) 60%, transparent);
+  background: color-mix(in srgb, var(--ink) 3%, var(--page));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent);
   margin-block: 0.5rem;
-  padding-inline: 0.5rem;
+  padding-inline: 1rem;
 }
 .repo-card-panel {
   display: grid;
@@ -985,32 +997,6 @@ body::after {
   transform: none;
   transition-delay: 0.08s;
 }
-.repo-card-primary {
-  background: color-mix(in srgb, var(--repo-accent) 78%, #111);
-  box-shadow: 0 8px 20px -10px var(--repo-accent);
-  transition: transform 0.2s ease, filter 0.2s ease;
-}
-.repo-card-primary:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.08);
-}
-.repo-card-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: 9999px;
-  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-.repo-card-action:hover {
-  background: color-mix(in srgb, var(--ink) 5%, transparent);
-  border-color: color-mix(in srgb, var(--repo-accent) 50%, transparent);
-}
-
 /* "Beyond the code" cards: an icon badge that tips up and a brand line
    that draws across the top on hover. */
 .philosophy-card {
@@ -1042,4 +1028,76 @@ body::after {
   transform: translateY(-3px) rotate(-6deg);
   background: var(--brand);
   color: #fff;
+}
+
+/* Card → case study journey (UmbralProvider): the panel is the case study's
+   own background, and the name sits where the case study prints it, in the
+   same type, so the handoff onto the real page is a dissolve, not a cut. */
+.umbral-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--umbral-accent) 9%, transparent),
+      color-mix(in srgb, var(--umbral-accent) 4%, transparent)
+    ),
+    var(--page);
+}
+.umbral-title-mask {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(90vw, 1200px);
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  padding: 0.08em 0.12em 0.14em;
+}
+.umbral-title {
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  text-align: center;
+  font-size: clamp(3rem, 11vw, 9rem);
+  color: var(--umbral-accent);
+  text-shadow: 0 30px 100px color-mix(in srgb, var(--umbral-accent) 25%, transparent);
+  will-change: transform;
+}
+
+/* The hero name stays one colour under the pointer too: the light is a soft
+   sheen on the stone (light theme) or a warm sand glow (dark), not blue. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-title [data-glyph]::after {
+    background: radial-gradient(
+      150px circle at var(--glyph-light-x, 50%) var(--glyph-light-y, 50%),
+      rgba(255, 255, 255, 0.34) 0%,
+      transparent 70%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+  .dark .hero-title [data-glyph]::after {
+    background: radial-gradient(
+      150px circle at var(--glyph-light-x, 50%) var(--glyph-light-y, 50%),
+      #c9b48a 0%,
+      transparent 70%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+}
+/* The case study's title receives focus after the journey (for screen
+   readers and keyboards); it is not an interactive control, so no ring. */
+[data-umbral-destination] h1:focus {
+  outline: none;
+}
+
+/* Burst flight (useTypeMorph): individual transform properties, so the
+   flight composes with KineticText's per-letter transform. */
+.hero-title [data-kinetic-char] {
+  translate: var(--bx, 0px) var(--by, 0px);
+  rotate: var(--br, 0deg);
+  scale: var(--bs, 1);
 }

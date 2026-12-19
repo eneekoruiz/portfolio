@@ -11,6 +11,30 @@ import { UI_COPY } from "../../data/interface-translations";
 import { triggerTectonicImpact } from "../../lib/tectonic";
 
 const EMAIL = "eneekoruiz@gmail.com";
+/** When and where: one plain line, in every language of the site. */
+const AVAILABILITY: Record<Lang, string> = {
+  es: "Disponible para prácticas desde marzo de 2027 · Donostia o remoto",
+  en: "Available for internships from March 2027 · Donostia or remote",
+  eu: "Praktiketarako prest 2027ko martxotik aurrera · Donostia edo urrutitik",
+  fr: "Disponible en stage à partir de mars 2027 · Donostia ou à distance",
+  it: "Disponibile per tirocini da marzo 2027 · Donostia o da remoto",
+  de: "Ab März 2027 für ein Praktikum verfügbar · Donostia oder remote",
+  pt: "Disponível para estágio a partir de março de 2027 · Donostia ou remoto",
+  ca: "Disponible per a pràctiques des de març de 2027 · Donostia o en remot",
+  gl: "Dispoñible para prácticas desde marzo de 2027 · Donostia ou en remoto",
+  ja: "2027年3月からインターン可能 · ドノスティア またはリモート",
+  zh: "2027年3月起可实习 · 多诺斯蒂亚或远程",
+  ar: "متاح للتدريب بدءًا من مارس 2027 · دونوستيا أو عن بُعد",
+  ru: "Готов к стажировке с марта 2027 · Доностия или удалённо",
+  ko: "2027년 3월부터 인턴 가능 · 도노스티아 또는 원격",
+  hi: "मार्च 2027 से इंटर्नशिप के लिए उपलब्ध · डोनोस्टिया या रिमोट",
+  tr: "Mart 2027'den itibaren staja hazır · Donostia veya uzaktan",
+  nl: "Beschikbaar voor een stage vanaf maart 2027 · Donostia of op afstand",
+  sv: "Tillgänglig för praktik från mars 2027 · Donostia eller på distans",
+  pl: "Dostępny na praktyki od marca 2027 · Donostia lub zdalnie",
+  vi: "Sẵn sàng thực tập từ tháng 3/2027 · Donostia hoặc từ xa",
+};
+
 export function Contact({ t, lang = "es" }: { t: Tx; lang?: Lang }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -50,6 +74,10 @@ export function Contact({ t, lang = "es" }: { t: Tx; lang?: Lang }) {
       <div data-section-reveal className="contact-intro">
         <p className="max-w-2xl text-pretty text-lg font-medium leading-relaxed tracking-[-0.015em] text-ink/80 md:text-2xl md:leading-snug">
           {t.coP}
+        </p>
+        <p className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-emerald-600/20 bg-emerald-500/[0.07] px-4 py-2 text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+          <span className="contact-pulse h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+          {AVAILABILITY[lang] ?? AVAILABILITY.en}
         </p>
         <button
           type="button"
