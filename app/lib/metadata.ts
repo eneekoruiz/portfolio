@@ -5,15 +5,16 @@ const DOMAIN = "https://eneko-ruiz.vercel.app";
 export const baseMetadata: Metadata = {
   metadataBase: new URL(DOMAIN),
   title: {
-    default: "Eneko Ruiz — Ingeniero de Software · Full Stack",
+    default: "Eneko Ruiz — Ingeniero de Software · Full Stack y DevOps",
     template: "%s · Eneko Ruiz",
   },
   description:
-    "Portfolio de Eneko Ruiz, ingeniero de software full stack: proyectos, stack, forma de trabajar y contacto.",
+    "Portfolio de Eneko Ruiz, ingeniero de software full stack y DevOps: proyectos, stack, forma de trabajar y contacto.",
   keywords: [
     "Eneko Ruiz",
     "Software Engineer",
     "Full Stack Developer",
+    "DevOps Engineer",
     "Next.js",
     "React Developer",
     "Python Engineer",
@@ -33,11 +34,11 @@ export const baseMetadata: Metadata = {
     locale: "es_ES",
     url: DOMAIN,
     siteName: "Eneko Ruiz Portfolio",
-    title: "Eneko Ruiz — Full Stack Developer & Software Engineer",
+    title: "Eneko Ruiz — Full Stack & DevOps · Software Engineer",
     description: "Proyectos seleccionados, experiencia y formas de contacto.",
     images: [
       {
-        url: `${DOMAIN}/og.png`,
+        url: `${DOMAIN}/og.jpg`,
         width: 1200,
         height: 630,
         alt: "Eneko Ruiz Portfolio",
@@ -47,8 +48,8 @@ export const baseMetadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     creator: "@eneekoruiz",
-    title: "Eneko Ruiz — Full Stack Developer",
-    images: [`${DOMAIN}/og.png`],
+    title: "Eneko Ruiz — Full Stack & DevOps Developer",
+    images: [`${DOMAIN}/og.jpg`],
   },
   robots: {
     index: true,
@@ -80,10 +81,10 @@ export const jsonLd = {
       name: "Eneko Ruiz",
       url: DOMAIN,
       email: "eneekoruiz@gmail.com",
-      jobTitle: "Ingeniero de Software · Full Stack",
+      jobTitle: "Ingeniero de Software · Full Stack y DevOps",
       description:
-        "Ingeniero informático y desarrollador full stack con experiencia en aplicaciones web.",
-      image: `${DOMAIN}/og.png`,
+        "Ingeniero informático y desarrollador full stack y DevOps con experiencia en aplicaciones web.",
+      image: `${DOMAIN}/og.jpg`,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Donostia-San Sebastián",

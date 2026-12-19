@@ -1,48 +1,129 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Github, Linkedin, Mail } from "lucide-react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  FileText,
+  Github,
+  Linkedin,
+  Mail,
+  type LucideIcon,
+} from "lucide-react";
 import type { Lang, Tx } from "../../types";
 import { SectionFrame } from "./SectionFrame";
-import { useSpringHover } from "../../hooks/useSpringHover";
-import { useMotionEnabled } from "../../hooks/useMotionEnabled";
-import { useMateriaSurface } from "../../hooks/useMateriaSurface";
-import { ContactTile } from "./ContactTile";
-import { SignatureLink } from "../ui/SignatureLink";
 import { UI_COPY } from "../../data/interface-translations";
 import { triggerTectonicImpact } from "../../lib/tectonic";
 
 const EMAIL = "eneekoruiz@gmail.com";
-const LOCAL_TIME_REFRESH_MS = 30_000;
+/** When and where: one plain line, in every language of the site. */
+const AVAILABILITY: Record<Lang, string> = {
+  es: "Disponible para prácticas desde marzo de 2027 · Donostia o remoto",
+  en: "Available for internships from March 2027 · Donostia or remote",
+  eu: "Praktiketarako prest 2027ko martxotik aurrera · Donostia edo urrutitik",
+  fr: "Disponible en stage à partir de mars 2027 · Donostia ou à distance",
+  it: "Disponibile per tirocini da marzo 2027 · Donostia o da remoto",
+  de: "Ab März 2027 für ein Praktikum verfügbar · Donostia oder remote",
+  pt: "Disponível para estágio a partir de março de 2027 · Donostia ou remoto",
+  ca: "Disponible per a pràctiques des de març de 2027 · Donostia o en remot",
+  gl: "Dispoñible para prácticas desde marzo de 2027 · Donostia ou en remoto",
+  ja: "2027年3月からインターン可能 · ドノスティア またはリモート",
+  zh: "2027年3月起可实习 · 多诺斯蒂亚或远程",
+  ar: "متاح للتدريب بدءًا من مارس 2027 · دونوستيا أو عن بُعد",
+  ru: "Готов к стажировке с марта 2027 · Доностия или удалённо",
+  ko: "2027년 3월부터 인턴 가능 · 도노스티아 또는 원격",
+  hi: "मार्च 2027 से इंटर्नशिप के लिए उपलब्ध · डोनोस्टिया या रिमोट",
+  tr: "Mart 2027'den itibaren staja hazır · Donostia veya uzaktan",
+  nl: "Beschikbaar voor een stage vanaf maart 2027 · Donostia of op afstand",
+  sv: "Tillgänglig för praktik från mars 2027 · Donostia eller på distans",
+  pl: "Dostępny na praktyki od marca 2027 · Donostia lub zdalnie",
+  vi: "Sẵn sàng thực tập từ tháng 3/2027 · Donostia hoặc từ xa",
+};
 
-/** Rendered after mount: server and client clocks differ, and the offset changes with DST. */
-function useLocalTime(lang: Lang) {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const format = new Intl.DateTimeFormat(lang, {
-      timeZone: "Europe/Madrid",
-      hour: "2-digit",
-      minute: "2-digit",
-      timeZoneName: "shortOffset",
-    });
-    const tick = () => setTime(format.format(new Date()));
-    tick();
-    const id = setInterval(tick, LOCAL_TIME_REFRESH_MS);
-    return () => clearInterval(id);
-  }, [lang]);
-  return time;
+/**
+ * One channel: a full-width typographic line in the channel's own colour.
+ * Its logo sits in a tinted badge; on hover the line fills with the colour.
+ */
+function ContactRow({
+  label,
+  value,
+  href,
+  icon: Icon,
+  color,
+  ink = "#ffffff",
+  external = false,
+  ariaLabel,
+  children,
+}: {
+  label: string;
+  value: string;
+  href: string;
+  icon: LucideIcon;
+  /** The channel's colour: badge, arrow, glow and hover fill. */
+  color: string;
+  /** Text colour on the filled line (dark on light fills). */
+  ink?: string;
+  external?: boolean;
+  ariaLabel: string;
+  children?: ReactNode;
+}) {
+  const content = (
+    <>
+      <span className="contact-row-label">
+        <span className="contact-row-icon" aria-hidden="true">
+          <Icon size={20} strokeWidth={2} />
+        </span>
+        {label}
+      </span>
+      <span className="contact-row-value">{value}</span>
+    </>
+  );
+  const impact = (e: React.MouseEvent) =>
+    triggerTectonicImpact(e.clientX, e.clientY, 1.1);
+  return (
+    <li
+      className="contact-row"
+      data-section-reveal
+      style={{ "--row-color": color, "--row-ink": ink } as CSSProperties}
+    >
+      {href.startsWith("/") ? (
+        <Link href={href} className="contact-row-link" aria-label={ariaLabel} onClick={impact}>
+          {content}
+        </Link>
+      ) : (
+        <a
+          href={href}
+          className="contact-row-link"
+          aria-label={ariaLabel}
+          onClick={impact}
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {content}
+        </a>
+      )}
+      <span className="contact-row-actions">
+        {children}
+        <span className="contact-row-arrow" aria-hidden="true">
+          <ArrowUpRight size={22} strokeWidth={2.25} />
+        </span>
+      </span>
+    </li>
+  );
 }
 
 export function Contact({ t, lang = "es" }: { t: Tx; lang?: Lang }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const alive = useRef(true);
-  const motion = useMotionEnabled();
-  const cardRef = useRef<HTMLDivElement>(null);
-  useMateriaSurface(cardRef, "#1f4bff", motion, 28);
-  const mailRef = useSpringHover<HTMLAnchorElement>(motion);
   const ui = UI_COPY[lang];
-  const localTime = useLocalTime(lang);
 
   useEffect(() => {
     alive.current = true;
@@ -52,9 +133,8 @@ export function Contact({ t, lang = "es" }: { t: Tx; lang?: Lang }) {
     };
   }, []);
 
-  const copy = async (e?: React.MouseEvent) => {
-    if (e) triggerTectonicImpact(e.clientX, e.clientY, 1.25);
-    else triggerTectonicImpact(undefined, undefined, 1.25);
+  const copy = async (e: React.MouseEvent) => {
+    triggerTectonicImpact(e.clientX, e.clientY, 1.25);
     try {
       await navigator.clipboard.writeText(EMAIL);
       if (!alive.current) return;
@@ -69,82 +149,69 @@ export function Contact({ t, lang = "es" }: { t: Tx; lang?: Lang }) {
 
   return (
     <SectionFrame id="contact" index="05" label={t.coLb} title={t.coH}>
-      <div
-        ref={cardRef}
-        data-section-reveal
-        className="contact-intro materia-surface relative overflow-hidden rounded-[24px] border border-ink/15 transition-colors duration-300"
-      >
-        {/* The offer is the invitation; presence and one clear action follow. */}
-        <p className="contact-offer max-w-4xl text-balance text-[clamp(1.6rem,3.6vw,3rem)] font-black leading-[1.06] tracking-[-0.035em] text-ink">
-          {t.coP}
-        </p>
+      {/* One sentence that says when and where, then the channels as big
+          typographic lines: no cards, no repeated address, nothing small. */}
+      <p data-section-reveal className="contact-status">
+        <span className="contact-pulse" aria-hidden="true" />
+        {AVAILABILITY[lang] ?? AVAILABILITY.en}
+      </p>
 
-        <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-lead">
-          <span className="inline-flex items-center gap-2 font-semibold text-emerald-700 dark:text-emerald-400">
-            <span className="contact-pulse h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-            {t.status}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span>
-            Donostia
-            {localTime && <time className="ml-2 tabular-nums">{localTime}</time>}
-          </span>
-        </p>
-
-        <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-ink/10 pt-5">
-          <a
-            ref={mailRef}
-            href={`mailto:${EMAIL}`}
-            className="materia-button contact-primary !min-h-12 !px-6"
-          >
-            <Mail size={16} aria-hidden="true" />
-            {ui.email}
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-          <SignatureLink label={t.ctaCv} kind="cv" />
-          <p
-            role="status"
-            aria-live="polite"
-            className="contact-copy-status font-mono text-xs text-lead"
-          >
-            {status === "copied"
-              ? ui.copied
-              : status === "failed"
-                ? ui.copyFailed
-                : ""}
-          </p>
-        </div>
-      </div>
-
-      <div className="contact-tiles grid mt-4">
-        <ContactTile
-          label="Gmail"
+      <ul className="contact-list">
+        <ContactRow
+          label="Email"
           value={EMAIL}
-          action={ui.copyEmail}
-          color="#d83c30"
-          icon={status === "copied" ? Check : Mail}
-          onClick={copy}
-          motion={motion}
-        />
-        <ContactTile
-          label="GitHub"
-          value="github.com/eneekoruiz"
-          action={ui.profile}
-          color="#747a88"
-          icon={Github}
-          href="https://github.com/eneekoruiz"
-          motion={motion}
-        />
-        <ContactTile
+          href={`mailto:${EMAIL}`}
+          icon={Mail}
+          color="#d93025"
+          ariaLabel={`${ui.email}: ${EMAIL}`}
+        >
+          <button
+            type="button"
+            onClick={copy}
+            className="contact-row-copy"
+            aria-label={status === "copied" ? ui.copied : ui.copyEmail}
+          >
+            {status === "copied" ? (
+              <Check size={16} aria-hidden="true" />
+            ) : (
+              <Copy size={16} aria-hidden="true" />
+            )}
+            <span className="contact-row-copy-text">
+              {status === "copied" ? ui.copied.replace(/\.$/, "") : ui.copyEmail}
+            </span>
+          </button>
+        </ContactRow>
+        <ContactRow
           label="LinkedIn"
-          value="linkedin.com/in/eneekoruiz"
-          action={ui.connect}
-          color="#0077b5"
-          icon={Linkedin}
+          value="in/eneekoruiz"
           href="https://linkedin.com/in/eneekoruiz"
-          motion={motion}
+          icon={Linkedin}
+          color="#0a66c2"
+          external
+          ariaLabel={`${ui.connect}: LinkedIn`}
         />
-      </div>
+        <ContactRow
+          label="GitHub"
+          value="eneekoruiz"
+          href="https://github.com/eneekoruiz"
+          icon={Github}
+          color="#8250df"
+          external
+          ariaLabel={`${ui.profile}: GitHub`}
+        />
+        <ContactRow
+          label="CV"
+          value={t.ctaCv}
+          href="/curriculum"
+          icon={FileText}
+          color="var(--ember)"
+          ink="#111317"
+          ariaLabel={t.ctaCv}
+        />
+      </ul>
+      <p role="status" aria-live="polite" className="contact-copy-status">
+        {status === "failed" ? ui.copyFailed : status === "copied" ? ui.copied : ""}
+      </p>
     </SectionFrame>
   );
 }

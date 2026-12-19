@@ -1,58 +1,13 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Tx } from "../../types";
 import { useMotionEnabled } from "../../hooks/useMotionEnabled";
-import { useMateriaSurface } from "../../hooks/useMateriaSurface";
 import { useSpringHover } from "../../hooks/useSpringHover";
 import { SectionFrame } from "./SectionFrame";
 
 import { MaskedCopy } from "../motion/MaskedCopy";
-import { useSpringTilt } from "../../hooks/useSpringTilt";
-
-interface MetricCardProps {
-  value: string;
-  label: string;
-  motion: boolean;
-  className?: string;
-  index: number;
-}
-
-function MetricCard({
-  value,
-  label,
-  motion,
-  className = "",
-  index,
-}: MetricCardProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const visualRef = useRef<HTMLDListElement>(null);
-  useMateriaSurface(ref, "#1f4bff", motion, 20);
-  useSpringTilt(ref, visualRef, motion);
-
-  return (
-    <div
-      ref={ref}
-      className={`materia-surface about-metric relative flex flex-col justify-center overflow-hidden rounded-2xl border border-ink/15 transition-colors duration-300 ${className}`}
-      data-metric-index={index}
-    >
-      <dl
-        ref={visualRef}
-        data-metric-visual
-        data-metric-copy={value.length > 4 || undefined}
-      >
-        <dt className="mb-1 font-mono text-[9px] uppercase tracking-[0.12em] text-lead">
-          {label}
-        </dt>
-        <dd className="font-black leading-tight tracking-[-0.04em] text-ink">
-          {value}
-        </dd>
-      </dl>
-    </div>
-  );
-}
 
 export function About({ t }: { t: Tx }) {
   const motion = useMotionEnabled();
@@ -75,17 +30,6 @@ export function About({ t }: { t: Tx }) {
           </Link>
         </div>
 
-        <div data-section-reveal className="about-metrics grid grid-cols-3">
-          {t.metrics.map(([value, label], index) => (
-            <MetricCard
-              key={label}
-              value={value}
-              label={label}
-              motion={motion}
-              index={index}
-            />
-          ))}
-        </div>
       </div>
     </SectionFrame>
   );

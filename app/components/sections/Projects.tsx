@@ -3,11 +3,14 @@
 /**
  * PROJECTS SECTION — Selected Works & GitHub Activity
  * ─────────────────────────────────────────────────────────────────────────────
- * Selected works run as a horizontal reel: vertical scroll pins the section and
- * pans through every card, then resumes. Reduced motion gets native scroll-snap.
+ * Selected works run as a horizontal reel. With a mouse or trackpad, vertical
+ * scroll pins the section and pans through every card (horizontal gestures
+ * pan it too). On touch screens the cards peek in from the side, so a finger
+ * swipes them sideways: native scroll-snap, and vertical scroll simply passes
+ * by. Reduced motion gets the same native reel.
  */
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
@@ -17,7 +20,6 @@ import { usePreferredMotion } from "../../hooks/usePreferredMotion";
 import { UI_COPY } from "../../data/interface-translations";
 
 // Custom Hooks & Utilities
-import { useMobile } from "../../hooks/useMobile";
 import { useProjectsAnimations } from "../../hooks/useProjectsAnimations";
 import {
   loadNavState,
@@ -42,10 +44,37 @@ const PROJECT_NAV_NAMES: Record<string, string> = {
   "pke-web": "PKE Web",
 };
 
+const TOUCH_QUERY = "(hover: none) and (pointer: coarse), (max-width: 767px)";
+const subscribeTouch = (notify: () => void) => {
+  const query = matchMedia(TOUCH_QUERY);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+};
+/** Touch screens swipe the reel; the server renders the pinned layout. */
+function useTouchReel() {
+  return useSyncExternalStore(
+    subscribeTouch,
+    () => matchMedia(TOUCH_QUERY).matches,
+    () => false,
+  );
+}
+
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
   // Mobile URL-bar show/hide must not re-measure the pinned reel mid-scroll.
   ScrollTrigger.config({ ignoreMobileResize: true });
+  // A refresh unpins everything for a moment, which shortens the page, and
+  // then puts the scroll back. With the page's CSS smooth scrolling that
+  // "put back" became an animation the browser could lose, most of all on
+  // iOS, leaving the reader near the top: right back at the hero after
+  // opening a card's details. Scroll jumps are instant during a refresh.
+  const root = document.documentElement;
+  ScrollTrigger.addEventListener("refreshInit", () => {
+    root.style.scrollBehavior = "auto";
+  });
+  ScrollTrigger.addEventListener("refresh", () => {
+    root.style.removeProperty("scroll-behavior");
+  });
 }
 
 interface ProjectsProps {
@@ -86,12 +115,27 @@ export function Projects({
   const counterRef = useRef<HTMLSpanElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
 
-  // 1. Mobile view detection
-  const isMobile = useMobile();
   const reduced = usePreferredMotion();
-  // The reel is driven by the visitor's own scroll, so only the OS reduced-motion preference opts out.
-  const pinned = !reduced;
+  const touch = useTouchReel();
+  // Pinned only where scroll means "move the reel" unambiguously: a finger
+  // that sees cards side by side swipes sideways, so touch gets native snap.
+  const pinned = !reduced && !touch;
   const count = top3.length;
+  // GitHub's language breakdown is a second request per repository and is
+  // the first thing to go when the API is rate-limited, leaving one language.
+  // The portfolio already knows the stack of its featured projects: use it
+  // to complete a repository's list up to four.
+  const reposWithStack = useMemo(() => {
+    const known = new Map(top3.map((p) => [p.name.toLowerCase(), p.langs]));
+    return repos.map((r) => {
+      const extra = known.get(r.name.toLowerCase());
+      if (!extra || (r.langs?.length ?? 0) >= 4) return r;
+      const merged = [...(r.langs ?? [])];
+      for (const l of extra)
+        if (!merged.some((m) => m.toLowerCase() === l.toLowerCase())) merged.push(l);
+      return { ...r, langs: merged };
+    });
+  }, [repos, top3]);
 
   // 2. Navigation persistence handling on mount / return
   const isReturning = useRef(false);
@@ -141,6 +185,19 @@ export function Projects({
         track.removeEventListener("scroll", onScroll);
       };
     }
+    // A sideways trackpad swipe (or shift + wheel) pans the reel as well:
+    // it is translated into the vertical scroll that drives it.
+    const onWheel = (event: WheelEvent) => {
+      const dx = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
+      if (Math.abs(dx) <= Math.abs(event.shiftKey ? 0 : event.deltaY)) return;
+      const box = section.getBoundingClientRect();
+      if (box.top > 1 || box.bottom < innerHeight - 1) return;
+      const room = dx > 0 ? box.bottom - innerHeight : -box.top;
+      if (Math.abs(room) < 1) return;
+      event.preventDefault();
+      window.scrollBy({ top: dx, behavior: "instant" });
+    };
+    section.addEventListener("wheel", onWheel, { passive: false });
     // CSS sticky holds the stage (compositor, no pin jump); the section height is the scroll runway.
     const distance = () =>
       Math.max(0, track.scrollWidth - track.parentElement!.clientWidth);
@@ -191,6 +248,7 @@ export function Projects({
     }, section);
     return () => {
       ctx.revert();
+      section.removeEventListener("wheel", onWheel);
       section.style.removeProperty("--reel-distance");
     };
   }, [pinned, count]);
@@ -206,6 +264,21 @@ export function Projects({
       clearNavState();
     }
     onToggleProject(next);
+    // In the swipe reel a card growing taller can make the browser re-snap
+    // to another card: keep the one that was tapped where it is.
+    const track = trackRef.current;
+    const item = track?.children[idx] as HTMLElement | undefined;
+    if (pinned || !track || !item) return;
+    const settle = () => {
+      const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+      const dx =
+        item.getBoundingClientRect().left -
+        track.getBoundingClientRect().left -
+        pad;
+      if (Math.abs(dx) > 4) track.scrollBy({ left: dx, behavior: "instant" });
+    };
+    requestAnimationFrame(settle);
+    setTimeout(settle, 360);
   };
 
   return (
@@ -219,27 +292,17 @@ export function Projects({
       >
         <div className="projects-reel-stage">
         <div className="projects-header mb-5 md:mb-8">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="h-[1px] w-8 md:w-10 bg-ink opacity-12" />
-            <p className="font-mono text-[10px] font-bold tracking-[0.25em] uppercase text-lead">
-              {t.woLb || "PORTFOLIO DE INGENIERÍA"}
-            </p>
-          </div>
+          <p className="mb-3 text-sm font-semibold tracking-[-0.01em] text-brand md:text-base">
+            {t.woLb || "Proyectos"}
+          </p>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
             <h2
-              className="font-black text-[clamp(2.2rem,7vw,7rem)] tracking-tight leading-[0.95] text-ink uppercase perspective-1000"
+              className="font-black text-[clamp(2.25rem,5.6vw,5.5rem)] tracking-[-0.035em] leading-[0.98] text-ink perspective-1000"
               aria-label={t.woH}
             >
               <KineticText text={t.woH} enabled={motionEnabled && !reduced} />
             </h2>
-            <span className="mb-1 flex items-center gap-4 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-lead">
-              <span className="tabular-nums" aria-hidden="true">
-                <span ref={counterRef} className="text-brand">01</span>
-                <span className="opacity-40"> / </span>
-                {String(Math.max(count, 1)).padStart(2, "0")}
-              </span>
-              <span className="text-[10px]">{UI_COPY[lang].workHint} →</span>
-            </span>
+
           </div>
         </div>
 
@@ -283,12 +346,9 @@ export function Projects({
         className="border-t border-black/7 dark:border-white/10 py-8 md:py-14 px-5 md:px-8 max-w-[1200px] mx-auto relative z-10"
       >
         <div className="flex items-end justify-between pb-4 border-b border-black/7 dark:border-white/10 mb-1">
-          <p className="text-[9px] font-bold tracking-[0.22em] uppercase text-lead/60">
-            {t.ghLb || "ACTIVIDAD"}
-          </p>
-          <span className="font-mono text-[9px] text-lead/40">
-            {offline ? "offline" : `${repos?.length || 0}_repos`}
-          </span>
+          <h2 className="text-xl font-black tracking-[-0.03em] text-ink md:text-2xl">
+            {t.ghLb || "Actividad"}
+          </h2>
         </div>
 
         <div className="min-h-[200px]">
@@ -319,7 +379,7 @@ export function Projects({
                       {errorMsg}
                     </code>
                   )}
-                  <p className="text-[12px] leading-relaxed text-lead/60 mb-4">
+                  <p className="text-sm leading-relaxed text-lead mb-4">
                     Para ver mis últimos repositorios, visita mi perfil de
                     GitHub directamente.
                   </p>
@@ -327,7 +387,7 @@ export function Projects({
                     href="https://github.com/eneekoruiz"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-page text-[10px] font-bold uppercase tracking-[0.2em] hover:scale-105 active:scale-95 transition-transform shadow-md"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-page text-xs font-bold uppercase tracking-[0.14em] hover:scale-105 active:scale-95 transition-transform shadow-md"
                   >
                     Ver perfil en GitHub
                     <ArrowUpRight size={12} />
@@ -351,7 +411,7 @@ export function Projects({
             </div>
           ) : !offline && repos.length > 0 ? (
             <div>
-              {repos.slice(0, 10).map((r, i) => (
+              {reposWithStack.slice(0, 10).map((r, i) => (
                 <RepoRow
                   key={r.id}
                   r={r}
@@ -361,9 +421,8 @@ export function Projects({
                   lineRef={(el) => {
                     lineRefs.current[i] = el;
                   }}
-                  isMobile={isMobile}
                   menu={menu}
-                  actionLabel={UI_COPY[lang]?.source || "Ver código"}
+                  lang={lang}
                 />
               ))}
             </div>

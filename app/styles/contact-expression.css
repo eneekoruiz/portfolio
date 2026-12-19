@@ -1,106 +1,324 @@
-/* Contact signatures: recognizable marks, each with its own optical weight. */
-#contact .contact-tile .contact-flip-face {
-  min-height: 140px;
-  gap: 10px;
-  border-top-color: color-mix(in srgb, var(--surface-color) 38%, var(--page));
+/* "Hablemos": one sentence that says when and where, then every channel as a
+   full-width typographic line in the hero's brutalist cut, in the channel's
+   own colour (--row-color): its logo in a tinted badge, a soft glow behind
+   it. On hover the line fills with that colour from the bottom, its value
+   changes typeface (the name's metamorphosis, once more) and the arrow
+   turns towards where it leads. */
+
+#contact .contact-status {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  max-width: 62rem;
+  margin: 0 0 clamp(2rem, 5vw, 4rem);
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
+  text-wrap: pretty;
 }
-#contact .contact-tile .contact-tile-icon {
-  width: 48px;
-  height: 48px;
-  border-color: color-mix(in srgb, var(--surface-color) 28%, var(--page));
-  background: color-mix(in srgb, var(--surface-color) 10%, var(--page));
-  box-shadow:
-    0 8px 12px -10px var(--surface-color),
-    inset 0 1px 0 #ffffff60;
+
+#contact .contact-list {
+  /* Every line shares one size, the largest at which the address (the
+     longest value, about 12.3em) still fits on one line beside its logo,
+     label and buttons. */
+  container-type: inline-size;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
 }
-#contact .contact-tile .contact-tile-icon svg {
-  width: 26px;
-  height: 26px;
+
+#contact .contact-row {
+  --row-pad: clamp(1.1rem, 2.4vw, 2rem);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  color: var(--ink);
+  transition: color 0.35s ease;
 }
-#contact [data-contact-service="gmail"] .contact-tile-icon {
-  border-radius: 14px 6px 14px 6px;
-  transform: rotate(-4deg);
+/* At rest: the channel's colour as a glow behind its logo. */
+#contact .contact-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 38% 140% at 0% 50%,
+    color-mix(in srgb, var(--row-color) 11%, transparent),
+    transparent 75%
+  );
 }
-#contact [data-contact-service="github"] .contact-tile-icon {
-  border-radius: 50%;
+/* The fill: a plane of the channel's colour rising from the line below. */
+#contact .contact-row::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 0;
+  z-index: -1;
+  background: var(--row-color);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-#contact [data-contact-service="linkedin"] .contact-tile-icon {
-  border-radius: 12px;
-  transform: rotate(4deg);
+
+#contact .contact-row-link {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: var(--row-pad) 0 var(--row-pad) clamp(0rem, 1vw, 1rem);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
 }
-#contact .contact-tile .contact-tile-label {
-  font-size: 18px;
+/* The whole line is the link; the copy button sits above it. */
+#contact .contact-row-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+#contact .contact-row-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: color-mix(in srgb, currentColor 70%, transparent);
+}
+#contact .contact-row-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--row-color) 32%, transparent);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--row-color) 12%, var(--page));
+  color: var(--row-color);
+  box-shadow: 0 10px 24px -14px var(--row-color);
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#contact .contact-row-value {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: "Materia Sans", system-ui, sans-serif;
+  font-size: clamp(1.5rem, calc((100cqi - 34rem) / 12.8), 4.5rem);
+  font-variation-settings:
+    "wdth" 70,
+    "wght" 900;
+  line-height: 0.95;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transform: translateX(0);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-#contact .contact-tile .contact-flip-back .contact-tile-icon {
-  width: 52px;
-  height: 52px;
+
+#contact .contact-row-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding-right: clamp(0rem, 1vw, 1rem);
+  pointer-events: none;
 }
-#contact .contact-tile .contact-flip-back .contact-tile-icon svg {
-  width: 28px;
-  height: 28px;
+
+#contact .contact-row-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(2.75rem, 4.4vw, 4rem);
+  height: clamp(2.75rem, 4.4vw, 4rem);
+  border: 1.5px solid color-mix(in srgb, var(--row-color) 45%, transparent);
+  border-radius: 999px;
+  color: var(--row-color);
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
 }
-@keyframes contact-mark-lift {
-  0%,
-  100% {
-    translate: 0 0;
-    scale: 1;
-  }
-  40% {
-    translate: 0 -8px;
-    scale: 1.12;
-  }
-  70% {
-    translate: 0 2px;
-    scale: 0.97;
-  }
+
+#contact .contact-row-copy {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  border: 1.5px solid color-mix(in srgb, var(--row-color) 45%, transparent);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--row-color);
+  white-space: nowrap;
+  pointer-events: auto;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
-@media (prefers-reduced-motion: no-preference) {
-  #contact [data-contact-motion="on"]:focus-within .contact-tile-icon {
-    animation: contact-mark-lift 650ms ease-out 1;
-  }
+#contact .contact-row-copy:hover {
+  border-color: currentColor;
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  #contact [data-contact-motion="on"]:hover .contact-tile-icon {
-    animation: contact-mark-lift 650ms ease-out 1;
-  }
+#contact .contact-row-copy:focus-visible,
+#contact .contact-row-link:focus-visible .contact-row-value {
+  outline: 2px solid var(--brand);
+  outline-offset: 6px;
+  border-radius: 6px;
 }
-@media (max-width: 639px) {
-  #contact .contact-tile .contact-flip-face {
-    min-height: 124px;
-    gap: 8px;
+
+#contact .contact-copy-status {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--lead);
+}
+
+/* Hover, or keyboard focus anywhere on the line. */
+#contact .contact-row:focus-within::before {
+  transform: scaleY(1);
+}
+#contact .contact-row:focus-within {
+  color: var(--row-ink);
+}
+#contact .contact-row:focus-within .contact-row-arrow {
+  transform: rotate(45deg);
+  background: var(--row-ink);
+  border-color: var(--row-ink);
+  color: var(--row-color);
+}
+#contact .contact-row:focus-within .contact-row-copy {
+  border-color: color-mix(in srgb, var(--row-ink) 45%, transparent);
+  color: var(--row-ink);
+}
+#contact .contact-row:focus-within .contact-row-icon {
+  background: color-mix(in srgb, var(--row-ink) 16%, transparent);
+  border-color: color-mix(in srgb, var(--row-ink) 30%, transparent);
+  color: var(--row-ink);
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  #contact .contact-row:hover::before {
+    transform: scaleY(1);
   }
-  #contact .contact-tile .contact-tile-icon {
-    width: 38px;
-    height: 38px;
+  #contact .contact-row:hover {
+    color: var(--row-ink);
   }
-  #contact .contact-tile .contact-tile-icon svg {
-    width: 22px;
-    height: 22px;
+  #contact .contact-row:hover .contact-row-icon {
+    transform: rotate(-8deg) scale(1.06);
+    background: color-mix(in srgb, var(--row-ink) 16%, transparent);
+    border-color: color-mix(in srgb, var(--row-ink) 30%, transparent);
+    color: var(--row-ink);
+    box-shadow: none;
   }
-  #contact .contact-tile .contact-tile-label {
-    font-size: 15px;
+  #contact .contact-row:hover .contact-row-value {
+    transform: translateX(0.6rem);
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-style: italic;
+    font-variation-settings: normal;
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    text-transform: none;
   }
-  #contact .contact-tile .contact-flip-back .contact-tile-icon {
-    width: 42px;
-    height: 42px;
+  #contact .contact-row:hover .contact-row-arrow {
+    transform: rotate(45deg);
+    background: var(--row-ink);
+    border-color: var(--row-ink);
+    color: var(--row-color);
   }
-  #contact .contact-tile .contact-flip-back .contact-tile-icon svg {
-    width: 24px;
-    height: 24px;
+  #contact .contact-row:hover .contact-row-copy {
+    border-color: color-mix(in srgb, var(--row-ink) 45%, transparent);
+    color: var(--row-ink);
+  }
+  #contact .contact-row:hover .contact-row-copy:hover {
+    background: var(--row-ink);
+    border-color: var(--row-ink);
+    color: var(--row-color);
   }
 }
 
-/* The contact climax uses the ember end of the chapter arc. */
-.contact-primary {
-  background: var(--ember);
-  color: #111317; /* 5.6:1 on ember; white is only 3.3:1 */
-  box-shadow: 0 14px 34px -14px color-mix(in srgb, var(--ember) 70%, transparent);
+/* A tap shows the same fill, briefly, so touch gets the answer too. */
+@media (hover: none) {
+  #contact .contact-row:active::before {
+    transform: scaleY(1);
+    transition-duration: 0.2s;
+  }
+  #contact .contact-row:active {
+    color: var(--row-ink);
+  }
 }
-.contact-primary:hover {
-  background: color-mix(in srgb, var(--ember) 88%, var(--ink));
+
+@media (max-width: 767px) {
+  #contact .contact-row {
+    gap: 0.75rem;
+  }
+  #contact .contact-row-link {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+  #contact .contact-row-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.7rem;
+  }
+  #contact .contact-row-value {
+    font-size: clamp(1.15rem, calc((100cqi - 3.75rem) / 12.6), 2.4rem);
+  }
+  /* The whole e-mail line opens the mail app; its button copies. */
+  #contact .contact-row-copy ~ .contact-row-arrow {
+    display: none;
+  }
+  #contact .contact-row-copy {
+    width: 2.75rem;
+    justify-content: center;
+    padding: 0;
+  }
+  #contact .contact-row-copy-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  #contact .contact-row::before,
+  #contact .contact-row-value,
+  #contact .contact-row-arrow {
+    transition: none;
+  }
+}
+
+/* Availability dot. */
 .contact-pulse {
+  position: relative;
+  top: -0.12em;
+  flex: 0 0 auto;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: #10b981;
   box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
   animation: contact-pulse 2.4s var(--ease-drift) infinite;
 }

@@ -45,7 +45,6 @@ import { Navbar } from "./components/navigation/Navbar";
 import { MobileMenu } from "./components/navigation/MobileMenu";
 
 import { PortalTransition } from "./components/ui/PortalTransition";
-import { ProjectPreviewFollower } from "./components/motion/ProjectPreviewFollower";
 
 // ── Motion & Sections ──────────────────────────────────────────────────────
 
@@ -317,7 +316,6 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
       {/* 🛠️ Masterclass Utilities */}
       <div className="hud-vignette" aria-hidden="true" />
       <PortalTransition />
-      <ProjectPreviewFollower activeProject={hoveredProject} />
     </>
   );
 }

@@ -14,11 +14,11 @@ import { drawGlyphs, measureName, offsetWithin } from "../../lib/name-glyphs";
  *
  * Light: ripples have an analytic slope (smooth, no faceting from quad
  * derivatives), warm light and cool shadow, ambient occlusion in the troughs,
- * glints only on grains that face the light, and a calm zone behind the title
- * so the type always keeps its contrast.
+ * no glints (a matte bed), and a calm zone behind the text so the type
+ * always keeps its contrast.
  *
- * Name: the title is engraved in the bed (a small glyph texture), so the
- * hero can ask visitors to dig it out; the reveal itself lives in the DOM.
+ * Name: the title is engraved in the bed (a small glyph texture) for the
+ * intro, and the standing letters cast a soft shadow on it afterwards.
  *
  * Cost: renders on demand and sleeps when the sand is still, caps at 60 fps,
  * scales its resolution with the screen's pixel ratio and down when frames run
@@ -59,17 +59,14 @@ uniform vec3 uTrail[${TRAIL}];
 uniform vec3 uBase;
 uniform vec3 uLit;
 uniform vec3 uShade;
-uniform vec3 uAccent;
 uniform float uStrength;
 uniform float uGrain;
-uniform float uSpark;
 uniform vec4 uCalm;  // x, y, w, h (CSS px) of the title block
 uniform sampler2D uName;
 uniform vec4 uNameRect;  // x, y, w, h (CSS px) the name texture covers
 uniform float uNameDepth;
 uniform float uNameShadow; // 0–1: the standing letters' shadow on the bed
 uniform vec2 uShadowOff;   // CSS px, away from the light
-uniform vec2 uLight;       // -1…1, where the pointer holds the light
 
 const float LIFE = ${LIFE_S.toFixed(1)};
 const float TRAIL_LIFE = ${TRAIL_LIFE_S.toFixed(1)};
@@ -251,11 +248,6 @@ void main() {
   vec3 n = normalize(vec3(-slope * 5.5, 1.0));
   vec3 L = normalize(vec3(-0.6, -0.55, 0.45)); // grazing, from the top left
   float diff = dot(n, L) - L.z;
-  // Glints answer to the pointer, like grains catching the sun as you move
-  // your head; the broad light stays put.
-  vec3 Lg = normalize(vec3(-0.6 + uLight.x * 0.55, -0.55 + uLight.y * 0.55, 0.45));
-  vec3 H = normalize(Lg + vec3(0.0, 0.0, 1.0));
-  float spec = max(pow(max(dot(n, H), 0.0), 48.0) - pow(H.z, 48.0), 0.0);
   float ao = smoothstep(-0.3, 0.18, h);
 
   // Calm zone: less relief and grain behind the title so it reads first.
@@ -268,18 +260,12 @@ void main() {
   float cellScale = min(uDpr, 1.0);
   vec2 cell = floor(p * cellScale);
   float g1 = hash(cell);
-  float jig = hash(cell + floor(uTime * 20.0) * 7.31);
-  g1 = mix(g1, jig, clamp(wave * 1.4, 0.0, 1.0));
   // Out of focus, single grains melt into a soft mottle.
   float mottle = vnoise(p * 0.45) - 0.5;
   float grain = mix((g1 - 0.5) * 0.7 + mottle * 0.45, mottle * 0.6, blurK);
   float dark = step(0.94, hash(cell + 5.7)) * 0.5 * (1.0 - blurK);
   // Not every grain is the same mineral: a little warmth or coolness each.
   float tint = (hash(cell + 9.4) - 0.5) * (1.0 - blurK);
-  // Freshly heaped sand (stroke rims, the engraving's lip) sparkles more.
-  float glint = smoothstep(0.985 - rim * 0.03, 1.0, hash(cell + 3.1))
-              * (spec * 6.0 + max(diff, 0.0) * 0.6) * (1.0 - 0.8 * blurK);
-
   // Fade the bed into the flat page colour before the next section.
   float edge = smoothstep(uRes.y, uRes.y * 0.78, p.y);
   float k = edge * calm;
@@ -290,7 +276,6 @@ void main() {
   col += uLit * (grain - dark) * uGrain * k;
   col += uLit * crestLine * uStrength * 0.3 * k;
   col += (uLit - uShade) * tint * uGrain * 0.4 * k;
-  col += uAccent * min(wave, 1.0) * 0.03 * edge;
   // Drawn strokes read on their own, not only through the light: disturbed
   // sand in the groove is darker and cooler, the heaped rim catches light.
   col -= uShade * groove * 0.09 * edge;
@@ -308,7 +293,6 @@ void main() {
       col = mix(col, col * vec3(0.8, 0.83, 0.9), sh * edge);
     }
   }
-  col += glint * uSpark * k;
   // Dither against banding in the soft gradients.
   col += (hash(px + fract(uTime)) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);
@@ -373,8 +357,8 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
 
 const UNIFORMS = [
   "uRes", "uDpr", "uTime", "uClock", "uImpacts", "uTrail", "uBase", "uLit",
-  "uShade", "uAccent", "uStrength", "uGrain", "uSpark", "uCalm", "uName",
-  "uNameRect", "uNameDepth", "uNameShadow", "uShadowOff", "uLight",
+  "uShade", "uStrength", "uGrain", "uCalm", "uName",
+  "uNameRect", "uNameDepth", "uNameShadow", "uShadowOff",
 ] as const;
 type Uniforms = Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
 
@@ -476,11 +460,13 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       canvas.remove();
       return;
     }
-    let res = createResources(gl);
-    if (!res) {
-      canvas.remove();
-      return;
-    }
+    // Compiling the shader is the most expensive thing the page does on
+    // load (hundreds of ms on weak GPUs). Doing it inside this effect used
+    // to block hydration, so it waits for the first idle moment instead; the
+    // overture covers the hero meanwhile. The canvas stays invisible until it
+    // has drawn once, so no black frame shows through.
+    let res: Resources | null = null;
+    canvas.style.opacity = "0";
 
     // x, y (CSS px in the stage), start time (s), amplitude. Ring buffers.
     const impacts = new Float32Array(MAX_IMPACTS * 4);
@@ -502,8 +488,21 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
     // Resolution: follows the pixel ratio, lower on touch devices, and steps
     // down if the GPU cannot keep up.
     const coarse = matchMedia("(pointer: coarse)").matches;
+    // A software rasteriser (no GPU: SwiftShader, llvmpipe, some VMs and the
+    // machines that score PageSpeed) pays for every pixel on the CPU: it
+    // gets a quarter of the pixels and no ambient ripples, only the ones the
+    // visitor makes.
+    const renderer = (() => {
+      const info = gl.getExtension("WEBGL_debug_renderer_info");
+      return String(
+        gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "",
+      );
+    })();
+    const software = /swiftshader|llvmpipe|software|softpipe|basic render/i.test(renderer);
     const maxScale = () =>
-      Math.max(MIN_SCALE, coarse ? 0.85 : Math.min(window.devicePixelRatio || 1, 1.5) * 0.75);
+      software
+        ? MIN_SCALE * 0.7
+        : Math.max(MIN_SCALE, coarse ? 0.85 : Math.min(window.devicePixelRatio || 1, 1.5) * 0.75);
     let scale = maxScale();
     let lastFrameTs = 0;
     let animating = false;
@@ -539,12 +538,10 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       const { u } = res;
       const dark = document.documentElement.classList.contains("dark");
       gl.uniform3fv(u.uBase, readHex("--page", dark ? [0.04, 0.05, 0.06] : [0.95, 0.94, 0.91]));
-      gl.uniform3fv(u.uAccent, readHex("--brand", [0.12, 0.29, 1]));
-      gl.uniform3fv(u.uLit, dark ? [0.8, 0.86, 1] : [0.95, 0.9, 0.78]);
-      gl.uniform3fv(u.uShade, dark ? [0.55, 0.55, 0.45] : [0.8, 0.74, 0.55]);
-      gl.uniform1f(u.uStrength, dark ? 0.095 : 0.125);
+      gl.uniform3fv(u.uLit, dark ? [0.74, 0.82, 1] : [0.95, 0.9, 0.78]);
+      gl.uniform3fv(u.uShade, dark ? [0.42, 0.44, 0.5] : [0.8, 0.74, 0.55]);
+      gl.uniform1f(u.uStrength, dark ? 0.11 : 0.125);
       gl.uniform1f(u.uGrain, dark ? 0.045 : 0.07);
-      gl.uniform1f(u.uSpark, dark ? 0.24 : 0.09);
     };
 
     // The calm zone hugs the ink, not the layout boxes: the letters of the
@@ -647,7 +644,13 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
         fastFrames++;
         slowFrames = 0;
       }
-      if (slowFrames > 45 && scale > MIN_SCALE) {
+      // Very slow frames (no GPU, a weak phone) drop the resolution at once
+      // instead of easing down over seconds of janky frames.
+      if (frameEma > 45 && slowFrames > 4 && scale > MIN_SCALE * 0.7) {
+        scale = Math.max(MIN_SCALE * 0.7, scale * 0.65);
+        slowFrames = 0;
+        resize();
+      } else if (slowFrames > 45 && scale > MIN_SCALE) {
         scale = Math.max(MIN_SCALE, scale - 0.15);
         slowFrames = 0;
         resize();
@@ -692,7 +695,6 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       const depthX = (0.5 - lightX) * 2.4;
       const depthY = 0.6 + (0.4 - lightY) * 1.6;
       gl.uniform2f(u.uShadowOff, depthX * 0.08 * fontPx, depthY * 0.128 * fontPx);
-      gl.uniform2f(u.uLight, (lightX - 0.5) * 2, (lightY - 0.4) * 2);
       gl.uniform1f(u.uNameShadow, shadow * scrollFade);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
@@ -762,6 +764,11 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       if (!visible || !isOn()) return;
       clock += Math.min(dy, 200) * 0.006;
       wake();
+    };
+    // The hero refits the name (line widths) after fonts load and on resize.
+    const onGlyphs = () => {
+      nameSize = "";
+      resize();
     };
     const onName = (e: Event) => {
       const { depth, calm: keepCalm, instant } =
@@ -842,6 +849,7 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
     window.addEventListener("tectonic-impact", onTectonic);
     window.addEventListener("sand-wake", onWake);
     window.addEventListener("sand-name", onName);
+    window.addEventListener("sand-glyphs", onGlyphs);
     window.addEventListener("scroll", onScroll, { passive: true });
     let fontsPending = true;
     document.fonts?.ready.then(() => {
@@ -855,12 +863,37 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
 
     const ambient = setInterval(() => {
       if (!isOn() || !visible || document.hidden) return;
-      if (Date.now() - lastUserAction < IDLE_BEFORE_AMBIENT_MS) return;
+      if (software || Date.now() - lastUserAction < IDLE_BEFORE_AMBIENT_MS) return;
       impact(width * (0.3 + Math.random() * 0.4), height * (0.35 + Math.random() * 0.3), 0.3);
     }, AMBIENT_MS);
     wakeRef.current = wake;
 
+    let initTimer = 0;
+    const init = () => {
+      initTimer = 0;
+      if (lost) return;
+      res = createResources(gl);
+      if (!res) {
+        canvas.remove();
+        return;
+      }
+      applyTheme();
+      nameSize = "";
+      resize();
+      requestAnimationFrame(() => {
+        canvas.style.transition = "opacity 400ms ease";
+        canvas.style.opacity = "";
+      });
+    };
+    const idle = "requestIdleCallback" in window;
+    if (idle) initTimer = window.requestIdleCallback(init, { timeout: 900 });
+    else initTimer = window.setTimeout(init, 120);
+
     return () => {
+      if (initTimer) {
+        if (idle) window.cancelIdleCallback(initTimer);
+        else clearTimeout(initTimer);
+      }
       cancelAnimationFrame(frame);
       clearInterval(ambient);
       resizeObserver.disconnect();
@@ -872,6 +905,7 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       window.removeEventListener("tectonic-impact", onTectonic);
       window.removeEventListener("sand-wake", onWake);
       window.removeEventListener("sand-name", onName);
+      window.removeEventListener("sand-glyphs", onGlyphs);
       window.removeEventListener("scroll", onScroll);
       fontsPending = false;
       document.removeEventListener("visibilitychange", wake);

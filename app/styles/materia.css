@@ -6,6 +6,31 @@
   font-stretch: 25% 151%;
   font-display: swap;
 }
+/* The hero name's other selves (useTypeMorph). Subsets holding only the
+   letters of the name, so nothing else on the page can ever ask for them. */
+@font-face {
+  font-family: "Name Eroded";
+  src: url("/fonts/name-eroded.woff2") format("woff2");
+  font-display: block;
+  unicode-range: U+2E, U+45, U+49, U+4B, U+4E-4F, U+52, U+55, U+5A, U+65,
+    U+69, U+6B, U+6E-6F, U+72, U+75, U+7A;
+}
+@font-face {
+  font-family: "Name Serif";
+  src: url("/fonts/name-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: block;
+  unicode-range: U+2E, U+45, U+49, U+4B, U+4E-4F, U+52, U+55, U+5A, U+65,
+    U+69, U+6B, U+6E-6F, U+72, U+75, U+7A;
+}
+@font-face {
+  font-family: "Name Mono";
+  src: url("/fonts/name-mono.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+  unicode-range: U+2E, U+45, U+49, U+4B, U+4E-4F, U+52, U+55, U+5A, U+65,
+    U+69, U+6B, U+6E-6F, U+72, U+75, U+7A;
+}
 
 .kinetic-type {
   font-family: "Materia Sans", var(--font-sans);
@@ -233,14 +258,6 @@
      The outer frame keeps the original shadow and spring-driven tilt. */
   clip-path: circle(50%);
 }
-.hero-sensor {
-  display: none;
-}
-@media (pointer: coarse) {
-  .hero-sensor {
-    display: inline-flex;
-  }
-}
 .umbral-surface {
   will-change: transform;
 }
@@ -290,25 +307,6 @@ html[data-umbral]::view-transition-new(project-surface) {
 }
 .dna-static {
   opacity: 0.85;
-}
-.contact-flip-visual {
-  transform-style: preserve-3d;
-}
-.contact-flip-face {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  background:
-    radial-gradient(
-      ellipse at 0% 0%,
-      color-mix(in srgb, var(--surface-color) 18%, transparent),
-      transparent 80%
-    ),
-    var(--page);
-  border-color: color-mix(in srgb, var(--surface-color) 40%, transparent);
-  box-shadow: 0 20px 40px -32px var(--surface-color);
-}
-.contact-flip-back {
-  transform: rotateY(180deg);
 }
 .signature-stream {
   position: absolute;
@@ -815,8 +813,30 @@ body::after {
   inset: 0;
   z-index: 0;
   transform-origin: 50% 55%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
+}
+/* The sand dissolves at both ends: under the navbar, and into the next
+   chapter, where the page's grain carries the texture on. Two static
+   gradients over the canvas, not a CSS mask: a mask over a canvas that
+   redraws every frame makes the browser re-composite the whole layer each
+   frame, which costs seconds of main thread on machines without a GPU. */
+.hero-ground::before,
+.hero-ground::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero-ground::before {
+  top: 0;
+  height: 14%;
+  background: linear-gradient(to bottom, var(--page), transparent);
+}
+.hero-ground::after {
+  bottom: 0;
+  height: 20%;
+  background: linear-gradient(to top, var(--page), transparent);
 }
 .hero-viewport {
   perspective: 1300px;
@@ -833,17 +853,17 @@ body::after {
 }
 /* Extruded letters: stacked shadows in one solid side colour read as the
    depth of solid type, and turn with the pointer. */
-.hero-title > div:first-child {
-  --side: color-mix(in srgb, var(--brand) 38%, #05070c);
+/* One ink, one side colour: the name is a single slab, not two words in two
+   colours. Every line is stretched to the first line's width (useNameFit). */
+.hero-title {
+  --name-w: 86;
+  --side: color-mix(in srgb, var(--ink) 55%, #000);
 }
-.hero-title > div:last-child {
-  --side: color-mix(in srgb, var(--brand) 58%, #02040a);
+.dark .hero-title {
+  --side: color-mix(in srgb, currentColor 38%, var(--page));
 }
-.dark .hero-title > div:first-child {
-  --side: color-mix(in srgb, currentColor 42%, var(--page));
-}
-.dark .hero-title > div:last-child {
-  --side: color-mix(in srgb, var(--brand) 55%, var(--page));
+.hero-title > div + div {
+  margin-top: 0.02em;
 }
 /* While the name rises out of the sand (useHeroCinematic) each letter carries
    --name-dig, how far it stands out of the bed (0: flush, 1: full depth), and
@@ -889,48 +909,77 @@ body::after {
   }
 }
 
-/* Variable-font proximity (useTypeProximity): per-letter offsets added to the
-   scroll tension axes of KineticText. */
+/* The name's faces (lib/name-faces.ts, useTypeMorph). The resting face is
+   the eroded one, carved in the hero's own sand; the title's font size is
+   that face's fitted size (useNameFit), and every other face scales from it
+   by --face-fit. Line boxes keep the resting face's height in every face, so
+   a change of face never moves the text under the name. */
 .hero-title [data-kinetic-char] {
-  font-variation-settings:
-    "wdth" calc(var(--type-width, 100) + var(--prox-w, 0)),
-    "wght" calc(var(--type-weight, 850) + var(--prox-g, 0));
+  font-family: "Name Eroded", "Materia Sans", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: normal;
+  letter-spacing: 0.015em;
+  font-size: calc(var(--face-fit, 1) * 1em);
+  line-height: calc(0.82 / var(--face-fit, 1));
+  /* Top, not baseline: every face's box then fills the line exactly, while
+     on the baseline each face's metrics would make the line a little taller
+     or shorter and nudge the text below. */
+  vertical-align: top;
 }
+/* On phones the name may run almost to the screen's edges. */
+@media (max-width: 767px) {
+  #hero .hero-title {
+    margin-inline: -12px;
+  }
+}
+.hero-title[data-face="serif"] {
+  --face-fit: var(--fit-serif, 1.15);
+  text-transform: none;
+}
+.hero-title[data-face="serif"] [data-kinetic-char] {
+  font-family: "Name Serif", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+.hero-title[data-face="mono"] {
+  --face-fit: var(--fit-mono, 1);
+  text-transform: lowercase;
+}
+.hero-title[data-face="mono"] [data-kinetic-char] {
+  font-family: "Name Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+/* Carved letters never stand quite straight: each leans and sits a little
+   off the line, always the same way, so the sand engraving (which reads the
+   same transform) matches. */
+.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(1) { --sr: -2.4deg; --sy: 0.02em; }
+.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(2) { --sr: 1.8deg; --sy: -0.025em; }
+.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(3) { --sr: -1.2deg; --sy: 0.012em; }
+.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(4) { --sr: 2.6deg; --sy: -0.018em; }
+.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(5) { --sr: -1.6deg; --sy: 0.028em; }
+.hero-title:not([data-face]) > div:nth-child(2) [data-kinetic-char]:nth-child(1) { --sr: 1.5deg; --sy: -0.02em; }
+.hero-title:not([data-face]) > div:nth-child(2) [data-kinetic-char]:nth-child(2) { --sr: -2.1deg; --sy: 0.024em; }
+.hero-title:not([data-face]) > div:nth-child(2) [data-kinetic-char]:nth-child(3) { --sr: 2.8deg; --sy: -0.03em; }
+.hero-title:not([data-face]) > div:nth-child(2) [data-kinetic-char]:nth-child(4) { --sr: -1.3deg; --sy: 0.015em; }
 
-/* "Draw in the sand" invitation: a grain that traces a small loop. */
-.hero-draw-hint {
-  transition: opacity 0.6s ease, transform 0.6s ease;
+/* A change of face (useTypeMorph): each letter fades into the grains that
+   replace it, and back out of them. Only during a change, so the intro's own
+   opacity tweens never meet a transition. */
+.hero-title[data-morphing] [data-kinetic-char] {
+  transition: opacity 0.15s linear;
 }
-.hero-draw-hint[data-hidden] {
-  opacity: 0;
-  transform: translateY(4px);
+.hero-title [data-kinetic-char][data-morph="hidden"] {
+  opacity: 0 !important;
 }
-.hero-draw-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--brand);
-  animation: draw-loop 2.4s ease-in-out infinite;
-}
-@keyframes draw-loop {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(4px, -3px);
-  }
-  50% {
-    transform: translate(0, -5px);
-  }
-  75% {
-    transform: translate(-4px, -2px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-draw-dot {
-    animation: none;
-  }
+.sand-morph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  pointer-events: none;
 }
 
 /* Contextual cursor over the sand: a stylus ring instead of the dot. */
@@ -961,4 +1010,300 @@ body::after {
 }
 .navbar-brand[data-shown="false"] {
   pointer-events: none;
+}
+/* Over the hero the bar has no name to hold: no glass either, only the
+   controls floating over the sand. The glass comes in with the name. */
+.glass-hud[data-bare="true"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* GitHub activity: a line that opens into a card on click. */
+.repo-card {
+  border-radius: 0;
+  transition: background-color 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease;
+}
+.repo-card-head {
+  cursor: pointer;
+  padding-inline: 0.25rem;
+}
+.repo-card-head:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+  border-radius: 1rem;
+}
+.repo-card-name {
+  transition: color 0.2s ease;
+}
+.repo-card-head:hover .repo-card-name,
+.repo-card[data-open] .repo-card-name {
+  color: var(--brand);
+}
+.repo-card-toggle {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+.repo-card-head:hover .repo-card-toggle {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.repo-card[data-open] .repo-card-toggle {
+  transform: rotate(45deg);
+}
+/* Open: a soft surface tinted by the repository's main language, no border.
+   The negative margin keeps the text exactly where it was when closed. */
+.repo-card[data-open] {
+  border-radius: 1.25rem;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--repo-accent, var(--ink)) 7%, var(--page));
+  margin: 0.5rem -1rem;
+  padding-inline: 1rem;
+}
+.repo-card-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.repo-card[data-open] .repo-card-panel {
+  grid-template-rows: 1fr;
+}
+.repo-card-body {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.repo-card[data-open] .repo-card-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.08s;
+}
+/* "Beyond the code" cards: an icon badge that tips up and a brand line
+   that draws across the top on hover. */
+.philosophy-card {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.5s ease;
+}
+.philosophy-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.philosophy-card:hover {
+  border-color: color-mix(in srgb, var(--brand) 35%, transparent);
+  box-shadow: 0 24px 48px -34px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+.philosophy-card:hover::after {
+  transform: scaleX(1);
+}
+.philosophy-icon {
+  background: color-mix(in srgb, var(--brand) 10%, var(--page));
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, color 0.3s ease;
+}
+.philosophy-card:hover .philosophy-icon {
+  transform: translateY(-3px) rotate(-6deg);
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Card → case study journey (UmbralProvider): the panel is the case study's
+   own background, and the name sits where the case study prints it, in the
+   same type, so the handoff onto the real page is a dissolve, not a cut. */
+.umbral-veil {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0% 0% 0% 0%);
+  /* The project's own colour, lit from above so it reads as a surface. */
+  background:
+    radial-gradient(
+      120% 80% at 50% 0%,
+      color-mix(in srgb, var(--umbral-accent) 78%, #fff),
+      transparent 70%
+    ),
+    var(--umbral-accent);
+}
+.umbral-title-mask {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(90vw, 1200px);
+  transform: translate(-50%, -50%);
+  padding: 0.08em 0.12em 0.14em;
+}
+.umbral-title {
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  text-align: center;
+  font-size: clamp(3rem, 11vw, 9rem);
+  color: #fff;
+  will-change: transform;
+}
+/* Each word is its own mask, so on a name of two lines the letters of the
+   first never show through the space of the second while they rise. The
+   padding keeps italic overhangs inside the mask. */
+.umbral-word {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.06em 0.14em 0.1em 0.06em;
+  margin: -0.06em -0.14em -0.1em -0.06em;
+  vertical-align: top;
+}
+.umbral-letter {
+  display: inline-block;
+  transform-origin: 0 100%;
+}
+
+/* The hero name stays one colour under the pointer too: the light is a soft
+   sheen on the stone (light theme) or a warm sand glow (dark), not blue. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-title [data-glyph]::after {
+    background: radial-gradient(
+      150px circle at var(--glyph-light-x, 50%) var(--glyph-light-y, 50%),
+      rgba(255, 255, 255, 0.34) 0%,
+      transparent 70%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+  .dark .hero-title [data-glyph]::after {
+    background: radial-gradient(
+      150px circle at var(--glyph-light-x, 50%) var(--glyph-light-y, 50%),
+      #c9b48a 0%,
+      transparent 70%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+}
+/* The case study's title receives focus after the journey (for screen
+   readers and keyboards); it is not an interactive control, so no ring. */
+[data-umbral-destination] h1:focus {
+  outline: none;
+}
+
+/* The resting pose of the carved face, on the individual transform
+   properties so it composes with KineticText's per-letter transform. */
+.hero-title [data-kinetic-char] {
+  translate: 0 var(--sy, 0em);
+  rotate: var(--sr, 0deg);
+}
+/* The code face ends on a blinking cursor. */
+.hero-title[data-face="mono"] > div:last-child [data-kinetic-char]:last-child {
+  position: relative;
+}
+.hero-title[data-face="mono"] > div:last-child [data-kinetic-char]:last-child::before {
+  content: "";
+  position: absolute;
+  left: 100%;
+  bottom: 0.14em;
+  width: 0.4em;
+  height: 0.085em;
+  margin-left: 0.08em;
+  background: currentColor;
+  animation: name-caret 1s steps(1) infinite;
+}
+@keyframes name-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Studio open (ProjectHero): the pinned hero must not be a containing block
+   for the fixed studio. The pin keeps a transform on it, which made the
+   studio sit lower than the top of the screen on phones. */
+body.studio-active [data-umbral-destination] {
+  transform: none !important;
+  filter: none !important;
+  will-change: auto !important;
+}
+
+/* Case study cover: "scroll to see" on a glass pill, the arrow falling. */
+.study-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 2.75rem;
+  padding: 0 0.6rem 0 1.15rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #16181d;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+.study-scroll-cue[data-tone="dark"] {
+  color: #f2efe9;
+  background: rgba(20, 22, 26, 0.6);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.study-scroll-cue-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: currentColor;
+}
+.study-scroll-cue-arrow svg {
+  color: #fff;
+  animation: study-cue-fall 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.study-scroll-cue[data-tone="dark"] .study-scroll-cue-arrow svg {
+  color: #16181d;
+}
+@keyframes study-cue-fall {
+  0% {
+    transform: translateY(-140%);
+  }
+  40%,
+  60% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(140%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .study-scroll-cue-arrow svg {
+    animation: none;
+  }
+}
+
+/* The open studio fills the screen, whatever the scroll scene writes. The
+   scrubbed timeline keeps tweening the screen for a moment after the page
+   settles inside the pin (and again on any refresh), re-centring it with
+   inline top/left/transform: it sat lower than the top on phones. Inline
+   styles lose to !important, so the scene can no longer move it. */
+[data-studio-screen][data-open] {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+  border-radius: 0 !important;
+  opacity: 1 !important;
+  filter: none !important;
 }

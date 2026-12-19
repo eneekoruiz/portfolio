@@ -16,11 +16,11 @@ export function SiteFooter({ t }: { t: Tx }) {
 
   return (
     <footer
-      className="border-t border-black/10 dark:border-white/10 py-8 px-6 md:px-8 max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6 md:gap-4"
+      className="border-t border-black/10 dark:border-white/10 py-6 md:py-8 px-5 md:px-8 max-w-[1200px] mx-auto flex flex-row items-center justify-between gap-3 md:gap-4"
       data-noprint
     >
-      {/* Izquierda — Status (Centrado en móvil, a la izquierda en PC) */}
-      <div className="w-full md:w-auto flex justify-center md:justify-start">
+      {/* Status and LAB share one line at every width. */}
+      <div className="flex min-w-0 justify-start">
         <LiveStatus label={t.status} />
       </div>
 
@@ -57,15 +57,14 @@ export function SiteFooter({ t }: { t: Tx }) {
           className="no-underline text-lead transition-colors duration-200 hover:text-brand"
           onClick={handleClick}
         >
-          <p className="font-mono text-[10px] leading-none">
+          <p className="font-mono text-xs leading-none">
             {t.footerTech}
           </p>
         </a>
       </div>
 
-      {/* Derecha — LAB (Centrado en móvil, a la derecha en PC) */}
-      <div className="w-full md:w-auto flex justify-center md:justify-end items-center gap-2.5">
-        <PortalWarpBtn />
+      <div className="flex shrink-0 justify-end items-center">
+        <PortalWarpBtn className="!h-10 !rounded-full !py-0 !px-4 !text-xs" />
       </div>
     </footer>
   );

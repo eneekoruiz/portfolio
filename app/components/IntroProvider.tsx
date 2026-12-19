@@ -21,16 +21,17 @@ const IntroContext = createContext<IntroContextValue | null>(null);
 
 const STORAGE_KEY = "portfolio_intro_seen_v5";
 
-function checkIsFirstVisit(): boolean {
+function shouldPlayIntro(): boolean {
   if (typeof window === "undefined") return false;
   try {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
       return false;
     if (sessionStorage.getItem("portfolio-motion-enabled") === "false")
       return false;
-    // En desarrollo siempre permitir ver la intro completa para testeo
-    if (process.env.NODE_ENV === "development") return true;
-    return !sessionStorage.getItem(STORAGE_KEY);
+    // The prologue plays on every load, reloads included; only a deep link
+    // to another section goes straight to it.
+    const hash = window.location.hash;
+    return !hash || hash === "#hero";
   } catch {
     return false;
   }
@@ -41,7 +42,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<IntroPhase>("overture");
 
   useEffect(() => {
-    if (!checkIsFirstVisit()) {
+    if (!shouldPlayIntro()) {
       setPhase("ready");
     }
   }, []);

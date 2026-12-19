@@ -41,45 +41,6 @@
   z-index: 1;
 }
 
-/* Filament of light that becomes the horizon of the sand. */
-.overture-horizon {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--ink) 45%, transparent) 30%,
-    color-mix(in srgb, var(--ink) 70%, transparent) 50%,
-    color-mix(in srgb, var(--ink) 45%, transparent) 70%,
-    transparent 100%
-  );
-  transform: scaleX(0);
-  opacity: 0;
-  z-index: 10;
-}
-
-.overture-coord {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: ui-monospace, monospace;
-  font-size: 9px;
-  letter-spacing: 0.22em;
-  color: color-mix(in srgb, var(--ink) 35%, transparent);
-  white-space: nowrap;
-  z-index: 11;
-  opacity: 0;
-}
-.overture-coord--left {
-  right: calc(50% + 110px);
-}
-.overture-coord--right {
-  left: calc(50% + 110px);
-}
-
 /* Each letter rises through its own mask, tipping forward in 3D. */
 .overture-word {
   display: flex;
@@ -102,28 +63,6 @@
   transform-origin: 50% 100%;
 }
 
-.overture-author {
-  font-family: ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 85%, transparent);
-  clip-path: inset(0 50% 0 50%);
-}
-.overture-title-line {
-  width: 48px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--ink) 35%, transparent) 50%,
-    transparent 100%
-  );
-  transform: scaleX(0);
-  opacity: 0;
-}
-
 .overture-skip {
   position: absolute;
   bottom: 28px;
@@ -138,8 +77,10 @@
   cursor: pointer;
   transition: color 0.2s ease;
 }
-.overture-skip:hover {
-  color: var(--ink);
+/* Out of sight unless reached with the keyboard. */
+.overture-skip:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
 }
 .overture-skip:focus-visible {
   outline: 2px solid var(--brand);
