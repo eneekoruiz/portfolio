@@ -283,3 +283,8 @@ html[data-motion="off"] .work-preview .project-visual-glint {
     perspective: none;
   }
 }
+
+/* The preview speaks for itself; its caption only repeated the button. */
+.work-preview-caption {
+  display: none;
+}

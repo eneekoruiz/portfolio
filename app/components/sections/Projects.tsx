@@ -7,7 +7,7 @@
  * pans through every card, then resumes. Reduced motion gets native scroll-snap.
  */
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useMemo, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
@@ -92,6 +92,21 @@ export function Projects({
   // The reel is driven by the visitor's own scroll, so only the OS reduced-motion preference opts out.
   const pinned = !reduced;
   const count = top3.length;
+  // GitHub's language breakdown is a second request per repository and is
+  // the first thing to go when the API is rate-limited, leaving one language.
+  // The portfolio already knows the stack of its featured projects: use it
+  // to complete a repository's list up to four.
+  const reposWithStack = useMemo(() => {
+    const known = new Map(top3.map((p) => [p.name.toLowerCase(), p.langs]));
+    return repos.map((r) => {
+      const extra = known.get(r.name.toLowerCase());
+      if (!extra || (r.langs?.length ?? 0) >= 4) return r;
+      const merged = [...(r.langs ?? [])];
+      for (const l of extra)
+        if (!merged.some((m) => m.toLowerCase() === l.toLowerCase())) merged.push(l);
+      return { ...r, langs: merged };
+    });
+  }, [repos, top3]);
 
   // 2. Navigation persistence handling on mount / return
   const isReturning = useRef(false);
@@ -229,13 +244,7 @@ export function Projects({
             >
               <KineticText text={t.woH} enabled={motionEnabled && !reduced} />
             </h2>
-            <span className="mb-1 flex items-center text-base font-semibold text-lead">
-              <span className="tabular-nums" aria-hidden="true">
-                <span ref={counterRef} className="text-brand">01</span>
-                <span className="opacity-40"> / </span>
-                {String(Math.max(count, 1)).padStart(2, "0")}
-              </span>
-            </span>
+
           </div>
         </div>
 
@@ -344,7 +353,7 @@ export function Projects({
             </div>
           ) : !offline && repos.length > 0 ? (
             <div>
-              {repos.slice(0, 10).map((r, i) => (
+              {reposWithStack.slice(0, 10).map((r, i) => (
                 <RepoRow
                   key={r.id}
                   r={r}

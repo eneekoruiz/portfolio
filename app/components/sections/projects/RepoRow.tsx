@@ -106,7 +106,7 @@ function RepoRowComponent({
             {r.name}
           </span>
           <span className="flex flex-wrap gap-[0.3rem]">
-            {languages.slice(0, 3).map((l) => {
+            {languages.slice(0, 4).map((l) => {
               const color = getTechColor(l);
               return (
                 <span
@@ -137,7 +137,7 @@ function RepoRowComponent({
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.14em] text-lead/70">
-              {languages.length > 3 && <span>{languages.slice(3).join(" · ")}</span>}
+              {languages.length > 4 && <span>{languages.slice(4).join(" · ")}</span>}
               <span className="inline-flex items-center gap-1">
                 <Star size={11} aria-hidden="true" /> {r.stargazers_count}
               </span>

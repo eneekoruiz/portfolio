@@ -137,17 +137,14 @@ export function PremiumWorkRow({
       </span>
       <div className="work-surface-header relative z-10 flex flex-col gap-4 p-5 md:p-6 lg:p-7">
         {/* Top Metadata & Tech Badges */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 pb-3">
-          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-lead">
-            <span className="font-bold text-ink bg-ink/5 px-2 py-0.5 rounded border border-ink/10">
-              {String(idx + 1).padStart(2, "0")}
-            </span>
-            <span className="font-semibold text-brand">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm font-medium text-lead">
+            <span className="font-semibold" style={{ color: theme.color }}>
               {TX[lang].projectTags[idx] ?? proj.tag}
             </span>
-            <span className="text-lead/40" aria-hidden="true">/</span>
-            <span>{proj.year}</span>
-          </div>
+            <span className="mx-2 text-lead/40" aria-hidden="true">·</span>
+            {proj.year}
+          </p>
 
           <div
             className="work-tech flex flex-wrap items-center gap-2"
@@ -156,7 +153,7 @@ export function PremiumWorkRow({
             {proj.langs.map((language) => (
               <span
                 key={language}
-                className="inline-flex items-center gap-1.5 rounded-md border border-ink/15 bg-ink/[0.04] px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider text-lead transition-colors hover:text-ink hover:border-ink/30"
+                className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-lead transition-colors hover:text-ink hover:border-ink/30"
               >
                 <span
                   className="h-1.5 w-1.5 rounded-full"
@@ -178,21 +175,9 @@ export function PremiumWorkRow({
             >
               {content?.title ?? proj.name.replace(/[-_]/g, " ")}
             </h3>
-            {content?.subtitle && (
-              <p className="work-subtitle mt-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-lead">
-                {content.subtitle}
-              </p>
-            )}
             <p className="work-project-desc mt-3 max-w-xl text-sm leading-relaxed text-lead line-clamp-2 md:line-clamp-3 transition-all duration-300">
               {content?.objective ?? proj.desc}
             </p>
-            {content?.algorithmH && (
-              <p className="work-hook mt-4 flex max-w-xl items-start gap-2.5 border-l-2 pl-3 text-sm font-semibold leading-snug text-ink"
-                style={{ borderColor: theme.color }}
-              >
-                {content.algorithmH}
-              </p>
-            )}
           </div>
 
           <a
@@ -229,7 +214,7 @@ export function PremiumWorkRow({
         </div>
 
         {/* Action Command Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
           <div className="flex flex-wrap items-center gap-3">
             <a
               ref={actionRef}
@@ -285,9 +270,9 @@ export function PremiumWorkRow({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={copy.source}
-              className="flex items-center gap-1.5 font-mono text-[11px] text-lead hover:text-ink transition-colors"
+              className="flex items-center gap-1.5 text-sm font-medium text-lead hover:text-ink transition-colors"
             >
-              <span>GITHUB_SRC</span>
+              <span>{copy.source}</span>
               <ArrowUpRight size={13} aria-hidden="true" />
             </a>
           )}
@@ -345,7 +330,7 @@ export function PremiumWorkRow({
                         ?.focus(),
                     );
                   }}
-                  className="min-h-11 border-b-2 px-1 font-mono text-[10px] uppercase tracking-[0.06em] text-lead hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+                  className="min-h-11 border-b-2 px-1 text-sm font-medium text-lead hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
                   style={{
                     borderColor: lensStep === i ? theme.color : "transparent",
                     color: lensStep === i ? "var(--ink)" : undefined,
