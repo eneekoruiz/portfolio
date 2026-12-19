@@ -1,125 +1,70 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
-import gsap from "gsap";
 import { triggerTectonicImpact } from "../lib/tectonic";
-
-type Face = Partial<CSSStyleDeclaration>;
+import { FACES, faceFont, type FaceId } from "../lib/name-faces";
+import {
+  SandMorph,
+  grainStep,
+  sampleLetters,
+  type GrainCloud,
+  type MorphMode,
+} from "../lib/sand-morph";
 
 interface Stage {
-  /** null: the brutalist block itself (every inline override removed). */
-  face: Face | null;
+  face: FaceId;
   /** How long the name rests in this face before the next change. */
   hold: number;
-  /** How the name arrives in this face. */
-  enter: "burst" | "wave";
-  /** Each letter leans and drops a little: an irregular, eroded line. */
-  jitter?: boolean;
-  /** Optical size match for faces that read small at the same font size. */
-  scale?: number;
-  /** A blinking cursor after the last letter. */
-  caret?: boolean;
+  /** How the sand carries the name into this face. */
+  enter: MorphMode;
 }
 
 /**
- * The name's four selves, in order, a small story about who it belongs to:
- * the brutalist block (identity) erodes into sand (irregular letters, the
- * hero's own material), resolves into an editorial serif (design), then
- * into code (engineering), and blows back into the block.
+ * The name's three selves, a small story about who it belongs to: carved
+ * in the hero's own sand (identity), then an editorial serif (design), then
+ * code (engineering), and back into the sand with a burst.
  */
 const STAGES: Stage[] = [
-  { face: null, hold: 2600, enter: "burst" },
-  {
-    face: {
-      fontFamily: '"Name Eroded", "Materia Sans", sans-serif',
-      fontStyle: "normal",
-      fontWeight: "400",
-      fontVariationSettings: "normal",
-    },
-    hold: 2200,
-    enter: "burst",
-    jitter: true,
-  },
-  {
-    face: {
-      fontFamily: '"Name Serif", Georgia, "Times New Roman", serif',
-      fontStyle: "italic",
-      fontWeight: "400",
-      fontVariationSettings: "normal",
-      textTransform: "none",
-    },
-    hold: 2300,
-    enter: "wave",
-    scale: 1.14,
-  },
-  {
-    face: {
-      fontFamily: '"Name Mono", ui-monospace, "SF Mono", Menlo, monospace',
-      fontStyle: "normal",
-      fontWeight: "700",
-      fontVariationSettings: "normal",
-      textTransform: "lowercase",
-    },
-    hold: 2300,
-    enter: "wave",
-    caret: true,
-  },
+  { face: "eroded", hold: 3400, enter: "vortex" },
+  { face: "serif", hold: 2900, enter: "wind" },
+  { face: "mono", hold: 2600, enter: "wind" },
 ];
 
-/** Faces a letter flashes through in flight, on top of the four selves. */
-const FLASH: Face[] = [
-  ...STAGES.flatMap((s) => (s.face ? [s.face] : [])),
-  {
-    fontFamily: 'Georgia, "Times New Roman", Times, serif',
-    fontStyle: "normal",
-    fontWeight: "400",
-    fontVariationSettings: "normal",
-  },
-  {
-    fontFamily: '"Materia Sans", sans-serif',
-    fontStyle: "normal",
-    fontVariationSettings: '"wdth" 25, "wght" 120',
-  },
-];
+const FIRST_CHANGE_MS = 2200;
+/** When the ball bursts, from the start of a vortex change. */
+const BURST_MS = 790;
 
-const FONT_PROPS = [
-  "font-family",
-  "font-style",
-  "font-weight",
-  "font-variation-settings",
-  "text-transform",
-];
-const POSE_PROPS = ["--sr", "--sy", "--ss"];
-const FONTS = ['1em "Name Eroded"', 'italic 1em "Name Serif"', '700 1em "Name Mono"'];
-const FIRST_CHANGE_MS = 1300;
-const STEP_MS = 80;
-const FLIGHT_STEP_MS = 70;
-/** How far behind its left neighbour each letter catches the wave. */
-const WAVE_GAP_MS = 55;
+type Rgb = [number, number, number];
+
+function parseColor(value: string, fallback: Rgb): Rgb {
+  const v = value.trim();
+  const hex = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(v);
+  if (hex) {
+    const h = hex[1].length === 3 ? hex[1].replace(/./g, "$&$&") : hex[1];
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) as Rgb;
+  }
+  const rgb = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(v);
+  if (rgb) return [+rgb[1], +rgb[2], +rgb[3]];
+  return fallback;
+}
+const mix = (a: Rgb, b: Rgb, amountA: number): Rgb =>
+  a.map((c, i) => Math.round(c * amountA + b[i] * (1 - amountA))) as Rgb;
+const css = (c: Rgb, alpha = 1) =>
+  alpha < 1 ? `rgba(${c[0]},${c[1]},${c[2]},${alpha})` : `rgb(${c[0]},${c[1]},${c[2]})`;
 
 /**
- * Typographic metamorphosis for the hero name.
+ * Typographic metamorphosis for the hero name, made of the same sand as the
+ * ground: every few seconds the letters crumble into grains and settle into
+ * the name's next face (STAGES, drawn by SandMorph).
  *
- * Every two or three seconds the name becomes its next self (STAGES):
+ * A click or a tap moves on to the next face at once; the pointer resting
+ * on the name pauses the cycle. The cycle runs only while the hero is at
+ * the top of the page and the tab is visible; scrolling away puts the
+ * resting face back, so the scroll shot always sees the real name. While a
+ * change is under way the name's shadow leaves the sand, and it comes back
+ * engraved in the new face's shape.
  *
- *   burst — the letters fly together into a tight ball in the middle, the
- *           ball trembles, the sand takes the hit (a tectonic ring, no
- *           flash), and the letters blow out and spring back, flashing
- *           through typefaces in flight until they land in the new face;
- *   wave  — a band of typefaces sweeps across the name from left to right,
- *           each letter lifting a little as it passes and settling in the
- *           new face.
- *
- * A click or a tap moves on to the next self at once; the pointer resting
- * on the name pauses the cycle and makes each letter it touches flicker.
- * The cycle runs only while the hero is at the top of the page and the tab
- * is visible; scrolling away puts the block back, so the scroll shot and
- * the sand always see the real name. While the name wears another face its
- * shadow on the sand fades, since the sand only knows the block's shape.
- *
- * Letters fly on the individual transform properties (translate, rotate,
- * scale) through CSS variables, composing with KineticText's own transform.
- * No render loop of its own: timers and GSAP, asleep between changes.
+ * Between changes nothing runs: one timer, no canvas.
  */
 export function useTypeMorph(
   titleRef: RefObject<HTMLElement | null>,
@@ -127,272 +72,167 @@ export function useTypeMorph(
 ) {
   useEffect(() => {
     const title = titleRef.current;
-    if (!title || !enabled) return;
+    const host = title?.closest<HTMLElement>("#hero");
+    if (!title || !host || !enabled) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const chars = Array.from(
       title.querySelectorAll<HTMLElement>("[data-kinetic-char]"),
     ).filter((c) => c.textContent?.trim());
     if (chars.length === 0) return;
-    const last = chars[chars.length - 1];
 
     // The other faces are tiny subsets: ask for them now, well before the
-    // first change, so no letter ever lands in a fallback.
-    for (const font of FONTS) document.fonts?.load(font).catch(() => {});
+    // first change, so no grain ever settles into a fallback.
+    for (const face of FACES) document.fonts?.load(faceFont(face, 100)).catch(() => {});
 
-    const timers = new Set<ReturnType<typeof setTimeout>>();
-    const intervals = new Set<ReturnType<typeof setInterval>>();
-    const later = (fn: () => void, ms: number) => {
-      const id = setTimeout(() => {
-        timers.delete(id);
-        fn();
-      }, ms);
-      timers.add(id);
-      return id;
-    };
-    const cancel = (id: ReturnType<typeof setTimeout> | null) => {
-      if (id === null) return;
-      clearTimeout(id);
-      timers.delete(id);
-    };
+    const phone = innerWidth < 768;
+    const cores = navigator.hardwareConcurrency || 4;
+    const maxGrains = cores <= 2 ? 3500 : phone ? 7000 : 16000;
 
     let stage = 0;
-    let moving = false;
     let hovering = false;
     let visible = true;
-    let burstTl: gsap.core.Timeline | null = null;
+    let morph: SandMorph | null = null;
     let next: ReturnType<typeof setTimeout> | null = null;
+    let burst: ReturnType<typeof setTimeout> | null = null;
+    /** The current face as grains, kept from the last change while valid. */
+    let cached: { cloud: GrainCloud; key: string } | null = null;
 
     const atTop = () => visible && scrollY < innerHeight * 0.35;
     const sand = (shadow: number) =>
       window.dispatchEvent(new CustomEvent("sand-name", { detail: { shadow } }));
-
-    const freeze = (char: HTMLElement) => {
-      char.style.width = `${char.offsetWidth}px`;
-      char.style.textAlign = "center";
+    const engrave = () => window.dispatchEvent(new Event("sand-glyphs"));
+    const setFace = (index: number) => {
+      const id = STAGES[index].face;
+      if (id === STAGES[0].face) delete title.dataset.face;
+      else title.dataset.face = id;
     };
-    const unfreeze = (char: HTMLElement) => {
-      char.style.removeProperty("width");
-      char.style.removeProperty("text-align");
+    const hide = (char: HTMLElement) => {
+      char.dataset.morph = "hidden";
     };
-    const clearFace = (char: HTMLElement) => {
-      for (const prop of FONT_PROPS) char.style.removeProperty(prop);
+    const show = (char: HTMLElement) => {
+      delete char.dataset.morph;
     };
-    const flash = (char: HTMLElement, previous: number) => {
-      let face = Math.floor(Math.random() * FLASH.length);
-      if (face === previous) face = (face + 1) % FLASH.length;
-      clearFace(char);
-      Object.assign(char.style, FLASH[face]);
-      return face;
-    };
-    /** Dress one letter in a stage's face and resting pose. */
-    const wear = (char: HTMLElement, index: number) => {
-      const { face, jitter, scale, caret } = STAGES[index];
-      unfreeze(char);
-      clearFace(char);
-      for (const prop of POSE_PROPS) char.style.removeProperty(prop);
-      if (face) Object.assign(char.style, face);
-      if (jitter) {
-        char.style.setProperty("--sr", `${gsap.utils.random(-7, 7)}deg`);
-        char.style.setProperty("--sy", `${gsap.utils.random(-0.05, 0.05)}em`);
-        char.style.setProperty("--ss", `${gsap.utils.random(0.92, 1.08)}`);
-      } else if (scale) char.style.setProperty("--ss", String(scale));
-      if (char === last) {
-        if (caret) char.dataset.caret = "on";
-        else delete char.dataset.caret;
-      }
-    };
-
-    const burst = (target: number, done: () => void) => {
-      const tb = title.getBoundingClientRect();
-      const cx = tb.left + tb.width / 2;
-      const cy = tb.top + tb.height / 2;
-      const size = parseFloat(getComputedStyle(chars[0]).fontSize) || 120;
-      const ball = size * 0.2;
-      const flights = chars.map((char, i) => {
-        const box = char.getBoundingClientRect();
-        const x = box.left + box.width / 2;
-        const y = box.top + box.height / 2;
-        // A golden-angle spiral packs the letters into a round cluster.
-        const angle = i * 2.39996;
-        const r = ball * Math.sqrt((i + 0.5) / chars.length);
-        return {
-          char,
-          inX: cx - x + Math.cos(angle) * r,
-          inY: cy - y + Math.sin(angle) * r,
-          outX: (x - cx) * 0.28 + gsap.utils.random(-0.25, 0.25) * size,
-          outY: (y - cy) * 0.5 + gsap.utils.random(-0.35, 0.2) * size,
-          spin: gsap.utils.random(-220, 220),
-        };
-      });
-      // In flight each letter keeps its box (no reflow under the others)
-      // and flashes through faces on its own clock.
-      const flickers = flights.map(({ char }) => {
-        freeze(char);
-        char.style.willChange = "translate, rotate, scale";
-        let previous = -1;
-        const id = setInterval(() => {
-          previous = flash(char, previous);
-        }, FLIGHT_STEP_MS + Math.random() * 30);
-        intervals.add(id);
-        return id;
-      });
-      const landed = new Set<number>();
-      const land = (i: number) => {
-        if (landed.has(i)) return;
-        landed.add(i);
-        clearInterval(flickers[i]);
-        intervals.delete(flickers[i]);
-        wear(flights[i].char, target);
+    // The grains wear the letters' colours: the ink, a little of the sand
+    // in it, and the extrusion's side colour for the shadow under each one.
+    const colors = () => {
+      const dark = document.documentElement.classList.contains("dark");
+      const root = getComputedStyle(document.documentElement);
+      const page = parseColor(root.getPropertyValue("--page"), dark ? [11, 13, 16] : [242, 239, 232]);
+      const ink = parseColor(getComputedStyle(chars[0]).color, dark ? [236, 232, 223] : [17, 19, 23]);
+      const sandTint = mix(page, dark ? [135, 144, 163] : [168, 147, 106], 0.62);
+      const side = dark ? mix(ink, page, 0.38) : mix(ink, [0, 0, 0], 0.55);
+      return {
+        ink: css(ink),
+        light: css(mix(ink, sandTint, 0.7)),
+        dark: css(mix(ink, side, 0.75)),
+        shadow: css(side, dark ? 0.85 : 0.35),
       };
-      const tl = gsap.timeline({
-        onComplete: () => {
-          flights.forEach(({ char }, i) => {
-            land(i);
-            char.style.removeProperty("will-change");
-            gsap.set(char, { clearProps: "--bx,--by,--br,--bs" });
-          });
-          burstTl = null;
-          done();
-        },
-      });
-      burstTl = tl;
-      flights.forEach((f, i) => {
-        tl.to(
-          f.char,
-          {
-            "--bx": `${f.inX}px`,
-            "--by": `${f.inY}px`,
-            "--br": `${f.spin}deg`,
-            "--bs": 0.34,
-            duration: 0.5,
-            ease: "power3.in",
-          },
-          i * 0.022,
-        );
-      });
-      tl.to(chars, {
-        "--bs": 0.28,
-        duration: 0.11,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: 1,
-      }).call(() => triggerTectonicImpact(cx, cy, 1.5));
-      const out = tl.duration();
-      flights.forEach((f, i) => {
-        tl.to(
-          f.char,
-          {
-            "--bx": `${f.outX}px`,
-            "--by": `${f.outY}px`,
-            "--br": `${-f.spin * 0.15}deg`,
-            "--bs": 1.12,
-            duration: 0.28,
-            ease: "power3.out",
-          },
-          out,
-        )
-          .to(
-            f.char,
-            {
-              "--bx": "0px",
-              "--by": "0px",
-              "--br": "0deg",
-              "--bs": 1,
-              duration: 0.7,
-              ease: "elastic.out(1, 0.55)",
-            },
-            out + 0.28 + i * 0.03,
-          )
-          .call(() => land(i), undefined, out + 0.62 + i * 0.03);
-      });
     };
-
-    // A band of faces travels across the name: every letter flashes through
-    // two faces a beat after its left neighbour, then settles in the new
-    // one, so the eye reads one wave, not noise.
-    const wave = (target: number, done: () => void) => {
-      const size = parseFloat(getComputedStyle(chars[0]).fontSize) || 120;
-      const lift = size * 0.07;
-      const box = chars[0].getBoundingClientRect();
-      triggerTectonicImpact(box.left, box.top + box.height / 2, 0.55);
-      chars.forEach((char, i) => {
-        later(() => {
-          freeze(char);
-          let previous = flash(char, -1);
-          later(() => (previous = flash(char, previous)), STEP_MS);
-          later(() => wear(char, target), 2 * STEP_MS);
-          gsap.fromTo(
-            char,
-            { "--by": "0px" },
-            {
-              "--by": `${-lift}px`,
-              duration: 0.13,
-              ease: "power2.out",
-              yoyo: true,
-              repeat: 1,
-              onComplete: () => {
-                gsap.set(char, { clearProps: "--by" });
-              },
-            },
-          );
-        }, i * WAVE_GAP_MS);
-      });
-      later(done, chars.length * WAVE_GAP_MS + 2 * STEP_MS + 280);
+    const layoutKey = () => {
+      const box = title.getBoundingClientRect();
+      const origin = host.getBoundingClientRect();
+      return [stage, box.left - origin.left, box.top - origin.top, box.width, box.height]
+        .map(Math.round)
+        .join(",");
     };
 
     const schedule = (ms: number) => {
-      cancel(next);
-      next = later(tick, ms);
+      if (next) clearTimeout(next);
+      next = setTimeout(tick, ms);
     };
 
-    /** Move on to the next self, by the way that self arrives. */
+    /** Move on to the next face, by the way the sand carries it. */
     const advance = () => {
-      if (moving) return;
-      moving = true;
-      cancel(next);
+      if (morph) return;
+      if (next) clearTimeout(next);
       next = null;
       const target = (stage + 1) % STAGES.length;
-      // The sand only knows the block: its shadow leaves with it.
-      if (STAGES[stage].face === null) sand(0);
-      const done = () => {
+      const mode = STAGES[target].enter;
+      const step = grainStep(chars, maxGrains);
+      const origin = host.getBoundingClientRect();
+      const source =
+        cached && cached.key === layoutKey()
+          ? cached.cloud
+          : sampleLetters(chars, step, origin.left, origin.top);
+      const size = parseFloat(getComputedStyle(chars[0]).fontSize) || 120;
+      const finish = () => {
         stage = target;
-        moving = false;
-        if (STAGES[target].face === null) sand(1);
+        delete title.dataset.morphing;
+        engrave();
+        sand(1);
         schedule(STAGES[target].hold);
       };
-      if (STAGES[target].enter === "burst") burst(target, done);
-      else wave(target, done);
+      sand(0);
+      title.dataset.morphing = "";
+      try {
+        morph = new SandMorph({
+          mode,
+          host,
+          chars,
+          source,
+          step,
+          size,
+          colors: colors(),
+          swap: () => setFace(target),
+          sampleTarget: () => {
+            const box = host.getBoundingClientRect();
+            return sampleLetters(chars, step, box.left, box.top);
+          },
+          hide,
+          show,
+          ripple: (x, y, strength) => triggerTectonicImpact(x, y, strength),
+          done: (cloud) => {
+            morph = null;
+            finish();
+            cached = { cloud, key: layoutKey() };
+          },
+        });
+      } catch {
+        // No 2D canvas: change face without the sand.
+        morph = null;
+        setFace(target);
+        finish();
+        return;
+      }
+      // The ball bursts on the sand.
+      if (mode === "vortex") {
+        const box = title.getBoundingClientRect();
+        burst = setTimeout(() => {
+          burst = null;
+          if (morph)
+            triggerTectonicImpact(box.left + box.width / 2, box.top + box.height / 2, 1.4);
+        }, BURST_MS);
+      }
     };
 
-    /** Put the block back at once and drop whatever was under way. */
+    /** Put the resting face back at once and drop whatever was under way. */
     const reset = () => {
-      for (const id of timers) clearTimeout(id);
-      timers.clear();
-      next = null;
-      burstTl?.kill();
-      burstTl = null;
-      for (const id of intervals) clearInterval(id);
-      intervals.clear();
-      for (const char of chars) {
-        gsap.killTweensOf(char);
-        wear(char, 0);
-        char.style.removeProperty("will-change");
-        gsap.set(char, { clearProps: "--bx,--by,--br,--bs" });
-      }
-      if (stage !== 0 || moving) sand(1);
+      if (next) clearTimeout(next);
+      if (burst) clearTimeout(burst);
+      next = burst = null;
+      const changed = stage !== 0 || morph !== null;
+      morph?.cancel();
+      morph = null;
+      delete title.dataset.morphing;
+      for (const char of chars) show(char);
+      setFace(0);
       stage = 0;
-      moving = false;
+      cached = null;
+      if (changed) {
+        engrave();
+        sand(1);
+      }
     };
 
     function tick() {
       next = null;
       if (!atTop() || document.hidden) {
         // Off the top or tab hidden: the real name, and check back soon.
-        if (stage !== 0 || moving) reset();
+        if (stage !== 0 || morph) reset();
         schedule(600);
         return;
       }
-      if (hovering || moving) {
+      if (hovering || morph) {
         schedule(500);
         return;
       }
@@ -400,36 +240,18 @@ export function useTypeMorph(
     }
     schedule(FIRST_CHANGE_MS);
 
-    let lastLetter: Element | null = null;
-    const flickering = new WeakSet<HTMLElement>();
     const onMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      hovering = true;
-      if (moving) return;
-      const letter = (event.target as Element).closest<HTMLElement>(
-        "[data-kinetic-char]",
-      );
-      if (!letter || letter === lastLetter || flickering.has(letter)) return;
-      lastLetter = letter;
-      flickering.add(letter);
-      freeze(letter);
-      let previous = flash(letter, -1);
-      later(() => (previous = flash(letter, previous)), STEP_MS);
-      later(() => {
-        flickering.delete(letter);
-        if (!moving) wear(letter, stage);
-      }, 2 * STEP_MS);
+      if (event.pointerType !== "touch") hovering = true;
     };
     const onLeave = () => {
-      lastLetter = null;
       hovering = false;
     };
-    // A click or a tap: the next self, now.
+    // A click or a tap: the next face, now.
     const onTap = () => {
-      if (!moving && atTop()) advance();
+      if (!morph && atTop()) advance();
     };
     const onScroll = () => {
-      if (!atTop() && (stage !== 0 || moving)) {
+      if (!atTop() && (stage !== 0 || morph)) {
         reset();
         schedule(600);
       }

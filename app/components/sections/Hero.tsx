@@ -12,7 +12,6 @@ import { triggerTectonicImpact } from "../../lib/tectonic";
 import type { Tx, Lang } from "../../types";
 import { useHeroCinematic } from "../../hooks/useHeroCinematic";
 import { useHeroCamera } from "../../hooks/useHeroCamera";
-import { useTypeProximity } from "../../hooks/useTypeProximity";
 import { useNameFit } from "../../hooks/useNameFit";
 import { useTypeMorph } from "../../hooks/useTypeMorph";
 
@@ -43,7 +42,6 @@ export function Hero({
   const canPlay = allowed && !reduced;
   useHeroCinematic(heroRef, intro && canPlay && cinematicGo, onIntroComplete);
   useHeroCamera(heroRef, enabled && !intro);
-  useTypeProximity(heroRef, enabled && !intro);
   // The name lies engraved in the sand under the overture, ready for the crane.
   useEffect(() => {
     if (!intro || !canPlay) return;
@@ -123,7 +121,7 @@ export function Hero({
             }}
             data-sand-name
             dir="ltr"
-            className="hero-title m-0 text-ink text-[clamp(4.4rem,25vw,8rem)] md:text-[clamp(5.6rem,27vh,21rem)] font-black uppercase leading-[0.82] tracking-[-0.02em] select-none text-center min-w-0"
+            className="hero-title m-0 text-ink text-[clamp(4rem,23vw,8rem)] md:text-[clamp(5.6rem,30vh,22rem)] uppercase leading-[0.82] select-none text-center min-w-0"
           >
             <div className="block">
               <KineticText

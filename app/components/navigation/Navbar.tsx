@@ -110,6 +110,7 @@ export function Navbar({
     >
       <div
         ref={shellRef}
+        data-bare={!brandShown}
         className="flex items-center justify-between gap-2 md:gap-4 px-3 md:px-5 py-[.62rem] rounded-full glass-hud"
       >
         <a

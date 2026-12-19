@@ -40,6 +40,14 @@ export default async function RootLayout({
           type="font/woff2"
           crossOrigin="anonymous"
         />
+        {/* The hero name's resting face: tiny subset, needed on first paint. */}
+        <link
+          rel="preload"
+          href="/fonts/name-eroded.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <link
           rel="preconnect"
           href="https://eneko-ruiz-curriculum.vercel.app"

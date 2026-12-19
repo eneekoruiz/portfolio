@@ -909,12 +909,77 @@ body::after {
   }
 }
 
-/* Variable-font proximity (useTypeProximity): per-letter offsets added to the
-   scroll tension axes of KineticText. */
+/* The name's faces (lib/name-faces.ts, useTypeMorph). The resting face is
+   the eroded one, carved in the hero's own sand; the title's font size is
+   that face's fitted size (useNameFit), and every other face scales from it
+   by --face-fit. Line boxes keep the resting face's height in every face, so
+   a change of face never moves the text under the name. */
 .hero-title [data-kinetic-char] {
-  font-variation-settings:
-    "wdth" calc(var(--name-w, 100) + var(--type-width, 100) - 100 + var(--prox-w, 0)),
-    "wght" calc(var(--type-weight, 850) + 150 + var(--prox-g, 0));
+  font-family: "Name Eroded", "Materia Sans", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: normal;
+  letter-spacing: 0.015em;
+  font-size: calc(var(--face-fit, 1) * 1em);
+  line-height: calc(0.82 / var(--face-fit, 1));
+  /* Top, not baseline: every face's box then fills the line exactly, while
+     on the baseline each face's metrics would make the line a little taller
+     or shorter and nudge the text below. */
+  vertical-align: top;
+}
+/* On phones the name may run almost to the screen's edges. */
+@media (max-width: 767px) {
+  #hero .hero-title {
+    margin-inline: -12px;
+  }
+}
+.hero-title[data-face="serif"] {
+  --face-fit: var(--fit-serif, 1.15);
+  text-transform: none;
+}
+.hero-title[data-face="serif"] [data-kinetic-char] {
+  font-family: "Name Serif", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+.hero-title[data-face="mono"] {
+  --face-fit: var(--fit-mono, 1);
+  text-transform: lowercase;
+}
+.hero-title[data-face="mono"] [data-kinetic-char] {
+  font-family: "Name Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+/* Carved letters never stand quite straight: each leans and sits a little
+   off the line, always the same way, so the sand engraving (which reads the
+   same transform) matches. */
+.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(1) { --sr: -2.4deg; --sy: 0.02em; }
+.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(2) { --sr: 1.8deg; --sy: -0.025em; }
+.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(3) { --sr: -1.2deg; --sy: 0.012em; }
+.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(4) { --sr: 2.6deg; --sy: -0.018em; }
+.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(5) { --sr: -1.6deg; --sy: 0.028em; }
+.hero-title:not([data-face]) > div:nth-child(2) [data-kinetic-char]:nth-child(1) { --sr: 1.5deg; --sy: -0.02em; }
+.hero-title:not([data-face]) > div:nth-child(2) [data-kinetic-char]:nth-child(2) { --sr: -2.1deg; --sy: 0.024em; }
+.hero-title:not([data-face]) > div:nth-child(2) [data-kinetic-char]:nth-child(3) { --sr: 2.8deg; --sy: -0.03em; }
+.hero-title:not([data-face]) > div:nth-child(2) [data-kinetic-char]:nth-child(4) { --sr: -1.3deg; --sy: 0.015em; }
+
+/* A change of face (useTypeMorph): each letter fades into the grains that
+   replace it, and back out of them. Only during a change, so the intro's own
+   opacity tweens never meet a transition. */
+.hero-title[data-morphing] [data-kinetic-char] {
+  transition: opacity 0.15s linear;
+}
+.hero-title [data-kinetic-char][data-morph="hidden"] {
+  opacity: 0 !important;
+}
+.sand-morph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  pointer-events: none;
 }
 
 /* Contextual cursor over the sand: a stylus ring instead of the dot. */
@@ -945,6 +1010,15 @@ body::after {
 }
 .navbar-brand[data-shown="false"] {
   pointer-events: none;
+}
+/* Over the hero the bar has no name to hold: no glass either, only the
+   controls floating over the sand. The glass comes in with the name. */
+.glass-hud[data-bare="true"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* GitHub activity: a line that opens into a card on click. */
@@ -1116,20 +1190,17 @@ body::after {
   outline: none;
 }
 
-/* Burst flight (useTypeMorph): individual transform properties, so the
-   flight composes with KineticText's per-letter transform. */
+/* The resting pose of the carved face, on the individual transform
+   properties so it composes with KineticText's per-letter transform. */
 .hero-title [data-kinetic-char] {
-  /* --b*: the burst flight. --s*: the resting pose of the current face
-     (the eroded face leans and drops each letter a little). */
-  translate: var(--bx, 0px) calc(var(--by, 0px) + var(--sy, 0em));
-  rotate: calc(var(--br, 0deg) + var(--sr, 0deg));
-  scale: calc(var(--bs, 1) * var(--ss, 1));
+  translate: 0 var(--sy, 0em);
+  rotate: var(--sr, 0deg);
 }
 /* The code face ends on a blinking cursor. */
-.hero-title [data-caret="on"] {
+.hero-title[data-face="mono"] > div:last-child [data-kinetic-char]:last-child {
   position: relative;
 }
-.hero-title [data-caret="on"]::before {
+.hero-title[data-face="mono"] > div:last-child [data-kinetic-char]:last-child::before {
   content: "";
   position: absolute;
   left: 100%;

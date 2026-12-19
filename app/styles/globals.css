@@ -541,11 +541,13 @@ html {
   );
   mix-blend-mode: multiply;
 }
+/* Softer and wider than it used to be: on a phone the old circle reached the
+   corners at 42% black and turned the cream buttons grey. */
 .dark .hud-vignette {
   background: radial-gradient(
-    circle at center,
-    transparent 40%,
-    color-mix(in oklab, var(--chapter) 18%, rgba(0, 0, 0, 0.42)) 100%
+    ellipse at center,
+    transparent 58%,
+    color-mix(in oklab, var(--chapter) 14%, rgba(0, 0, 0, 0.24)) 100%
   );
 }
 

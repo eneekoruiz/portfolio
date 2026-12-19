@@ -1,79 +1,113 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
+import { FACES, applyCase, faceFont } from "../lib/name-faces";
 
-const MIN_WDTH = 25;
-const MAX_WDTH = 151;
+/** Share of the title's width the widest line may fill. */
+const FILL_MOBILE = 0.97;
+const FILL_DESKTOP = 0.9;
+/** Share of the viewport height the two lines may take. */
+const HEIGHT_MOBILE = 0.4;
+const HEIGHT_DESKTOP = 0.56;
+const LINE_HEIGHT = 0.82;
+const REF_PX = 100;
 
 /**
- * Brutalist block for the hero name: every line of the title is stretched
- * along the variable font's width axis until it is exactly as wide as the
- * first line, so "ENEKO / RUIZ." reads as one solid slab of type.
+ * Sizes the hero name so it is as big as the stage allows, in every face.
  *
- * Each line gets --name-w (the "wdth" value the CSS adds to the scroll
- * tension), measured on its layout box so transforms never skew it. Glyph
- * width is close to linear in wdth, so two secant steps land within a pixel.
- * Runs after the web font loads and when the title changes size, then tells
+ * The resting face (FACES[0]) sets the title's font size: its widest line
+ * fills the width, unless the two lines would grow taller than the
+ * viewport allows. Each other face gets a ratio to that size (--fit-<id>),
+ * so it fills the same width without outgrowing the resting face by more
+ * than its maxScale. The CSS keeps the line boxes at the resting face's
+ * height, so changing face never moves the text below the name.
+ *
+ * Widths come from the canvas (the faces are static fonts, so canvas and
+ * page agree), measured letter by letter like the page lays them out:
+ * each letter is its own inline block, with no kerning between them.
+ * Runs once the faces load and whenever the stage changes size, then tells
  * the sand to re-engrave the letters.
  */
 export function useNameFit(titleRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const title = titleRef.current;
     if (!title) return;
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const lines = (Array.from(title.children) as HTMLElement[]).map((line) =>
+      Array.from(line.querySelectorAll<HTMLElement>("[data-kinetic-char]"))
+        .map((char) => char.textContent ?? "")
+        .filter((ch) => ch.trim()),
+    );
+    if (lines.every((line) => line.length === 0)) return;
+
     let frame = 0;
-    let lastWidth = -1;
+    let lastKey = "";
+
+    /** Width of the widest line, in em of the face. */
+    const widest = (index: number) => {
+      const face = FACES[index];
+      ctx.font = faceFont(face, REF_PX);
+      let max = 0;
+      for (const line of lines) {
+        let width = 0;
+        for (const ch of line)
+          width += ctx.measureText(applyCase(ch, face.transform)).width / REF_PX + face.tracking;
+        max = Math.max(max, width);
+      }
+      return max;
+    };
 
     const fit = () => {
       frame = 0;
-      const lines = Array.from(title.children) as HTMLElement[];
-      if (lines.length < 2) return;
-      const box = (line: HTMLElement) =>
-        (line.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0;
-      const base = parseFloat(getComputedStyle(lines[0]).getPropertyValue("--name-w")) || 100;
-      lines[0].style.removeProperty("--name-w");
-      const target = box(lines[0]);
-      if (!target) return;
-      for (const line of lines.slice(1)) {
-        let w0 = base;
-        line.style.setProperty("--name-w", String(w0));
-        let a = box(line);
-        if (!a) continue;
-        let w1 = Math.max(MIN_WDTH, Math.min(MAX_WDTH, w0 * (target / a)));
-        for (let i = 0; i < 2 && Math.abs(w1 - w0) > 0.2; i++) {
-          line.style.setProperty("--name-w", w1.toFixed(2));
-          const b = box(line);
-          if (!b || b === a) break;
-          const next = w1 + ((target - b) * (w1 - w0)) / (b - a);
-          w0 = w1;
-          a = b;
-          w1 = Math.max(MIN_WDTH, Math.min(MAX_WDTH, next));
-        }
-        line.style.setProperty("--name-w", w1.toFixed(2));
+      const width = title.clientWidth;
+      if (!width) return;
+      const mobile = innerWidth < 768;
+      const room = width * (mobile ? FILL_MOBILE : FILL_DESKTOP);
+      const tall = innerHeight * (mobile ? HEIGHT_MOBILE : HEIGHT_DESKTOP);
+      const cap = tall / (lines.length * LINE_HEIGHT);
+      const restEm = widest(0);
+      if (!restEm) return;
+      const base = Math.min(room / restEm, cap);
+      title.style.fontSize = `${base.toFixed(2)}px`;
+      for (let i = 1; i < FACES.length; i++) {
+        const em = widest(i);
+        const px = em ? Math.min(room / em, base * FACES[i].maxScale) : base;
+        title.style.setProperty(`--fit-${FACES[i].id}`, (px / base).toFixed(4));
       }
       window.dispatchEvent(new Event("sand-glyphs"));
     };
     const schedule = () => {
+      // The mobile toolbar sliding in and out changes the height by a few
+      // dozen pixels: not worth re-engraving the sand for.
+      const key = `${title.clientWidth}x${Math.round(innerHeight / 60)}`;
+      if (key === lastKey) return;
+      lastKey = key;
       if (!frame) frame = requestAnimationFrame(fit);
     };
 
-    const observer = new ResizeObserver(([entry]) => {
-      const width = Math.round(entry.contentRect.width);
-      if (width === lastWidth) return;
-      lastWidth = width;
-      schedule();
-    });
+    const observer = new ResizeObserver(schedule);
     observer.observe(title);
+    addEventListener("resize", schedule);
     let alive = true;
-    document.fonts?.ready.then(() => {
-      if (alive) schedule();
+    // Size with the real faces: until they load, the canvas would measure a
+    // fallback.
+    Promise.all(
+      FACES.map((face) => document.fonts?.load(faceFont(face, REF_PX)).catch(() => [])),
+    ).then(() => {
+      if (!alive) return;
+      lastKey = "";
+      schedule();
     });
 
     return () => {
       alive = false;
       cancelAnimationFrame(frame);
       observer.disconnect();
-      for (const line of Array.from(title.children) as HTMLElement[])
-        line.style.removeProperty("--name-w");
+      removeEventListener("resize", schedule);
+      title.style.removeProperty("font-size");
+      for (const face of FACES) title.style.removeProperty(`--fit-${face.id}`);
     };
   }, [titleRef]);
 }
