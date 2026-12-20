@@ -24,7 +24,7 @@ function BentoCard({ item, index, motion }: BentoCardProps) {
     <article
       ref={ref}
       data-section-reveal
-      className={`materia-surface philosophy-card relative flex min-h-40 flex-col overflow-hidden rounded-[24px] border border-ink/15 p-5 md:p-6 ${[0, 3, 4].includes(index) ? "md:col-span-2" : ""} ${index === 0 || index === 4 ? "bg-brand/5" : "bg-page/75"}`}
+      className={`materia-surface philosophy-card relative flex min-h-40 flex-col overflow-hidden rounded-[24px] border border-ink/15 p-5 md:p-6 ${index === 0 ? "bg-brand/5" : "bg-page/75"}`}
     >
       <div ref={visualRef} data-bento-visual className="relative z-10">
         <span className="philosophy-icon mb-6 flex h-11 w-11 items-center justify-center rounded-[14px] text-brand" aria-hidden="true">
@@ -39,6 +39,9 @@ function BentoCard({ item, index, motion }: BentoCardProps) {
   );
 }
 
+/** Three values, not six: understand first, readable code, care for the user. */
+const KEEP = [0, 1, 5];
+
 export function Philosophy({ t }: { t: Tx }) {
   const motion = useMotionEnabled();
 
@@ -47,7 +50,7 @@ export function Philosophy({ t }: { t: Tx }) {
       <span id="philosophy" className="absolute top-0" aria-hidden="true" />
 
       <div className="relative z-10 grid gap-4 md:grid-cols-3">
-        {t.vals.map((item, index) => (
+        {KEEP.map((i) => t.vals[i]).filter(Boolean).map((item, index) => (
           <BentoCard key={item.t} item={item} index={index} motion={motion} />
         ))}
       </div>

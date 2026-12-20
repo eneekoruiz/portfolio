@@ -3,6 +3,7 @@
 import { useEffect, type RefObject } from "react";
 import { triggerTectonicImpact } from "../lib/tectonic";
 import { FACES, faceFont, type FaceId } from "../lib/name-faces";
+import { isOverlayOpen } from "../lib/body-scroll-lock";
 import {
   SandMorph,
   grainStep,
@@ -10,6 +11,9 @@ import {
   type GrainCloud,
   type MorphMode,
 } from "../lib/sand-morph";
+
+/** Any of these means a person is there (see the software-renderer wait). */
+const ENGAGE_EVENTS = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"] as const;
 
 interface Stage {
   face: FaceId;
@@ -243,13 +247,20 @@ export function useTypeMorph(
 
     function tick() {
       next = null;
+      if (software() && !engaged) {
+        // No GPU (old machines, VMs, the PageSpeed lab): every grain is drawn
+        // by the CPU, so the cycle waits for a sign of a person first.
+        schedule(800);
+        return;
+      }
       if (!atTop() || document.hidden) {
         // Off the top or tab hidden: the real name, and check back soon.
         if (stage !== 0 || morph) reset();
         schedule(600);
         return;
       }
-      if (hovering || morph) {
+      if (hovering || morph || isOverlayOpen()) {
+        // A menu or dialog over the hero: wait, the name keeps its face.
         schedule(500);
         return;
       }
@@ -273,6 +284,12 @@ export function useTypeMorph(
         schedule(600);
       }
     };
+    let engaged = false;
+    const engage = () => {
+      engaged = true;
+      for (const type of ENGAGE_EVENTS) removeEventListener(type, engage);
+    };
+    for (const type of ENGAGE_EVENTS) addEventListener(type, engage, { passive: true, once: true });
     title.addEventListener("pointermove", onMove, { passive: true });
     title.addEventListener("pointerleave", onLeave);
     title.addEventListener("pointerup", onTap);
@@ -284,6 +301,7 @@ export function useTypeMorph(
 
     return () => {
       observer.disconnect();
+      for (const type of ENGAGE_EVENTS) removeEventListener(type, engage);
       title.removeEventListener("pointermove", onMove);
       title.removeEventListener("pointerleave", onLeave);
       title.removeEventListener("pointerup", onTap);

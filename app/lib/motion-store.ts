@@ -1,4 +1,4 @@
-import { isBodyScrollLocked } from "./body-scroll-lock";
+import { isMotionLocked } from "./body-scroll-lock";
 
 /** A single subscription shared by every visual component. */
 type Connection = EventTarget & { saveData?: boolean };
@@ -61,7 +61,7 @@ export function subscribeMotion(listener: () => void) {
       const allowed =
         !reducedMotion &&
         (preference ?? (window.__LITE !== true && !nav.connection?.saveData));
-      const enabled = visible && allowed && !isBodyScrollLocked();
+      const enabled = visible && allowed && !isMotionLocked();
       document.documentElement.dataset.motion = enabled ? "on" : "off";
       if (
         snapshot.allowed === allowed &&

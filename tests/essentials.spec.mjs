@@ -22,21 +22,42 @@ test("the hero shows the name and the role", async ({ page }) => {
   await expect(page.locator("#hero")).toContainText("DevOps");
 });
 
-test("about splits the manifesto into a lead and short claims", async ({ page }) => {
+test("about is three short claims, no filler paragraph", async ({ page }) => {
   await home(page);
   const claims = page.locator("#about .about-claim");
   await expect(claims).toHaveCount(3);
   await expect(claims.first()).toHaveText("Backend sólido");
-  // The claims are no longer repeated inside the lead paragraph.
-  await expect(page.locator("#about .about-copy")).not.toContainText("Sin dogmas");
+  await expect(page.locator("#about .about-copy")).toHaveCount(0);
 });
 
-test("project previews are real captures, with a phone-sized one", async ({ page }) => {
+test("the projects get a chapter title of their own", async ({ page }) => {
+  await home(page);
+  const title = page.locator("#work .projects-chapter h2");
+  await expect(title).toHaveAttribute("aria-label", "Mis proyectos.");
+  await expect(title.locator('[data-face="eroded"]')).toHaveText("Mis");
+});
+
+test("scrolling the page down never moves the reel sideways", async ({ page }) => {
+  await home(page);
+  await expect(page.locator("#work")).toHaveAttribute("data-reel", "snap");
+  await page.evaluate(() => document.getElementById("work").scrollIntoView({ block: "start" }));
+  await page.waitForTimeout(500);
+  const counter = page.locator(".projects-reel-count");
+  await expect(counter).toHaveText(/^01 \//);
+  await page.mouse.wheel(0, 900);
+  await page.waitForTimeout(700);
+  await expect(counter).toHaveText(/^01 \//);
+  expect(await page.locator(".projects-reel").evaluate((el) => el.scrollLeft)).toBe(0);
+});
+
+test("project previews are real captures that fit their frame", async ({ page }) => {
   await home(page);
   for (const id of LIVE) {
     const visual = page.locator(`#work [data-project-visual="${id}"]`).first();
     await expect(visual, id).toHaveAttribute("data-preview-kind", "capture");
-    await expect(visual.locator('source[media="(max-width: 767px)"]'), id).toHaveCount(1);
+    // The cards' frames are wide on every screen: a portrait phone capture
+    // there showed only an empty strip of header.
+    await expect(visual.locator('source[media="(max-width: 767px)"]'), id).toHaveCount(0);
   }
   // The capture actually loads (no broken image) once it is on screen.
   await page.locator("#work").scrollIntoViewIfNeeded();

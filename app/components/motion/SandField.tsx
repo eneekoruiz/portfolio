@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import { drawGlyphs, measureName, offsetWithin } from "../../lib/name-glyphs";
+import { isOverlayOpen } from "../../lib/body-scroll-lock";
 
 /**
  * SandField — the hero floor is a sand bed lit at a grazing angle.
@@ -438,7 +439,8 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
   }, [enabled]);
 
   useEffect(() => {
-    const isOn = () => enabledRef.current;
+    // Under an open menu or dialog the sand can't be seen: stop drawing.
+    const isOn = () => enabledRef.current && !isOverlayOpen();
     const host = hostRef.current;
     const stage = stageRef.current;
     if (!host || !stage) return;
@@ -860,6 +862,7 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       resize();
     });
     document.addEventListener("visibilitychange", wake);
+    window.addEventListener("portfolio-overlay-changed", wake);
     canvas.addEventListener("webglcontextlost", onLost);
     canvas.addEventListener("webglcontextrestored", onRestored);
 
@@ -911,6 +914,7 @@ export function SandField({ stageRef, enabled }: SandFieldProps) {
       window.removeEventListener("scroll", onScroll);
       fontsPending = false;
       document.removeEventListener("visibilitychange", wake);
+      window.removeEventListener("portfolio-overlay-changed", wake);
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
       disposeResources(gl, res);

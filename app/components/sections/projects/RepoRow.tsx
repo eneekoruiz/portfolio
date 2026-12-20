@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import React, { memo, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, Github, Plus, Star } from "lucide-react";
 import { getTechColor } from "../../../lib/constants";
 import { LIVE_URLS } from "../../../data/live-urls";
@@ -27,6 +27,55 @@ const CARD_COPY: Record<Lang, { open: string; live: string; empty: string; updat
   pl: { open: "Zobacz repozytorium", live: "Zobacz stronę", empty: "Brak opisu.", updated: "Zaktualizowano" },
   vi: { open: "Xem kho mã", live: "Xem trang web", empty: "Chưa có mô tả.", updated: "Cập nhật" },
 };
+
+/** One language chip: a dot in its colour and the name. */
+function Chip({ name }: { name: string }) {
+  return (
+    <span className="repo-chip inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-medium text-lead">
+      <span className="h-1.5 w-1.5 rounded-full" style={{ background: getTechColor(name) }} aria-hidden="true" />
+      {name}
+    </span>
+  );
+}
+
+/**
+ * Closed, the languages keep to one line: as many whole chips as fit, then
+ * "+N" for the rest. The count is measured, not guessed from the number of
+ * languages, so three long names never push "+N" onto a second line.
+ * Open, every language shows, wrapping as needed.
+ */
+function LangChips({ languages, open }: { languages: string[]; open: boolean }) {
+  const rowRef = useRef<HTMLSpanElement>(null);
+  const [hidden, setHidden] = useState(0);
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    if (!row || open) return;
+    const measure = () => {
+      const chips = Array.from(row.children) as HTMLElement[];
+      const top = chips[0]?.offsetTop ?? 0;
+      setHidden(chips.filter((chip) => chip.offsetTop > top + 2).length);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(row);
+    return () => ro.disconnect();
+  }, [open, languages]);
+  if (languages.length === 0) return null;
+  return (
+    <span className="flex min-w-0 items-center gap-1.5">
+      <span ref={rowRef} className="repo-chips flex min-w-0 flex-1 flex-wrap gap-1.5" data-open={open || undefined}>
+        {languages.map((l) => (
+          <Chip key={l} name={l} />
+        ))}
+      </span>
+      {!open && hidden > 0 && (
+        <span className="repo-card-more inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-semibold text-lead">
+          +{hidden}
+        </span>
+      )}
+    </span>
+  );
+}
 
 /** Black or white, whichever reads better on a language colour. */
 function readableOn(hex: string) {
@@ -78,10 +127,6 @@ function RepoRowComponent({
   const accent = getTechColor(languages[0]);
   const accentInk = readableOn(accent);
   const live = r.homepage || LIVE_URLS[r.name.toLowerCase()] || null;
-  // Closed, a phone shows three languages and a desktop four, then "+N";
-  // open, the card shows them all.
-  const hiddenMobile = Math.max(0, languages.length - 3);
-  const hiddenDesktop = Math.max(0, languages.length - 4);
   const pushed = new Date(r.pushed_at);
   const updated = Number.isNaN(pushed.getTime())
     ? r.pushed_at.split("-")[0]
@@ -107,31 +152,7 @@ function RepoRowComponent({
           <span className="repo-card-name truncate text-base font-semibold tracking-[-0.01em] text-ink md:text-lg">
             {r.name}
           </span>
-          <span className="flex flex-wrap gap-1.5">
-            {languages.map((l, i) => (
-              <span
-                key={l}
-                className={`${open ? "" : i >= 4 ? "hidden" : i >= 3 ? "hidden md:inline-flex" : ""} inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-medium text-lead`}
-              >
-                <span
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{ background: getTechColor(l) }}
-                  aria-hidden="true"
-                />
-                {l}
-              </span>
-            ))}
-            {!open && hiddenMobile > 0 && (
-              <span className="repo-card-more inline-flex items-center whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-semibold text-lead md:hidden">
-                +{hiddenMobile}
-              </span>
-            )}
-            {!open && hiddenDesktop > 0 && (
-              <span className="repo-card-more hidden items-center whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-semibold text-lead md:inline-flex">
-                +{hiddenDesktop}
-              </span>
-            )}
-          </span>
+          <LangChips languages={languages} open={open} />
         </span>
         <span className="hidden shrink-0 text-sm text-lead md:inline">{updated}</span>
         <span className="repo-card-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/10 text-lead">
@@ -155,6 +176,11 @@ function RepoRowComponent({
                 style={{ background: accent, color: accentInk }}
               >
                 <Github size={15} aria-hidden="true" /> {copy.open}
+                {r.stargazers_count > 0 && (
+                  <span className="repo-card-stars inline-flex items-center gap-1 whitespace-nowrap opacity-80">
+                    <Star size={13} aria-hidden="true" /> {r.stargazers_count}
+                  </span>
+                )}
               </a>
               {live && (
                 <a
@@ -165,11 +191,6 @@ function RepoRowComponent({
                 >
                   {copy.live} <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
-              )}
-              {r.stargazers_count > 0 && (
-                <span className="ml-1 inline-flex items-center gap-1 text-sm text-lead">
-                  <Star size={14} aria-hidden="true" /> {r.stargazers_count}
-                </span>
               )}
             </div>
           </div>

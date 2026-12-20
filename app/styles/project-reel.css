@@ -38,44 +38,13 @@
   overscroll-behavior: contain;
 }
 
-/* Pinned: the section is a scroll runway; the stage sticks for its whole length. */
-.projects-reel-section[data-reel="pinned"] {
-  height: calc(100svh + var(--reel-distance, 0px));
-  max-width: none;
-  padding: 0;
-}
-.projects-reel-section[data-reel="pinned"] .projects-reel-stage {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  height: 100svh;
-  max-width: 1440px;
-  margin-inline: auto;
-  padding: clamp(5.5rem, 11svh, 7rem) 1.25rem 1.25rem;
-  overflow: hidden;
-}
-@media (min-width: 768px) {
-  .projects-reel-section[data-reel="pinned"] .projects-reel-stage {
-    padding-inline: 2.5rem;
-  }
-}
-.projects-reel-section[data-reel="pinned"] .projects-reel-viewport {
-  flex: 1;
-  min-height: 0;
-}
-.projects-reel-section[data-reel="pinned"] .projects-reel {
-  height: 100%;
-  will-change: transform;
-}
-.projects-reel-section[data-reel="pinned"] .projects-reel-item {
-  height: 100%;
-}
-
-/* Snap (touch or motion off): native horizontal scroll, one card per stop. */
+/* Native horizontal scroll, one card per stop. The page's vertical scroll is
+   never borrowed. A mouse drag suspends the snap until the button is up. */
 .projects-reel-section[data-reel="snap"] .projects-reel {
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  cursor: grab;
   scroll-padding-inline: 1.25rem;
   margin-inline: -1.25rem;
   padding: 4px 1.25rem 8px;
@@ -236,7 +205,6 @@
   );
   -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%);
   mask-image: radial-gradient(circle, #000 25%, transparent 70%);
-  will-change: transform, opacity;
 }
 @media (prefers-reduced-motion: reduce) {
   .work-sand {
@@ -302,7 +270,9 @@
   inset: 0;
   border-radius: inherit;
   background: inherit;
-  animation: work-live-pulse 2.4s ease-out infinite;
+  /* Three beats, then still: an endless pulse kept the compositor drawing
+     60 frames a second on an otherwise idle page. */
+  animation: work-live-pulse 2.4s ease-out 3;
 }
 @keyframes work-live-pulse {
   from { transform: scale(1); opacity: 0.6; }
@@ -310,4 +280,137 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .work-live-dot::after { animation: none; }
+}
+
+.projects-reel[data-dragging="true"] {
+  cursor: grabbing;
+  scroll-snap-type: none !important;
+  user-select: none;
+}
+.projects-reel[data-dragging="true"] * {
+  pointer-events: none;
+}
+
+/* ── Chapter titles (ChapterTitle) ──────────────────────────────────────────
+   "MIS proyectos." gets a screen of its own before the reel, like the name
+   on the hero: the projects are the point of the page. */
+.projects-chapter {
+  /* Skipped until it nears the screen, so its title font isn't requested
+     with the first paint of the hero. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto min(78svh, 760px);
+  display: flex;
+  min-height: min(78svh, 760px);
+  align-items: center;
+  justify-content: center;
+  padding-block: 2rem 3rem;
+  text-align: center;
+}
+.chapter-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0.22em;
+  row-gap: 0;
+  margin: 0;
+  font-size: clamp(3.6rem, 15vw, 13rem);
+  line-height: 0.92;
+  color: var(--ink);
+}
+.chapter-title[data-small="true"] {
+  justify-content: flex-start;
+  font-size: clamp(2.4rem, 7.5vw, 5.25rem);
+  text-align: start;
+}
+.chapter-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  /* Room for italic overhang and the eroded caps' rough edges. */
+  padding: 0.06em 0.1em 0.12em;
+  margin: -0.06em -0.1em -0.12em;
+}
+.chapter-word {
+  display: inline-block;
+  transform: translate3d(0, 105%, 0);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.chapter-title[data-shown="true"] .chapter-word {
+  transform: none;
+}
+.chapter-word[data-face="eroded"] {
+  font-family: "Title Eroded", "Materia Sans", var(--font-sans), sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.chapter-word[data-face="serif"] {
+  font-family: "Title Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-word {
+    transform: none;
+    transition: none;
+  }
+}
+.github-title {
+  padding-bottom: 1rem;
+}
+
+/* GitHub rows, closed: the languages keep to one line (LangChips counts the
+   ones that wrap out of sight and shows them as "+N"). */
+.repo-chips:not([data-open]) {
+  max-height: 1.5rem;
+  overflow: hidden;
+}
+.repo-card-stars {
+  margin-inline-start: 0.35rem;
+  padding-inline-start: 0.6rem;
+  border-inline-start: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+/* Sand under the GitHub activity: a still of the hero's sand, faded in from
+   the edges so the rows stay on a calm, readable middle. */
+.github-section {
+  overflow: clip;
+}
+.github-sand {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/textures/sand-light.webp") center / cover no-repeat;
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+}
+.dark .github-sand {
+  background-image: url("/textures/sand-dark.webp");
+}
+.github-sand::after {
+  /* A veil of the page colour in the middle keeps the text crisp. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, color-mix(in srgb, var(--page) 72%, transparent), color-mix(in srgb, var(--page) 25%, transparent));
+}
+
+/* ── Rendering budget ───────────────────────────────────────────────────────
+   Cards and sections out of view are skipped entirely by the browser: no
+   style, layout, paint or compositor layers until they come near the screen.
+   Each card already has a fixed size, so nothing moves when it renders. */
+.projects-reel-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 86vw auto 620px;
+}
+#skills,
+#values,
+#contact,
+#github {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }

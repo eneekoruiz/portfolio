@@ -9,7 +9,7 @@ import {
   useCallback,
   KeyboardEvent as RKE,
 } from "react";
-import { Search, Check } from "lucide-react";
+import { Search, Check, X } from "lucide-react";
 import gsap from "gsap";
 import { LANG_LABELS } from "../../lib/constants";
 import type { Lang, Tx } from "../../types";
@@ -227,15 +227,10 @@ export function CmdModal({
       role="dialog"
       aria-modal="true"
       aria-label={UI_COPY[lang].search}
-      style={{ animation: "none" }}
     >
       <div
         ref={dialogRef}
         className="cmd-box flex flex-col"
-        style={{
-          maxHeight: "min(78dvh, 560px)",
-          animation: "none",
-        }}
         onClick={(e: React.MouseEvent) => e.stopPropagation()}
         onKeyDown={onKey}
         tabIndex={-1}
@@ -259,10 +254,12 @@ export function CmdModal({
           <button
             onClick={handleClose}
             type="button"
-            className="min-h-11 min-w-11 md:min-h-0 md:min-w-0 font-mono text-[10px] text-lead/50 hover:text-ink px-[7px] py-[2px] border border-black/10 dark:border-white/10 rounded-[5px] shrink-0 hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-all"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-lead hover:text-ink hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-all md:min-h-0 md:min-w-0 md:rounded-[5px] md:border md:border-black/10 md:px-[7px] md:py-[2px] md:font-mono md:text-[10px] md:text-lead/50 dark:md:border-white/10 shrink-0"
             aria-label={UI_COPY[lang].close}
           >
-            ESC
+            {/* A plain ✕ on phones (no Esc key there), "ESC" on desktop. */}
+            <X size={20} className="md:hidden" aria-hidden="true" />
+            <span className="hidden md:inline">ESC</span>
           </button>
         </div>
 

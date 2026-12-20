@@ -319,19 +319,30 @@
   height: 0.6rem;
   border-radius: 999px;
   background: #10b981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
-  animation: contact-pulse 2.4s var(--ease-drift) infinite;
+}
+/* The ring is a pseudo-element scaled and faded on the compositor: an
+   animated box-shadow repainted on the main thread every frame. */
+.contact-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(16, 185, 129, 0.5);
+  animation: contact-pulse 2.4s var(--ease-drift) 3;
 }
 @keyframes contact-pulse {
-  70% {
-    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+  0% {
+    transform: scale(1);
+    opacity: 1;
   }
+  70%,
   100% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    transform: scale(2.4);
+    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .contact-pulse {
+  .contact-pulse::after {
     animation: none;
   }
 }

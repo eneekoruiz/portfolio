@@ -62,10 +62,15 @@ export const baseMetadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  // Small files for the tab and the home screen: the 1024 px original
+  // (368 KB) was downloaded on every visit just to draw a 16 px favicon.
   icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png",
+    icon: [
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/favicon-32.png",
+    apple: { url: "/apple-icon.png", sizes: "180x180" },
   },
   alternates: {
     canonical: DOMAIN,

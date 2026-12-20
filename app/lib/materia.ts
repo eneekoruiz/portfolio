@@ -33,8 +33,12 @@ export function setMateriaPalette(accent: string, secondary: string) {
   materia.accent = accent;
   materia.secondary = secondary;
   if (typeof document !== "undefined") {
-    document.documentElement.style.setProperty("--dna-accent", accent);
-    document.documentElement.style.setProperty("--dna-secondary", secondary);
+    // Only the static helix paints with these. Set on the root they restyled
+    // the whole page each time a card opened or a section changed.
+    for (const el of document.querySelectorAll<SVGElement>("[data-dna-static]")) {
+      el.style.setProperty("--dna-accent", accent);
+      el.style.setProperty("--dna-secondary", secondary);
+    }
   }
 }
 

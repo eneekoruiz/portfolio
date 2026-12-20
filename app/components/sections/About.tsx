@@ -33,9 +33,13 @@ export function About({ t }: { t: Tx }) {
     <SectionFrame id="about" index="02" label={t.abLb} title={t.abH}>
       <div className="about-composition relative z-10 grid">
         <div data-section-reveal className="about-body relative">
-          <p className="about-copy max-w-3xl text-pretty font-medium tracking-[-0.025em] text-ink relative z-10">
-            <MaskedCopy text={lead} enabled={motion} />
-          </p>
+          {/* With the claims on their own lines the lead sentence is filler:
+              keep it only where the language has no claims to show. */}
+          {claims.length === 0 && (
+            <p className="about-copy max-w-3xl text-pretty font-medium tracking-[-0.025em] text-ink relative z-10">
+              <MaskedCopy text={lead} enabled={motion} />
+            </p>
+          )}
           {claims.length > 0 && (
             <ul className="about-claims relative z-10" role="list">
               {claims.map((claim) => (

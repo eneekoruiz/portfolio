@@ -135,35 +135,20 @@
   line-height: 1.5;
 }
 
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (min-width: 640px) and (max-width: 1279px) {
   #skills .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.15rem;
   }
-  #skills .skills-grid > :nth-child(5):last-child {
-    grid-column: 1 / -1;
-    max-width: 480px;
-    justify-self: center;
-    width: 100%;
-  }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   #skills .skills-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.25rem;
   }
-  #skills .skills-grid > :nth-child(-n+3) {
-    grid-column: span 2;
-  }
-  #skills .skills-grid > :nth-child(4) {
-    grid-column: 2 / span 2;
-  }
-  #skills .skills-grid > :nth-child(5) {
-    grid-column: 4 / span 2;
-  }
 }
 @media (min-width: 1024px) {
-  #about .about-body {
+  #about .about-body:has(.about-copy) {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     column-gap: clamp(3rem, 6vw, 6rem);
@@ -176,7 +161,7 @@
     grid-column: 1;
     justify-self: start;
   }
-  #about .about-claims {
+  #about .about-body:has(.about-copy) .about-claims {
     grid-column: 2;
     grid-row: 1 / span 2;
     margin-top: 0.4rem;

@@ -32,17 +32,36 @@
     U+69, U+6B, U+6E-6F, U+72, U+75, U+7A;
 }
 
+/* Section titles in the hero's faces (ChapterTitle). Subsets of the letters
+   the titles use in every language; other scripts fall back per glyph. */
+@font-face {
+  font-family: "Title Eroded";
+  src: url("/fonts/title-eroded.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+20, U+2E, U+41-45, U+47-50, U+52-55, U+58-59;
+}
+@font-face {
+  font-family: "Title Serif";
+  src: url("/fonts/title-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+20, U+2C, U+2E, U+30-39, U+41-5A, U+61-7A, U+B7, U+E0-E2,
+    U+E4, U+E9, U+F4, U+107, U+111, U+15B;
+}
+
 .kinetic-type {
   font-family: "Materia Sans", var(--font-sans);
   font-variation-settings:
     "wdth" var(--type-width, 100),
     "wght" var(--type-weight, 850);
   perspective: 1100px;
-  transform-style: preserve-3d;
   text-wrap: balance;
 }
-.kinetic-type [data-kinetic-char] {
-  backface-visibility: hidden;
+/* Only the hero name turns its letters in 3D. Elsewhere a preserve-3d
+   heading with backface-hidden letters made every letter of every title a
+   compositor layer, all page long (the audit counted 200+ layers). */
+.hero-title .kinetic-type {
+  transform-style: preserve-3d;
 }
 
 .kinetic-type [data-glyph] {
@@ -154,7 +173,8 @@
   border-color: color-mix(in srgb, var(--surface-color) 25%, transparent);
 }
 .work-lens-panel {
-  animation: work-lens-in 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  /* backwards, not both: at rest the panel keeps no transform (no layer). */
+  animation: work-lens-in 460ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   transform-origin: 0 0;
 }
 @keyframes work-lens-in {
@@ -164,7 +184,7 @@
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) rotateX(0deg);
+    transform: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -596,6 +616,20 @@ html[dir="rtl"] .hero-prism {
 
 /* Portalled to the document so animated navigation controls cannot become its
    containing block. Position is measured only when opened or resized. */
+.language-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  background: color-mix(in srgb, var(--page) 45%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+  animation: language-scrim-in 0.2s ease-out both;
+}
+@keyframes language-scrim-in {
+  from {
+    opacity: 0;
+  }
+}
 .language-panel {
   position: fixed;
   left: 12px;
@@ -1200,27 +1234,6 @@ body::after {
   translate: 0 var(--sy, 0em);
   rotate: var(--sr, 0deg);
 }
-/* The code face ends on a blinking cursor. */
-.hero-title[data-face="mono"] > div:last-child [data-kinetic-char]:last-child {
-  position: relative;
-}
-.hero-title[data-face="mono"] > div:last-child [data-kinetic-char]:last-child::before {
-  content: "";
-  position: absolute;
-  left: 100%;
-  bottom: 0.14em;
-  width: 0.4em;
-  height: 0.085em;
-  margin-left: 0.08em;
-  background: currentColor;
-  animation: name-caret 1s steps(1) infinite;
-}
-@keyframes name-caret {
-  50% {
-    opacity: 0;
-  }
-}
-
 /* Studio open (ProjectHero): the pinned hero must not be a containing block
    for the fixed studio. The pin keeps a transform on it, which made the
    studio sit lower than the top of the screen on phones. */
@@ -1326,4 +1339,14 @@ body.studio-active [data-umbral-destination] {
 }
 .repo-card-live:hover {
   background: color-mix(in srgb, var(--repo-accent, var(--ink)) 12%, transparent);
+}
+
+/* Text fields inside a framed box: the box shows focus, not a second ring
+   around the bare input (the odd blue rectangle in the language search). */
+.language-panel input:focus-visible,
+.cmd-box input:focus-visible {
+  outline: none;
+}
+.language-panel div:has(> input):focus-within {
+  border-color: color-mix(in srgb, var(--brand) 55%, transparent);
 }

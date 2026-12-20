@@ -237,25 +237,35 @@ function CaptureImage({
   alt,
   sizes,
   priority,
+  phone,
 }: {
   media: ProjectMedia;
   alt: string;
   sizes: string;
   priority: boolean;
+  /** Offer the portrait phone capture on small screens (tall frames only). */
+  phone: boolean;
 }) {
   const common = { alt, sizes, preload: priority };
   const {
     props: { srcSet: desktop, ...rest },
   } = getImageProps({ ...common, src: media.src, width: 1440, height: 900, quality: 75 });
-  const mobile = media.mobile
+  // The reel's cards have a wide, short frame even on a phone: a portrait
+  // capture there showed only its top strip (often an empty header). Only
+  // tall frames (the case study page) take the phone capture; the cards use
+  // presentation="studio".
+  const mobile = phone && media.mobile
     ? getImageProps({ ...common, src: media.mobile, width: 585, height: 1266, quality: 75 }).props.srcSet
     : null;
   return (
     <picture>
-      {mobile && <source media="(max-width: 767px)" srcSet={mobile} />}
-      <source media="(min-width: 768px)" srcSet={desktop} />
+      {mobile && <source media="(max-width: 767px)" srcSet={mobile} sizes={sizes} />}
+      {/* The <img> always carries the desktop srcSet and sizes: without
+          them a phone fell back to src, the 3840 px file. */}
       <img
         {...rest}
+        srcSet={desktop}
+        sizes={sizes}
         alt={alt}
         className="absolute inset-0 h-full w-full object-cover object-top"
       />
@@ -311,6 +321,7 @@ export function ProjectVisual({
                 media={media}
                 alt={`${ui.preview}: ${media.title}`}
                 priority={priority}
+                phone={presentation !== "studio"}
                 sizes={
                   presentation === "studio"
                     ? "(max-width: 767px) 80vw, (max-width: 1023px) 35vw, 520px"

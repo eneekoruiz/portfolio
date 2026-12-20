@@ -21,6 +21,13 @@ export function useSpringAccordion(
     if (!body || !content || !spring) return;
     let running = false;
     let contentHeight = content.offsetHeight;
+    // Re-measure the page's scroll triggers only when the page actually got
+    // taller or shorter: inside a fixed-size card (the projects reel) the
+    // details open within the card and nothing else moves.
+    const pageHeight = document.documentElement.scrollHeight;
+    const refreshIfPageMoved = () => {
+      if (Math.abs(document.documentElement.scrollHeight - pageHeight) > 2) ScrollTrigger.refresh();
+    };
     const host = body.parentElement;
     const bounds = host?.getBoundingClientRect();
     let visible = !bounds || (bounds.bottom > 0 && bounds.top < innerHeight);
@@ -55,7 +62,7 @@ export function useSpringAccordion(
       );
       if (spring.settled) {
         finish();
-        ScrollTrigger.refresh();
+        refreshIfPageMoved();
       }
     };
     const resize = () => {
@@ -73,8 +80,7 @@ export function useSpringAccordion(
         spring.settled
       ) {
         finish();
-        if (expanded && previousHeight !== contentHeight)
-          ScrollTrigger.refresh();
+        if (expanded && previousHeight !== contentHeight) refreshIfPageMoved();
         return;
       }
       body.style.height = `${Math.max(0, spring.value)}px`;

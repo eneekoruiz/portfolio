@@ -57,17 +57,9 @@ export function useProjectsAnimations({
     return () => ctx.revert();
   }, [sectionRef, load, motionEnabled, reduced]);
 
-  // A card opening or closing changes the height of everything below it:
-  // re-measure the triggers, and keep the reader exactly where they were.
-  // Nothing above the card changes size, so the old scroll offset is still
-  // the right one even if the refresh let the browser move it.
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const y = window.scrollY;
-      ScrollTrigger.refresh();
-      if (Math.abs(window.scrollY - y) > 2)
-        window.scrollTo({ top: y, left: 0, behavior: "instant" });
-    }, 320);
-    return () => clearTimeout(timer);
-  }, [expandedIdx]);
+  // Cards keep the same footprint open or closed (the reel's cards are one
+  // screen tall): nothing below moves, so there is nothing to re-measure. A
+  // ScrollTrigger.refresh() here used to cost a noticeable hitch on phones
+  // every time "Detalles" was tapped.
+  void expandedIdx;
 }

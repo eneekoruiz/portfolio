@@ -154,9 +154,15 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
   const hoverTimer = useRef<number | null>(null);
   const pendingHover = useRef<{ name: string; color: string } | null>(null);
 
-  const handleHoverProject = (proj: { name: string; color: string } | null) => {
+  // Stable across renders, so opening the menu (or any other state change
+  // here) doesn't re-render the memoised projects through a new prop.
+  const menuOpenRef = useRef(menu);
+  useEffect(() => {
+    menuOpenRef.current = menu;
+  }, [menu]);
+  const handleHoverProject = useCallback((proj: { name: string; color: string } | null) => {
     // If the mobile menu (dropdown) is open, don't show previews
-    if (menu) {
+    if (menuOpenRef.current) {
       if (hoverTimer.current) {
         window.clearTimeout(hoverTimer.current);
         hoverTimer.current = null;
@@ -184,7 +190,7 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
       }
       setHoveredProject(null);
     }
-  };
+  }, []);
 
   // When the menu opens, ensure previews are hidden and cancel pending hovers
   useEffect(() => {
@@ -283,7 +289,6 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
           errorMsg={errorMsg}
           BranchMergeBtn={BranchMergeBtn}
           onHoverProject={handleHoverProject}
-          menu={menu}
           expandedIdx={expandedIdx}
           onToggleProject={setExpandedIdx}
           motionEnabled={motionEnabled}
