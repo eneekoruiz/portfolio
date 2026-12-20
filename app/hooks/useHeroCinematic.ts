@@ -3,10 +3,19 @@
 import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { triggerTectonicImpact, wakeSand } from "../lib/tectonic";
+import {
+  CRANE,
+  groundFrom,
+  GUST_AT,
+  letterFrom,
+  RISE_AT,
+  RISE_SWEEP,
+  addRise,
+  clearRise,
+} from "../lib/sand-rise";
 
 const GUST_HITS = 7;
-/** Seconds the rise takes to travel from the first letter to the last. */
-const SWEEP_S = 0.62;
+const SWEEP_S = RISE_SWEEP;
 
 const sandName = (detail: {
   depth?: number;
@@ -60,13 +69,6 @@ export function useHeroCinematic(
     const titleBox = title.getBoundingClientRect();
     const lineY = titleBox.top + titleBox.height * 0.5;
     const boxes = chars.map((char) => char.getBoundingClientRect());
-    const minX = Math.min(...boxes.map((b) => b.left));
-    const maxX = Math.max(...boxes.map((b) => b.right));
-    // Each letter rises when the wind reaches it: both lines at once, left
-    // to right, rather than one line after the other.
-    const delays = boxes.map(
-      (b) => ((b.left + b.width / 2 - minX) / Math.max(1, maxX - minX)) * SWEEP_S,
-    );
 
     let finished = false;
     const finish = () => {
@@ -77,22 +79,13 @@ export function useHeroCinematic(
 
     const tl = gsap.timeline({ onComplete: finish, onUpdate: wakeSand });
     // Same values as the CSS first frame, now owned by GSAP.
-    tl.set(ground, { rotationX: 62, scale: 1.9, transformOrigin: "50% 55%" })
+    tl.set(ground, groundFrom())
       .set(camera, { z: -60 })
       .set(ui, { opacity: 0, y: 14 })
-      .set(chars, {
-        opacity: 0,
-        rotationX: 72,
-        scale: 0.9,
-        yPercent: 6,
-        transformPerspective: 700,
-        transformOrigin: "50% 88%",
-        "--name-dig": 0,
-        "--sand": 1,
-      });
+      .set(chars, letterFrom());
 
     // Crane: the camera tilts down onto the sand.
-    tl.to(ground, { rotationX: 0, scale: 1, duration: 1.3, ease: "power3.inOut" }, 0);
+    tl.to(ground, { rotationX: 0, scale: 1, duration: CRANE, ease: "power3.inOut" }, 0);
 
     // Gust: soft ripples sweep across the sand, just ahead of the letters.
     tl.add(() => {
@@ -106,28 +99,14 @@ export function useHeroCinematic(
             0.3,
           ),
         );
-    }, 0.62);
+    }, GUST_AT);
 
-    // Rise: every letter on its own clock, set by where the wind is.
-    const RISE = 1.12;
-    chars.forEach((char, i) => {
-      const at = RISE + delays[i];
-      const b = boxes[i];
-      tl.add(
-        () => triggerTectonicImpact(b.left + b.width / 2, b.bottom - b.height * 0.12, 0.26),
-        at,
-      )
-        .to(char, { opacity: 1, duration: 0.35, ease: "power1.out" }, at)
-        .to(char, {
-          rotationX: 0,
-          scale: 1,
-          yPercent: 0,
-          duration: 1.05,
-          ease: "expo.out",
-        }, at)
-        .to(char, { "--name-dig": 1, duration: 0.95, ease: "power2.out" }, at + 0.12)
-        .to(char, { "--sand": 0, duration: 0.8, ease: "power2.inOut" }, at + 0.3);
-    });
+    // Rise: every letter on its own clock, set by where the wind is (both
+    // lines at once, left to right). A ripple rings in the sand under each.
+    const RISE = RISE_AT;
+    addRise(tl, chars, RISE, boxes, (_, b) =>
+      triggerTectonicImpact(b.left + b.width / 2, b.bottom - b.height * 0.12, 0.26),
+    );
     // The camera eases in as the name stands up; the mould fills back in.
     tl.to(camera, { z: 0, duration: 1.8, ease: "power2.out" }, RISE)
       .add(() => sandName({ shadow: 1 }), RISE + SWEEP_S * 0.4)
@@ -155,10 +134,7 @@ export function useHeroCinematic(
       gsap.set([chars, ui, title, hero, camera, ground], {
         clearProps: "transform,opacity",
       });
-      for (const char of chars) {
-        char.style.removeProperty("--name-dig");
-        char.style.removeProperty("--sand");
-      }
+      clearRise(chars);
       // If the shot was cut short, the engraving must not stay behind.
       sandName({ depth: 0, calm: true, shadow: 1 });
       wakeSand();
