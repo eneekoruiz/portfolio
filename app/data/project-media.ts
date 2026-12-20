@@ -6,9 +6,9 @@
 export type ProjectMedia = { src: string; mobile?: string; title: string };
 
 export const PROJECT_MEDIA: Record<string, ProjectMedia> = {
-  "ana-peluquera": {
-    src: "/projects/ana-peluquera.jpg",
-    mobile: "/projects/ana-peluquera-mobile.jpg",
+  salon: {
+    src: "/projects/salon.jpg",
+    mobile: "/projects/salon-mobile.jpg",
     title: "Salón de belleza",
   },
   recordatorios: {

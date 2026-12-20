@@ -88,7 +88,7 @@ export const jsonLd = {
       email: "eneekoruiz@gmail.com",
       jobTitle: "Desarrollador Full Stack",
       description:
-        "Desarrollador full stack (React, TypeScript, Node.js) con prácticas en una startup y proyectos web para clientes, y con la mira puesta en DevOps. Termina el Grado en Ingeniería Informática (UPV/EHU, mención en Ingeniería del Software) en marzo de 2027.",
+        "Desarrollador full stack (React, TypeScript, Node.js) con prácticas en una startup y proyectos web para clientes, con enfoque en DevOps. Termina el Grado en Ingeniería Informática (UPV/EHU, mención en Ingeniería del Software) en marzo de 2027.",
       image: `${DOMAIN}/og.jpg`,
       address: {
         "@type": "PostalAddress",

@@ -31,16 +31,32 @@ test("experience shows the internship and the five client projects", async ({ pa
   await expect(section.locator(".experience-client")).toHaveCount(5);
   // No client names and no claims of use: the salon is "delivered", not "live".
   await expect(section).not.toContainText(/AG Beauty|en uso|en producción/i);
-  // The salon is client work: it opens its case study from here, not from the reel.
-  await expect(section.locator('a.experience-open[href="/work/ana-peluquera"]')).toHaveCount(1);
-  await expect(page.locator('#work [data-project-visual="ana-peluquera"]')).toHaveCount(0);
+  // Client work opens its own case study from here, not from the reel.
+  const open = section.locator("a.experience-open");
+  await expect(open).toHaveCount(5);
+  await expect(open.first()).toHaveText(/Explorar proyecto/);
+  for (const id of CLIENT_CASES) {
+    await expect(section.locator(`a.experience-open[href="/work/${id}"]`)).toHaveCount(1);
+    await expect(page.locator(`#work [data-project-visual="${id}"]`)).toHaveCount(0);
+  }
 });
 
-test("the salon case study keeps the client anonymous", async ({ page }) => {
+const CLIENT_CASES = ["salon", "nutricion", "deportista", "eventos", "disenadora"];
+
+for (const id of CLIENT_CASES) {
+  test(`the ${id} case study stays anonymous`, async ({ page }) => {
+    await page.goto(`/work/${id}`);
+    await expect(page.locator("h1").first()).toBeVisible();
+    // Client work never links, embeds or names a client site or repository.
+    await expect(page.locator('main a[href^="http"], iframe')).toHaveCount(0);
+    await expect(page.locator('header a[href*="github.com"]')).toHaveCount(0);
+    await expect(page.locator("body")).not.toContainText(/AG Beauty|AGL/);
+  });
+}
+
+test("the old salon address redirects to the anonymous one", async ({ page }) => {
   await page.goto("/work/ana-peluquera");
-  await expect(page.locator("h1").first()).toContainText("Salón de belleza");
-  await expect(page.locator("body")).not.toContainText(/AG Beauty|AGL/);
-  await expect(page.locator('a[href*="agpeluqueria"], iframe[src*="agpeluqueria"]')).toHaveCount(0);
+  await expect(page).toHaveURL(/\/work\/salon$/);
 });
 
 test("about is three short claims, no filler paragraph", async ({ page }) => {

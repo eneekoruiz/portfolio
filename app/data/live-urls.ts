@@ -6,14 +6,17 @@
 export const LIVE_URLS: Record<string, string | null> = {
   // Client work: the live site carries the client's name and phone, so the
   // portfolio shows anonymised captures instead of linking or embedding it.
-  "ana-peluquera": null,
+  salon: null,
   recordatorios: "https://recordatorios-delta.vercel.app",
   passwordmanager: "https://passwordmanager-alpha.vercel.app",
   regla: "https://ayudandonos.vercel.app",
   "who-are-ya-backend": "https://who-are-ya-backend.onrender.com",
-  "pke-web": null,
   rides24ofiziala: null,
-  "spotshare-parking": null,
+  // Client sites show names, faces or phones: never linked from here.
+  nutricion: null,
+  deportista: null,
+  eventos: null,
+  disenadora: null,
 };
 
 /** A homepage worth linking: an absolute https URL, nothing else. */

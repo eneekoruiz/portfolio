@@ -22,7 +22,7 @@ export interface ProjectTheme {
 }
 
 export const PROJ_THEMES: Record<string, ProjectTheme> = {
-  "ana-peluquera": {
+  salon: {
     color: "#d95b7c",
     rgb: "217, 91, 124",
     img: "radial-gradient(ellipse at 50% 120%, rgba(217,91,124,0.2) 0%, transparent 75%)",
@@ -52,26 +52,8 @@ export const PROJ_THEMES: Record<string, ProjectTheme> = {
     btnText: "Ver Detalles",
     hasAudit: true,
   },
-  "spotshare-parking": {
-    color: "#1a9eac",
-    rgb: "26, 158, 172",
-    img: "radial-gradient(ellipse at 50% 120%, rgba(26,158,172,0.2) 0%, transparent 75%)",
-    gradient:
-      "radial-gradient(at 0% 0%, rgba(26,158,172,0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(26,158,172,0.08) 0px, transparent 50%)",
-    progress: 2,
-    btnText: "Source Code",
-    hasAudit: false,
-  },
-  "pke-web": {
-    color: "#9f71dc",
-    rgb: "159, 113, 220",
-    img: "radial-gradient(ellipse at 50% 120%, rgba(159,113,220,0.2) 0%, transparent 75%)",
-    gradient:
-      "radial-gradient(at 0% 0%, rgba(159,113,220,0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(159,113,220,0.08) 0px, transparent 50%)",
-    progress: 4,
-    btnText: "Ver Auditoría",
-    hasAudit: true,
-  },
+
+
   recordatorios: {
     color: "#5688ec",
     rgb: "86, 136, 236",
@@ -100,6 +82,46 @@ export const PROJ_THEMES: Record<string, ProjectTheme> = {
       "radial-gradient(at 0% 0%, rgba(220,92,105,0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(220,92,105,0.08) 0px, transparent 50%)",
     progress: 4,
     btnText: "Ver Auditoría",
+    hasAudit: true,
+  },
+  nutricion: {
+    color: "#2f8f6b",
+    rgb: "47, 143, 107",
+    img: "radial-gradient(ellipse at 50% 120%, rgba(47, 143, 107,0.2) 0%, transparent 75%)",
+    gradient:
+      "radial-gradient(at 0% 0%, rgba(47, 143, 107,0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(47, 143, 107,0.08) 0px, transparent 50%)",
+    progress: 3,
+    btnText: "Ver Detalles",
+    hasAudit: true,
+  },
+  deportista: {
+    color: "#d9633a",
+    rgb: "217, 99, 58",
+    img: "radial-gradient(ellipse at 50% 120%, rgba(217, 99, 58,0.2) 0%, transparent 75%)",
+    gradient:
+      "radial-gradient(at 0% 0%, rgba(217, 99, 58,0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(217, 99, 58,0.08) 0px, transparent 50%)",
+    progress: 3,
+    btnText: "Ver Detalles",
+    hasAudit: true,
+  },
+  eventos: {
+    color: "#4b5bd6",
+    rgb: "75, 91, 214",
+    img: "radial-gradient(ellipse at 50% 120%, rgba(75, 91, 214,0.2) 0%, transparent 75%)",
+    gradient:
+      "radial-gradient(at 0% 0%, rgba(75, 91, 214,0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(75, 91, 214,0.08) 0px, transparent 50%)",
+    progress: 3,
+    btnText: "Ver Detalles",
+    hasAudit: true,
+  },
+  disenadora: {
+    color: "#b5508f",
+    rgb: "181, 80, 143",
+    img: "radial-gradient(ellipse at 50% 120%, rgba(181, 80, 143,0.2) 0%, transparent 75%)",
+    gradient:
+      "radial-gradient(at 0% 0%, rgba(181, 80, 143,0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(181, 80, 143,0.08) 0px, transparent 50%)",
+    progress: 3,
+    btnText: "Ver Detalles",
     hasAudit: true,
   },
 };

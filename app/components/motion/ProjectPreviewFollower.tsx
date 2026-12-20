@@ -101,7 +101,7 @@ export function ProjectPreviewFollower({
       )}
       <div className="project-follower-caption absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-page/95 px-3 py-2">
         <span className="truncate text-[11px] font-semibold capitalize">
-          {project?.name === "ana-peluquera"
+          {project?.name === "salon"
             ? "Salón de belleza"
             : project?.name.replace(/[-_]/g, " ")}
         </span>

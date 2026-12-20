@@ -34,14 +34,12 @@ import { PremiumWorkRow } from "./projects/PremiumWorkRow";
 import { SkeletonRow } from "./projects/SkeletonRow";
 
 const PROJECT_NAV_NAMES: Record<string, string> = {
-  "ana-peluquera": "Salón de belleza",
+  salon: "Salón de belleza",
   recordatorios: "Recordatorios",
   passwordmanager: "Password Vault",
   regla: "Ayudándonos",
   "who-are-ya-backend": "Who Are Ya?",
   rides24ofiziala: "Rides24",
-  "spotshare-parking": "Spotshare",
-  "pke-web": "PKE Web",
 };
 
 /** Labels of the reel's arrows. */

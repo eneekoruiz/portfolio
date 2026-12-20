@@ -22,7 +22,6 @@ import {
   ShieldCheck,
   Zap,
   Server,
-  Layers,
   ChevronLeft,
   CheckCircle2,
   Radar,
@@ -73,8 +72,8 @@ const DistributedNodes = dynamic<AccentProps>(
   () => import("../visualizers").then((m) => m.DistributedNodes),
   { ssr: false },
 );
-const WCAGVisualizer = dynamic<AccentProps>(
-  () => import("../visualizers").then((m) => m.WCAGVisualizer),
+const FlowSteps = dynamic<AccentProps & { steps: readonly string[] }>(
+  () => import("../visualizers").then((m) => m.FlowSteps),
   { ssr: false },
 );
 const SpotshareHeatmap = dynamic<AccentProps>(
@@ -97,54 +96,117 @@ const THEMES: Record<
     label: string;
   }
 > = {
-  "ana-peluquera": {
+  salon: {
     helixA: "#d95b7c",
     helixB: "#ff9fcd",
     accent: "#d95b7c",
-    label: "FRONTEND / UX_ENGINE",
+    label: "FULL STACK / RESERVAS",
   },
   "who-are-ya-backend": {
     helixA: "#00ff41",
     helixB: "#00cc33",
     accent: "#00ff41",
-    label: "BACKEND / SYSTEM_CORE",
+    label: "BACKEND / API REST",
   },
   rides24ofiziala: {
     helixA: "#f59e0b",
     helixB: "#fbbf24",
     accent: "#f59e0b",
-    label: "DISTRIBUTED / JAX-WS",
+    label: "JAVA / SOAP",
   },
-  "spotshare-parking": {
-    helixA: "#00f0ff",
-    helixB: "#0ea5e9",
-    accent: "#00f0ff",
-    label: "CLOUD / REAL_TIME",
-  },
-  "pke-web": {
-    helixA: "#b026ff",
-    helixB: "#d8b4fe",
-    accent: "#b026ff",
-    label: "A11Y / UX_SEMANTIC",
-  },
+
+
   recordatorios: {
     helixA: "#5688ec",
     helixB: "#93c5fd",
     accent: "#5688ec",
-    label: "OFFLINE-FIRST / MCP_SYNC",
+    label: "PWA / OFFLINE-FIRST",
   },
   passwordmanager: {
     helixA: "#16a573",
     helixB: "#6ee7b7",
     accent: "#16a573",
-    label: "SECURITY / ZERO_KNOWLEDGE",
+    label: "SEGURIDAD / CIFRADO",
   },
   regla: {
     helixA: "#dc5c69",
     helixB: "#fda4af",
     accent: "#dc5c69",
-    label: "MOBILE / CAPACITOR_JWT",
+    label: "SALUD / PRIVACIDAD",
   },
+  nutricion: {
+    helixA: "#2f8f6b",
+    helixB: "#7fd1b0",
+    accent: "#2f8f6b",
+    label: "FULL STACK / PAGOS",
+  },
+  deportista: {
+    helixA: "#d9633a",
+    helixB: "#f5a37f",
+    accent: "#d9633a",
+    label: "FULL STACK / CMS",
+  },
+  eventos: {
+    helixA: "#4b5bd6",
+    helixB: "#9aa6f5",
+    accent: "#4b5bd6",
+    label: "CMS / 3D",
+  },
+  disenadora: {
+    helixA: "#b5508f",
+    helixB: "#e7a2cc",
+    accent: "#b5508f",
+    label: "FRONTEND / MOTION",
+  },
+};
+
+/** Fixed headings of a case study. Other languages read the English ones. */
+const CASE_COPY: Partial<Record<string, { challenge: string; stack: string; outcome: string; close: string }>> & {
+  en: { challenge: string; stack: string; outcome: string; close: string };
+} = {
+  es: { challenge: "El problema", stack: "Stack", outcome: "Resultado", close: "Cerrar caso de estudio" },
+  en: { challenge: "The problem", stack: "Stack", outcome: "Outcome", close: "Close case study" },
+  eu: { challenge: "Arazoa", stack: "Stacka", outcome: "Emaitza", close: "Kasu-azterketa itxi" },
+  fr: { challenge: "Le problème", stack: "Stack", outcome: "Résultat", close: "Fermer l’étude de cas" },
+  it: { challenge: "Il problema", stack: "Stack", outcome: "Risultato", close: "Chiudi il caso studio" },
+  de: { challenge: "Das Problem", stack: "Stack", outcome: "Ergebnis", close: "Fallstudie schließen" },
+  pt: { challenge: "O problema", stack: "Stack", outcome: "Resultado", close: "Fechar estudo de caso" },
+  ca: { challenge: "El problema", stack: "Stack", outcome: "Resultat", close: "Tancar l’estudi de cas" },
+  gl: { challenge: "O problema", stack: "Stack", outcome: "Resultado", close: "Pechar o caso de estudo" },
+};
+
+/** Real flows, read from each repository, for the projects without a visual of their own. */
+const FLOW_STEPS: Record<string, readonly string[]> = {
+  passwordmanager: [
+    "master password / passkey (WebAuthn PRF)",
+    "PBKDF2 · SHA-256 · 600.000 iteraciones",
+    "clave AES-256 no extraíble",
+    "AES-GCM · IV nuevo por entrada",
+  ],
+  nutricion: [
+    "POST /api/checkout → Stripe Checkout",
+    "webhook · firma verificada",
+    "orders / user_subscriptions en Firestore",
+    "panel: contenidos · servicios · leads",
+  ],
+  deportista: [
+    "sesión de admin → modo edición",
+    "texto o imagen editado en su sitio",
+    "onBlur → upsert en site_content",
+    "web publicada, sin redeploy",
+  ],
+  eventos: [
+    "Sanity Studio en /studio",
+    "borrador → en revisión → publicado",
+    "Next.js lee de Sanity",
+    "portada: escena R3F ligada al scroll",
+  ],
+  disenadora: [
+    "Lenis: scroll suave",
+    "parallax por sección",
+    "TiltCard: muelles de Framer Motion",
+    "una sección por disciplina",
+  ],
 };
 
 const DEFAULT_THEME = {
@@ -155,37 +217,47 @@ const DEFAULT_THEME = {
 };
 
 const PROJECT_SUMMARIES: Record<string, { name: string; langs: string[] }> = {
-  "ana-peluquera": {
+  salon: {
     name: "Salón de belleza",
-    langs: ["React", "Firebase", "Node.js", "Google Calendar API"],
+    langs: ["React", "TypeScript", "Next.js", "Firebase", "Google Calendar API", "Resend"],
   },
   recordatorios: {
     name: "Recordatorios PWA",
     langs: ["React", "TypeScript", "PWA", "Zustand", "Prisma", "PostgreSQL", "MCP"],
   },
   passwordmanager: {
-    name: "Password Manager Vault",
+    name: "Password Vault",
     langs: ["React", "TypeScript", "Web Crypto", "AES-GCM", "WebAuthn", "Firebase"],
   },
   regla: {
-    name: "Ayudándonos Health",
+    name: "Ayudándonos",
     langs: ["React", "TypeScript", "Tailwind", "Node.js", "PostgreSQL", "Capacitor"],
   },
   "who-are-ya-backend": {
-    name: "Who Are Ya Backend",
-    langs: ["Node.js", "Express", "MongoDB", "JWT"],
+    name: "Who Are Ya?",
+    langs: ["Node.js", "Express", "MongoDB", "Mongoose", "EJS"],
   },
   rides24ofiziala: {
-    name: "Rides24 Ofiziala",
-    langs: ["Java", "JAX-WS", "ObjectDB", "Swing"],
+    name: "Rides24",
+    langs: ["Java", "Swing", "JAX-WS", "ObjectDB", "JUnit", "Mockito"],
   },
-  "spotshare-parking": {
-    name: "Spotshare Parking",
-    langs: ["TypeScript", "SonarCloud", "NestJS", "Docker"],
+
+
+  nutricion: {
+    name: "Nutricionista",
+    langs: ["Next.js", "TypeScript", "Firebase", "Stripe", "Zod"],
   },
-  "pke-web": {
-    name: "PKE Web",
-    langs: ["React", "Tailwind", "A11y", "Semantic HTML"],
+  deportista: {
+    name: "Deportista",
+    langs: ["Next.js", "React", "TypeScript", "Supabase"],
+  },
+  eventos: {
+    name: "Marca de eventos",
+    langs: ["Next.js", "TypeScript", "Sanity", "Three.js", "React Three Fiber"],
+  },
+  disenadora: {
+    name: "Diseñadora gráfica",
+    langs: ["React", "TypeScript", "Vite", "Framer Motion", "Lenis"],
   },
 };
 
@@ -350,11 +422,11 @@ export default function ProjectPage() {
 
   const isBackend = safeId === "who-are-ya-backend";
   const isJava = safeId === "rides24ofiziala";
-  const isSpot = safeId === "spotshare-parking";
-  const isA11y = safeId === "pke-web";
   const isPWA = safeId === "recordatorios";
   const isVault = safeId === "passwordmanager";
   const isCycle = safeId === "regla";
+  const flowSteps = FLOW_STEPS[safeId];
+  const caseCopy = CASE_COPY[lang] ?? CASE_COPY.en;
 
   const projectData = PROJECTS_CONTENT[safeId as keyof typeof PROJECTS_CONTENT];
   const content = projectData
@@ -362,14 +434,12 @@ export default function ProjectPage() {
     : undefined;
   const snippet = CODE_SNIPPETS[safeId as keyof typeof CODE_SNIPPETS];
   const GITHUB_URLS: Record<string, string | null> = {
-    "ana-peluquera": null,
+    salon: null,
     recordatorios: "https://github.com/eneekoruiz/recordatorios",
     passwordmanager: "https://github.com/eneekoruiz/passwordmanager",
     regla: "https://github.com/eneekoruiz/regla",
     "who-are-ya-backend": "https://github.com/eneekoruiz/who-are-ya-backend",
-    "pke-web": null,
     rides24ofiziala: "https://github.com/eneekoruiz/Rides24ofiziala",
-    "spotshare-parking": null,
   };
 
   const liveUrl = LIVE_URLS[safeId] ?? null;
@@ -631,7 +701,7 @@ export default function ProjectPage() {
         <section className="reveal-sec grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-10 md:gap-16 mb-24 md:mb-40 items-start">
           <div className="space-y-6">
             <h2 className="text-[10px] md:text-xs font-mono uppercase tracking-[0.3em] opacity-70 border-b border-black/10 dark:border-white/10 pb-4 text-ink">
-              El Desafío
+              {caseCopy.challenge}
             </h2>
             <p className="text-2xl md:text-3xl font-light leading-relaxed tracking-tight text-ink/90">
               {content?.objective}
@@ -639,7 +709,7 @@ export default function ProjectPage() {
           </div>
           <GlareCard accent={theme.accent} className="p-8 group">
             <h3 className="text-xs font-mono uppercase tracking-[0.3em] opacity-70 mb-8 text-ink">
-              Stack Tecnológico
+              {caseCopy.stack}
             </h3>
             <div className="flex flex-col gap-4 text-ink">
               {summary.langs.map((l, i) => {
@@ -674,13 +744,17 @@ export default function ProjectPage() {
         <section className="reveal-sec grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 mb-24 md:mb-40 items-center">
           <div className="order-2 md:order-1">
             <GlareCard accent={theme.accent} className="p-6 md:p-10">
-              {!isBackend && !isJava && !isA11y && !isSpot && !isPWA && !isVault && !isCycle && (
+              {flowSteps ? (
+                <FlowSteps accent={theme.accent} steps={flowSteps} />
+              ) : isBackend ? (
+                <MVCTerminal accent={theme.accent} />
+              ) : isJava || isPWA ? (
+                <DistributedNodes accent={theme.accent} />
+              ) : isCycle ? (
+                <SpotshareHeatmap accent={theme.accent} />
+              ) : (
                 <SandwichDiagram accent={theme.accent} />
               )}
-              {(isBackend || isVault) && <MVCTerminal accent={theme.accent} />}
-              {(isJava || isPWA) && <DistributedNodes accent={theme.accent} />}
-              {isA11y && <WCAGVisualizer accent={theme.accent} />}
-              {(isSpot || isCycle) && <SpotshareHeatmap accent={theme.accent} />}
             </GlareCard>
           </div>
           <div className="order-1 md:order-2 space-y-4 md:space-y-6">
@@ -694,8 +768,6 @@ export default function ProjectPage() {
                 <ShieldCheck size={18} style={{ color: theme.accent }} />
               ) : isJava ? (
                 <Server size={18} style={{ color: theme.accent }} />
-              ) : isA11y ? (
-                <Layers size={18} style={{ color: theme.accent }} />
               ) : (
                 <Zap size={18} style={{ color: theme.accent }} />
               )}
@@ -750,7 +822,7 @@ export default function ProjectPage() {
         {/* ── OUTCOME ── */}
         <section className="reveal-sec text-center pt-32 pb-16 border-t border-black/10 dark:border-white/5">
           <p className="text-[10px] font-mono uppercase tracking-[0.4em] opacity-70 mb-10 text-ink">
-            Conclusión del Proyecto
+            {caseCopy.outcome}
           </p>
           <h2
             className="font-black uppercase italic tracking-tighter mb-10 text-ink"
@@ -771,7 +843,7 @@ export default function ProjectPage() {
             className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-ink text-page font-medium text-sm transition-transform hover:scale-105 active:scale-95 shadow-xl border-none cursor-pointer"
           >
             <span className="flex items-center gap-3">
-              Cerrar caso de estudio <ArrowUpRight size={16} />
+              {caseCopy.close} <ArrowUpRight size={16} />
             </span>
           </button>
         </section>

@@ -12,7 +12,7 @@ const PLATES: Record<
   string,
   { number: string; title: string; mark: string; file: string }
 > = {
-  "ana-peluquera": {
+  salon: {
     number: "01",
     title: "Salón de belleza",
     mark: "SB",
@@ -48,17 +48,29 @@ const PLATES: Record<
     mark: "24",
     file: "DataAccess.java",
   },
-  "spotshare-parking": {
+  nutricion: {
     number: "07",
-    title: "Spotshare",
-    mark: "P",
-    file: "",
+    title: "Nutricionista",
+    mark: "NU",
+    file: "api/webhooks/stripe/route.ts",
   },
-  "pke-web": {
+  deportista: {
     number: "08",
-    title: "PKE Web",
-    mark: "Aa",
-    file: "",
+    title: "Deportista",
+    mark: "FIT",
+    file: "admin/EditableField.tsx",
+  },
+  eventos: {
+    number: "09",
+    title: "Marca de eventos",
+    mark: "3D",
+    file: "AirplaneExperience.tsx",
+  },
+  disenadora: {
+    number: "10",
+    title: "Diseñadora gráfica",
+    mark: "DG",
+    file: "components/TiltCard.tsx",
   },
 };
 
@@ -289,7 +301,7 @@ export function ProjectVisual({
   const media = PROJECT_MEDIA[id];
   const code = CODE_SNIPPETS[id];
   const plate = PLATES[id];
-  const unavailable = id === "pke-web" || (!media && !code);
+  const unavailable = !media && !code;
   const title = media?.title ?? plate?.title ?? ui.preview;
   return (
     <div

@@ -42,6 +42,7 @@ import { UI_COPY } from "../../../data/interface-translations";
 import { TX } from "../../../data/translations";
 import { ProjectVisual } from "../../../components/motion/ProjectVisual";
 import { PROJECT_MEDIA } from "../../../data/project-media";
+import { CODE_SNIPPETS } from "../../../data/projects";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -88,18 +89,7 @@ export function ProjectHero({
   const staticStudioLayout = !allowed;
   const [embeddingOrigin, setEmbeddingOrigin] = useState<string | null>(null);
   useEffect(() => setEmbeddingOrigin(window.location.origin), []);
-  // The live salon site permits framing only from its published portfolio hosts.
-  // Local and preview deployments use a real external link instead of a blocked iframe.
-  const embeddingAllowed =
-    embeddingOrigin !== null &&
-    (projectId !== "ana-peluquera" ||
-      [
-        "https://eneko-ruiz.vercel.app",
-        "https://eneekoruiz.vercel.app",
-        "https://ana-peluqueria.vercel.app",
-        "https://ana-peluquera.vercel.app",
-        "https://agpeluqueria.vercel.app",
-      ].includes(embeddingOrigin));
+  const embeddingAllowed = embeddingOrigin !== null;
   const heroRef = useRef<HTMLDivElement>(null);
   const bgImageRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -927,8 +917,8 @@ export function ProjectHero({
                 <div className="absolute inset-0 bg-black/20 pointer-events-none" />
               )}
             </div>
-          ) : !liveUrl && !videoUrl && PROJECT_MEDIA[projectId] ? (
-            // No live site to show (client work kept anonymous): its capture.
+          ) : !liveUrl && !videoUrl && (PROJECT_MEDIA[projectId] || CODE_SNIPPETS[projectId]) ? (
+            // No live site to show (client work kept anonymous): its capture, or its code.
             <ProjectVisual id={projectId} className="!h-full !w-full" />
           ) : (
             <div className="w-full h-full bg-neutral-900 flex flex-col items-center justify-center gap-6 p-10 text-center">
@@ -947,9 +937,7 @@ export function ProjectHero({
               </div>
               <div className="flex flex-col items-center gap-3">
                 <span className="font-mono text-[10px] font-black uppercase tracking-[0.5em] text-white/60">
-                  {projectId === "pke-web"
-                    ? ui.previewUnavailable
-                    : staticStudioLayout && (liveUrl || videoUrl)
+                  {staticStudioLayout && (liveUrl || videoUrl)
                       ? s.enterStudio
                       : liveUrl || videoUrl
                         ? s.preparing
@@ -1015,7 +1003,7 @@ export function ProjectHero({
             transformOrigin: "center center",
           }}
         >
-          {projectId !== "pke-web" && (
+          {(
             <div
               className="project-hero-art absolute -end-[2vw] top-[10vh] w-[min(65vw,900px)] opacity-[0.22]"
               aria-hidden="true"

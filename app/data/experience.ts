@@ -22,13 +22,13 @@ export const INTERNSHIP = {
 
 export const CLIENTS_DATES = "04/2026 – 08/2026";
 
-/** Stacks only where they are known; the salon's is left out on purpose. */
+/** Stacks as in the CV. */
 export const CLIENT_PROJECTS: readonly ClientProject[] = [
-  { key: "salon", stack: [], caseStudy: "ana-peluquera" },
-  { key: "nutrition", stack: ["Next.js", "Firebase", "Stripe"] },
-  { key: "athlete", stack: ["React", "Supabase"] },
-  { key: "events", stack: ["Next.js", "Three.js", "Sanity"] },
-  { key: "designer", stack: ["React", "Framer Motion"] },
+  { key: "salon", stack: ["React", "TypeScript", "Firebase", "Resend"], caseStudy: "salon" },
+  { key: "nutrition", stack: ["Next.js", "Firebase", "Stripe"], caseStudy: "nutricion" },
+  { key: "athlete", stack: ["React", "Supabase"], caseStudy: "deportista" },
+  { key: "events", stack: ["Next.js", "Three.js", "Sanity"], caseStudy: "eventos" },
+  { key: "designer", stack: ["React", "Framer Motion"], caseStudy: "disenadora" },
 ];
 
 export interface ExperienceCopy {
@@ -366,24 +366,24 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
 
 /** Label of the button that opens a client project's case study. */
 export const OPEN_PROJECT: Record<Lang, string> = {
-  es: "Abrir proyecto",
-  en: "Open project",
-  eu: "Proiektua ireki",
-  fr: "Ouvrir le projet",
-  it: "Apri il progetto",
-  de: "Projekt öffnen",
-  pt: "Abrir projeto",
-  ca: "Obrir el projecte",
-  gl: "Abrir o proxecto",
-  ja: "プロジェクトを開く",
-  zh: "打开项目",
-  ar: "فتح المشروع",
-  ru: "Открыть проект",
-  ko: "프로젝트 열기",
-  hi: "प्रोजेक्ट खोलें",
-  tr: "Projeyi aç",
-  nl: "Project openen",
-  sv: "Öppna projektet",
-  pl: "Otwórz projekt",
-  vi: "Mở dự án",
+  es: "Explorar proyecto",
+  en: "Explore project",
+  eu: "Proiektua arakatu",
+  fr: "Explorer le projet",
+  it: "Esplora il progetto",
+  de: "Projekt erkunden",
+  pt: "Explorar projeto",
+  ca: "Explorar el projecte",
+  gl: "Explorar o proxecto",
+  ja: "プロジェクトを見る",
+  zh: "探索项目",
+  ar: "استكشف المشروع",
+  ru: "Изучить проект",
+  ko: "프로젝트 살펴보기",
+  hi: "प्रोजेक्ट देखें",
+  tr: "Projeyi keşfet",
+  nl: "Project verkennen",
+  sv: "Utforska projektet",
+  pl: "Poznaj projekt",
+  vi: "Khám phá dự án",
 };

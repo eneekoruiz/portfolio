@@ -32,6 +32,8 @@ const nextConfig = {
   poweredByHeader: false,
   outputFileTracingRoot: __dirname,
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
+  // Old case-study address of the salon, renamed so the URL stays anonymous.
+  redirects: async () => [{ source: "/work/ana-peluquera", destination: "/work/salon", permanent: true }],
 };
 
 module.exports = nextConfig;

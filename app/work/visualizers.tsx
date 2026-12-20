@@ -609,7 +609,7 @@ export const SandwichDiagram = ({ accent }: { accent: string }) => {
         className="h-10 rounded-xl flex items-center justify-center font-bold tracking-widest bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10"
         style={{ color: accent }}
       >
-        ✨ PARALLEL SLOT INJECTED
+        WAIT → otra clienta
       </div>
     </div>
   );
@@ -626,18 +626,18 @@ export const MVCTerminal = ({ accent }: { accent: string }) => {
       <div className="p-5 flex-1 flex flex-col justify-center space-y-2 text-ink">
         <div className="flex items-center gap-2">
           <span style={{ color: accent }}>❯</span>
-          <span className="opacity-70">GET /api/v1/players</span>
+          <span className="opacity-70">GET /api/players?team=…&amp;position=…</span>
         </div>
         <div className="flex items-center gap-2 opacity-70">
-          <span>[Router]</span>
-          <span>Executing aggregation pipeline...</span>
+          <span>[players.controller]</span>
+          <span>Player.find(filter).populate(…)</span>
         </div>
         <div
           className="flex items-center gap-2 font-bold"
           style={{ color: "#27c93f" }}
         >
           <span>✔</span>
-          <span>200 OK (Latency: 12ms)</span>
+          <span>200 OK · JSON</span>
         </div>
       </div>
     </div>
@@ -805,3 +805,23 @@ export const SpotshareHeatmap = ({ accent }: { accent: string }) => {
     </div>
   );
 };
+
+// ── FlowSteps ────────────────────────────────────────────────────────────────
+/** The project's real flow, step by step, taken from its code. */
+export const FlowSteps = ({ accent, steps }: { accent: string; steps: readonly string[] }) => (
+  <ol className="flex flex-col gap-3 font-mono text-[11px] md:text-xs text-ink">
+    {steps.map((step, index) => (
+      <li key={step} className="flex items-center gap-3">
+        <span
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold"
+          style={{ borderColor: `${accent}66`, color: accent }}
+        >
+          {index + 1}
+        </span>
+        <span className="rounded-lg border border-black/10 bg-black/[0.03] px-3 py-2 leading-snug dark:border-white/10 dark:bg-white/[0.04]">
+          {step}
+        </span>
+      </li>
+    ))}
+  </ol>
+);
