@@ -32,6 +32,7 @@ import {
   ExternalLink,
   MoveUp,
   GithubIcon,
+  ArrowDown,
 } from "lucide-react";
 import { useMotionPolicy } from "../../../hooks/useMotionEnabled";
 import type { Lang } from "../../../types";
@@ -40,6 +41,8 @@ import { materia } from "../../../lib/materia";
 import { UI_COPY } from "../../../data/interface-translations";
 import { TX } from "../../../data/translations";
 import { ProjectVisual } from "../../../components/motion/ProjectVisual";
+import { PROJECT_MEDIA } from "../../../data/project-media";
+import { CODE_SNIPPETS } from "../../../data/projects";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -86,18 +89,7 @@ export function ProjectHero({
   const staticStudioLayout = !allowed;
   const [embeddingOrigin, setEmbeddingOrigin] = useState<string | null>(null);
   useEffect(() => setEmbeddingOrigin(window.location.origin), []);
-  // The live salon site permits framing only from its published portfolio hosts.
-  // Local and preview deployments use a real external link instead of a blocked iframe.
-  const embeddingAllowed =
-    embeddingOrigin !== null &&
-    (projectId !== "ana-peluquera" ||
-      [
-        "https://eneko-ruiz.vercel.app",
-        "https://eneekoruiz.vercel.app",
-        "https://ana-peluqueria.vercel.app",
-        "https://ana-peluquera.vercel.app",
-        "https://agpeluqueria.vercel.app",
-      ].includes(embeddingOrigin));
+  const embeddingAllowed = embeddingOrigin !== null;
   const heroRef = useRef<HTMLDivElement>(null);
   const bgImageRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -189,6 +181,18 @@ export function ProjectHero({
 
   const enterStudio = () => {
     if (!canInteract || document.visibilityState !== "visible") return;
+    // The studio fills the pinned hero. Opened from anywhere else (the hero
+    // already scrolled partly away), it would sit off-screen with its top
+    // bar hidden: first settle the page inside the pin, then open.
+    const pin = ScrollTrigger.getById(`studio-${projectId}`);
+    if (pin) {
+      const y = Math.round(pin.start + (pin.end - pin.start) * 0.97);
+      if (Math.abs(window.scrollY - y) > 1) {
+        if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true });
+        else window.scrollTo(0, y);
+        ScrollTrigger.update();
+      }
+    }
     setIframeLoaded(false);
     shouldLoadRef.current = true;
     setShouldLoad(true);
@@ -837,20 +841,17 @@ export function ProjectHero({
                 <ProjectVisual id={projectId} className="!h-full !w-full" />
               </div>
               <div className="flex min-h-0 flex-col items-center justify-center gap-3 px-4 py-4 text-center sm:gap-5 sm:px-6">
-                <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/60">
-                  {ui.preview}
-                </span>
                 <p className="text-xl font-semibold tracking-tight sm:text-2xl">
                   {title}
                 </p>
-                <p className="max-w-xs text-xs leading-relaxed text-white/70 sm:text-sm">
+                <p className="max-w-xs text-sm leading-relaxed text-white/75 sm:text-base">
                   {subtitle}
                 </p>
                 <a
                   href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="materia-button bg-white text-black !min-h-11 !px-4 !py-2.5 !text-xs focus-visible:outline-white"
+                  className="materia-button bg-white text-black !min-h-11 !px-5 !py-2.5 !text-sm focus-visible:outline-white"
                 >
                   {TX[lang].openDirect}
                   <ExternalLink size={16} aria-hidden="true" />
@@ -916,6 +917,9 @@ export function ProjectHero({
                 <div className="absolute inset-0 bg-black/20 pointer-events-none" />
               )}
             </div>
+          ) : !liveUrl && !videoUrl && (PROJECT_MEDIA[projectId] || CODE_SNIPPETS[projectId]) ? (
+            // No live site to show (client work kept anonymous): its capture, or its code.
+            <ProjectVisual id={projectId} className="!h-full !w-full" />
           ) : (
             <div className="w-full h-full bg-neutral-900 flex flex-col items-center justify-center gap-6 p-10 text-center">
               <div className="relative">
@@ -933,9 +937,7 @@ export function ProjectHero({
               </div>
               <div className="flex flex-col items-center gap-3">
                 <span className="font-mono text-[10px] font-black uppercase tracking-[0.5em] text-white/60">
-                  {projectId === "pke-web"
-                    ? ui.previewUnavailable
-                    : staticStudioLayout && (liveUrl || videoUrl)
+                  {staticStudioLayout && (liveUrl || videoUrl)
                       ? s.enterStudio
                       : liveUrl || videoUrl
                         ? s.preparing
@@ -987,7 +989,7 @@ export function ProjectHero({
         data-umbral-destination={projectId}
         data-studio-phase="intro"
         data-studio-progress="0"
-        className="relative h-[100dvh] w-full overflow-hidden flex flex-col items-center justify-center bg-transparent"
+        className="relative h-[100dvh] supports-[height:100lvh]:h-[100lvh] w-full overflow-hidden flex flex-col items-center justify-center bg-transparent"
         style={{
           perspective: isInteracting || !allowed ? "none" : "2000px",
         }}
@@ -1001,7 +1003,7 @@ export function ProjectHero({
             transformOrigin: "center center",
           }}
         >
-          {projectId !== "pke-web" && (
+          {(
             <div
               className="project-hero-art absolute -end-[2vw] top-[10vh] w-[min(65vw,900px)] opacity-[0.22]"
               aria-hidden="true"
@@ -1030,13 +1032,6 @@ export function ProjectHero({
               ref={titleRef}
               className="relative flex flex-col items-center justify-center will-change-transform pointer-events-none"
             >
-              <span
-                className="font-mono text-[clamp(0.65rem,1vw,0.8rem)] opacity-75 mb-2 tracking-[0.32em]"
-                style={{ color: accent }}
-              >
-                PROJECT // {index.toString().padStart(2, "0")}
-              </span>
-
               <h1
                 className="font-black uppercase italic tracking-[-0.05em] leading-[0.85] text-center max-w-[1200px]"
                 style={{
@@ -1057,12 +1052,19 @@ export function ProjectHero({
             {subtitle}
           </p>
 
-          <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-center">
-            {langs.slice(0, 3).map((lang) => (
+          {/* The stack as plain, readable chips: no tiny letter-spaced mono. */}
+          <div className="flex items-center gap-2 flex-wrap justify-center">
+            {langs.slice(0, 4).map((lang) => (
               <div
                 key={lang}
-                className="font-mono text-[9px] uppercase tracking-[0.18em] px-3 py-1.5 rounded-full border bg-black/5 backdrop-blur-sm"
-                style={{ borderColor: `${accent}40`, color: accent }}
+                className="text-sm font-medium px-3.5 py-1.5 rounded-full border backdrop-blur-sm"
+                style={{
+                  borderColor: `${accent}40`,
+                  color: darkMode ? "#fff" : "#16181d",
+                  backgroundColor: darkMode
+                    ? "rgba(0,0,0,0.4)"
+                    : "rgba(255,255,255,0.6)",
+                }}
               >
                 {lang}
               </div>
@@ -1076,15 +1078,19 @@ export function ProjectHero({
             ref={screenRef}
             data-studio-screen="cinematic"
             data-studio-role="safe-frame"
+            data-open={isInteracting || undefined}
             className={
               isInteracting
-                ? "absolute inset-0 z-[9999] w-full h-[100dvh] bg-[#0d0d0d] flex flex-col pointer-events-auto shadow-none"
+                ? "fixed inset-0 z-[9999] w-full h-[100dvh] bg-[#0d0d0d] flex flex-col pointer-events-auto shadow-none"
                 : "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-auto transition-shadow duration-500 overflow-hidden bg-black flex items-center justify-center shadow-2xl border border-white/10 opacity-0"
             }
             style={
               isInteracting
                 ? {
-                    position: "absolute",
+                    // Fixed to the screen itself, not to the pinned hero: the
+                    // pin moves the hero with a transform, which would carry
+                    // the studio off the top (see .studio-active in CSS).
+                    position: "fixed",
                     left: 0,
                     top: 0,
                     width: "100%",
@@ -1116,28 +1122,31 @@ export function ProjectHero({
           </div>
         )}
 
-        {/* Dynamic Scroll HUD Indicator */}
+        {/* Scroll cue: one short sentence and an arrow that keeps falling,
+            on a glass pill. It sits on the visible bottom edge even while
+            the mobile toolbar covers part of the (large-viewport) hero. */}
         {!disableStudio && motionEnabled && (
           <div
             ref={scrollProgressRef}
             data-hero-role="scroll-hint-rail"
-            className="absolute left-1/2 -translate-x-1/2 z-[40] flex items-center justify-center pointer-events-none transition-opacity duration-300 w-[min(220px,88vw)] px-3 py-2 rounded-full bg-black/55 backdrop-blur-lg border border-white/[0.09] shadow-[0_8px_24px_rgba(0,0,0,0.28)]"
+            aria-hidden="true"
+            className="absolute left-1/2 -translate-x-1/2 z-[40] pointer-events-none transition-opacity duration-300"
             style={{
               opacity: 1,
-              bottom: "calc(env(safe-area-inset-bottom, 0px) + 0.75rem)",
+              bottom:
+                "calc(env(safe-area-inset-bottom, 0px) + 1.25rem + (100lvh - 100dvh))",
             }}
           >
-            {/* Layout 1: Default hint before scroll */}
-            <div ref={scrollHintDefaultRef} className="flex items-center gap-2">
-              {/* Elegant scroll wheel animation pill */}
-              <div className="w-3 h-5 rounded-full border border-white/25 flex justify-center pt-1 relative overflow-hidden bg-white/[0.02]">
-                <div className="w-1 h-1 rounded-full bg-white/75 animate-scroll-dot" />
-              </div>
-              <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-white/65 text-center leading-relaxed">
-                {s.deepScroll}
-              </p>
+            <div
+              ref={scrollHintDefaultRef}
+              className="study-scroll-cue"
+              data-tone={darkMode ? "dark" : "light"}
+            >
+              <span>{s.deepScroll}</span>
+              <span className="study-scroll-cue-arrow">
+                <ArrowDown size={15} strokeWidth={2.25} />
+              </span>
             </div>
-
           </div>
         )}
       </div>
@@ -1148,6 +1157,7 @@ export function ProjectHero({
           <div
             ref={screenRef}
             data-studio-screen="static"
+            data-open={isInteracting || undefined}
             className={
               isInteracting
                 ? "fixed inset-0 z-[9999] w-full h-[100dvh] bg-[#0d0d0d] flex flex-col pointer-events-auto shadow-none"

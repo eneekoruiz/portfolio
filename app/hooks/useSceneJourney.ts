@@ -3,10 +3,11 @@
 import { useEffect, type RefObject } from "react";
 import { materia } from "../lib/materia";
 
-const CHAPTERS = ["hero", "work", "about", "skills", "values", "contact"];
-const COMPOSITIONS = [1, -0.65, 0.75, -0.55, 0.55, 0.1];
+const CHAPTERS = ["hero", "work", "experience", "about", "skills", "values", "contact"];
+const COMPOSITIONS = [1, -0.65, 0.6, 0.75, -0.55, 0.55, 0.1];
 // Colour arc: cold sea at the opening, warm earth in the middle, ember at the close.
 const TINTS = [
+  "var(--brand)",
   "var(--brand)",
   "var(--brand)",
   "#6b7a8f",
@@ -15,6 +16,8 @@ const TINTS = [
   "var(--ember)",
 ];
 const TINT_STEPS = 20;
+/** Elements that paint with the chapter tint (see globals.css). */
+const CHAPTER_TARGETS = "#scroll-progress, .hud-vignette, .projects-reel-progress";
 
 /** Cache layout on resize; scrolling changes only the shared spring targets. */
 export function useSceneJourney(
@@ -29,7 +32,7 @@ export function useSceneJourney(
     let frame = 0;
     let needsMeasure = true;
     let lastTint = "";
-    const root = document.documentElement;
+
     const update = () => {
       frame = 0;
       if (needsMeasure) {
@@ -63,7 +66,11 @@ export function useSceneJourney(
       const tint = `color-mix(in oklab, ${TINTS[index]} ${mix}%, ${TINTS[next]})`;
       if (tint !== lastTint) {
         lastTint = tint;
-        root.style.setProperty("--chapter", tint);
+        // Only on the few elements that paint with it. On the root this
+        // custom property restyled the whole page ~20 times per chapter
+        // while scrolling.
+        for (const el of document.querySelectorAll<HTMLElement>(CHAPTER_TARGETS))
+          el.style.setProperty("--chapter", tint);
       }
     };
     const queue = () => {
@@ -84,7 +91,8 @@ export function useSceneJourney(
       observer.disconnect();
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", measure);
-      root.style.removeProperty("--chapter");
+      for (const el of document.querySelectorAll<HTMLElement>(CHAPTER_TARGETS))
+        el.style.removeProperty("--chapter");
     };
   }, [ready, motion, ref]);
 }

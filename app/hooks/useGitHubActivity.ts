@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { RepoFull } from "../types";
+import { safeHomepage } from "../data/live-urls";
 
 const OWNER = "eneekoruiz";
 function parseRepository(value: unknown): RepoFull | null {
@@ -58,6 +59,7 @@ function parseRepository(value: unknown): RepoFull | null {
     pushed_at: row.pushed_at,
     size: Number(row.size),
     stargazers_count: Number(row.stargazers_count),
+    homepage: safeHomepage(row.homepage),
     languages_url: `https://api.github.com/repos/${OWNER}/${encodeURIComponent(row.name)}/languages`,
     langs: languages.length
       ? [...new Set(languages)]
@@ -67,7 +69,27 @@ function parseRepository(value: unknown): RepoFull | null {
   };
 }
 
-/** Optional activity has one bounded request, after a visible reader approaches. */
+const CACHE_KEY = "gh-activity-v2";
+const CACHE_MS = 30 * 60 * 1000;
+
+function readCache(): RepoFull[] | null {
+  try {
+    const raw = sessionStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const { at, repos } = JSON.parse(raw) as { at: number; repos: unknown };
+    if (Date.now() - at > CACHE_MS || !Array.isArray(repos)) return null;
+    const parsed = repos.map(parseRepository).filter((r): r is RepoFull => r !== null);
+    return parsed.length ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Optional activity: one bounded request, started well before the reader
+ * gets there (while they are still in the projects, or once the page is
+ * idle), and kept for the session so coming back is instant.
+ */
 export function useGitHubActivity() {
   const [state, setState] = useState({
     repos: [] as RepoFull[],
@@ -79,6 +101,11 @@ export function useGitHubActivity() {
     const section = document.getElementById("github");
     if (!section) {
       setState({ repos: [], load: false, offline: false, errorMsg: "" });
+      return;
+    }
+    const cached = readCache();
+    if (cached) {
+      setState({ repos: cached, load: false, offline: false, errorMsg: "" });
       return;
     }
     const controller = new AbortController();
@@ -117,9 +144,21 @@ export function useGitHubActivity() {
           });
         if (data.length > 0 && validated.length === 0)
           throw new Error("Invalid response");
+        const repos = validated.filter((repo) => !repo.fork).slice(0, 8);
+        try {
+          sessionStorage.setItem(
+            CACHE_KEY,
+            JSON.stringify({
+              at: Date.now(),
+              repos: repos.map(({ langs, ...repo }) => ({ ...repo, all_languages: langs })),
+            }),
+          );
+        } catch {
+          /* Private mode or a full quota: the next visit simply refetches. */
+        }
         if (!disposed)
           setState({
-            repos: validated.filter((repo) => !repo.fork).slice(0, 8),
+            repos,
             load: false,
             offline: false,
             errorMsg: "",
@@ -136,12 +175,18 @@ export function useGitHubActivity() {
         near = entry.isIntersecting;
         void load();
       },
-      { rootMargin: "300px" },
+      { rootMargin: "1600px 0px" },
     );
     observer.observe(section);
+    // Or as soon as the page has settled, whichever comes first.
+    const idle = window.setTimeout(() => {
+      near = true;
+      void load();
+    }, 4500);
     document.addEventListener("visibilitychange", load);
     return () => {
       disposed = true;
+      clearTimeout(idle);
       observer.disconnect();
       document.removeEventListener("visibilitychange", load);
       clearTimeout(timer);

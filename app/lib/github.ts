@@ -1,23 +1,22 @@
 import type { ProjectCard, Tx } from "../types";
+// The salon booking system is client work: it opens from its card under
+// Experience, so the reel keeps to personal and university projects.
 const PROJECT_IDS = [
-  "ana-peluquera",
   "recordatorios",
   "passwordmanager",
   "regla",
   "who-are-ya-backend",
   "rides24ofiziala",
-  "spotshare-parking",
-  "pke-web",
 ];
 
 const customStacks: Record<string, string[]> = {
-  "ana-peluquera": [
+  salon: [
     "React",
+    "TypeScript",
+    "Next.js",
     "Firebase",
-    "Node.js",
     "Google Calendar API",
-    "Tailwind",
-    "Vercel",
+    "Resend",
   ],
   recordatorios: [
     "React",
@@ -51,57 +50,46 @@ const customStacks: Record<string, string[]> = {
     "Node.js",
     "Express",
     "MongoDB",
-    "JWT",
-    "REST API",
+    "Mongoose",
+    "EJS",
     "GitHub Actions",
   ],
-  rides24ofiziala: ["Java", "JAX-WS", "ObjectDB", "Swing", "SOAP", "JUnit"],
-  "spotshare-parking": [
-    "TypeScript",
-    "SonarCloud",
-    "NestJS",
-    "Docker",
-    "PostgreSQL",
-    "CI/CD",
-  ],
-  "pke-web": [
-    "React",
-    "Tailwind",
-    "A11y",
-    "Semantic HTML",
-    "Semantic UI",
-    "Jest",
-  ],
+  rides24ofiziala: ["Java", "Swing", "JAX-WS", "ObjectDB", "JUnit", "Mockito"],
 };
 
 const FALLBACK_TAGS: Record<string, string> = {
-  "ana-peluquera": "Booking & CMS",
-  recordatorios: "PWA & Offline MCP",
+  salon: "Reservas",
+  recordatorios: "PWA offline-first",
   passwordmanager: "Crypto & WebAuthn",
-  regla: "Health & Mobile App",
+  regla: "Seguimiento del ciclo",
   "who-are-ya-backend": "Backend / REST API",
   rides24ofiziala: "SOAP / Distributed",
-  "spotshare-parking": "Cloud / NestJS",
-  "pke-web": "A11y / Frontend",
 };
 
 const FALLBACK_DESCS: Record<string, string> = {
-  "ana-peluquera":
-    "Sistema de reservas online y CMS con sincronización en Google Calendar.",
+  salon:
+    "Reservas sin solapamientos, sincronizadas con Google Calendar y con confirmación por email.",
   recordatorios:
-    "PWA offline-first con sincronización, tareas en lenguaje natural y servidor MCP.",
+    "PWA offline-first con sincronización incremental, tiempo real por SSE y servidor MCP.",
   passwordmanager:
-    "Bóveda con cifrado AES-GCM zero-knowledge, WebAuthn biométrico y TOTP 2FA.",
+    "Gestor de contraseñas con AES-256-GCM, PBKDF2 (600.000 iteraciones) y desbloqueo con passkey (WebAuthn PRF).",
   regla:
-    "Seguimiento menstrual y bienestar con almacenamiento local y app móvil en Capacitor.",
+    "Seguimiento del ciclo menstrual, privado por defecto y sin conexión, con informes en PDF.",
   "who-are-ya-backend":
-    "Backend RESTful de alto rendimiento en Node.js, Express y MongoDB.",
+    "API REST en Node.js, Express y MongoDB, con panel de administración por sesión y CI.",
   rides24ofiziala:
-    "Arquitectura distribuida SOAP con JAX-WS y concurrencia pesimista en Java.",
-  "spotshare-parking":
-    "Plataforma de estacionamiento con NestJS, Docker y control de concurrencia optimista.",
-  "pke-web":
-    "Interfaz web altamente accesible cumpliendo con estándares WCAG 2.1 AA.",
+    "Proyecto de la carrera: servicio SOAP con JAX-WS, transacciones JPA con rollback y tests con JUnit y Mockito.",
+};
+
+/**
+ * The translated tags in `projectTags` were written for these projects, in
+ * this order. Map them by id: the reel's order changed since, and indexing by
+ * position labelled Recordatorios "API de juego".
+ */
+const TRANSLATED_TAG_INDEX: Record<string, number> = {
+  salon: 0,
+  "who-are-ya-backend": 1,
+  rides24ofiziala: 2,
 };
 
 /** Curated work is independent of GitHub uptime and request latency. */
@@ -109,7 +97,10 @@ export function getFeaturedProjects(t: Tx): ProjectCard[] {
   return PROJECT_IDS.map((id, index) => ({
     n: String(index + 1).padStart(2, "0"),
     name: id,
-    tag: t.projectTags[index] ?? FALLBACK_TAGS[id] ?? "Software Engineering",
+    tag:
+      (id in TRANSLATED_TAG_INDEX ? t.projectTags[TRANSLATED_TAG_INDEX[id]] : undefined) ??
+      FALLBACK_TAGS[id] ??
+      "Software Engineering",
     year: "2026",
     size: "—",
     desc: FALLBACK_DESCS[id] ?? "",

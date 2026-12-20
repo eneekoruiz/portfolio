@@ -36,6 +36,8 @@ export interface Repo {
   size: number;
   stargazers_count: number;
   languages_url: string;
+  /** The published site, when there is one. */
+  homepage?: string | null;
 }
 
 export interface RepoFull extends Repo {

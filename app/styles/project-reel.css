@@ -28,8 +28,8 @@
   min-height: 0;
 }
 .projects-reel-item .work-preview .project-visual {
-  height: clamp(110px, 30svh, 300px);
-  max-height: 300px;
+  height: clamp(150px, 36svh, 380px);
+  max-height: 380px;
 }
 .projects-reel-item [data-project-body] {
   flex: 0 1 auto;
@@ -38,44 +38,13 @@
   overscroll-behavior: contain;
 }
 
-/* Pinned: the section is a scroll runway; the stage sticks for its whole length. */
-.projects-reel-section[data-reel="pinned"] {
-  height: calc(100svh + var(--reel-distance, 0px));
-  max-width: none;
-  padding: 0;
-}
-.projects-reel-section[data-reel="pinned"] .projects-reel-stage {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  height: 100svh;
-  max-width: 1440px;
-  margin-inline: auto;
-  padding: clamp(5.5rem, 11svh, 7rem) 1.25rem 1.25rem;
-  overflow: hidden;
-}
-@media (min-width: 768px) {
-  .projects-reel-section[data-reel="pinned"] .projects-reel-stage {
-    padding-inline: 2.5rem;
-  }
-}
-.projects-reel-section[data-reel="pinned"] .projects-reel-viewport {
-  flex: 1;
-  min-height: 0;
-}
-.projects-reel-section[data-reel="pinned"] .projects-reel {
-  height: 100%;
-  will-change: transform;
-}
-.projects-reel-section[data-reel="pinned"] .projects-reel-item {
-  height: 100%;
-}
-
-/* Snap (touch or motion off): native horizontal scroll, one card per stop. */
+/* Native horizontal scroll, one card per stop. The page's vertical scroll is
+   never borrowed. A mouse drag suspends the snap until the button is up. */
 .projects-reel-section[data-reel="snap"] .projects-reel {
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  cursor: grab;
   scroll-padding-inline: 1.25rem;
   margin-inline: -1.25rem;
   padding: 4px 1.25rem 8px;
@@ -88,9 +57,51 @@
   scroll-snap-align: start;
 }
 
-.projects-reel-progress {
-  height: 2px;
+/* Under the reel: progress, "03 / 08" and two arrows, so the way to the
+   other cards is always in sight, whatever the device. */
+.projects-reel-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin-top: 1rem;
+}
+.projects-reel-count {
+  min-width: 4.5ch;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--lead);
+}
+.projects-reel-arrow {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 999px;
+  color: var(--ink);
+  transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.projects-reel-arrow:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.projects-reel-arrow:active {
+  transform: scale(0.94);
+}
+.projects-reel-arrow:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+[data-reel-at="start"] .projects-reel-arrow[data-dir="prev"],
+[data-reel-at="end"] .projects-reel-arrow[data-dir="next"] {
+  opacity: 0.3;
+  pointer-events: none;
+}
+.projects-reel-progress {
+  flex: 1;
+  height: 2px;
   overflow: hidden;
   border-radius: 999px;
   background: color-mix(in srgb, var(--ink) 10%, transparent);
@@ -108,7 +119,8 @@
 }
 @media (max-width: 767px) {
   .projects-reel-item {
-    flex-basis: calc(100vw - 2.5rem);
+    /* The next card peeks in: there is more to the side. */
+    flex-basis: calc(100vw - 3.75rem);
     height: min(calc(100svh - 10.5rem), 620px);
   }
   .projects-reel-item [data-expanded="true"] .work-preview {
@@ -136,9 +148,23 @@
     min-height: 0;
     overflow: hidden;
   }
+  /* The preview fills every pixel the card leaves it, instead of a short
+     window floating in an empty box. */
+  .projects-reel-item .work-preview {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 8px;
+  }
+  .projects-reel-item .work-preview-object {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+  }
   .projects-reel-item .work-preview .project-visual {
-    height: 100%;
+    flex: 1 1 auto;
+    height: auto;
     max-height: none;
+    min-height: 0;
   }
   .projects-reel-item .work-tech {
     flex-wrap: nowrap;
@@ -179,10 +205,212 @@
   );
   -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%);
   mask-image: radial-gradient(circle, #000 25%, transparent 70%);
-  will-change: transform, opacity;
 }
 @media (prefers-reduced-motion: reduce) {
   .work-sand {
     display: none;
   }
+}
+
+/* Phones, details open: the header keeps its natural height (the title no
+   longer slides under the buttons) and the details take all the room left,
+   scrolling inside the card if they need more. */
+@media (max-width: 767px) {
+  .projects-reel-item [data-expanded="true"] .work-surface-header,
+  .projects-reel-item [data-expanded="true"] .work-story {
+    flex: 0 0 auto;
+  }
+  .projects-reel-item [data-expanded="true"] [data-project-body] {
+    flex: 1 1 auto;
+  }
+}
+/* Narrow phones: the code button keeps its icon and drops the words so the
+   three actions stay on one line. */
+@media (max-width: 400px) {
+  .work-source-button {
+    padding-inline: 0.75rem !important;
+  }
+  .work-source-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Touch reel: the next card peeks in from the right, so it reads as
+   "swipe sideways" at a glance. */
+@media (max-width: 767px) {
+  .projects-reel-section[data-reel="snap"] .projects-reel-item {
+    flex-basis: calc(100vw - 4.5rem);
+  }
+}
+
+/* "En producción" next to the year: a live dot, same type as the kicker. */
+.work-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-inline-start: 0.85em;
+  color: color-mix(in srgb, #16a34a 82%, var(--ink));
+  font-weight: 600;
+}
+.work-live-dot {
+  position: relative;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 999px;
+  background: #22c55e;
+}
+.work-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  /* Three beats, then still: an endless pulse kept the compositor drawing
+     60 frames a second on an otherwise idle page. */
+  animation: work-live-pulse 2.4s ease-out 3;
+}
+@keyframes work-live-pulse {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-live-dot::after { animation: none; }
+}
+
+.projects-reel[data-dragging="true"] {
+  cursor: grabbing;
+  scroll-snap-type: none !important;
+  user-select: none;
+}
+.projects-reel[data-dragging="true"] * {
+  pointer-events: none;
+}
+
+/* ── Chapter titles (ChapterTitle) ──────────────────────────────────────────
+   "MIS proyectos." gets a screen of its own before the reel, like the name
+   on the hero: the projects are the point of the page. */
+.projects-chapter {
+  /* Skipped until it nears the screen, so its title font isn't requested
+     with the first paint of the hero. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto min(78svh, 760px);
+  display: flex;
+  min-height: min(78svh, 760px);
+  align-items: center;
+  justify-content: center;
+  padding-block: 2rem 3rem;
+  text-align: center;
+}
+.chapter-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0.22em;
+  row-gap: 0;
+  margin: 0;
+  font-size: clamp(3.6rem, 15vw, 13rem);
+  line-height: 0.92;
+  color: var(--ink);
+}
+.chapter-title[data-small="true"] {
+  justify-content: flex-start;
+  font-size: clamp(2.4rem, 7.5vw, 5.25rem);
+  text-align: start;
+}
+.chapter-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  /* Room for italic overhang and the eroded caps' rough edges. */
+  padding: 0.06em 0.1em 0.12em;
+  margin: -0.06em -0.1em -0.12em;
+}
+.chapter-word {
+  display: inline-block;
+  transform: translate3d(0, 105%, 0);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.chapter-title[data-shown="true"] .chapter-word {
+  transform: none;
+}
+.chapter-word[data-face="eroded"] {
+  font-family: "Title Eroded", "Materia Sans", var(--font-sans), sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.chapter-word[data-face="serif"] {
+  font-family: "Title Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-word {
+    transform: none;
+    transition: none;
+  }
+}
+.github-title {
+  padding-bottom: 1rem;
+}
+
+/* GitHub rows, closed: the languages keep to one line (LangChips counts the
+   ones that wrap out of sight and shows them as "+N"). */
+.repo-chips:not([data-open]) {
+  max-height: 1.5rem;
+  overflow: hidden;
+}
+.repo-card-stars {
+  margin-inline-start: 0.35rem;
+  padding-inline-start: 0.6rem;
+  border-inline-start: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+/* Sand under the GitHub activity: a still of the hero's sand, faded in from
+   the edges so the rows stay on a calm, readable middle. */
+.github-section {
+  overflow: clip;
+}
+.github-sand {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/textures/sand-light.webp") center / cover no-repeat;
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+}
+.dark .github-sand {
+  background-image: url("/textures/sand-dark.webp");
+}
+.github-sand::after {
+  /* A veil of the page colour in the middle keeps the text crisp. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, color-mix(in srgb, var(--page) 72%, transparent), color-mix(in srgb, var(--page) 25%, transparent));
+}
+
+/* ── Rendering budget ───────────────────────────────────────────────────────
+   Cards and sections out of view are skipped entirely by the browser: no
+   style, layout, paint or compositor layers until they come near the screen.
+   Each card already has a fixed size, so nothing moves when it renders. */
+.projects-reel-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 86vw auto 620px;
+}
+#skills,
+#values,
+#contact,
+#github {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }

@@ -45,6 +45,7 @@ function SkillOrbit({
       z: new SpringValue(0, 155, 19),
     }));
     let disposed = false;
+    const written = items.map(() => ({ transform: "", light: "", opacity: "", z: "" }));
     let pointerX = 0,
       pointerY = 0,
       interacting = false;
@@ -82,18 +83,34 @@ function SkillOrbit({
           !displacement.z.settled;
         if (moving) settled = false;
         const zPos = (depth - 0.5) * 80 + oz;
-        items[i].style.transform =
-          `translate(-50%,-50%) translate3d(${(x + ox).toFixed(1)}px,${(y + oy).toFixed(1)}px,${zPos.toFixed(1)}px) rotateY(${(Math.sin(theta) * -12).toFixed(1)}deg) scale(${(0.68 + depth * 0.36).toFixed(3)})`;
-        items[i].style.setProperty("--pill-light", String(oz / 18));
-        items[i].style.willChange = moving || dragging ? "transform" : "";
-        items[i].style.opacity = String((0.36 + depth * 0.64).toFixed(3));
-        items[i].style.zIndex = String(Math.round(depth * 100));
+        // Write only what changed: every style write costs a style recalc,
+        // and this runs for every pill on every frame of the rotation.
+        // Opacity is quantised, z-index only flips when the order changes.
+        const last = written[i];
+        const style = items[i].style;
+        const transform = `translate(-50%,-50%) translate3d(${(x + ox).toFixed(1)}px,${(y + oy).toFixed(1)}px,${zPos.toFixed(1)}px) rotateY(${(Math.sin(theta) * -12).toFixed(1)}deg) scale(${(0.68 + depth * 0.36).toFixed(3)})`;
+        if (transform !== last.transform) style.transform = last.transform = transform;
+        const light = (oz / 18).toFixed(2);
+        if (light !== last.light) style.setProperty("--pill-light", (last.light = light));
+        const opacity = (0.36 + depth * 0.64).toFixed(2);
+        if (opacity !== last.opacity) style.opacity = last.opacity = opacity;
+        const z = String(Math.round(depth * 10));
+        if (z !== last.z) style.zIndex = last.z = z;
       }
       return settled;
     };
+    // The idle spin is slow (≈5°/s): drawn at 30 fps it looks the same and
+    // halves the style work. Touch, drag and hover run at full rate.
+    let carry = 0;
     const tick = (_time: number, delta: number) => {
       if (disposed) return;
-      const dt = delta / 1000;
+      const idleSpin = !focused && !dragging && !interacting;
+      if (idleSpin && carry + delta < 30) {
+        carry += delta;
+        return;
+      }
+      const dt = (delta + carry) / 1000;
+      carry = 0;
       const rotating = !focused && !dragging;
       if (rotating) {
         const advance = Math.min(dt, 0.08);
@@ -108,9 +125,12 @@ function SkillOrbit({
     };
     function wake() {
       if (disposed) return;
-      if (visible && document.visibilityState === "visible")
+      if (visible && document.visibilityState === "visible") {
+        // One layer per pill for as long as the orbit turns, set once
+        // (toggling will-change per frame rebuilt the layers every frame).
+        for (const item of items) item.style.willChange = "transform";
         gsap.ticker.add(tick);
-      else {
+      } else {
         gsap.ticker.remove(tick);
         for (const item of items) item.style.willChange = "";
       }
@@ -313,16 +333,40 @@ function SkillOrbit({
   );
 }
 
+/**
+ * Four cards, not five: the databases join the backend (that is where they
+ * are used), so the section reads at a glance. Frontend comes first and the
+ * stack used most leads every card; nothing is hidden. Each card keeps the
+ * label of its original category, already translated in t.skCats.
+ */
+const [BACKEND, FRONTEND, SYSTEMS, DATABASES, AI] = SKILLS;
+const MAIN_BACKEND = ["Node.js", "Express", "PostgreSQL", "Prisma", "Supabase", "Firebase"];
+const GROUPS: { category: SkillCategory; labelIndex: number }[] = [
+  { category: FRONTEND, labelIndex: 1 },
+  {
+    category: {
+      ...BACKEND,
+      techs: [
+        ...MAIN_BACKEND,
+        ...[...BACKEND.techs, ...DATABASES.techs].filter((x) => !MAIN_BACKEND.includes(x)),
+      ],
+    },
+    labelIndex: 0,
+  },
+  { category: SYSTEMS, labelIndex: 2 },
+  { category: AI, labelIndex: 4 },
+];
+
 export function Skills({ t }: { t: Tx; lang?: Lang }) {
   const motion = useMotionEnabled();
   return (
     <SectionFrame id="skills" index="03" label={t.skLb} title={t.skH}>
       <div className="skills-grid grid">
-        {SKILLS.map((category, index) => (
+        {GROUPS.map(({ category, labelIndex }) => (
           <SkillOrbit
             key={category.g}
             category={category}
-            label={t.skCats[index] ?? category.g}
+            label={t.skCats[labelIndex] ?? category.g}
             motion={motion}
           />
         ))}

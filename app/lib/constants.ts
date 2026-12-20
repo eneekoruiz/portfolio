@@ -16,7 +16,11 @@ export interface SkillCategory {
 }
 
 /**
- * SKILLS - Technology stack grouped by category
+ * SKILLS - Technology stack grouped by category. Inside each group the stack
+ * used most (TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Prisma,
+ * Supabase, Firebase, Tailwind, GitHub Actions, Vitest, Playwright, Vercel)
+ * comes first; the rest (from projects, the degree and the final-year project)
+ * follows.
  */
 export const SKILLS: readonly SkillCategory[] = [
   {
@@ -26,7 +30,7 @@ export const SKILLS: readonly SkillCategory[] = [
     rgb: "66, 140, 235",
     tint: "from-blue-500/10",
     border: "border-blue-500/20",
-    techs: ["Python", "Java", "C/C++", "Node.js", "Express", "Spring", "Rust"],
+    techs: ["Node.js", "Express", "Supabase", "Firebase", "Python", "Java", "Spring", "C/C++", "Rust"],
   },
   {
     g: "Frontend",
@@ -35,7 +39,7 @@ export const SKILLS: readonly SkillCategory[] = [
     rgb: "49, 166, 81",
     tint: "from-green-500/10",
     border: "border-green-500/20",
-    techs: ["JavaScript", "TypeScript", "HTML5", "CSS3", "React", "Next.js"],
+    techs: ["TypeScript", "React", "Next.js", "Tailwind", "JavaScript", "HTML5", "CSS3"],
   },
   {
     g: "Sistemas",
@@ -44,7 +48,7 @@ export const SKILLS: readonly SkillCategory[] = [
     rgb: "201, 117, 6",
     tint: "from-orange-500/10",
     border: "border-orange-500/20",
-    techs: ["Linux", "Docker", "Git", "Bash", "SSH", "Make", "CI/CD"],
+    techs: ["GitHub Actions", "Vitest", "Playwright", "Vercel", "Docker", "Git", "Linux", "Bash", "SSH", "Make", "CI/CD"],
   },
   {
     g: "DB",
@@ -53,7 +57,7 @@ export const SKILLS: readonly SkillCategory[] = [
     rgb: "173, 107, 209",
     tint: "from-purple-500/10",
     border: "border-purple-500/20",
-    techs: ["PostgreSQL", "MySQL", "SQLite", "MongoDB", "Redis", "Prisma"],
+    techs: ["PostgreSQL", "Prisma", "MySQL", "SQLite", "MongoDB", "Redis"],
   },
   {
     g: "AI & LLM",

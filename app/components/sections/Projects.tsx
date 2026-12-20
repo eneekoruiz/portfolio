@@ -3,21 +3,23 @@
 /**
  * PROJECTS SECTION — Selected Works & GitHub Activity
  * ─────────────────────────────────────────────────────────────────────────────
- * Selected works run as a horizontal reel: vertical scroll pins the section and
- * pans through every card, then resumes. Reduced motion gets native scroll-snap.
+ * Selected works run as a horizontal reel. Vertical scroll pins the section
+ * and pans through the cards before the page moves on, so every visitor sees
+ * several projects in a row, on phones too. Sideways gestures pan the same
+ * reel (trackpad, shift + wheel, a finger swiping across), so either
+ * direction works and nobody has to guess. Reduced motion gets a native
+ * scroll-snap reel instead.
  */
 
-import { useRef, useEffect, useState } from "react";
+import { wakeSleepingDeployments } from "../../data/live-urls";
+import { useRef, useEffect, useMemo, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ProjectCard, RepoFull, Tx, Lang } from "../../types";
-import { KineticText } from "../motion/KineticText";
-import { usePreferredMotion } from "../../hooks/usePreferredMotion";
 import { UI_COPY } from "../../data/interface-translations";
 
 // Custom Hooks & Utilities
-import { useMobile } from "../../hooks/useMobile";
 import { useProjectsAnimations } from "../../hooks/useProjectsAnimations";
 import {
   loadNavState,
@@ -32,20 +34,97 @@ import { PremiumWorkRow } from "./projects/PremiumWorkRow";
 import { SkeletonRow } from "./projects/SkeletonRow";
 
 const PROJECT_NAV_NAMES: Record<string, string> = {
-  "ana-peluquera": "AG Beauty",
+  salon: "Salón de belleza",
   recordatorios: "Recordatorios",
   passwordmanager: "Password Vault",
   regla: "Ayudándonos",
   "who-are-ya-backend": "Who Are Ya?",
   rides24ofiziala: "Rides24",
-  "spotshare-parking": "Spotshare",
-  "pke-web": "PKE Web",
+};
+
+/** Labels of the reel's arrows. */
+const REEL_COPY: Record<string, { prev: string; next: string }> = {
+  es: { prev: "Proyecto anterior", next: "Proyecto siguiente" },
+  en: { prev: "Previous project", next: "Next project" },
+  eu: { prev: "Aurreko proiektua", next: "Hurrengo proiektua" },
+  fr: { prev: "Projet précédent", next: "Projet suivant" },
+  it: { prev: "Progetto precedente", next: "Progetto successivo" },
+  de: { prev: "Vorheriges Projekt", next: "Nächstes Projekt" },
+  pt: { prev: "Projeto anterior", next: "Próximo projeto" },
+  ca: { prev: "Projecte anterior", next: "Projecte següent" },
+  gl: { prev: "Proxecto anterior", next: "Seguinte proxecto" },
+  ja: { prev: "前のプロジェクト", next: "次のプロジェクト" },
+  zh: { prev: "上一个项目", next: "下一个项目" },
+  ar: { prev: "المشروع السابق", next: "المشروع التالي" },
+  ru: { prev: "Предыдущий проект", next: "Следующий проект" },
+  ko: { prev: "이전 프로젝트", next: "다음 프로젝트" },
+  hi: { prev: "पिछला प्रोजेक्ट", next: "अगला प्रोजेक्ट" },
+  tr: { prev: "Önceki proje", next: "Sonraki proje" },
+  nl: { prev: "Vorig project", next: "Volgend project" },
+  sv: { prev: "Föregående projekt", next: "Nästa projekt" },
+  pl: { prev: "Poprzedni projekt", next: "Następny projekt" },
+  vi: { prev: "Dự án trước", next: "Dự án tiếp theo" },
 };
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
   // Mobile URL-bar show/hide must not re-measure the pinned reel mid-scroll.
   ScrollTrigger.config({ ignoreMobileResize: true });
+  // A refresh unpins everything for a moment, which shortens the page, and
+  // then puts the scroll back. With the page's CSS smooth scrolling that
+  // "put back" became an animation the browser could lose, most of all on
+  // iOS, leaving the reader near the top: right back at the hero after
+  // opening a card's details. Scroll jumps are instant during a refresh.
+  const root = document.documentElement;
+  ScrollTrigger.addEventListener("refreshInit", () => {
+    root.style.scrollBehavior = "auto";
+  });
+  ScrollTrigger.addEventListener("refresh", () => {
+    root.style.removeProperty("scroll-behavior");
+  });
+}
+
+/**
+ * A section title set in the hero's own faces, alternating word by word:
+ * the eroded stone for the first word, the serif italic for the next, and so
+ * on ("MIS proyectos."). "GitHub · Actividad reciente" splits at the dot.
+ * Scripts the subsets don't cover fall back to the page's sans per glyph.
+ * The words rise once, when the title first comes into view (CSS only).
+ */
+function ChapterTitle({ text, className, small }: { text: string; className: string; small?: boolean }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.dataset.shown = "true";
+        io.disconnect();
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const parts = text.includes(" · ") ? text.split(" · ") : text.split(/(?<=\S)\s+/u);
+  return (
+    <div className={className}>
+      <h2 ref={ref} className="chapter-title" data-small={small ? "true" : undefined} aria-label={text}>
+        {parts.map((word, i) => (
+          <span key={i} className="chapter-word-mask" aria-hidden="true">
+            <span
+              className="chapter-word"
+              data-face={i % 2 === 0 ? "eroded" : "serif"}
+              style={{ transitionDelay: `${i * 90}ms` }}
+            >
+              {word}
+            </span>
+          </span>
+        ))}
+      </h2>
+    </div>
+  );
 }
 
 interface ProjectsProps {
@@ -86,12 +165,40 @@ export function Projects({
   const counterRef = useRef<HTMLSpanElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
 
-  // 1. Mobile view detection
-  const isMobile = useMobile();
-  const reduced = usePreferredMotion();
-  // The reel is driven by the visitor's own scroll, so only the OS reduced-motion preference opts out.
-  const pinned = !reduced;
   const count = top3.length;
+  // GitHub's language breakdown is a second request per repository and is
+  // the first thing to go when the API is rate-limited, leaving one language.
+  // The portfolio already knows the stack of its featured projects: use it
+  // to complete a repository's list up to four.
+  const reposWithStack = useMemo(() => {
+    const known = new Map(top3.map((p) => [p.name.toLowerCase(), p.langs]));
+    return repos.map((r) => {
+      const extra = known.get(r.name.toLowerCase());
+      if (!extra || (r.langs?.length ?? 0) >= 4) return r;
+      const merged = [...(r.langs ?? [])];
+      for (const l of extra)
+        if (!merged.some((m) => m.toLowerCase() === l.toLowerCase())) merged.push(l);
+      return { ...r, langs: merged };
+    });
+  }, [repos, top3]);
+
+  // Wake the game's sleeping backend while the visitor is still scrolling
+  // towards the projects, so it answers by the time they click through.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          wakeSleepingDeployments();
+          io.disconnect();
+        }
+      },
+      { rootMargin: "150% 0px" },
+    );
+    io.observe(section);
+    return () => io.disconnect();
+  }, []);
 
   // 2. Navigation persistence handling on mount / return
   const isReturning = useRef(false);
@@ -112,90 +219,137 @@ export function Projects({
     return () => cancelAnimationFrame(raf);
   }, [expandedIdx]);
 
-  // Counter and progress are written to the DOM: re-rendering every card per scroll frame is wasteful.
+  // The reel is a native horizontal scroller: swipe, trackpad, the arrows,
+  // ← / → or a mouse drag. The page's vertical scroll is never borrowed (the
+  // old pinned reel confused visitors). Counter and progress are written to
+  // the DOM from one rAF per scroll burst: no React render per frame.
+  const reelApi = useRef<{ go: (step: number) => void } | null>(null);
   useEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
     if (!section || !track || count === 0) return;
-    const show = (progress: number) => {
-      const index = Math.min(count - 1, Math.round(progress * (count - 1)));
+    const show = (index: number, progress: number) => {
       if (counterRef.current)
-        counterRef.current.textContent = String(index + 1).padStart(2, "0");
+        counterRef.current.textContent = `${String(index + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
       if (progressRef.current)
         progressRef.current.style.transform = `scaleX(${progress})`;
+      section.dataset.reelAt = index === 0 ? "start" : index === count - 1 ? "end" : "mid";
     };
-    if (!pinned) {
-      let frame = 0;
-      const onScroll = () => {
-        if (frame) return;
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          const max = track.scrollWidth - track.clientWidth;
-          show(max > 0 ? track.scrollLeft / max : 0);
-        });
-      };
-      show(0);
-      track.addEventListener("scroll", onScroll, { passive: true });
-      return () => {
-        cancelAnimationFrame(frame);
-        track.removeEventListener("scroll", onScroll);
-      };
-    }
-    // CSS sticky holds the stage (compositor, no pin jump); the section height is the scroll runway.
-    const distance = () =>
-      Math.max(0, track.scrollWidth - track.parentElement!.clientWidth);
-    const setRunway = () =>
-      section.style.setProperty("--reel-distance", `${distance()}px`);
-    setRunway();
-    const ctx = gsap.context(() => {
-      gsap.to(track, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: true,
-          invalidateOnRefresh: true,
-          onRefreshInit: setRunway,
-          // Never rest between two cards: settle on the nearest one.
-          snap:
-            count > 1
-              ? {
-                  // Exact card offsets: equal fractions drift off the cards when gaps exist.
-                  snapTo: (value: number) => {
-                    const max = distance() || 1;
-                    const first = (track.firstElementChild as HTMLElement).offsetLeft;
-                    const stops = Array.from(track.children, (el) =>
-                      Math.min(1, ((el as HTMLElement).offsetLeft - first) / max),
-                    );
-                    return stops.reduce((best, stop) =>
-                      Math.abs(stop - value) < Math.abs(best - value) ? stop : best,
-                    );
-                  },
-                  duration: { min: 0.25, max: 0.6 },
-                  delay: 0.06,
-                  ease: "power2.inOut",
-                  // The card the reel came to rest on ripples like settling sand.
-                  onComplete: (self: ScrollTrigger) => {
-                    const index = Math.round(self.progress * (count - 1));
-                    track.children[index]
-                      ?.querySelector(".work-surface")
-                      ?.dispatchEvent(new Event("reel-settle"));
-                  },
-                }
-              : undefined,
-          onUpdate: (self) => show(self.progress),
-        },
+    // Card offsets only change on resize or when a card opens: measure then,
+    // never inside the scroll handler (offsetLeft forces layout).
+    let list: number[] = [];
+    const measure = () => {
+      const total = Math.max(0, track.scrollWidth - track.clientWidth);
+      const first = (track.firstElementChild as HTMLElement | null)?.offsetLeft ?? 0;
+      list = Array.from(track.children, (el) =>
+        Math.min(total, Math.abs((el as HTMLElement).offsetLeft - first)),
+      );
+    };
+    const nearest = (x: number) =>
+      list.reduce((best, stop, i) => (Math.abs(stop - x) < Math.abs(list[best] - x) ? i : best), 0);
+    const ro = new ResizeObserver(measure);
+    ro.observe(track);
+    measure();
+
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const x = Math.abs(track.scrollLeft);
+        const max = track.scrollWidth - track.clientWidth;
+        show(nearest(x), max > 0 ? x / max : 0);
       });
-    }, section);
-    return () => {
-      ctx.revert();
-      section.style.removeProperty("--reel-distance");
     };
-  }, [pinned, count]);
+    show(0, 0);
+    track.addEventListener("scroll", onScroll, { passive: true });
+
+    const rtl = () => getComputedStyle(track).direction === "rtl";
+    reelApi.current = {
+      go: (step) => {
+        // Cards can change size without the track resizing (fonts, captures
+        // loading), which the observer misses: re-measure on each press.
+        measure();
+        const index = Math.max(0, Math.min(count - 1, nearest(Math.abs(track.scrollLeft)) + step));
+        track.scrollTo({ left: rtl() ? -list[index] : list[index], behavior: "smooth" });
+      },
+    };
+
+    // Mouse drag, desktop only: touch and trackpads already scroll natively.
+    // Snapping is suspended while dragging, then the browser settles the card.
+    let drag: { x: number; left: number; moved: boolean } | null = null;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      if ((e.target as HTMLElement).closest("a, button, input, iframe, [data-no-drag]")) return;
+      drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) < 6) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        track.dataset.dragging = "true";
+        track.setPointerCapture(e.pointerId);
+      }
+      track.scrollLeft = drag.left - dx;
+    };
+    const onUp = (e: PointerEvent) => {
+      if (!drag) return;
+      const moved = drag.moved;
+      drag = null;
+      if (!moved) return;
+      if (track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId);
+      delete track.dataset.dragging;
+      // Swallow the click that ends a drag so it doesn't open a card.
+      const stop = (ev: Event) => {
+        ev.stopPropagation();
+        ev.preventDefault();
+      };
+      track.addEventListener("click", stop, { capture: true, once: true });
+      setTimeout(() => track.removeEventListener("click", stop, { capture: true }), 0);
+    };
+    track.addEventListener("pointerdown", onDown);
+    track.addEventListener("pointermove", onMove);
+    track.addEventListener("pointerup", onUp);
+    track.addEventListener("pointercancel", onUp);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+      track.removeEventListener("scroll", onScroll);
+      track.removeEventListener("pointerdown", onDown);
+      track.removeEventListener("pointermove", onMove);
+      track.removeEventListener("pointerup", onUp);
+      track.removeEventListener("pointercancel", onUp);
+      delete section.dataset.reelAt;
+      reelApi.current = null;
+    };
+  }, [count]);
 
   // 3. Bind GSAP entrance reveals
+  // ← / → move the reel while the section fills most of the screen, unless
+  // focus is in a field or a dialog is open.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable='true'], [role='dialog']")) return;
+      const section = sectionRef.current;
+      if (!section || !reelApi.current) return;
+      const rect = section.getBoundingClientRect();
+      const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
+      if (visible < innerHeight * 0.6) return;
+      event.preventDefault();
+      const rtl = getComputedStyle(section).direction === "rtl";
+      const forward = event.key === "ArrowRight" ? !rtl : rtl;
+      reelApi.current.go(forward ? 1 : -1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   useProjectsAnimations({ sectionRef, load, expandedIdx, motionEnabled });
 
   const handleToggle = (idx: number) => {
@@ -206,6 +360,21 @@ export function Projects({
       clearNavState();
     }
     onToggleProject(next);
+    // In the swipe reel a card growing taller can make the browser re-snap
+    // to another card: keep the one that was tapped where it is.
+    const track = trackRef.current;
+    const item = track?.children[idx] as HTMLElement | undefined;
+    if (!track || !item) return;
+    const settle = () => {
+      const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+      const dx =
+        item.getBoundingClientRect().left -
+        track.getBoundingClientRect().left -
+        pad;
+      if (Math.abs(dx) > 4) track.scrollBy({ left: dx, behavior: "instant" });
+    };
+    requestAnimationFrame(settle);
+    setTimeout(settle, 360);
   };
 
   return (
@@ -214,36 +383,11 @@ export function Projects({
         ref={sectionRef}
         id="work"
         aria-label={t.woLb}
-        data-reel={pinned ? "pinned" : "snap"}
+        data-reel="snap"
         className="projects-reel-section relative z-[60] mx-auto max-w-[1440px] px-5 py-10 md:px-10 md:py-16"
       >
         <div className="projects-reel-stage">
-        <div className="projects-header mb-5 md:mb-8">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="h-[1px] w-8 md:w-10 bg-ink opacity-12" />
-            <p className="font-mono text-[10px] font-bold tracking-[0.25em] uppercase text-lead">
-              {t.woLb || "PORTFOLIO DE INGENIERÍA"}
-            </p>
-          </div>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-            <h2
-              className="font-black text-[clamp(2.2rem,7vw,7rem)] tracking-tight leading-[0.95] text-ink uppercase perspective-1000"
-              aria-label={t.woH}
-            >
-              <KineticText text={t.woH} enabled={motionEnabled && !reduced} />
-            </h2>
-            <span className="mb-1 flex items-center gap-4 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-lead">
-              <span className="tabular-nums" aria-hidden="true">
-                <span ref={counterRef} className="text-brand">01</span>
-                <span className="opacity-40"> / </span>
-                {String(Math.max(count, 1)).padStart(2, "0")}
-              </span>
-              <span className="text-[10px]">{UI_COPY[lang].workHint} →</span>
-            </span>
-          </div>
-        </div>
-
-
+        <ChapterTitle text={t.woH} className="projects-chapter" />
 
         <div className="projects-reel-viewport">
         <div ref={trackRef} className="projects-list projects-reel">
@@ -270,8 +414,29 @@ export function Projects({
               ))}
         </div>
         </div>
-        <div className="projects-reel-progress" aria-hidden="true">
-          <div ref={progressRef} />
+        <div className="projects-reel-nav">
+          <div className="projects-reel-progress" aria-hidden="true">
+            <div ref={progressRef} />
+          </div>
+          <span ref={counterRef} className="projects-reel-count" aria-hidden="true" />
+          <button
+            type="button"
+            className="projects-reel-arrow"
+            data-dir="prev"
+            aria-label={REEL_COPY[lang]?.prev ?? REEL_COPY.en.prev}
+            onClick={() => reelApi.current?.go(-1)}
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="projects-reel-arrow"
+            data-dir="next"
+            aria-label={REEL_COPY[lang]?.next ?? REEL_COPY.en.next}
+            onClick={() => reelApi.current?.go(1)}
+          >
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
         </div>
         </div>
       </section>
@@ -280,15 +445,14 @@ export function Projects({
         id="github"
         data-section="github"
         aria-label={t.ghLb}
-        className="border-t border-black/7 dark:border-white/10 py-8 md:py-14 px-5 md:px-8 max-w-[1200px] mx-auto relative z-10"
+        className="github-section relative z-10 py-12 md:py-20"
       >
+        {/* The hero's sand, a still frame of it, carries on under the
+            activity: one image, no second WebGL scene. */}
+        <div className="github-sand" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[1200px] px-5 md:px-8">
         <div className="flex items-end justify-between pb-4 border-b border-black/7 dark:border-white/10 mb-1">
-          <p className="text-[9px] font-bold tracking-[0.22em] uppercase text-lead/60">
-            {t.ghLb || "ACTIVIDAD"}
-          </p>
-          <span className="font-mono text-[9px] text-lead/40">
-            {offline ? "offline" : `${repos?.length || 0}_repos`}
-          </span>
+          <ChapterTitle text={t.ghLb || "GitHub · Actividad"} className="github-title" small />
         </div>
 
         <div className="min-h-[200px]">
@@ -319,7 +483,7 @@ export function Projects({
                       {errorMsg}
                     </code>
                   )}
-                  <p className="text-[12px] leading-relaxed text-lead/60 mb-4">
+                  <p className="text-sm leading-relaxed text-lead mb-4">
                     Para ver mis últimos repositorios, visita mi perfil de
                     GitHub directamente.
                   </p>
@@ -327,7 +491,7 @@ export function Projects({
                     href="https://github.com/eneekoruiz"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-page text-[10px] font-bold uppercase tracking-[0.2em] hover:scale-105 active:scale-95 transition-transform shadow-md"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-page text-xs font-bold uppercase tracking-[0.14em] hover:scale-105 active:scale-95 transition-transform shadow-md"
                   >
                     Ver perfil en GitHub
                     <ArrowUpRight size={12} />
@@ -351,7 +515,7 @@ export function Projects({
             </div>
           ) : !offline && repos.length > 0 ? (
             <div>
-              {repos.slice(0, 10).map((r, i) => (
+              {reposWithStack.slice(0, 10).map((r, i) => (
                 <RepoRow
                   key={r.id}
                   r={r}
@@ -361,9 +525,8 @@ export function Projects({
                   lineRef={(el) => {
                     lineRefs.current[i] = el;
                   }}
-                  isMobile={isMobile}
                   menu={menu}
-                  actionLabel={UI_COPY[lang]?.source || "Ver código"}
+                  lang={lang}
                 />
               ))}
             </div>
@@ -375,6 +538,7 @@ export function Projects({
             label={t.moreGh || "VER TODO EN GITHUB"}
             href="https://github.com/eneekoruiz"
           />
+        </div>
         </div>
       </section>
     </>

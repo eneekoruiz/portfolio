@@ -57,11 +57,9 @@ export function useProjectsAnimations({
     return () => ctx.revert();
   }, [sectionRef, load, motionEnabled, reduced]);
 
-  // Refrescar ScrollTrigger cuando se expande/contrae una tarjeta
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 320);
-    return () => clearTimeout(timer);
-  }, [expandedIdx]);
+  // Cards keep the same footprint open or closed (the reel's cards are one
+  // screen tall): nothing below moves, so there is nothing to re-measure. A
+  // ScrollTrigger.refresh() here used to cost a noticeable hitch on phones
+  // every time "Detalles" was tapped.
+  void expandedIdx;
 }

@@ -23,17 +23,13 @@ function BentoCard({ item, index, motion }: BentoCardProps) {
   return (
     <article
       ref={ref}
-      tabIndex={0}
       data-section-reveal
-      className={`materia-surface philosophy-card relative flex min-h-40 flex-col overflow-hidden rounded-[24px] border border-ink/15 p-5 md:p-6 ${[0, 3, 4].includes(index) ? "md:col-span-2" : ""} ${index === 0 || index === 4 ? "bg-brand/5" : "bg-page/75"}`}
+      className={`materia-surface philosophy-card relative flex min-h-40 flex-col overflow-hidden rounded-[24px] border border-ink/15 p-5 md:p-6 ${index === 0 ? "bg-brand/5" : "bg-page/75"}`}
     >
       <div ref={visualRef} data-bento-visual className="relative z-10">
-        <div className="mb-6 flex items-center justify-between text-brand">
-          <Icon size={22} strokeWidth={1.5} aria-hidden="true" />
-          <span className="font-mono text-[10px] tracking-wider text-lead">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        </div>
+        <span className="philosophy-icon mb-6 flex h-11 w-11 items-center justify-center rounded-[14px] text-brand" aria-hidden="true">
+          <Icon size={20} strokeWidth={1.75} />
+        </span>
         <h3 className="mb-3 text-xl font-bold leading-tight tracking-[-0.04em] text-ink md:text-2xl">
           {title}
         </h3>
@@ -43,6 +39,9 @@ function BentoCard({ item, index, motion }: BentoCardProps) {
   );
 }
 
+/** Three values, not six: understand first, readable code, care for the user. */
+const KEEP = [0, 1, 5];
+
 export function Philosophy({ t }: { t: Tx }) {
   const motion = useMotionEnabled();
 
@@ -51,7 +50,7 @@ export function Philosophy({ t }: { t: Tx }) {
       <span id="philosophy" className="absolute top-0" aria-hidden="true" />
 
       <div className="relative z-10 grid gap-4 md:grid-cols-3">
-        {t.vals.map((item, index) => (
+        {KEEP.map((i) => t.vals[i]).filter(Boolean).map((item, index) => (
           <BentoCard key={item.t} item={item} index={index} motion={motion} />
         ))}
       </div>

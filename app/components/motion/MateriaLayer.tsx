@@ -83,8 +83,12 @@ export function MateriaLayer() {
     observer.observe(hero);
     return () => observer.disconnect();
   }, [pathname]);
+  // The helix belongs to case studies; on the home page the sand field owns the opening shot.
+  const routeHasScene = pathname.startsWith("/work/");
   useEffect(() => {
-    if (!enabled) return;
+    // No helix on this route: no per-frame springs either (they used to tick
+    // 60 times a second on the home page for a scene that isn't there).
+    if (!enabled || !routeHasScene) return;
     const tick = (_time: number, delta: number) => {
       if (document.visibilityState === "visible") {
         tickMateria(delta);
@@ -94,9 +98,7 @@ export function MateriaLayer() {
     return () => {
       gsap.ticker.remove(tick);
     };
-  }, [enabled]);
-  // The helix belongs to case studies; on the home page the sand field owns the opening shot.
-  const routeHasScene = pathname.startsWith("/work/");
+  }, [enabled, routeHasScene]);
   // Outside the hero the GPU sleeps; the bounded SVG projection animates only in the hero.
   const animateFallback = enabled && heroVisible;
   if (!mounted || !routeHasScene) return null;

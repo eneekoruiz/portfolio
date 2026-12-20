@@ -14,6 +14,7 @@ import { LANG_LABELS } from "../../lib/constants";
 import { UI_COPY } from "../../data/interface-translations";
 import { useMotionEnabled } from "../../hooks/useMotionEnabled";
 import { useSpringHover } from "../../hooks/useSpringHover";
+import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 import type { Lang } from "../../types";
 
 const normalize = (value: string) =>
@@ -45,6 +46,8 @@ export function LangDD({
         normalize(query.trim()),
       ),
   );
+  // Open, the page under the picker stops scrolling and its canvases pause.
+  useBodyScrollLock(open);
   const close = (restore = false) => {
     setOpen(false);
     if (restore) trigger.current?.focus({ preventScroll: true });
@@ -158,6 +161,16 @@ export function LangDD({
       </button>
       {open &&
         createPortal(
+          <>
+          {/* A frosted veil over the page: the list reads on its own. */}
+          <div
+            className="language-scrim"
+            aria-hidden="true"
+            onPointerDown={(event) => {
+              event.preventDefault();
+              close(true);
+            }}
+          />
           <div
             ref={panel}
             id={id}
@@ -222,7 +235,8 @@ export function LangDD({
                 {ui.noLanguages}
               </p>
             )}
-          </div>,
+          </div>
+          </>,
           document.body,
         )}
     </div>

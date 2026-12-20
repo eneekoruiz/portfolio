@@ -14,14 +14,16 @@ export function useDnaColors(
   return useMemo(() => {
     const isDarkLocal = theme === "dark" || resolvedTheme === "dark";
     const PROJ_COLORS: Record<string, string> = {
-      "ana-peluquera": "#d95b7c",
+      salon: "#d95b7c",
       "who-are-ya-backend": "#3da54b",
       rides24ofiziala: "#bf7b0e",
-      "spotshare-parking": "#1a9eac",
-      "pke-web": "#9f71dc",
       recordatorios: "#5688ec",
       passwordmanager: "#16a573",
       regla: "#dc5c69",
+      nutricion: "#2f8f6b",
+      deportista: "#d9633a",
+      eventos: "#4b5bd6",
+      disenadora: "#b5508f",
     };
 
     // 1. Immediate priority: Hovered project in Selected Works

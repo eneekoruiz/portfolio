@@ -1,8 +1,93 @@
-import React, { memo } from "react";
-import { useTheme } from "next-themes";
-import { ArrowUpRight } from "lucide-react";
-import { LANG_COLORS, getTechColor } from "../../../lib/constants";
-import type { RepoFull } from "../../../types";
+import React, { memo, useLayoutEffect, useRef, useState } from "react";
+import { ArrowUpRight, Github, Plus, Star } from "lucide-react";
+import { getTechColor } from "../../../lib/constants";
+import { LIVE_URLS } from "../../../data/live-urls";
+import type { Lang, RepoFull } from "../../../types";
+
+/** Labels of the open card. */
+const CARD_COPY: Record<Lang, { open: string; live: string; empty: string; updated: string }> = {
+  es: { open: "Ver repositorio", live: "Ver despliegue", empty: "Sin descripción todavía.", updated: "Actualizado" },
+  en: { open: "View repository", live: "View live site", empty: "No description yet.", updated: "Updated" },
+  eu: { open: "Ikusi biltegia", live: "Ikusi webgunea", empty: "Deskribapenik ez oraindik.", updated: "Eguneratua" },
+  fr: { open: "Voir le dépôt", live: "Voir le site", empty: "Pas encore de description.", updated: "Mis à jour" },
+  it: { open: "Vedi repository", live: "Vedi il sito", empty: "Nessuna descrizione per ora.", updated: "Aggiornato" },
+  de: { open: "Repository ansehen", live: "Live-Seite ansehen", empty: "Noch keine Beschreibung.", updated: "Aktualisiert" },
+  pt: { open: "Ver repositório", live: "Ver site", empty: "Ainda sem descrição.", updated: "Atualizado" },
+  ca: { open: "Veure el repositori", live: "Veure el web", empty: "Encara sense descripció.", updated: "Actualitzat" },
+  gl: { open: "Ver repositorio", live: "Ver a web", empty: "Aínda sen descrición.", updated: "Actualizado" },
+  ja: { open: "リポジトリを見る", live: "公開サイトを見る", empty: "説明はまだありません。", updated: "更新" },
+  zh: { open: "查看仓库", live: "查看线上版本", empty: "暂无描述。", updated: "更新于" },
+  ar: { open: "عرض المستودع", live: "عرض الموقع", empty: "لا يوجد وصف بعد.", updated: "آخر تحديث" },
+  ru: { open: "Открыть репозиторий", live: "Открыть сайт", empty: "Описания пока нет.", updated: "Обновлено" },
+  ko: { open: "저장소 보기", live: "사이트 보기", empty: "아직 설명이 없습니다.", updated: "업데이트" },
+  hi: { open: "रिपॉज़िटरी देखें", live: "लाइव साइट देखें", empty: "अभी कोई विवरण नहीं।", updated: "अपडेट" },
+  tr: { open: "Depoyu gör", live: "Siteyi gör", empty: "Henüz açıklama yok.", updated: "Güncellendi" },
+  nl: { open: "Repository bekijken", live: "Live site bekijken", empty: "Nog geen beschrijving.", updated: "Bijgewerkt" },
+  sv: { open: "Visa repository", live: "Visa sajten", empty: "Ingen beskrivning än.", updated: "Uppdaterad" },
+  pl: { open: "Zobacz repozytorium", live: "Zobacz stronę", empty: "Brak opisu.", updated: "Zaktualizowano" },
+  vi: { open: "Xem kho mã", live: "Xem trang web", empty: "Chưa có mô tả.", updated: "Cập nhật" },
+};
+
+/** One language chip: a dot in its colour and the name. */
+function Chip({ name }: { name: string }) {
+  return (
+    <span className="repo-chip inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-medium text-lead">
+      <span className="h-1.5 w-1.5 rounded-full" style={{ background: getTechColor(name) }} aria-hidden="true" />
+      {name}
+    </span>
+  );
+}
+
+/**
+ * Closed, the languages keep to one line: as many whole chips as fit, then
+ * "+N" for the rest. The count is measured, not guessed from the number of
+ * languages, so three long names never push "+N" onto a second line.
+ * Open, every language shows, wrapping as needed.
+ */
+function LangChips({ languages, open }: { languages: string[]; open: boolean }) {
+  const rowRef = useRef<HTMLSpanElement>(null);
+  const [hidden, setHidden] = useState(0);
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    if (!row || open) return;
+    const measure = () => {
+      const chips = Array.from(row.children) as HTMLElement[];
+      const top = chips[0]?.offsetTop ?? 0;
+      setHidden(chips.filter((chip) => chip.offsetTop > top + 2).length);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(row);
+    return () => ro.disconnect();
+  }, [open, languages]);
+  if (languages.length === 0) return null;
+  return (
+    <span className="flex min-w-0 items-center gap-1.5">
+      <span ref={rowRef} className="repo-chips flex min-w-0 flex-1 flex-wrap gap-1.5" data-open={open || undefined}>
+        {languages.map((l) => (
+          <Chip key={l} name={l} />
+        ))}
+      </span>
+      {!open && hidden > 0 && (
+        <span className="repo-card-more inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-semibold text-lead">
+          +{hidden}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Black or white, whichever reads better on a language colour. */
+function readableOn(hex: string) {
+  const m = /^#?([\da-f]{6})$/i.exec(hex.trim());
+  if (!m) return "#ffffff";
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(m[1].slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return lum > 0.36 ? "#111317" : "#ffffff";
+}
 
 interface RepoRowProps {
   r: RepoFull;
@@ -10,223 +95,104 @@ interface RepoRowProps {
   activeRepo: number | null;
   setActiveRepo: (i: number | null) => void;
   lineRef: (el: HTMLDivElement | null) => void;
-  isMobile: boolean;
+  isMobile?: boolean;
   menu?: boolean;
+  lang?: Lang;
   actionLabel?: string;
 }
 
+/**
+ * One repository. Closed, it is a single line: name, up to four languages
+ * and when it was last touched. A click or Enter opens it into a card with
+ * the description, every language, and the actions: the repository, and the
+ * published site when there is one. One card is open at a time.
+ */
 function RepoRowComponent({
   r,
   idx,
   activeRepo,
   setActiveRepo,
   lineRef,
-  isMobile,
   menu,
-  actionLabel = "Ver código",
+  lang = "es",
 }: RepoRowProps) {
-  const isActive = activeRepo === idx;
-  const isDescriptionOpen = isActive && !menu;
-  const topLanguages = (r.langs ?? []).reduce<string[]>((languages, value) => {
+  const open = activeRepo === idx && !menu;
+  const copy = CARD_COPY[lang] ?? CARD_COPY.en;
+  const languages = (r.langs ?? []).reduce<string[]>((list, value) => {
     const language = value.trim();
-    if (
-      language &&
-      !languages.some(
-        (existing) => existing.toLowerCase() === language.toLowerCase(),
-      )
-    ) {
-      languages.push(language);
-    }
-    return languages;
+    if (language && !list.some((l) => l.toLowerCase() === language.toLowerCase()))
+      list.push(language);
+    return list;
   }, []);
-  const visibleLanguages = topLanguages.slice(0, 3);
-  const remainingLanguages = topLanguages.length - visibleLanguages.length;
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
+  const accent = getTechColor(languages[0]);
+  const accentInk = readableOn(accent);
+  const live = r.homepage || LIVE_URLS[r.name.toLowerCase()] || null;
+  const pushed = new Date(r.pushed_at);
+  const updated = Number.isNaN(pushed.getTime())
+    ? r.pushed_at.split("-")[0]
+    : new Intl.DateTimeFormat(lang, { month: "short", year: "numeric" }).format(pushed);
+  const panelId = `repo-panel-${r.id}`;
 
   return (
     <div
       ref={lineRef}
       data-repo-row
-      className="border-b border-black/[0.06] dark:border-white/[0.08] transition-colors duration-150 hover:bg-black/[0.012] dark:hover:bg-white/[0.02]"
+      data-open={open || undefined}
+      className="repo-card border-b border-black/[0.06] dark:border-white/[0.08]"
+      style={{ "--repo-accent": accent } as React.CSSProperties}
     >
-      <div
-        className={`py-[18px] md:py-5 relative z-10 select-none ${isMobile ? "cursor-pointer" : ""}`}
-        onPointerEnter={(event) => {
-          // A narrow desktop window still has a mouse; width is not input type.
-          if (event.pointerType !== "touch") setActiveRepo(idx);
-        }}
-        onPointerLeave={(event) => {
-          if (
-            event.pointerType !== "touch" &&
-            !event.currentTarget.contains(document.activeElement)
-          ) {
-            setActiveRepo(null);
-          }
-        }}
-        onFocus={() => setActiveRepo(idx)}
-        onBlur={(event) => {
-          if (
-            !event.currentTarget.contains(event.relatedTarget as Node | null) &&
-            !event.currentTarget.matches(":hover")
-          ) {
-            setActiveRepo(null);
-          }
-        }}
-        onClick={(event) => {
-          const touch =
-            (event.nativeEvent as PointerEvent).pointerType === "touch" ||
-            matchMedia("(pointer: coarse)").matches;
-          if (touch) setActiveRepo(isActive ? null : idx);
-        }}
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setActiveRepo(open ? null : idx)}
+        className="repo-card-head group flex w-full items-center gap-4 py-4 md:py-5 text-left"
       >
-        <div className="flex items-start md:items-center gap-4 md:gap-5">
-          <span className="font-mono text-[10px] text-lead/40 w-6 shrink-0 pt-1 md:pt-0 tabular-nums">
-            {String(idx + 1).padStart(2, "0")}
+        <span className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:items-center md:gap-4">
+          <span className="repo-card-name truncate text-base font-semibold tracking-[-0.01em] text-ink md:text-lg">
+            {r.name}
           </span>
-          <div className="flex-1 min-w-0">
-            <div className="flex flex-col md:flex-row md:items-center gap-y-2 gap-x-3">
+          <LangChips languages={languages} open={open} />
+        </span>
+        <span className="hidden shrink-0 text-sm text-lead md:inline">{updated}</span>
+        <span className="repo-card-toggle flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/10 text-lead">
+          <Plus size={15} aria-hidden="true" />
+        </span>
+      </button>
+
+      <div id={panelId} className="repo-card-panel" aria-hidden={!open} inert={!open}>
+        <div className="overflow-hidden">
+          <div className="repo-card-body pb-5 pr-2 md:pb-6">
+            <p className={`max-w-2xl text-base leading-relaxed ${r.description ? "text-ink/85" : "italic text-lead"}`}>
+              {r.description || copy.empty}
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              {/* In the colour of the repository's main language. */}
               <a
                 href={r.html_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(event) => event.stopPropagation()}
-                aria-expanded={isDescriptionOpen}
-                aria-controls={`repo-description-${r.id}`}
-                className={`font-mono text-[13px] font-bold md:font-medium tracking-[-0.01em] transition-colors duration-150 cursor-pointer ${!isActive ? "text-ink" : ""}`}
-                style={
-                  isActive ? { color: getTechColor(r.langs?.[0]) } : undefined
-                }
+                className="repo-card-action materia-button !min-h-10 !py-2 !px-5 text-sm font-semibold"
+                style={{ background: accent, color: accentInk }}
               >
-                {r.name}
-              </a>
-              <div className="flex flex-wrap gap-[0.3rem]">
-                {visibleLanguages.map((l) => {
-                  const tColor = getTechColor(l);
-                  return (
-                    <span
-                      key={l}
-                      className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[9px] font-bold border whitespace-nowrap transition-colors duration-150"
-                      style={{
-                        background: tColor + "30",
-                        borderColor: tColor + "B0",
-                        color: tColor,
-                      }}
-                    >
-                      <span
-                        className="w-[5px] h-[5px] rounded-full shrink-0 transition-transform duration-150"
-                        style={{
-                          background: tColor,
-                          filter: isActive
-                            ? `drop-shadow(0 0 4px ${tColor})`
-                            : "none",
-                        }}
-                      />
-                      {l}
-                    </span>
-                  );
-                })}
-                {remainingLanguages > 0 && (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-mono text-lead/60 border border-black/[0.08] dark:border-white/[0.1] whitespace-nowrap">
-                    +{remainingLanguages}
+                <Github size={15} aria-hidden="true" /> {copy.open}
+                {r.stargazers_count > 0 && (
+                  <span className="repo-card-stars inline-flex items-center gap-1 whitespace-nowrap opacity-80">
+                    <Star size={13} aria-hidden="true" /> {r.stargazers_count}
                   </span>
                 )}
-              </div>
+              </a>
+              {live && (
+                <a
+                  href={live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="repo-card-action repo-card-live materia-button border !min-h-10 !py-2 !px-5 text-sm font-semibold text-ink"
+                >
+                  {copy.live} <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
             </div>
-            <div
-              id={`repo-description-${r.id}`}
-              className="repo-description-panel grid transition-[grid-template-rows] duration-200 ease-out"
-              style={{
-                gridTemplateRows: isDescriptionOpen ? "1fr" : "0fr",
-              }}
-            >
-              <div
-                className="overflow-hidden transition-[opacity,transform] duration-200 ease-out"
-                style={{
-                  opacity: isDescriptionOpen ? 1 : 0,
-                  transform: isDescriptionOpen
-                    ? "translate3d(0, 0, 0)"
-                    : "translate3d(0, -5px, 0)",
-                  pointerEvents: isDescriptionOpen ? "auto" : "none",
-                }}
-                aria-hidden={!isDescriptionOpen}
-              >
-                <div className="pt-3">
-                  {r.description && (
-                    <p className="text-xs text-lead leading-[1.7] mb-3 pr-4">
-                      {r.description}
-                    </p>
-                  )}
-                  <a
-                    href={r.html_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="inline-flex md:hidden items-center gap-2 px-4 py-2 rounded-full text-white text-[9px] font-black uppercase tracking-[0.22em] hover:scale-105 transition-transform shadow-lg border backdrop-blur-md"
-                    style={{
-                      background: isDark
-                        ? `linear-gradient(145deg, ${LANG_COLORS[r.langs?.[0]] || "#666666"}80 0%, transparent 100%)`
-                        : `linear-gradient(145deg, ${LANG_COLORS[r.langs?.[0]] || "#24292F"} 0%, ${LANG_COLORS[r.langs?.[0]] || "#24292F"}ee 100%)`,
-                      borderColor: isDark
-                        ? "rgba(255,255,255,0.1)"
-                        : "transparent",
-                      boxShadow: `0 8px 20px rgba(0,0,0,0.15)`,
-                    }}
-                  >
-                    {actionLabel} <ArrowUpRight size={12} />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="hidden md:flex items-center gap-4 shrink-0">
-            <span className="font-mono text-[10px] text-lead/40">
-              {(r.size / 1024).toFixed(1)}MB
-            </span>
-            {r.stargazers_count > 0 && (
-              <span className="text-[10px] text-lead/40">
-                ★{r.stargazers_count}
-              </span>
-            )}
-            <span className="font-mono text-[10px] text-lead/30">
-              {r.pushed_at.split("-")[0]}
-            </span>
-            <a
-              href={r.html_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(event) => event.stopPropagation()}
-              className={`flex items-center justify-center gap-2 rounded-full border transition-[padding,background-color,border-color,box-shadow] duration-200 ease-out ${
-                isActive
-                  ? "px-4 py-2 text-white shadow-md"
-                  : "w-7 h-7 border-transparent text-lead opacity-30"
-              }`}
-              style={
-                isActive
-                  ? {
-                      background: isDark
-                        ? `linear-gradient(145deg, ${LANG_COLORS[r.langs?.[0]] || "#666666"}80 0%, transparent 100%)`
-                        : `linear-gradient(145deg, ${LANG_COLORS[r.langs?.[0]] || "#24292F"} 0%, ${LANG_COLORS[r.langs?.[0]] || "#24292F"}ee 100%)`,
-                      borderColor: isDark
-                        ? "rgba(255,255,255,0.1)"
-                        : "transparent",
-                      boxShadow: `0 8px 20px rgba(0,0,0,0.12)`,
-                    }
-                  : undefined
-              }
-            >
-              <span
-                className={`font-mono text-[8px] font-black uppercase tracking-[0.22em] transition-[max-width,opacity] duration-200 ease-out overflow-hidden whitespace-nowrap ${
-                  isActive ? "max-w-[120px] opacity-100" : "max-w-0 opacity-0"
-                }`}
-              >
-                {actionLabel}
-              </span>
-              <ArrowUpRight
-                size={12}
-                className={`transition-colors duration-150 shrink-0 ${isActive ? "text-white" : "text-lead"}`}
-              />
-            </a>
           </div>
         </div>
       </div>
@@ -235,13 +201,12 @@ function RepoRowComponent({
 }
 
 export const RepoRow = memo(RepoRowComponent, (prev, next) => {
-  const prevActive = prev.activeRepo === prev.idx;
-  const nextActive = next.activeRepo === next.idx;
+  const prevOpen = prev.activeRepo === prev.idx;
+  const nextOpen = next.activeRepo === next.idx;
   return (
-    prevActive === nextActive &&
+    prevOpen === nextOpen &&
     prev.r === next.r &&
     prev.menu === next.menu &&
-    prev.isMobile === next.isMobile &&
-    prev.actionLabel === next.actionLabel
+    prev.lang === next.lang
   );
 });
