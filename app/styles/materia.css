@@ -1350,3 +1350,126 @@ body.studio-active [data-umbral-destination] {
 .language-panel div:has(> input):focus-within {
   border-color: color-mix(in srgb, var(--brand) 55%, transparent);
 }
+
+/* ── Experience: internship card + client project grid ─────────────────── */
+.experience-layout {
+  display: grid;
+  gap: 1rem;
+}
+.experience-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.experience-company {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.experience-desc {
+  margin-top: 1.1rem;
+  max-width: 62ch;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.experience-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.experience-stack li {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.experience-clients-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.experience-clients-head time { font-size: 0.9rem; font-weight: 600; }
+.experience-clients {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .experience-clients { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .experience-clients { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.experience-intern,
+.experience-client {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.5s ease;
+}
+.experience-intern::after,
+.experience-client::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .experience-intern:hover,
+  .experience-client:hover {
+    border-color: color-mix(in srgb, var(--brand) 35%, transparent);
+    box-shadow: 0 24px 48px -34px color-mix(in srgb, var(--brand) 60%, transparent);
+  }
+  .experience-intern:hover::after,
+  .experience-client:hover::after { transform: scaleX(1); }
+}
+/* A client project with a case study opens it from its card. */
+.experience-client { display: flex; flex-direction: column; }
+.experience-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--brand);
+  text-decoration: none;
+}
+.experience-open svg { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.experience-open:hover svg,
+.experience-open:focus-visible svg { transform: translate(2px, -2px); }
+.experience-open:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+[dir="rtl"] .experience-open svg { transform: scaleX(-1); }
+[dir="rtl"] .experience-open:hover svg { transform: scaleX(-1) translate(2px, -2px); }
+
+/* Phones: the client projects read as a compact list, not five tall boxes. */
+@media (max-width: 639px) {
+  .experience-clients { gap: 0; }
+  .experience-client.materia-surface {
+    border-width: 0;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    border-radius: 0;
+    background: transparent;
+    padding: 0.95rem 0.1rem;
+    box-shadow: none;
+  }
+  .experience-client::after { display: none; }
+  .experience-client p { margin-top: 0.3rem; }
+  .experience-client .experience-stack { margin-top: 0.6rem; }
+  .experience-stack li { padding: 0.2rem 0.6rem; font-size: 0.76rem; }
+  .experience-clients-head { margin-top: 1rem; }
+}

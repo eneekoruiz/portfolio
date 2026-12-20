@@ -156,7 +156,7 @@ const DEFAULT_THEME = {
 
 const PROJECT_SUMMARIES: Record<string, { name: string; langs: string[] }> = {
   "ana-peluquera": {
-    name: "AG Beauty Salon",
+    name: "Salón de belleza",
     langs: ["React", "Firebase", "Node.js", "Google Calendar API"],
   },
   recordatorios: {

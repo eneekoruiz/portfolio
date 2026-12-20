@@ -41,6 +41,7 @@ import { materia } from "../../../lib/materia";
 import { UI_COPY } from "../../../data/interface-translations";
 import { TX } from "../../../data/translations";
 import { ProjectVisual } from "../../../components/motion/ProjectVisual";
+import { PROJECT_MEDIA } from "../../../data/project-media";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -926,6 +927,9 @@ export function ProjectHero({
                 <div className="absolute inset-0 bg-black/20 pointer-events-none" />
               )}
             </div>
+          ) : !liveUrl && !videoUrl && PROJECT_MEDIA[projectId] ? (
+            // No live site to show (client work kept anonymous): its capture.
+            <ProjectVisual id={projectId} className="!h-full !w-full" />
           ) : (
             <div className="w-full h-full bg-neutral-900 flex flex-col items-center justify-center gap-6 p-10 text-center">
               <div className="relative">

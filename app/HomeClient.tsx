@@ -50,6 +50,7 @@ import { PortalTransition } from "./components/ui/PortalTransition";
 
 import { Hero } from "./components/sections/Hero";
 import { About } from "./components/sections/About";
+import { Experience } from "./components/sections/Experience";
 import { Skills } from "./components/sections/Skills";
 import { Projects } from "./components/sections/Projects";
 import { memo } from "react";
@@ -57,6 +58,7 @@ import { memo } from "react";
 // ── Memoized Sections for performance ──
 const MemoHero = memo(Hero);
 const MemoAbout = memo(About);
+const MemoExperience = memo(Experience);
 const MemoSkills = memo(Skills);
 const MemoProjects = memo(Projects);
 
@@ -293,6 +295,7 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
           onToggleProject={setExpandedIdx}
           motionEnabled={motionEnabled}
         />
+        <MemoExperience lang={lang} />
         <MemoAbout t={t} />
         <MemoSkills t={t} lang={lang} />
         <MemoPhilosophy t={t} />

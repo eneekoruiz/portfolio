@@ -1,5 +1,6 @@
 import { Target, Code2, Zap, Users, BookOpen, Heart } from "lucide-react";
 import type { Lang, Tx, Val } from "../types";
+import { EXPERIENCE } from "./experience";
 
 const VALS_ES: Val[] = [
   {
@@ -661,19 +662,21 @@ const VALS_VI: Val[] = [
   },
 ];
 
-function mkTx(copy: Omit<Tx, "hrefs">): Tx {
+function mkTx(lang: Lang, copy: Omit<Tx, "hrefs">): Tx {
   return {
     ...copy,
-    hrefs: ["#hero", "#skills", "#work", "#about", "#values", "#contact"],
+    // «Experiencia» goes last in the arrays so the other indices stay put.
+    menu: [...copy.menu, EXPERIENCE[lang].nav],
+    hrefs: ["#hero", "#skills", "#work", "#about", "#values", "#contact", "#experience"],
   };
 }
 
 export const TX: Record<Lang, Tx> = {
-  es: mkTx({
+  es: mkTx("es", {
     times: ["Buenos días", "Buenas tardes", "Buenas noches"],
     iam: "soy",
     greetingFn: (t) => `${t}, soy`,
-    role: "Desarrollador full stack y DevOps",
+    role: "Desarrollador Full Stack · React, TypeScript, Node.js",
     tagline:
       "Estudio en la UPV/EHU y construyo aplicaciones web de principio a fin. Me interesan las interfaces claras, las APIs y el código fácil de mantener.",
     status: "Disponible",
@@ -719,7 +722,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Cargando repos…",
     coLb: "Contacto",
     coH: "Hablemos.",
-    coP: "Busco prácticas o posición junior. Si construyes algo que valga la pena, me interesa.",
+    coP: "Busco una posición junior como full stack, con la mira puesta en DevOps. Si construyes algo que valga la pena, me interesa.",
     valLb: "Filosofía",
     valH: "Más allá del código.",
     vals: VALS_ES,
@@ -737,11 +740,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "Abrir en otra pestaña",
   }),
 
-  en: mkTx({
+  en: mkTx("en", {
     times: ["Good morning", "Good afternoon", "Good evening"],
     iam: "I'm",
     greetingFn: (t) => `${t}, I'm`,
-    role: "Full-stack & DevOps engineer",
+    role: "Full Stack Developer · React, TypeScript, Node.js",
     tagline:
       "I study at UPV/EHU and build web applications from front to back. I enjoy clear interfaces, APIs, and code that is easy to maintain.",
     status: "Available",
@@ -787,7 +790,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Loading…",
     coLb: "Contact",
     coH: "Let's talk.",
-    coP: "I’m looking for an internship or a junior developer role. If you’re building something worthwhile, I’d love to hear about it.",
+    coP: "I’m looking for a junior full stack role, with my sights set on DevOps. If you’re building something worthwhile, I’d love to hear about it.",
     valLb: "Philosophy",
     valH: "Beyond the code.",
     vals: VALS_EN,
@@ -805,11 +808,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "Open in a new tab",
   }),
 
-  eu: mkTx({
+  eu: mkTx("eu", {
     times: ["Egun on", "Arratsalde on", "Gabon"],
     iam: "naiz",
     greetingFn: (t) => `${t} ·`,
-    role: "Full Stack eta DevOps garatzailea",
+    role: "Full Stack garatzailea · React, TypeScript, Node.js",
     tagline:
       "Inork nabaritzen ez dituen, baina denek sentitzen dituzten xehetasunetan jartzen dut arreta.",
     status: "Eskuragarri",
@@ -862,7 +865,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Kargatzen…",
     coLb: "Kontaktua",
     coH: "Elkarrizketatu gaitezen.",
-    coP: "Praktikak edo junior lanpostua bilatzen ari naiz. Merezi duen zerbait eraikitzen ari bazara, ni prest nago.",
+    coP: "Full stack junior lanpostu bat bilatzen ari naiz, DevOps-erantz hazteko asmoz. Merezi duen zerbait eraikitzen ari bazara, ni prest nago.",
     valLb: "Filosofia",
     valH: "Kodearen harantzago.",
     vals: VALS_EU,
@@ -880,11 +883,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "Ireki beste fitxa batean",
   }),
 
-  fr: mkTx({
+  fr: mkTx("fr", {
     times: ["Bonjour", "Bon après-midi", "Bonsoir"],
     iam: "je suis",
     greetingFn: (t) => `${t}, je suis`,
-    role: "Développeur Full Stack & DevOps",
+    role: "Développeur Full Stack · React, TypeScript, Node.js",
     tagline:
       "Je m'obsède sur les détails que personne ne remarque mais que tout le monde ressent.",
     status: "Disponible",
@@ -930,7 +933,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Chargement…",
     coLb: "Contact",
     coH: "Parlons-en.",
-    coP: "Je cherche un stage ou un poste junior. Si vous construisez quelque chose qui en vaut la peine, je suis partant.",
+    coP: "Je cherche un poste junior full stack, avec le DevOps en ligne de mire. Si vous construisez quelque chose qui en vaut la peine, je suis partant.",
     valLb: "Philosophie",
     valH: "Au-delà du code.",
     vals: VALS_FR,
@@ -948,11 +951,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "Ouvrir dans un nouvel onglet",
   }),
 
-  it: mkTx({
+  it: mkTx("it", {
     times: ["Buongiorno", "Buon pomeriggio", "Buonasera"],
     iam: "sono",
     greetingFn: (t) => `${t}, sono`,
-    role: "Sviluppatore Full Stack & DevOps",
+    role: "Sviluppatore Full Stack · React, TypeScript, Node.js",
     tagline:
       "Mi ossessiono sui dettagli que nessuno nota ma che tutti percepiscono.",
     status: "Disponibile",
@@ -997,7 +1000,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Caricamento…",
     coLb: "Contatto",
     coH: "Parliamone.",
-    coP: "Cerco uno stage o una posizione junior. Se stai costruendo qualcosa di valore, sono dei vostri.",
+    coP: "Cerco una posizione junior full stack, con l’obiettivo di crescere verso il DevOps. Se stai costruendo qualcosa di valore, sono dei vostri.",
     valLb: "Filosofia",
     valH: "Oltre il codice.",
     vals: VALS_IT,
@@ -1015,11 +1018,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "Apri in una nuova scheda",
   }),
 
-  de: mkTx({
+  de: mkTx("de", {
     times: ["Guten Morgen", "Guten Tag", "Guten Abend"],
     iam: "ich bin",
     greetingFn: (t) => `${t}, ich bin`,
-    role: "Full Stack & DevOps Entwickler",
+    role: "Full-Stack-Entwickler · React, TypeScript, Node.js",
     tagline:
       "Ich obsessiere über Details, die niemand bemerkt, aber jeder spürt.",
     status: "Verfügbar",
@@ -1063,7 +1066,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Lädt…",
     coLb: "Kontakt",
     coH: "Sprechen wir.",
-    coP: "Ich suche ein Praktikum oder eine Junior-Stelle. Wenn Sie etwas bauen, das es wert ist, bin ich dabei.",
+    coP: "Ich suche eine Junior-Stelle als Full-Stack-Entwickler, mit dem Ziel DevOps. Wenn Sie etwas bauen, das es wert ist, bin ich dabei.",
     valLb: "Philosophie",
     valH: "Über den Code hinaus.",
     vals: VALS_DE,
@@ -1081,11 +1084,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "In neuem Tab öffnen",
   }),
 
-  pt: mkTx({
+  pt: mkTx("pt", {
     times: ["Bom dia", "Boa tarde", "Boa noite"],
     iam: "sou",
     greetingFn: (t) => `${t}, sou`,
-    role: "Desenvolvedor Full Stack & DevOps",
+    role: "Desenvolvedor Full Stack · React, TypeScript, Node.js",
     tagline:
       "Obsessiono-me com detalhes que ninguém nota, mas que todos sentem.",
     status: "Disponível",
@@ -1129,7 +1132,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Carregando…",
     coLb: "Contato",
     coH: "Vamos conversar.",
-    coP: "Procuro estágio ou posição júnior. Se está a construir algo que valha a pena, conte comigo.",
+    coP: "Procuro uma posição júnior full stack, com o objetivo de crescer para DevOps. Se está a construir algo que valha a pena, conte comigo.",
     valLb: "Filosofia",
     valH: "Além do código.",
     vals: VALS_PT,
@@ -1147,11 +1150,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "Abrir num novo separador",
   }),
 
-  ca: mkTx({
+  ca: mkTx("ca", {
     times: ["Bon dia", "Bona tarda", "Bona nit"],
     iam: "sóc",
     greetingFn: (t) => `${t}, sóc`,
-    role: "Desenvolupador Full Stack i DevOps",
+    role: "Desenvolupador Full Stack · React, TypeScript, Node.js",
     tagline: "M'obsessiono amb detalls que ningú nota, però que tothom sent.",
     status: "Disponible",
     ctaWork: "Projectes",
@@ -1195,7 +1198,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Carregant…",
     coLb: "Contacte",
     coH: "Parlem-ne.",
-    coP: "Busco pràctiques o posició júnior. Si construeixes alguna cosa que valgui la pena, m'interessa.",
+    coP: "Busco una posició júnior full stack, amb la mirada posada en DevOps. Si construeixes alguna cosa que valgui la pena, m'interessa.",
     valLb: "Filosofia",
     valH: "Més enllà del codi.",
     vals: VALS_CA,
@@ -1213,11 +1216,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "Obre en una pestanya nova",
   }),
 
-  gl: mkTx({
+  gl: mkTx("gl", {
     times: ["Bos días", "Boa tarde", "Boa noite"],
     iam: "son",
     greetingFn: (t) => `${t}, son`,
-    role: "Desenvolvedor Full Stack e DevOps",
+    role: "Desenvolvedor Full Stack · React, TypeScript, Node.js",
     tagline:
       "Obsesiónome cos detalles que ninguén nota, pero que todos senten.",
     status: "Dispoñible",
@@ -1268,7 +1271,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Cargando…",
     coLb: "Contacto",
     coH: "Falemos.",
-    coP: "Busco prácticas ou posición junior. Se constrúes algo que valla a pena, conta comigo.",
+    coP: "Busco unha posición junior full stack, coa mira posta en DevOps. Se constrúes algo que valla a pena, conta comigo.",
     valLb: "Filosofía",
     valH: "Máis alá do código.",
     vals: VALS_GL,
@@ -1286,11 +1289,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "Abrir nunha nova lapela",
   }),
 
-  ja: mkTx({
+  ja: mkTx("ja", {
     times: ["おはようございます", "こんにちは", "こんばんは"],
     iam: "と申します",
     greetingFn: (t) => `${t}、`,
-    role: "フルスタック / DevOps 開発者",
+    role: "フルスタック開発者 · React, TypeScript, Node.js",
     tagline: "目立たなくても、使い心地を変える。そんな細部を大切にしています。",
     status: "仕事のご相談受付中",
     ctaWork: "作品を見る",
@@ -1341,7 +1344,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "取得中…",
     coLb: "お問い合わせ",
     coH: "ぜひお話しましょう。",
-    coP: "インターンまたはジュニアポジションを探しています。価値ある挑戦をお待ちしています。",
+    coP: "フルスタックのジュニアポジションを探しています。目標はDevOpsです。価値ある挑戦をお待ちしています。",
     valLb: "エンジニアとしての信条",
     valH: "コードを超えた世界観。",
     vals: VALS_JA,
@@ -1359,11 +1362,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "新しいタブで開く",
   }),
 
-  zh: mkTx({
+  zh: mkTx("zh", {
     times: ["早上好", "下午好", "晚上好"],
     iam: "我是",
     greetingFn: (t) => `${t}，我是`,
-    role: "全栈与 DevOps 开发者",
+    role: "全栈开发者 · React, TypeScript, Node.js",
     tagline: "我用心打磨每一个细节，即使不被注意，也能被感受到。",
     status: "欢迎工作机会",
     ctaWork: "浏览作品",
@@ -1407,7 +1410,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "加载中…",
     coLb: "联系我",
     coH: "让我们开始对话。",
-    coP: "我目前正在寻找实习或初级工程师岗位。如果你正在创造真正有价值的产品，请随时与我联系。",
+    coP: "我正在寻找初级全栈岗位，目标是成为 DevOps 工程师。如果你正在创造真正有价值的产品，请随时与我联系。",
     valLb: "开发信条",
     valH: "超越代码本身。",
     vals: VALS_ZH,
@@ -1425,11 +1428,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "在新标签页中打开",
   }),
 
-  ar: mkTx({
+  ar: mkTx("ar", {
     times: ["صباح الخير", "مساء الخير", "مساء الخير"],
     iam: "أنا",
     greetingFn: (t) => `${t}، أنا`,
-    role: "مطور ويب متكامل و DevOps",
+    role: "مطور ويب متكامل · React, TypeScript, Node.js",
     tagline: "أهتم بأدق التفاصيل التي لا يلاحظها أحد ولكن الجميع يشعر بوجودها.",
     status: "متاح للعمل",
     ctaWork: "عرض أعمالي",
@@ -1474,7 +1477,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "جاري التحميل…",
     coLb: "الاتصال",
     coH: "دعنا نتحدث.",
-    coP: "أبحث عن تدريب عملي أو منصب مهندس مبتدئ. إذا كنت تبني شيئاً يستحق العناء، فأنا هنا للمساعدة.",
+    coP: "أبحث عن منصب مطور Full Stack مبتدئ، وهدفي التوجه نحو DevOps. إذا كنت تبني شيئاً يستحق العناء، فأنا هنا للمساعدة.",
     valLb: "المنهجية",
     valH: "ما وراء الكود.",
     vals: VALS_AR,
@@ -1492,11 +1495,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "فتح في علامة تبويب جديدة",
   }),
 
-  ru: mkTx({
+  ru: mkTx("ru", {
     times: ["Доброе утро", "Добрый день", "Добрый вечер"],
     iam: "я",
     greetingFn: (t) => `${t}, я`,
-    role: "Full Stack и DevOps разработчик",
+    role: "Full Stack разработчик · React, TypeScript, Node.js",
     tagline:
       "Я одержим деталями, которые никто не замечает, но каждый чувствует.",
     status: "Доступен",
@@ -1542,7 +1545,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Загрузка...",
     coLb: "Контакты",
     coH: "Давайте поговорим.",
-    coP: "Ищу стажировку или позицию младшего разработчика. Если вы создаете что-то стоящее, я в деле.",
+    coP: "Ищу позицию младшего full stack разработчика с прицелом на DevOps. Если вы создаете что-то стоящее, я в деле.",
     valLb: "Философия",
     valH: "Больше чем код.",
     vals: VALS_RU,
@@ -1560,11 +1563,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "Открыть в новой вкладке",
   }),
 
-  ko: mkTx({
+  ko: mkTx("ko", {
     times: ["좋은 아침입니다", "좋은 오후입니다", "좋은 저녁입니다"],
     iam: "입니다",
     greetingFn: (t) => `${t}, 저는`,
-    role: "풀스택 & DevOps 개발자",
+    role: "풀스택 개발자 · React, TypeScript, Node.js",
     tagline: "아무도 알아채지 못하지만 모두가 느끼게 되는 디테일에 집착합니다.",
     status: "업무 가능",
     ctaWork: "프로젝트 보기",
@@ -1609,7 +1612,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "로딩 중...",
     coLb: "연락처",
     coH: "함께 이야기해요.",
-    coP: "인턴십 또는 주니어 개발자 포지션을 찾고 있습니다. 가치 있는 것을 만들고 계신다면 기꺼이 참여하겠습니다.",
+    coP: "주니어 풀스택 개발자 포지션을 찾고 있으며, 목표는 DevOps입니다. 가치 있는 것을 만들고 계신다면 기꺼이 참여하겠습니다.",
     valLb: "철학",
     valH: "코드 그 이상.",
     vals: VALS_KO,
@@ -1627,11 +1630,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "새 탭에서 열기",
   }),
 
-  hi: mkTx({
+  hi: mkTx("hi", {
     times: ["शुभ प्रभात", "शुभ दोपहर", "शुभ संध्या"],
     iam: "हूँ",
     greetingFn: (t) => `${t}, मैं`,
-    role: "फुल स्टैक और DevOps डेवलपर",
+    role: "फुल स्टैक डेवलपर · React, TypeScript, Node.js",
     tagline:
       "मैं उन विवरणों के प्रति जुनूनी हूँ जिन पर कोई ध्यान नहीं देता लेकिन हर कोई महसूस करता है.",
     status: "उपलब्ध",
@@ -1677,7 +1680,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "लोड हो रहा है...",
     coLb: "संपर्क",
     coH: "बात करते हैं.",
-    coP: "मैं इंटर्नशिप या जूनियर डेवलपर की भूमिका तलाश रहा हूँ। अगर आप कुछ सार्थक बना रहे हैं, तो मैं आपके साथ जुड़ना चाहूँगा।",
+    coP: "मैं जूनियर फुल स्टैक डेवलपर की भूमिका तलाश रहा हूँ, और मेरा लक्ष्य DevOps है। अगर आप कुछ सार्थक बना रहे हैं, तो मैं आपके साथ जुड़ना चाहूँगा।",
     valLb: "दर्शन",
     valH: "कोड से परे.",
     vals: VALS_HI,
@@ -1695,11 +1698,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "नए टैब में खोलें",
   }),
 
-  tr: mkTx({
+  tr: mkTx("tr", {
     times: ["Günaydın", "İyi günler", "İyi akşamlar"],
     iam: "yim",
     greetingFn: (t) => `${t}, ben`,
-    role: "Full Stack & DevOps Geliştirici",
+    role: "Full Stack Geliştirici · React, TypeScript, Node.js",
     tagline:
       "Kimsenin fark etmediği ama herkesin hissettiği detaylara odaklanırım.",
     status: "Müsait",
@@ -1752,7 +1755,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Yükleniyor...",
     coLb: "İletişim",
     coH: "Konuşalım.",
-    coP: "Staj veya başlangıç seviyesinde pozisyon arıyorum. Değerli bir şey inşa ediyorsanız, ben varım.",
+    coP: "Full stack junior pozisyon arıyorum; hedefim DevOps. Değerli bir şey inşa ediyorsanız, ben varım.",
     valLb: "Felsefe",
     valH: "Kodun ötesinde.",
     vals: VALS_TR,
@@ -1770,11 +1773,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "Yeni sekmede aç",
   }),
 
-  nl: mkTx({
+  nl: mkTx("nl", {
     times: ["Goedemorgen", "Goedemiddag", "Goedenavond"],
     iam: "ben ik",
     greetingFn: (t) => `${t}, ik ben`,
-    role: "Full Stack & DevOps Ontwikkelaar",
+    role: "Full Stack Ontwikkelaar · React, TypeScript, Node.js",
     tagline:
       "Ik ben geobsedeerd door details die niemand opmerkt, maar die iedereen voelt.",
     status: "Beschikbaar",
@@ -1820,7 +1823,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Laden...",
     coLb: "Contact",
     coH: "Laten we praten.",
-    coP: "Ik zoek een stage of junior positie. Als je iets bouwt dat de moeite waard is, doe ik mee.",
+    coP: "Ik zoek een juniorfunctie als full stack developer, met DevOps als doel. Als je iets bouwt dat de moeite waard is, doe ik mee.",
     valLb: "Filosofie",
     valH: "Voorbij de code.",
     vals: VALS_NL,
@@ -1838,11 +1841,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "Openen in nieuw tabblad",
   }),
 
-  sv: mkTx({
+  sv: mkTx("sv", {
     times: ["God morgon", "God eftermiddag", "God kväll"],
     iam: "är jag",
     greetingFn: (t) => `${t}, jag är`,
-    role: "Fullstack- och DevOps-utvecklare",
+    role: "Fullstack-utvecklare · React, TypeScript, Node.js",
     tagline:
       "Jag besatt av detaljer som ingen lägger märke till, men som alla känner.",
     status: "Tillgänglig",
@@ -1888,7 +1891,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Laddar...",
     coLb: "Kontakt",
     coH: "Låt oss prata.",
-    coP: "Söker praktik eller juniortjänst. Om du bygger något värt att bygga, är jag med.",
+    coP: "Söker en juniortjänst som full stack-utvecklare, med siktet inställt på DevOps. Om du bygger något värt att bygga, är jag med.",
     valLb: "Filosofi",
     valH: "Bortom koden.",
     vals: VALS_SV,
@@ -1906,11 +1909,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "Öppna i ny flik",
   }),
 
-  pl: mkTx({
+  pl: mkTx("pl", {
     times: ["Dzień dobry", "Dzień dobry", "Dobry wieczór"],
     iam: "jestem",
     greetingFn: (t) => `${t}, jestem`,
-    role: "Full Stack & DevOps Developer",
+    role: "Full Stack Developer · React, TypeScript, Node.js",
     tagline:
       "Dbam o detale, których można nie zauważyć, ale które zawsze czuć w użytkowaniu.",
     status: "Dostępny",
@@ -1963,7 +1966,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Ładowanie...",
     coLb: "Kontakt",
     coH: "Porozmawiajmy.",
-    coP: "Szukam stażu lub stanowiska młodszego programisty. Jeśli tworzysz coś wartościowego, chętnie dołączę.",
+    coP: "Szukam stanowiska młodszego programisty full stack, z celem rozwoju w stronę DevOps. Jeśli tworzysz coś wartościowego, chętnie dołączę.",
     valLb: "Filozofia",
     valH: "Poza kodem.",
     vals: VALS_PL,
@@ -1981,11 +1984,11 @@ export const TX: Record<Lang, Tx> = {
     openDirect: "Otwórz w nowej karcie",
   }),
 
-  vi: mkTx({
+  vi: mkTx("vi", {
     times: ["Chào buổi sáng", "Chào buổi chiều", "Chào buổi tối"],
     iam: "là",
     greetingFn: (t) => `${t}, tôi là`,
-    role: "Full Stack & DevOps Developer",
+    role: "Lập trình viên Full Stack · React, TypeScript, Node.js",
     tagline:
       "Tôi ám ảnh với những chi tiết nhỏ không ai chú ý nhưng mọi người đều cảm nhận được.",
     status: "Sẵn sàng",
@@ -2038,7 +2041,7 @@ export const TX: Record<Lang, Tx> = {
     loading: "Đang tải...",
     coLb: "Liên hệ",
     coH: "Trò chuyện.",
-    coP: "Tôi đang tìm kiếm cơ hội thực tập hoặc vị trí lập trình viên junior. Nếu bạn đang xây dựng thứ gì đó giá trị, tôi sẵn sàng tham gia.",
+    coP: "Tôi đang tìm vị trí lập trình viên full stack junior, với mục tiêu hướng tới DevOps. Nếu bạn đang xây dựng thứ gì đó giá trị, tôi sẵn sàng tham gia.",
     valLb: "Triết lý",
     valH: "Vượt trên mã nguồn.",
     vals: VALS_VI,

@@ -22,7 +22,7 @@ export const PROJECTS_CONTENT: Record<
 > = {
   "ana-peluquera": {
     es: {
-      title: "AG Beauty Salon",
+      title: "Salón de belleza",
       subtitle: "Booking Orchestration & CMS",
       role: "Desarrollador full stack",
       objective:
@@ -45,7 +45,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     en: {
-      title: "AG Beauty Salon",
+      title: "Beauty salon",
       subtitle: "Booking Orchestration & CMS",
       role: "Full-stack developer",
       objective:
@@ -68,7 +68,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     eu: {
-      title: "AG Beauty Salon",
+      title: "Edertasun-aretoa",
       subtitle: "Erreserbak eta CMS",
       role: "Full-stack garatzailea",
       objective:
@@ -91,7 +91,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     fr: {
-      title: "AG Beauty Salon",
+      title: "Salon de beauté",
       subtitle: "Réservations & CMS",
       role: "Développeur full-stack",
       objective:
@@ -114,7 +114,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     it: {
-      title: "AG Beauty Salon",
+      title: "Salone di bellezza",
       subtitle: "Prenotazioni & CMS",
       role: "Sviluppatore full-stack",
       objective:
@@ -137,7 +137,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     de: {
-      title: "AG Beauty Salon",
+      title: "Kosmetiksalon",
       subtitle: "Buchung & CMS",
       role: "Full-Stack-Entwickler",
       objective:
@@ -160,7 +160,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     pt: {
-      title: "AG Beauty Salon",
+      title: "Salão de beleza",
       subtitle: "Reservas & CMS",
       role: "Desenvolvedor full-stack",
       objective:
@@ -182,7 +182,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     ca: {
-      title: "AG Beauty Salon",
+      title: "Saló de bellesa",
       subtitle: "Reserves & CMS",
       role: "Desenvolupador full-stack",
       objective:
@@ -204,7 +204,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     gl: {
-      title: "AG Beauty Salon",
+      title: "Salón de beleza",
       subtitle: "Reservas & CMS",
       role: "Desenvolvedor full-stack",
       objective:
@@ -226,7 +226,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     ja: {
-      title: "AG 美容院",
+      title: "美容サロン",
       subtitle: "予約 & CMS",
       role: "フルスタック開発者",
       objective:
@@ -249,7 +249,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     zh: {
-      title: "AG 美容沙龙",
+      title: "美容沙龙",
       subtitle: "预约编排与内容管理系统",
       role: "全栈开发",
       objective:
@@ -272,7 +272,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     ar: {
-      title: "AG Beauty Salon",
+      title: "صالون تجميل",
       subtitle: "تنسيق الحجوزات ونظام إدارة المحتوى",
       role: "مطور Full-Stack",
       objective:
@@ -295,7 +295,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     ru: {
-      title: "AG Beauty Salon",
+      title: "Салон красоты",
       subtitle: "Оркестрация бронирования и CMS",
       role: "Full-Stack-разработчик",
       objective:
@@ -318,7 +318,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     ko: {
-      title: "AG Beauty Salon",
+      title: "뷰티 살롱",
       subtitle: "예약 오케스트레이션 & CMS",
       role: "풀스택 개발자",
       objective:
@@ -341,7 +341,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     hi: {
-      title: "AG Beauty Salon",
+      title: "ब्यूटी सैलून",
       subtitle: "बुकिंग ऑर्केस्ट्रेशन और सीएमएस",
       role: "फुल-स्टैक डेवलपर",
       objective:
@@ -364,7 +364,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     tr: {
-      title: "AG Beauty Salon",
+      title: "Güzellik salonu",
       subtitle: "Rezervasyon Orkestrasyonu & CMS",
       role: "Full-Stack geliştirici",
       objective:
@@ -387,7 +387,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     nl: {
-      title: "AG Beauty Salon",
+      title: "Schoonheidssalon",
       subtitle: "Boeking Orchestratie & CMS",
       role: "Full-stackontwikkelaar",
       objective:
@@ -410,7 +410,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     sv: {
-      title: "AG Beauty Salon",
+      title: "Skönhetssalong",
       subtitle: "Bokningsorkestrering & CMS",
       role: "Fullstackutvecklare",
       objective:
@@ -433,7 +433,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     pl: {
-      title: "AG Beauty Salon",
+      title: "Salon kosmetyczny",
       subtitle: "Orkiestracja Rezerwacji & CMS",
       role: "Programista full-stack",
       objective:
@@ -456,7 +456,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     vi: {
-      title: "AG Beauty Salon",
+      title: "Tiệm làm đẹp",
       subtitle: "Hệ thống Quản lý Đặt lịch & CMS",
       role: "Lập trình viên full-stack",
       objective:
@@ -483,80 +483,83 @@ export const PROJECTS_CONTENT: Record<
   recordatorios: {
     es: {
       title: "Recordatorios PWA",
-      subtitle: "Offline-First Sync & MCP Agent Server",
-      role: "Desarrollador Full Stack & Arquitecto",
+      subtitle: "PWA offline-first con sincronización incremental",
+      role: "Desarrollador Full Stack",
       objective:
-        "Gestor de tareas y recordatorios de alto rendimiento con arquitectura offline-first. Soporta procesamiento de tareas en lenguaje natural, sincronización en segundo plano con IndexedDB y un servidor Model Context Protocol (MCP) que permite a asistentes de IA interactuar directamente con las tareas.",
-      algorithmH: "Algoritmo de Cola de Mutaciones Offline & Reconexión",
+        "Gestor de tareas y recordatorios que funciona sin conexión. Los datos viven en IndexedDB y se sincronizan de forma incremental con una API propia en Express, Prisma y PostgreSQL, con cambios en tiempo real entre dispositivos y un servidor MCP para que un asistente de IA consulte y gestione las tareas.",
+      algorithmH: "Cola local y sincronización incremental",
       algorithmP:
-        "Las mutaciones locales se persisten instantáneamente en IndexedDB con marcas de tiempo lógicas. Al reconectar la red, un motor de resolución de conflictos LWW aplica las mutaciones a PostgreSQL mediante Prisma sin bloquear la interfaz.",
-      supabaseH: "IndexedDB + Node/Express + Prisma PostgreSQL + MCP",
+        "Cada cambio se guarda al instante en IndexedDB y queda en cola. Al recuperar la conexión, el cliente envía solo lo que ha cambiado y recibe las novedades del servidor; los demás dispositivos se enteran por Server-Sent Events.",
+      supabaseH: "React + IndexedDB + Express + Prisma + PostgreSQL",
       supabaseP:
-        "Pila desacoplada con frontend en React y Zustand, API REST con Express y Prisma, y un endpoint stdio/SSE MCP que expone herramientas para agentes inteligentes.",
-      outcomeH: "Productividad Instantánea y Latencia Cero",
+        "Frontend en React con Zustand, API REST en Express con Prisma sobre PostgreSQL, login con JWT y listas que se comparten con un enlace.",
+      outcomeH: "Funciona sin conexión",
       outcomeP:
-        "La aplicación carga en menos de 100ms gracias a los Service Workers de la PWA, funciona al 100% sin conexión y permite delegar tareas a agentes IA.",
-      codeSpotlight: "taskSync.engine.ts — Mutation Pipeline",
+        "Se instala como PWA, se puede usar sin red y sincroniza al volver; las listas compartidas se actualizan en tiempo real.",
+      codeSpotlight: "syncManager.ts — sincronización incremental",
       techBadges: [
-        "Offline-First",
         "PWA",
         "IndexedDB",
+        "Express",
         "Prisma",
         "PostgreSQL",
-        "Zustand",
-        "MCP Protocol",
+        "Server-Sent Events",
+        "JWT",
+        "MCP",
       ],
     },
     en: {
       title: "Recordatorios PWA",
-      subtitle: "Offline-First Sync & MCP Agent Server",
-      role: "Full Stack Developer & Architect",
+      subtitle: "Offline-first PWA with incremental sync",
+      role: "Full Stack Developer",
       objective:
-        "High-performance task and reminder manager with offline-first architecture. Features natural language task parsing, background synchronization via IndexedDB, and a dedicated Model Context Protocol (MCP) server allowing AI agents to query and manipulate reminders directly.",
-      algorithmH: "Offline Mutation Queue & Reconnection Engine",
+        "Task and reminder manager that works offline. Data lives in IndexedDB and syncs incrementally with a custom Express, Prisma and PostgreSQL API, with real-time updates across devices, plus an MCP server so an AI assistant can query and manage tasks.",
+      algorithmH: "Local queue and incremental sync",
       algorithmP:
-        "Local mutations are persisted instantaneously to IndexedDB using logical timestamps. Upon network reconnection, a Last-Write-Wins (LWW) conflict resolution engine applies the mutations to PostgreSQL via Prisma without blocking the main UI thread.",
-      supabaseH: "IndexedDB + Node/Express + Prisma PostgreSQL + MCP",
+        "Every change is stored in IndexedDB instantly and queued. Once back online, the client sends only what changed and pulls the server's updates; other devices are notified through Server-Sent Events.",
+      supabaseH: "React + IndexedDB + Express + Prisma + PostgreSQL",
       supabaseP:
-        "Decoupled stack with React and Zustand, Express REST API with Prisma ORM on PostgreSQL, plus an stdio/SSE MCP endpoint exposing structured tools for autonomous agents.",
-      outcomeH: "Instant Productivity and Zero UI Latency",
+        "React frontend with Zustand, Express REST API with Prisma on PostgreSQL, JWT login and lists shareable by link.",
+      outcomeH: "Works offline",
       outcomeP:
-        "Loads under 100ms via PWA service workers, functions completely offline, and connects seamlessly to local AI assistants.",
-      codeSpotlight: "taskSync.engine.ts — Mutation Pipeline",
+        "Installs as a PWA, can be used without a network and syncs on reconnect; shared lists update in real time.",
+      codeSpotlight: "syncManager.ts — incremental sync",
       techBadges: [
-        "Offline-First",
         "PWA",
         "IndexedDB",
+        "Express",
         "Prisma",
         "PostgreSQL",
-        "Zustand",
-        "MCP Protocol",
+        "Server-Sent Events",
+        "JWT",
+        "MCP",
       ],
     },
     eu: {
       title: "Recordatorios PWA",
-      subtitle: "Offline-First Sinkronizazioa eta MCP Zerbitzaria",
-      role: "Full Stack Garatzailea eta Arkitektoa",
+      subtitle: "Offline-first PWA, sinkronizazio inkrementalarekin",
+      role: "Full Stack Garatzailea",
       objective:
-        "Errendimendu handiko ataza eta oroigarri kudeatzailea, offline-first arkitekturarekin. Hizkuntza naturaleko atazen prozesamendua, IndexedDB bidezko atzeko sinkronizazioa eta IArentzako Model Context Protocol (MCP) zerbitzaria barne hartzen ditu.",
-      algorithmH: "Offline Mutazio Ilara eta Berrkonektatze Motorea",
+        "Konexiorik gabe dabilen ataza eta oroigarri kudeatzailea. Datuak IndexedDB-n gordetzen dira eta Express, Prisma eta PostgreSQL bidezko API propio batekin sinkronizatzen dira modu inkrementalean, gailuen artean denbora errealean, eta MCP zerbitzari bat IA laguntzaile batek atazak kontsultatu eta kudeatzeko.",
+      algorithmH: "Tokiko ilara eta sinkronizazio inkrementala",
       algorithmP:
-        "Tokiko aldaketak IndexedDB-n berehala gordetzen dira denbora-marka logikoekin. Sarea berreskuratzean, LWW bidezko gatazka-konponketa motoreak PostgreSQL-ra transferitzen ditu Prisma bidez.",
-      supabaseH: "IndexedDB + Node/Express + Prisma PostgreSQL + MCP",
+        "Aldaketa bakoitza berehala gordetzen da IndexedDB-n eta ilaran geratzen da. Konexioa itzultzean, bezeroak aldatutakoa bakarrik bidaltzen du eta zerbitzariaren berritasunak jasotzen ditu; beste gailuek Server-Sent Events bidez jakiten dute.",
+      supabaseH: "React + IndexedDB + Express + Prisma + PostgreSQL",
       supabaseP:
-        "React eta Zustand frontendarekin, Express eta Prisma REST APIarekin, eta adimen artifizialerako MCP zerbitzariarekin diseinatutako arkitektura.",
-      outcomeH: "Eraginkortasun Handia eta Zero Itxarote-denbora",
+        "React eta Zustand frontenda, Express eta Prisma REST APIa PostgreSQL gainean, JWT bidezko saioa eta estekaz partekatzen diren zerrendak.",
+      outcomeH: "Konexiorik gabe dabil",
       outcomeP:
-        "100ms baino gutxiagoan kargatzen da PWA langileei esker, konexiorik gabe guztiz funtzionatzen du eta IA bidezko ataza-kudeaketa ahalbidetzen du.",
-      codeSpotlight: "taskSync.engine.ts — Mutation Pipeline",
+        "PWA gisa instalatzen da, sarerik gabe erabil daiteke eta konexioa itzultzean sinkronizatzen du; partekatutako zerrendak denbora errealean eguneratzen dira.",
+      codeSpotlight: "syncManager.ts — sinkronizazio inkrementala",
       techBadges: [
-        "Offline-First",
         "PWA",
         "IndexedDB",
+        "Express",
         "Prisma",
         "PostgreSQL",
-        "Zustand",
-        "MCP Protocol",
+        "Server-Sent Events",
+        "JWT",
+        "MCP",
       ],
     },
   },
@@ -564,77 +567,77 @@ export const PROJECTS_CONTENT: Record<
   passwordmanager: {
     es: {
       title: "Password Vault",
-      subtitle: "Zero-Knowledge Cryptography & WebAuthn",
-      role: "Ingeniero de Software & Seguridad",
+      subtitle: "Cifrado en el cliente y desbloqueo con passkey",
+      role: "Desarrollador Full Stack",
       objective:
-        "Bóveda digital de credenciales con cifrado zero-knowledge en el cliente. Garantiza que ninguna contraseña o clave secreta viaje jamás en texto plano al servidor o a la base de datos, combinando autenticación biométrica y generación de códigos TOTP 2FA.",
-      algorithmH: "Cifrado Simétrico AES-GCM-256 + PBKDF2 (100.000 iteraciones)",
+        "Gestor de contraseñas que cifra cada entrada en el navegador antes de guardarla. Se desbloquea con la contraseña maestra o con una passkey o biometría mediante WebAuthn PRF.",
+      algorithmH: "AES-256-GCM con clave derivada por PBKDF2 (600.000 iteraciones)",
       algorithmP:
-        "La clave maestra nunca se almacena: se deriva mediante PBKDF2 con sal criptográfica única y se usa para descifrar la clave de bóveda mediante AES-256-GCM con vectores de inicialización (IV) únicos por entrada.",
-      supabaseH: "Web Crypto API + WebAuthn + Firebase Sync",
+        "La contraseña maestra no se guarda: de ella se deriva la clave con PBKDF2 y 600.000 iteraciones, y cada entrada se cifra con AES-256-GCM y su propio vector de inicialización.",
+      supabaseH: "Web Crypto API + WebAuthn PRF",
       supabaseP:
-        "Utiliza primitivas nativas de la Web Crypto API del navegador para máximo rendimiento en hardware, autenticación biométrica FaceID/TouchID mediante WebAuthn y sincronización remota de blobs cifrados en Firebase.",
-      outcomeH: "Seguridad Militar en el Navegador",
+        "Usa la Web Crypto API del navegador. Con WebAuthn PRF, la passkey o la biometría del dispositivo desbloquea la bóveda sin escribir la contraseña maestra.",
+      outcomeH: "Probado de punta a punta",
       outcomeP:
-        "Acceso instantáneo con huella dactilar o biometría, protección absoluta contra filtraciones en servidor y soporte para códigos de doble factor en tiempo real.",
-      codeSpotlight: "cryptoVault.ts — AES-GCM Core",
+        "La capa criptográfica tiene tests unitarios con Vitest y los flujos principales tests end-to-end con Playwright.",
+      codeSpotlight: "CryptoVault.ts — AES-GCM + PBKDF2",
       techBadges: [
         "Web Crypto API",
         "AES-256-GCM",
         "PBKDF2",
-        "WebAuthn",
-        "TOTP 2FA",
-        "Zero-Knowledge",
+        "WebAuthn PRF",
+        "Vitest",
+        "Playwright",
       ],
     },
     en: {
       title: "Password Vault",
-      subtitle: "Zero-Knowledge Cryptography & WebAuthn",
-      role: "Software & Security Engineer",
+      subtitle: "Client-side encryption and passkey unlock",
+      role: "Full Stack Developer",
       objective:
-        "Client-side zero-knowledge password vault. Ensures no plain-text passwords or secret keys ever leave the browser or reach the database, pairing biometric WebAuthn unlock with real-time TOTP 2FA generation.",
-      algorithmH: "AES-GCM-256 Symmetric Encryption + PBKDF2 (100,000 iterations)",
+        "Password manager that encrypts every entry in the browser before storing it. Unlocks with the master password or with a passkey or biometrics through WebAuthn PRF.",
+      algorithmH: "AES-256-GCM with a PBKDF2-derived key (600,000 iterations)",
       algorithmP:
-        "The master password is never stored: derived using PBKDF2 with unique cryptographic salt to unlock vault keys via AES-256-GCM with individual initialization vectors (IV) per record.",
-      supabaseH: "Web Crypto API + WebAuthn + Firebase Sync",
+        "The master password is never stored: the key is derived from it with PBKDF2 at 600,000 iterations, and each entry is encrypted with AES-256-GCM and its own initialization vector.",
+      supabaseH: "Web Crypto API + WebAuthn PRF",
       supabaseP:
-        "Relies on native browser Web Crypto API primitives for hardware-accelerated performance, WebAuthn biometric authentication (FaceID/TouchID), and encrypted blob syncing via Firebase.",
-      outcomeH: "Military-Grade Security in the Browser",
+        "Built on the browser's Web Crypto API. With WebAuthn PRF, the device's passkey or biometrics unlock the vault without typing the master password.",
+      outcomeH: "Tested end to end",
       outcomeP:
-        "Biometric instant access, absolute protection against database breaches, and real-time TOTP dual-factor generation.",
-      codeSpotlight: "cryptoVault.ts — AES-GCM Core",
+        "The crypto layer has unit tests with Vitest and the main flows have end-to-end tests with Playwright.",
+      codeSpotlight: "CryptoVault.ts — AES-GCM + PBKDF2",
       techBadges: [
         "Web Crypto API",
         "AES-256-GCM",
         "PBKDF2",
-        "WebAuthn",
-        "TOTP 2FA",
-        "Zero-Knowledge",
+        "WebAuthn PRF",
+        "Vitest",
+        "Playwright",
       ],
     },
     eu: {
       title: "Password Vault",
-      subtitle: "Zero-Knowledge Kriptografia eta WebAuthn",
-      role: "Segurtasun eta Software Ingeniaria",
+      subtitle: "Bezeroan zifratzea eta passkey bidez desblokeatzea",
+      role: "Full Stack Garatzailea",
       objective:
-        "Zero-knowledge bezero-kriptografiadun pasahitz kudeatzailea. Pasahitzik edo gako sekreturik zerbitzarira testu hutsean inoiz ez bidaltzea bermatzen du, WebAuthn biometrikoa eta TOTP 2FA bateratuz.",
-      algorithmH: "AES-GCM-256 Kriptografia Simetrikoa + PBKDF2",
+        "Sarrera bakoitza nabigatzailean zifratzen duen pasahitz kudeatzailea, gorde aurretik. Pasahitz nagusiarekin edo passkey edo biometria bidez desblokeatzen da, WebAuthn PRF erabiliz.",
+      algorithmH: "AES-256-GCM, PBKDF2 bidez eratorritako gakoarekin (600.000 iterazio)",
       algorithmP:
-        "Gako nagusia ez da inoiz gordetzen: PBKDF2 bidez sortzen da eta AES-256-GCM bidez elementu bakoitza modu seguruan enkriptatzen du sarrerako IV bektore bakar batekin.",
-      supabaseH: "Web Crypto API + WebAuthn + Firebase",
+        "Pasahitz nagusia ez da gordetzen: gakoa PBKDF2 bidez eratortzen da 600.000 iteraziorekin, eta sarrera bakoitza AES-256-GCM bidez zifratzen da, bere hasieratze-bektorearekin.",
+      supabaseH: "Web Crypto API + WebAuthn PRF",
       supabaseP:
-        "Nabigatzailearen Web Crypto API natiboak erabiltzen ditu, WebAuthn autentifikazio biometrikoa eta enkriptatutako datuen sinkronizazioa Firebase-n.",
-      outcomeH: "Segurtasun Maila Gorena Nabigatzailean",
+        "Nabigatzailearen Web Crypto APIa erabiltzen du. WebAuthn PRF-ri esker, gailuaren passkey-ak edo biometriak kutxa desblokeatzen du pasahitz nagusia idatzi gabe.",
+      outcomeH: "Muturretik muturrera probatua",
       outcomeP:
-        "Aztarna bidezko sarbide azkarra, zerbitzariaren filtrazioen aurkako babes osoa eta bi faktoreko kodeen kalkulu automatikoa.",
-      codeSpotlight: "cryptoVault.ts — AES-GCM Core",
+        "Kriptografia geruzak Vitest bidezko unitate-testak ditu, eta fluxu nagusiek Playwright bidezko end-to-end testak.",
+      codeSpotlight: "CryptoVault.ts — AES-GCM + PBKDF2",
       techBadges: [
         "Web Crypto API",
         "AES-256-GCM",
         "PBKDF2",
-        "WebAuthn",
-        "TOTP 2FA",
-        "Zero-Knowledge",
+        "WebAuthn PRF",
+        "Vitest",
+        "Playwright",
       ],
     },
   },
@@ -642,77 +645,77 @@ export const PROJECTS_CONTENT: Record<
   regla: {
     es: {
       title: "Ayudándonos",
-      subtitle: "Menstrual & Wellness Mobile Platform",
-      role: "Desarrollador Full Stack & Mobile",
+      subtitle: "Seguimiento del ciclo menstrual",
+      role: "Desarrollador Full Stack",
       objective:
-        "Plataforma web y móvil de salud femenina y seguimiento del bienestar hormonal. Diseñada con privacidad estricta por diseño, almacenamiento local seguro, sincronización cifrada y compilación nativa en iOS y Android con Capacitor.",
-      algorithmH: "Algoritmo Estadístico de Predicción de Fases del Ciclo",
+        "App de seguimiento del ciclo menstrual, privada por defecto: los datos se quedan en el dispositivo y funciona sin conexión. La sincronización con la API es opcional y hay proyectos iOS y Android preparados con Capacitor.",
+      algorithmH: "Predicción adaptada a ciclos irregulares y SOP",
       algorithmP:
-        "Calcula ventanas fértiles y predicciones de ciclo utilizando media móvil ponderada sobre los últimos 6 registros, descartando anomalías estadísticas para maximizar la fiabilidad.",
-      supabaseH: "Capacitor + Node.js + PostgreSQL + JWT",
+        "La predicción da más peso a los ciclos recientes y resta peso a los atípicos, de modo que sigue siendo útil con ciclos irregulares o síndrome de ovario poliquístico (SOP).",
+      supabaseH: "React + Capacitor + Express + PostgreSQL",
       supabaseP:
-        "Frontend responsivo en React y Tailwind empaquetado como aplicación híbrida para tiendas móviles, respaldado por backend en Node.js, autenticación sin estado JWT y base de datos relacional PostgreSQL.",
-      outcomeH: "Adopción Real y Experiencia Fluida",
+        "Interfaz en React y Tailwind con proyectos iOS y Android preparados con Capacitor. La sincronización opcional usa una API en Node.js y Express con JWT y PostgreSQL.",
+      outcomeH: "Privacidad e informes",
       outcomeP:
-        "En uso diario por usuarias reales, garantizando total privacidad sobre sus datos biomédicos y notificaciones puntuales.",
-      codeSpotlight: "cyclePredictor.ts — Prediction Core",
+        "Sin cuenta, todo queda en el dispositivo. Permite exportar informes en PDF para llevar a la consulta médica.",
+      codeSpotlight: "predictiveEngine.ts — predicción del ciclo",
       techBadges: [
-        "Capacitor",
         "React",
+        "Capacitor",
+        "Tailwind CSS",
+        "Express",
         "PostgreSQL",
         "JWT",
-        "Health Tech",
-        "Tailwind CSS",
       ],
     },
     en: {
       title: "Ayudándonos",
-      subtitle: "Menstrual & Wellness Mobile Platform",
-      role: "Full Stack & Mobile Developer",
+      subtitle: "Menstrual cycle tracking",
+      role: "Full Stack Developer",
       objective:
-        "Cross-platform women's health and hormonal wellness tracking application. Built with privacy-first principles, local-first storage, encrypted API sync, and native iOS/Android builds via Capacitor.",
-      algorithmH: "Statistical Cycle Phase & Fertility Prediction",
+        "Menstrual cycle tracking app, private by default: data stays on the device and it works offline. Syncing with the API is optional, and iOS and Android projects are prepared with Capacitor.",
+      algorithmH: "Prediction adapted to irregular cycles and PCOS",
       algorithmP:
-        "Computes fertile windows and period estimates using a weighted moving average over the last 6 cycles, discarding statistical outliers to maximize predictive reliability.",
-      supabaseH: "Capacitor + Node.js + PostgreSQL + JWT",
+        "The prediction weighs recent cycles more and down-weights atypical ones, so it stays useful with irregular cycles or polycystic ovary syndrome (PCOS).",
+      supabaseH: "React + Capacitor + Express + PostgreSQL",
       supabaseP:
-        "Responsive React and Tailwind interface bundled into native mobile apps with Capacitor, backed by a Node.js REST API with stateless JWT authentication and PostgreSQL.",
-      outcomeH: "Active Adoption and Fluid Experience",
+        "React and Tailwind interface with iOS and Android projects prepared with Capacitor. Optional sync uses a Node.js and Express API with JWT and PostgreSQL.",
+      outcomeH: "Privacy and reports",
       outcomeP:
-        "In active daily use by a dedicated user base, ensuring complete privacy over health metrics with proactive cycle alerts.",
-      codeSpotlight: "cyclePredictor.ts — Prediction Core",
+        "Without an account, everything stays on the device. Reports can be exported as PDF to take to a medical appointment.",
+      codeSpotlight: "predictiveEngine.ts — cycle prediction",
       techBadges: [
-        "Capacitor",
         "React",
+        "Capacitor",
+        "Tailwind CSS",
+        "Express",
         "PostgreSQL",
         "JWT",
-        "Health Tech",
-        "Tailwind CSS",
       ],
     },
     eu: {
       title: "Ayudándonos",
-      subtitle: "Osasuna eta Ongizate Mugikorreko Plataforma",
-      role: "Full Stack eta Mugikor Garatzailea",
+      subtitle: "Hilerokoaren zikloaren jarraipena",
+      role: "Full Stack Garatzailea",
       objective:
-        "Emakumeen osasuna eta ongizatea jarraitzeko web eta mugikorretarako plataforma. Pribatutasun zorrotza, tokiko biltegiratze segurua, sinkronizazioa eta iOS zein Android-erako Capacitor bidezko aplikazioak.",
-      algorithmH: "Zikloaren Faseen eta Ugalkortasunaren Iragarpen Estatistikoa",
+        "Hilerokoaren zikloa jarraitzeko aplikazioa, berez pribatua: datuak gailuan geratzen dira eta konexiorik gabe dabil. APIarekin sinkronizatzea aukerakoa da, eta iOS eta Android proiektuak Capacitor bidez prestatuta daude.",
+      algorithmH: "Ziklo irregularretara eta OPSra egokitutako iragarpena",
       algorithmP:
-        "Zikloaren faseak eta leiho emankorrak kalkulatzen ditu azken 6 zikloen batez besteko haztatua erabiliz, akats estatistikoak baztertuz.",
-      supabaseH: "Capacitor + Node.js + PostgreSQL + JWT",
+        "Iragarpenak pisu handiagoa ematen die azken zikloei eta txikiagoa ohiz kanpokoei, ziklo irregularrekin edo obulutegi polikistikoaren sindromearekin (OPS) ere baliagarria izan dadin.",
+      supabaseH: "React + Capacitor + Express + PostgreSQL",
       supabaseP:
-        "React eta Tailwind interfazea Capacitor bidez mugikorretara eramana, Node.js REST APIarekin, JWT autentifikazioarekin eta PostgreSQL datu-basearekin.",
-      outcomeH: "Erabilera Erreala eta Esperientzia Erosoa",
+        "React eta Tailwind interfazea, Capacitor bidez prestatutako iOS eta Android proiektuekin. Aukerako sinkronizazioak Node.js eta Express APIa erabiltzen du, JWT eta PostgreSQL-ekin.",
+      outcomeH: "Pribatutasuna eta txostenak",
       outcomeP:
-        "Erabiltzaile errealek egunero erabiltzen dute, beren osasun datuen gaineko pribatutasun osoa eta ohar puntualak bermatuz.",
-      codeSpotlight: "cyclePredictor.ts — Prediction Core",
+        "Konturik gabe, dena gailuan geratzen da. Txostenak PDFra esporta daitezke medikuarenera eramateko.",
+      codeSpotlight: "predictiveEngine.ts — zikloaren iragarpena",
       techBadges: [
-        "Capacitor",
         "React",
+        "Capacitor",
+        "Tailwind CSS",
+        "Express",
         "PostgreSQL",
         "JWT",
-        "Health Tech",
-        "Tailwind CSS",
       ],
     },
   },
@@ -2196,129 +2199,123 @@ export const PROJECTS_CONTENT: Record<
 };
 
 export const CODE_SNIPPETS: Record<string, string> = {
-  "ana-peluquera": `// useCreateBooking.ts — Firebase Orchestrator
-export const handleBooking = async (bookingData: BookingPayload) => {
-  const { service, startTime, phase2Min } = bookingData;
-  const docRef = await db.collection("bookings").add({ ...bookingData, status: "confirmed", createdAt: serverTimestamp() });
-  const phase1End = addMinutes(startTime, service.activeMin);
-  const phase2End = addMinutes(phase1End, phase2Min);
-  await calendar.events.insert({
-    calendarId: process.env.GOOGLE_CALENDAR_ID!,
-    requestBody: { summary: \`✂ \${service.name}\`, start: { dateTime: startTime.toISOString() }, end: { dateTime: phase1End.toISOString() } },
-  });
-  return { success: true, id: docRef.id, freeSlot: { phase1End, phase2End } };
-};`,
+  "ana-peluquera": `// packages/scheduler/src/index.ts — ¿cabe la cita? (extracto)
+export const isOverlap = (a: Interval, b: Interval, buffer: number = 0): boolean => {
+  return a.start < (b.end + buffer) && (a.end + buffer) > b.start;
+};
 
-  recordatorios: `// taskSync.engine.ts — PWA Offline-First & MCP Core
-export const syncTaskQueue = async (localQueue: TaskMutation[]) => {
-  const db = await openIndexedDB("tasks_store", 1);
-  const pending = await db.getAll("mutations");
-  for (const mutation of pending) {
-    try {
-      const res = await fetch("/api/tasks/sync", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(mutation),
-      });
-      if (res.ok) await db.delete("mutations", mutation.id);
-    } catch (err) {
-      console.warn("Offline mutation buffered for reconnect", err);
+export const isSlotAvailable = (req: RequestPhases, occupied: any[], buffer: number = 0): boolean => {
+  return !occupied.some(occ => {
+    // Si la reserva está cancelada, la ignoramos
+    if (occ.status === "cancelled") return false;
+    // … inicio y fin del hueco ocupado, en minutos (Firebase, Google Calendar o Date)
+    const isTotalBlock = occ.isTotalBlock || occ.type === "block" || occ.isManual;
+    if (isTotalBlock) {
+      const occInterval = { start: occStart, end: occEnd };
+      if (isOverlap(req.p1, occInterval, buffer)) return true;
+      if (req.p3 && isOverlap(req.p3, occInterval, buffer)) return true;
+      if (req.p2 && isOverlap(req.p2, occInterval, buffer)) return true;
     }
-  }
+    // … las citas se comparan fase a fase
+  });
 };`,
 
-  passwordmanager: `// cryptoVault.ts — Zero-Knowledge AES-GCM & PBKDF2
-export const encryptSecret = async (plainText: string, masterKey: CryptoKey) => {
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const encoded = new TextEncoder().encode(plainText);
-  const cipherBuffer = await crypto.subtle.encrypt(
-    { name: "AES-GCM", iv, tagLength: 128 },
-    masterKey,
-    encoded
-  );
-  return {
-    cipherText: arrayBufferToBase64(cipherBuffer),
-    iv: arrayBufferToBase64(iv),
-  };
-};`,
+  recordatorios: `// syncManager.ts — sincronización incremental (extracto)
+private async pull(token: string, context: SessionContext, forceFullPull = false) {
+  const state = useAppStore.getState();
+  const tokenKey = \`sync_token_\${state.userId || token.slice(-16)}\`;
+  const isLocalEmpty = Object.keys(state.tasks).length === 0 || state.lists.length === 0;
+  const lastToken = forceFullPull || isLocalEmpty ? '0' : safeLocalStorageGet(tokenKey) || '0';
 
-  regla: `// cyclePredictor.ts — Health Tracking & Period Prediction
-export const predictNextCycle = (history: CycleRecord[]): PredictionResult => {
-  if (history.length < 2) return defaultWindow();
-  const sorted = [...history].sort((a, b) => b.startDate - a.startDate);
-  const intervals = sorted.slice(0, 6).map((c, idx, arr) => 
-    arr[idx + 1] ? differenceInDays(c.startDate, arr[idx + 1].startDate) : null
-  ).filter(Boolean) as number[];
-  const avgLength = Math.round(intervals.reduce((a, b) => a + b, 0) / intervals.length);
-  const nextDate = addDays(sorted[0].startDate, avgLength);
-  return { nextDate, fertileStart: addDays(nextDate, -14), fertileEnd: addDays(nextDate, -9) };
-};`,
+  const url = new URL(apiUrl('/api/sync/pull'), window.location.origin);
+  url.searchParams.set('lastToken', lastToken);
+  const response = await fetch(url.toString(), { headers: { Authorization: \`Bearer \${token}\` } });
+  if (!response.ok) throw new Error(\`Pull failed (\${response.status})\`);
+  const data = await response.json();
+  validatePullPayload(data, lastToken === '0');
+  // …guardia contra pérdidas súbitas antes de tocar el store
+}`,
 
-  "who-are-ya-backend": `// players.controller.js — MongoDB Filter Engine
+  passwordmanager: `// CryptoVault.ts — clave derivada con PBKDF2 (extracto)
+static async deriveKey(masterPassword: string, salt: Uint8Array): Promise<CryptoKey> {
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw', bytesToArrayBuffer(stringToBytes(masterPassword)),
+    { name: 'PBKDF2' }, false, ['deriveKey'],
+  )
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: bytesToArrayBuffer(salt), iterations: PBKDF2_ITERATIONS, hash: PBKDF2_HASH },
+    keyMaterial,
+    { name: AES_ALGORITHM, length: AES_KEY_LENGTH_BITS },
+    false, // extractable = false (seguridad contra exfiltración por JS de terceros)
+    ['encrypt', 'decrypt'],
+  )
+}
+// constants.ts: export const PBKDF2_ITERATIONS = 600_000`,
+
+  regla: `// predictiveEngine.ts — predicción del ciclo (extracto)
+// Los ciclos atípicos aislados pesan menos sin borrar el historial.
+if (cycles.length >= 3 && !isIrregular) {
+  const typical = cycles.filter(c => Math.abs(c.lengthDays - medianLength) <= 7);
+  if (typical.length >= 2) calculationCycles = typical;
+}
+calculationCycles.forEach((c, idx) => {
+  const weight = Math.pow(1.35, idx - calculationCycles.length + 1); // más peso a lo reciente
+  weightedSum += c.lengthDays * weight;
+  weightTotal += weight;
+});
+const ewmaCycle = weightTotal > 0 ? weightedSum / weightTotal : defaultCycle;
+const blendWeight = Math.min(1.0, calculationCycles.length * 0.25);
+const estimatedCycleLength = Math.round(((1 - blendWeight) * defaultCycle + blendWeight * ewmaCycle) * 10) / 10;`,
+
+  "who-are-ya-backend": `// src/controllers/players.controller.js — filtros de búsqueda (extracto)
 export const getPlayers = async (req, res) => {
   try {
-    const { name, team, position } = req.query;
+    const { name, team, position, number, nationality } = req.query;
     const filter = {};
     if (name) filter.name = { $regex: name, $options: 'i' };
+    if (nationality) filter.nationality = { $regex: nationality, $options: 'i' };
     if (team) {
       const teamDoc = await Team.findOne({ name: { $regex: team, $options: 'i' } });
       if (teamDoc) filter.teamId = teamDoc._id;
+      else return res.json([]);
     }
-    const players = await Player.find(filter).populate('teamId', 'name logo').populate('leagueId', 'name country').lean();
+    if (position) filter.position = position;
+    if (number) filter.number = Number(number);
+
+    const players = await Player.find(filter)
+      .populate('teamId', 'name')
+      .populate('leagueId', 'name');
     res.json(players);
-  } catch (error) { res.status(500).json({ message: 'Error', error }); }
-};`,
-
-  rides24ofiziala: `// RideService.java — JAX-WS Atomic Seat Lock
-@WebMethod
-public synchronized BookingResult reserveSeat(String rideId, String userId, int seat) {
-  EntityTransaction tx = em.getTransaction();
-  try {
-    tx.begin();
-    Ride ride = em.find(Ride.class, rideId, LockModeType.PESSIMISTIC_WRITE);
-    if (ride.getSeats().get(seat).isOccupied()) {
-      tx.rollback();
-      return BookingResult.error("Taken");
-    }
-    ride.occupySeat(seat, userId);
-    em.merge(ride);
-    tx.commit();
-    return BookingResult.success(rideId, seat);
-  } catch (Exception e) { if (tx.isActive()) tx.rollback(); throw new WebServiceException(e); }
-}`,
-
-  "spotshare-parking": `// parking.service.ts — Optimistic Locking
-@Injectable()
-export class ParkingService {
-  async reserveSpot(spotId: string, userId: string, currentVersion: number) {
-    const result = await this.db.spots.updateOne(
-      { _id: spotId, version: currentVersion, status: 'AVAILABLE' },
-      { $set: { status: 'OCCUPIED', reservedBy: userId, reservedAt: new Date() }, $inc: { version: 1 } }
-    );
-    if (result.modifiedCount === 0) throw new ConcurrencyException('Spot already updated');
-    return { ok: true, spotId, reservedBy: userId };
+  } catch (error) {
+    res.status(500).json({ message: 'Error fetching players' });
   }
+};`,
+
+  rides24ofiziala: `// dataAccess/DataAccess.java — solicitud de plaza en una transacción (extracto)
+public Eskaera createEskaera(User user, Ride ride, int nPlaces) throws RequestAlreadyExistException {
+  db.getTransaction().begin();
+  User userDB = db.find(User.class, user.getEmail());
+  Ride rideDB = db.find(Ride.class, ride.getRideNumber());
+  Bidaiari bidaiariDB = ((Bidaiari) userDB);
+  Eskaera eskBerr = new Eskaera(Eskaera.EskaeraEgoera.PENDING, nPlaces, rideDB, bidaiariDB);
+  ArrayList<Eskaera> eskaeraListDB = bidaiariDB.getEskaerak();
+  boolean exisDa = false;
+  for (Eskaera eskDB : eskaeraListDB) {
+    if (eskDB.getRide().equals(rideDB)) { exisDa = true; break; }
+  }
+  if (exisDa == false) {
+    eskaeraListDB.add(eskBerr);
+  } else {
+    db.getTransaction().rollback();
+    throw new RequestAlreadyExistException();
+  }
+  rideDB.getEskaerenList().add(eskBerr);
+  Alerta alert = new Alerta(rideDB.getDriver(), AlertMota.ESKAERA_EGIN);
+  addAlert(alert);
+  db.persist(alert);
+  db.getTransaction().commit();
+  return eskBerr;
 }`,
 
-  "pke-web": `// useFocusTrap.ts — Accessibility/A11y Focus Hook
-export const useFocusTrap = (ref: RefObject<HTMLElement>, isActive: boolean) => {
-  useEffect(() => {
-    if (!isActive || !ref.current) return;
-    const focusable = ref.current.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-    const first = focusable[0] as HTMLElement;
-    const last = focusable[focusable.length - 1] as HTMLElement;
-    const handleTab = (e: KeyboardEvent) => {
-      if (e.key !== 'Tab') return;
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener('keydown', handleTab);
-    return () => document.removeEventListener('keydown', handleTab);
-  }, [isActive, ref]);
-};`,
+
 };

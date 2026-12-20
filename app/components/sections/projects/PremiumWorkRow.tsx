@@ -20,28 +20,29 @@ import { ProjectVisual } from "../../motion/ProjectVisual";
 import { triggerTectonicImpact } from "../../../lib/tectonic";
 import { LIVE_URLS } from "../../../data/live-urls";
 
-/** "In production": the project is deployed and in use, not just a repo. */
+/** "Has a live demo", not "in use": the salon booking system, for one, is
+ *  delivered but not live for its client yet. */
 const LIVE_LABEL: Record<Lang, string> = {
-  es: "En producción",
-  en: "In production",
-  eu: "Produkzioan",
-  fr: "En production",
-  it: "In produzione",
-  de: "In Produktion",
-  pt: "Em produção",
-  ca: "En producció",
-  gl: "En produción",
-  ja: "本番稼働中",
-  zh: "已上线",
-  ar: "قيد التشغيل",
-  ru: "В продакшене",
-  ko: "운영 중",
-  hi: "प्रोडक्शन में",
-  tr: "Yayında",
-  nl: "In productie",
-  sv: "I produktion",
-  pl: "Na produkcji",
-  vi: "Đang vận hành",
+  es: "Demo en línea",
+  en: "Live demo",
+  eu: "Demoa sarean",
+  fr: "Démo en ligne",
+  it: "Demo online",
+  de: "Live-Demo",
+  pt: "Demo online",
+  ca: "Demo en línia",
+  gl: "Demo en liña",
+  ja: "デモ公開中",
+  zh: "在线演示",
+  ar: "عرض تجريبي مباشر",
+  ru: "Демо онлайн",
+  ko: "라이브 데모",
+  hi: "लाइव डेमो",
+  tr: "Canlı demo",
+  nl: "Live demo",
+  sv: "Livedemo",
+  pl: "Demo online",
+  vi: "Bản demo trực tuyến",
 };
 
 interface WorkRowProps {

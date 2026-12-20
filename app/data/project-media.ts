@@ -9,7 +9,7 @@ export const PROJECT_MEDIA: Record<string, ProjectMedia> = {
   "ana-peluquera": {
     src: "/projects/ana-peluquera.jpg",
     mobile: "/projects/ana-peluquera-mobile.jpg",
-    title: "AG Beauty Salon",
+    title: "Salón de belleza",
   },
   recordatorios: {
     src: "/projects/recordatorios.jpg",
@@ -19,12 +19,12 @@ export const PROJECT_MEDIA: Record<string, ProjectMedia> = {
   passwordmanager: {
     src: "/projects/passwordmanager.jpg",
     mobile: "/projects/passwordmanager-mobile.jpg",
-    title: "Contras",
+    title: "Password Vault",
   },
   regla: {
     src: "/projects/regla.jpg",
     mobile: "/projects/regla-mobile.jpg",
-    title: "Aura",
+    title: "Ayudándonos",
   },
   "who-are-ya-backend": {
     src: "/projects/who-are-ya-backend.jpg",

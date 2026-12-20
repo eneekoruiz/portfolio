@@ -4,7 +4,9 @@
  * the repository when GitHub itself has no homepage set.
  */
 export const LIVE_URLS: Record<string, string | null> = {
-  "ana-peluquera": "https://agpeluqueria.vercel.app",
+  // Client work: the live site carries the client's name and phone, so the
+  // portfolio shows anonymised captures instead of linking or embedding it.
+  "ana-peluquera": null,
   recordatorios: "https://recordatorios-delta.vercel.app",
   passwordmanager: "https://passwordmanager-alpha.vercel.app",
   regla: "https://ayudandonos.vercel.app",

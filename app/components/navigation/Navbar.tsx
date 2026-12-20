@@ -144,7 +144,7 @@ export function Navbar({
             className="nav-ind absolute top-0 left-0 h-9 bg-black/5 dark:bg-white/10 rounded-full opacity-0"
             aria-hidden="true"
           />
-          {[0, 2, 3, 1, 4, 5].map((i) => (
+          {[0, 2, 6, 3, 1, 4, 5].map((i) => (
             <NavItem
               key={t.hrefs[i]}
               link={t.menu[i]}

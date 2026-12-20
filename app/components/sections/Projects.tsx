@@ -34,7 +34,7 @@ import { PremiumWorkRow } from "./projects/PremiumWorkRow";
 import { SkeletonRow } from "./projects/SkeletonRow";
 
 const PROJECT_NAV_NAMES: Record<string, string> = {
-  "ana-peluquera": "AG Beauty",
+  "ana-peluquera": "Salón de belleza",
   recordatorios: "Recordatorios",
   passwordmanager: "Password Vault",
   regla: "Ayudándonos",
@@ -269,6 +269,9 @@ export function Projects({
     const rtl = () => getComputedStyle(track).direction === "rtl";
     reelApi.current = {
       go: (step) => {
+        // Cards can change size without the track resizing (fonts, captures
+        // loading), which the observer misses: re-measure on each press.
+        measure();
         const index = Math.max(0, Math.min(count - 1, nearest(Math.abs(track.scrollLeft)) + step));
         track.scrollTo({ left: rtl() ? -list[index] : list[index], behavior: "smooth" });
       },

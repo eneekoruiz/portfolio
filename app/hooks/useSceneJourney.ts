@@ -3,10 +3,11 @@
 import { useEffect, type RefObject } from "react";
 import { materia } from "../lib/materia";
 
-const CHAPTERS = ["hero", "work", "about", "skills", "values", "contact"];
-const COMPOSITIONS = [1, -0.65, 0.75, -0.55, 0.55, 0.1];
+const CHAPTERS = ["hero", "work", "experience", "about", "skills", "values", "contact"];
+const COMPOSITIONS = [1, -0.65, 0.6, 0.75, -0.55, 0.55, 0.1];
 // Colour arc: cold sea at the opening, warm earth in the middle, ember at the close.
 const TINTS = [
+  "var(--brand)",
   "var(--brand)",
   "var(--brand)",
   "#6b7a8f",

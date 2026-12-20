@@ -14,15 +14,15 @@ const PLATES: Record<
 > = {
   "ana-peluquera": {
     number: "01",
-    title: "AG Beauty Salon",
-    mark: "AG",
-    file: "useCreateBooking.ts",
+    title: "Salón de belleza",
+    mark: "SB",
+    file: "scheduler/index.ts",
   },
   recordatorios: {
     number: "02",
     title: "Recordatorios PWA",
     mark: "TSK",
-    file: "taskSync.engine.ts",
+    file: "sync/syncManager.ts",
   },
   passwordmanager: {
     number: "03",
@@ -32,9 +32,9 @@ const PLATES: Record<
   },
   regla: {
     number: "04",
-    title: "Ayudándonos Health",
+    title: "Ayudándonos",
     mark: "BIO",
-    file: "cyclePredictor.ts",
+    file: "services/predictiveEngine.ts",
   },
   "who-are-ya-backend": {
     number: "05",
@@ -46,19 +46,19 @@ const PLATES: Record<
     number: "06",
     title: "Rides24",
     mark: "24",
-    file: "RideService.java",
+    file: "DataAccess.java",
   },
   "spotshare-parking": {
     number: "07",
     title: "Spotshare",
     mark: "P",
-    file: "parking.service.ts",
+    file: "",
   },
   "pke-web": {
     number: "08",
     title: "PKE Web",
     mark: "Aa",
-    file: "useFocusTrap.ts",
+    file: "",
   },
 };
 
@@ -344,9 +344,11 @@ export function ProjectVisual({
                 {plate.mark}
               </span>
               <ProjectStudy id={id} />
-              <span className="project-study-caption" dir="ltr">
-                {plate.file}
-              </span>
+              {plate.file && (
+                <span className="project-study-caption" dir="ltr">
+                  {plate.file}
+                </span>
+              )}
               {unavailable && (
                 <span className="project-study-disclaimer">
                   {ui.previewUnavailable}

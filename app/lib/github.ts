@@ -1,6 +1,7 @@
 import type { ProjectCard, Tx } from "../types";
+// The salon booking system is client work: it opens from its card under
+// Experience, so the reel keeps to personal and university projects.
 const PROJECT_IDS = [
-  "ana-peluquera",
   "recordatorios",
   "passwordmanager",
   "regla",
@@ -76,9 +77,9 @@ const customStacks: Record<string, string[]> = {
 
 const FALLBACK_TAGS: Record<string, string> = {
   "ana-peluquera": "Booking & CMS",
-  recordatorios: "PWA & Offline MCP",
+  recordatorios: "PWA offline-first",
   passwordmanager: "Crypto & WebAuthn",
-  regla: "Health & Mobile App",
+  regla: "Seguimiento del ciclo",
   "who-are-ya-backend": "Backend / REST API",
   rides24ofiziala: "SOAP / Distributed",
   "spotshare-parking": "Cloud / NestJS",
@@ -89,11 +90,11 @@ const FALLBACK_DESCS: Record<string, string> = {
   "ana-peluquera":
     "Sistema de reservas online y CMS con sincronización en Google Calendar.",
   recordatorios:
-    "PWA offline-first con sincronización, tareas en lenguaje natural y servidor MCP.",
+    "PWA offline-first con sincronización incremental, tiempo real por SSE y servidor MCP.",
   passwordmanager:
-    "Bóveda con cifrado AES-GCM zero-knowledge, WebAuthn biométrico y TOTP 2FA.",
+    "Gestor de contraseñas con AES-256-GCM, PBKDF2 (600.000 iteraciones) y desbloqueo con passkey (WebAuthn PRF).",
   regla:
-    "Seguimiento menstrual y bienestar con almacenamiento local y app móvil en Capacitor.",
+    "Seguimiento del ciclo menstrual, privado por defecto y sin conexión, con informes en PDF.",
   "who-are-ya-backend":
     "Backend RESTful de alto rendimiento en Node.js, Express y MongoDB.",
   rides24ofiziala:

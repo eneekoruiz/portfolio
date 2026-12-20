@@ -5,7 +5,8 @@ import { test, expect } from "@playwright/test";
  * on every pull request as a required check, on desktop and on an iPhone.
  */
 
-const LIVE = ["ana-peluquera", "recordatorios", "passwordmanager", "regla", "who-are-ya-backend"];
+// Deployed projects in the reel. The salon (client work) opens from Experience.
+const LIVE = ["recordatorios", "passwordmanager", "regla", "who-are-ya-backend"];
 
 async function home(page) {
   // Skip the welcome overture: it plays once per tab.
@@ -19,7 +20,27 @@ test("the hero shows the name and the role", async ({ page }) => {
   const title = page.locator("#hero .hero-title");
   await expect(title).toBeVisible();
   await expect(title).toContainText(/eneko/i);
-  await expect(page.locator("#hero")).toContainText("DevOps");
+  await expect(page.locator("#hero")).toContainText("Desarrollador Full Stack · React, TypeScript, Node.js");
+});
+
+test("experience shows the internship and the five client projects", async ({ page }) => {
+  await home(page);
+  const section = page.locator("#experience");
+  await expect(section).toContainText("SST PRO DYNAMICS SLL");
+  await expect(section).toContainText("05/2026 – 08/2026");
+  await expect(section.locator(".experience-client")).toHaveCount(5);
+  // No client names and no claims of use: the salon is "delivered", not "live".
+  await expect(section).not.toContainText(/AG Beauty|en uso|en producción/i);
+  // The salon is client work: it opens its case study from here, not from the reel.
+  await expect(section.locator('a.experience-open[href="/work/ana-peluquera"]')).toHaveCount(1);
+  await expect(page.locator('#work [data-project-visual="ana-peluquera"]')).toHaveCount(0);
+});
+
+test("the salon case study keeps the client anonymous", async ({ page }) => {
+  await page.goto("/work/ana-peluquera");
+  await expect(page.locator("h1").first()).toContainText("Salón de belleza");
+  await expect(page.locator("body")).not.toContainText(/AG Beauty|AGL/);
+  await expect(page.locator('a[href*="agpeluqueria"], iframe[src*="agpeluqueria"]')).toHaveCount(0);
 });
 
 test("about is three short claims, no filler paragraph", async ({ page }) => {
@@ -61,7 +82,7 @@ test("project previews are real captures that fit their frame", async ({ page })
   }
   // The capture actually loads (no broken image) once it is on screen.
   await page.locator("#work").scrollIntoViewIfNeeded();
-  const first = page.locator('#work [data-project-visual="ana-peluquera"] img').first();
+  const first = page.locator('#work [data-project-visual="recordatorios"] img').first();
   await expect
     .poll(() => first.evaluate((img) => img.complete && img.naturalWidth > 0), { timeout: 20000 })
     .toBe(true);
@@ -80,8 +101,17 @@ test("cards carry their own tag and mark the deployed ones", async ({ page }) =>
 test("arrow keys move the projects reel", async ({ page, isMobile }) => {
   test.skip(isMobile, "keyboard navigation is a desktop interaction");
   await home(page);
-  await page.evaluate(() => document.getElementById("work").scrollIntoView({ block: "start" }));
-  await page.waitForTimeout(800);
+  // The keys only drive the reel once it is set up and the section fills
+  // most of the screen. The intro can reset the scroll while it settles, so
+  // scroll again until the section stays in place.
+  await page.waitForFunction(() => {
+    const section = document.getElementById("work");
+    if (!section || section.dataset.reelAt === undefined) return false;
+    const r = section.getBoundingClientRect();
+    if (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) >= innerHeight * 0.7) return true;
+    section.scrollIntoView({ block: "start" });
+    return false;
+  }, null, { polling: 250 });
   const counter = page.locator(".projects-reel-count");
   await expect(counter).toHaveText(/^01 \//);
   await page.keyboard.press("ArrowRight");

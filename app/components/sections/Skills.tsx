@@ -335,19 +335,24 @@ function SkillOrbit({
 
 /**
  * Four cards, not five: the databases join the backend (that is where they
- * are used), so the section reads at a glance. Each keeps the label of its
- * original category, already translated in t.skCats.
+ * are used), so the section reads at a glance. Frontend comes first and the
+ * stack used most leads every card; nothing is hidden. Each card keeps the
+ * label of its original category, already translated in t.skCats.
  */
 const [BACKEND, FRONTEND, SYSTEMS, DATABASES, AI] = SKILLS;
+const MAIN_BACKEND = ["Node.js", "Express", "PostgreSQL", "Prisma", "Supabase", "Firebase"];
 const GROUPS: { category: SkillCategory; labelIndex: number }[] = [
+  { category: FRONTEND, labelIndex: 1 },
   {
     category: {
       ...BACKEND,
-      techs: [...BACKEND.techs.filter((x) => !["C/C++", "Rust", "Express"].includes(x)), ...DATABASES.techs.slice(0, 3)],
+      techs: [
+        ...MAIN_BACKEND,
+        ...[...BACKEND.techs, ...DATABASES.techs].filter((x) => !MAIN_BACKEND.includes(x)),
+      ],
     },
     labelIndex: 0,
   },
-  { category: FRONTEND, labelIndex: 1 },
   { category: SYSTEMS, labelIndex: 2 },
   { category: AI, labelIndex: 4 },
 ];
