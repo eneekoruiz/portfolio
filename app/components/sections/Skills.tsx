@@ -116,7 +116,13 @@ function SkillOrbit({
         // Opacity is quantised, z-index only flips when the order changes.
         const last = written[i];
         const style = items[i].style;
-        const transform = `translate(-50%,-50%) translate3d(${(x + ox).toFixed(1)}px,${(y + oy).toFixed(1)}px,${zPos.toFixed(1)}px) rotateY(${(Math.sin(theta) * -12).toFixed(1)}deg) scale(${(0.78 + depth * 0.26).toFixed(3)})`;
+        // Depth is projected by hand into a 2D transform: a 3D transform
+        // promotes every pill to its own compositor layer even while the
+        // orbit is off screen and idle, which blew the layer budget.
+        const persp = 900 / (900 - zPos);
+        const s = (0.78 + depth * 0.26) * persp;
+        const squash = Math.cos((Math.sin(theta) * 12 * Math.PI) / 180);
+        const transform = `translate(-50%,-50%) translate(${((x + ox) * persp).toFixed(1)}px,${((y + oy) * persp).toFixed(1)}px) scale(${(s * squash).toFixed(3)},${s.toFixed(3)})`;
         if (transform !== last.transform) style.transform = last.transform = transform;
         const light = (oz / 18).toFixed(2);
         if (light !== last.light) style.setProperty("--pill-light", (last.light = light));
