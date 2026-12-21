@@ -109,9 +109,10 @@ export function ProjectHero({
 
   // HUD scroll cue refs
   const scrollProgressRef = useRef<HTMLDivElement>(null);
-  const scrollHintDefaultRef = useRef<HTMLDivElement>(null);
+  const scrollHintDefaultRef = useRef<HTMLButtonElement>(null);
   const mobileCtaRef = useRef<HTMLButtonElement>(null);
   const sheenRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const [mobilePressed, setMobilePressed] = useState(false);
 
   const [isInteracting, setIsInteracting] = useState(false);
@@ -182,8 +183,12 @@ export function ProjectHero({
     return () => video.pause();
   }, [shouldLoad, visible, screenInView, allowed, isInteracting, videoUrl]);
 
+  const disableStudio = projectId === "rides24ofiziala";
+
   const enterStudio = () => {
-    if (!canInteract || document.visibilityState !== "visible") return;
+    // Open from anywhere in the hero: nobody has to discover that the page
+    // wants more scrolling first (one visitor stopped halfway and waited).
+    if (disableStudio || document.visibilityState !== "visible") return;
     // The studio fills the pinned hero. Opened from anywhere else (the hero
     // already scrolled partly away), it would sit off-screen with its top
     // bar hidden: first settle the page inside the pin, then open.
@@ -201,8 +206,6 @@ export function ProjectHero({
     setShouldLoad(true);
     setIsInteracting(true);
   };
-
-  const disableStudio = projectId === "rides24ofiziala";
 
   // Iframe loading safety fallback
   useEffect(() => {
@@ -237,12 +240,14 @@ export function ProjectHero({
       const tl = gsap.timeline({
         scrollTrigger: {
           id: `studio-${projectId}`,
-          trigger: heroRef.current,
+          // The hero holds still with CSS `position: sticky` inside a taller
+          // stage, not with a JS pin. On iOS momentum scrolling runs ahead of
+          // JavaScript, so a JS pin let go a few frames late and the studio
+          // layer hung over the next section; sticky is held by the browser.
+          trigger: stageRef.current ?? heroRef.current,
           start: "top top",
-          end: disableStudio ? "+=120%" : "+=250%", // More space for a grander transition
-          scrub: 0.8,
-          pin: true,
-          anticipatePin: 1,
+          end: "bottom bottom",
+          scrub: 0.5,
           onUpdate: (self: ScrollTrigger) => {
             materia.studio.target = self.progress;
             if (heroRef.current) {
@@ -254,7 +259,7 @@ export function ProjectHero({
                     ? "reveal"
                     : "ready";
             }
-            const isLocked = self.progress > 0.88; // Trigger CTA earlier
+            const isLocked = self.progress > 0.8;
             if (!disableStudio && canRef.current !== isLocked) {
               canRef.current = isLocked;
               setCanInteract(isLocked);
@@ -987,12 +992,28 @@ export function ProjectHero({
       {/* ═══════════════════════════════════════════════════════════════════ */}
       {/* CINEMATIC HERO (Pinned Multi-Phase) */}
       {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* The stage gives the scroll track; the hero sticks to the top of the
+          screen while the stage passes under it. */}
+      <div
+        ref={stageRef}
+        data-studio-stage
+        className="relative w-full"
+        style={
+          staticStudioLayout
+            ? undefined
+            : {
+                height: disableStudio
+                  ? "calc(100lvh + 90vh)"
+                  : "calc(100lvh + 150vh)",
+              }
+        }
+      >
       <div
         ref={heroRef}
         data-umbral-destination={projectId}
         data-studio-phase="intro"
         data-studio-progress="0"
-        className="relative h-[100dvh] supports-[height:100lvh]:h-[100lvh] w-full overflow-hidden flex flex-col items-center justify-center bg-transparent"
+        className={`${staticStudioLayout ? "relative" : "sticky top-0"} h-[100dvh] supports-[height:100lvh]:h-[100lvh] w-full overflow-hidden flex flex-col items-center justify-center bg-transparent`}
         style={{
           perspective: isInteracting || !allowed ? "none" : "2000px",
         }}
@@ -1132,26 +1153,31 @@ export function ProjectHero({
           <div
             ref={scrollProgressRef}
             data-hero-role="scroll-hint-rail"
-            aria-hidden="true"
-            className="absolute left-1/2 -translate-x-1/2 z-[40] pointer-events-none transition-opacity duration-300"
+            className="absolute left-1/2 -translate-x-1/2 z-[40] transition-opacity duration-300"
             style={{
               opacity: 1,
               bottom:
                 "calc(env(safe-area-inset-bottom, 0px) + 1.25rem + (100lvh - 100dvh))",
             }}
           >
-            <div
+            {/* A real button: it opens the studio straight away. Scrolling
+                still plays the full reveal for whoever prefers it. */}
+            <button
+              type="button"
               ref={scrollHintDefaultRef}
+              onClick={enterStudio}
+              data-studio-enter="cue"
               className="study-scroll-cue"
               data-tone={darkMode ? "dark" : "light"}
             >
-              <span>{s.deepScroll}</span>
-              <span className="study-scroll-cue-arrow">
+              <span>{s.enterStudio}</span>
+              <span className="study-scroll-cue-arrow" aria-hidden="true">
                 <ArrowDown size={15} strokeWidth={2.25} />
               </span>
-            </div>
+            </button>
           </div>
         )}
+      </div>
       </div>
 
       {/* If motion is disabled, render the screen ref as a separate, scrollable section beneath the hero */}

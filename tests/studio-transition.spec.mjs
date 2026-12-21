@@ -20,7 +20,7 @@ async function readTransitionGeometry(page) {
   return page.evaluate(() => {
     const hero = document.querySelector("[data-umbral-destination]");
     const spacer = hero?.parentElement;
-    if (!hero || !spacer?.classList.contains("pin-spacer")) return null;
+    if (!hero || !spacer?.matches(".pin-spacer, [data-studio-stage]")) return null;
 
     const bounds = (element) => {
       if (!element) return null;
@@ -135,9 +135,9 @@ test("cinematic studio stays clear through scroll progress and reverses into the
 
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
-    await page.goto("/work/ana-peluquera");
+    await page.goto("/work/recordatorios");
 
-    const hero = page.locator("[data-umbral-destination='ana-peluquera']");
+    const hero = page.locator("[data-umbral-destination='recordatorios']");
     const screen = page.locator('[data-studio-screen="cinematic"]');
     await expect(hero).toBeVisible();
     await expect(screen).toHaveCount(1);
@@ -159,7 +159,7 @@ test("cinematic studio stays clear through scroll progress and reverses into the
       .poll(() =>
         hero.evaluate(
           (element) =>
-            element.parentElement?.classList.contains("pin-spacer") ?? false,
+            element.parentElement?.matches(".pin-spacer, [data-studio-stage]") ?? false,
         ),
       )
       .toBe(true);
@@ -180,7 +180,7 @@ test("cinematic studio stays clear through scroll progress and reverses into the
       );
       expect(initial.spacer.range).toBeGreaterThan(viewport.height);
 
-      // ScrollTrigger's pin spacer carries the real scroll distance for this viewport.
+      // The sticky stage carries the real scroll distance for this viewport.
       const targetY =
         initial.spacer.documentTop + initial.spacer.range * progress;
       await setScroll(page, targetY);
@@ -232,7 +232,9 @@ test("cinematic studio stays clear through scroll progress and reverses into the
           true,
         );
       }
-      if (progress < 0.85)
+      // The cue (now the "enter the studio" button) fades out over the
+      // first 15% of the track.
+      if (progress < 0.12)
         expect(
           geometry.boxes.some((box) => box.name === "scroll-hud"),
           `${viewport.width}x${viewport.height} scroll rail is visible`,
@@ -283,9 +285,9 @@ test("cinematic studio stays clear through scroll progress and reverses into the
   await expect(staticScreen).toBeVisible();
   await expect(
     staticScreen.getByRole("link", { name: "Abrir en otra pestaña" }),
-  ).toHaveAttribute("href", "https://agpeluqueria.vercel.app");
+  ).toHaveAttribute("href", "https://recordatorios-delta.vercel.app");
   await expect(page.locator("iframe")).toHaveCount(0);
-  // Localhost is deliberately outside the salon's framing policy. Its usable
+  // Recordatorios refuses to be framed (X-Frame-Options: DENY). Its usable
   // reduced-motion fallback is a native external link, not a fullscreen embed.
   await expect(
     staticScreen.getByRole("link", { name: "Abrir en otra pestaña" }),

@@ -632,7 +632,7 @@ export default function ProjectPage() {
   return (
     <div
       ref={main}
-      className={`relative z-10 overflow-x-hidden selection:bg-brand/20 text-ink transition-colors duration-300 ${motionEnabled ? "min-h-[350vh]" : "min-h-screen"}`}
+      className={`relative z-10 overflow-x-clip selection:bg-brand/20 text-ink transition-colors duration-300 ${motionEnabled ? "min-h-[350vh]" : "min-h-screen"}`}
     >
       {/* ── HEADER ── */}
       {isReadyToAnimate && motionEnabled && (
