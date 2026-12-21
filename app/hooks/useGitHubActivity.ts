@@ -175,7 +175,7 @@ export function useGitHubActivity() {
         near = entry.isIntersecting;
         void load();
       },
-      { rootMargin: "1600px 0px" },
+      { rootMargin: "600px 0px" },
     );
     observer.observe(section);
     // Or as soon as the page has settled, whichever comes first.

@@ -6,7 +6,7 @@ import { SKILLS, type SkillCategory } from "../../lib/constants";
 import type { Lang, Tx } from "../../types";
 import { SectionFrame } from "./SectionFrame";
 import { useMateriaSurface } from "../../hooks/useMateriaSurface";
-import { useMotionEnabled } from "../../hooks/useMotionEnabled";
+import { useMotionPolicy } from "../../hooks/useMotionEnabled";
 import { SpringValue } from "../../lib/spring";
 
 /**
@@ -29,14 +29,27 @@ function SkillOrbit({
   category,
   label,
   motion,
+  running,
 }: {
   category: SkillCategory;
   label: string;
+  /** Motion is allowed at all: the ring is laid out (fixed height). */
   motion: boolean;
+  /** Motion is on right now (not paused by a dialog or a hidden tab). */
+  running: boolean;
 }) {
   const cardRef = useRef<HTMLElement>(null);
   const orbitRef = useRef<HTMLUListElement>(null);
-  useMateriaSurface(cardRef, category.c, motion, 32);
+  const runningRef = useRef(running);
+  const wakeRef = useRef<() => void>(() => {});
+  useMateriaSurface(cardRef, category.c, running, 32);
+  // A dialog or a hidden tab only pauses the ring: tearing it down changed
+  // the card's height (172px ring ↔ wrapped pills) and shifted the page
+  // under the dialog.
+  useEffect(() => {
+    runningRef.current = running;
+    wakeRef.current();
+  }, [running]);
   const ordered = [
     ...category.techs.filter((tech) => CORE.has(tech)),
     ...category.techs.filter((tech) => !CORE.has(tech)),
@@ -159,7 +172,7 @@ function SkillOrbit({
     };
     function wake() {
       if (disposed) return;
-      if (visible && document.visibilityState === "visible") {
+      if (visible && runningRef.current && document.visibilityState === "visible") {
         // One layer per pill for as long as the orbit turns, set once
         // (toggling will-change per frame rebuilt the layers every frame).
         for (const item of items) item.style.willChange = "transform";
@@ -299,7 +312,9 @@ function SkillOrbit({
     document.addEventListener("visibilitychange", wake);
     window.addEventListener("blur", cancel);
     draw();
+    wakeRef.current = wake;
     return () => {
+      wakeRef.current = () => {};
       disposed = true;
       observer.disconnect();
       resize.disconnect();
@@ -398,7 +413,7 @@ const GROUPS: { category: SkillCategory; labelIndex: number }[] = [
 ];
 
 export function Skills({ t }: { t: Tx; lang?: Lang }) {
-  const motion = useMotionEnabled();
+  const { allowed, enabled } = useMotionPolicy();
   return (
     <SectionFrame id="skills" index="03" label={t.skLb} title={t.skH}>
       <div className="skills-grid grid">
@@ -407,7 +422,8 @@ export function Skills({ t }: { t: Tx; lang?: Lang }) {
             key={category.g}
             category={category}
             label={t.skCats[labelIndex] ?? category.g}
-            motion={motion}
+            motion={allowed}
+            running={enabled}
           />
         ))}
       </div>
