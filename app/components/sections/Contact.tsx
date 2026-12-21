@@ -60,6 +60,7 @@ function ContactRow({
   color,
   ink = "#ffffff",
   external = false,
+  literal = false,
   ariaLabel,
   children,
 }: {
@@ -72,6 +73,8 @@ function ContactRow({
   /** Text colour on the filled line (dark on light fills). */
   ink?: string;
   external?: boolean;
+  /** Show the value as written (an address reads badly in capitals). */
+  literal?: boolean;
   ariaLabel: string;
   children?: ReactNode;
 }) {
@@ -83,7 +86,11 @@ function ContactRow({
         </span>
         {label}
       </span>
-      <span className="contact-row-value">{value}</span>
+      <span
+        className={`contact-row-value${literal ? " contact-row-value--literal" : ""}`}
+      >
+        {value}
+      </span>
     </>
   );
   const impact = (e: React.MouseEvent) =>
@@ -163,6 +170,7 @@ export function Contact({ t, lang = "es" }: { t: Tx; lang?: Lang }) {
           href={`mailto:${EMAIL}`}
           icon={Mail}
           color="#d93025"
+          literal
           ariaLabel={`${ui.email}: ${EMAIL}`}
         >
           <button

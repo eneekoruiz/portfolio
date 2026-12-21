@@ -81,7 +81,9 @@ export function PremiumWorkRow({
   const panelId = `panel-${safeId}`;
   const theme = PROJ_THEMES[safeId] ?? DEFAULT_THEME;
   const copy = UI_COPY[lang];
-  const content = PROJECTS_CONTENT[safeId]?.[lang];
+  // Same fallback as the case study: the visitor's language, then English.
+  const content =
+    PROJECTS_CONTENT[safeId]?.[lang] ?? PROJECTS_CONTENT[safeId]?.en;
   const lens = [
     {
       label: copy.stages[0],

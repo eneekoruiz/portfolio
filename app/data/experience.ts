@@ -57,7 +57,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Nutricionista", desc: "Web con panel de administración e integración de pagos con Stripe." },
       athlete: { name: "Deportista y creadora de contenido", desc: "Web con un editor de contenidos propio para publicar sin depender de un desarrollador." },
       events: { name: "Marca de eventos", desc: "Revista digital con panel editorial en Sanity y una escena 3D." },
-      designer: { name: "Diseñadora gráfica", desc: "Portfolio visual." },
+      designer: { name: "Diseñadora gráfica", desc: "Portfolio con una sección por disciplina (branding, packaging, editorial, fotografía e ilustración), scroll suave y tarjetas que reaccionan al cursor." },
     },
   },
   en: {
@@ -73,7 +73,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Nutritionist", desc: "Website with an admin panel and Stripe payment integration." },
       athlete: { name: "Athlete and content creator", desc: "Website with its own content editor, so she can publish without a developer." },
       events: { name: "Events brand", desc: "Digital magazine with a Sanity editorial panel and a 3D scene." },
-      designer: { name: "Graphic designer", desc: "Visual portfolio." },
+      designer: { name: "Graphic designer", desc: "Portfolio with one section per discipline (branding, packaging, editorial, photography and illustration), smooth scrolling and cards that react to the cursor." },
     },
   },
   eu: {
@@ -89,7 +89,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Nutrizionista", desc: "Administrazio-panela eta Stripe bidezko ordainketak dituen webgunea." },
       athlete: { name: "Kirolaria eta eduki-sortzailea", desc: "Eduki-editore propioa duen webgunea, garatzaile baten menpe egon gabe argitaratzeko." },
       events: { name: "Ekitaldi-marka", desc: "Aldizkari digitala, Sanity-ko argitalpen-panelarekin eta 3D eszena batekin." },
-      designer: { name: "Diseinatzaile grafikoa", desc: "Portfolio bisuala." },
+      designer: { name: "Diseinatzaile grafikoa", desc: "Diziplina bakoitzeko atal bat duen portfolioa (branding-a, packaging-a, editoriala, argazkigintza eta ilustrazioa), scroll leuna eta kurtsoreari erantzuten dioten txartelak." },
     },
   },
   fr: {
@@ -105,7 +105,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Nutritionniste", desc: "Site avec panneau d’administration et intégration des paiements Stripe." },
       athlete: { name: "Sportive et créatrice de contenu", desc: "Site avec son propre éditeur de contenu, pour publier sans dépendre d’un développeur." },
       events: { name: "Marque d’événements", desc: "Magazine numérique avec panneau éditorial Sanity et une scène 3D." },
-      designer: { name: "Graphiste", desc: "Portfolio visuel." },
+      designer: { name: "Graphiste", desc: "Portfolio avec une section par discipline (identité visuelle, packaging, édition, photographie et illustration), défilement fluide et cartes qui réagissent au curseur." },
     },
   },
   it: {
@@ -121,7 +121,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Nutrizionista", desc: "Sito con pannello di amministrazione e integrazione dei pagamenti Stripe." },
       athlete: { name: "Atleta e creatrice di contenuti", desc: "Sito con un editor di contenuti proprio, per pubblicare senza dipendere da uno sviluppatore." },
       events: { name: "Brand di eventi", desc: "Rivista digitale con pannello editoriale in Sanity e una scena 3D." },
-      designer: { name: "Graphic designer", desc: "Portfolio visivo." },
+      designer: { name: "Graphic designer", desc: "Portfolio con una sezione per disciplina (branding, packaging, editoria, fotografia e illustrazione), scroll fluido e card che reagiscono al cursore." },
     },
   },
   de: {
@@ -137,7 +137,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Ernährungsberaterin", desc: "Website mit Admin-Bereich und Stripe-Zahlungsintegration." },
       athlete: { name: "Sportlerin und Content-Creatorin", desc: "Website mit eigenem Content-Editor, um ohne Entwickler zu veröffentlichen." },
       events: { name: "Event-Marke", desc: "Digitales Magazin mit Sanity-Redaktionsbereich und einer 3D-Szene." },
-      designer: { name: "Grafikdesignerin", desc: "Visuelles Portfolio." },
+      designer: { name: "Grafikdesignerin", desc: "Portfolio mit einem Bereich pro Disziplin (Branding, Verpackung, Editorial, Fotografie und Illustration), weichem Scrollen und Karten, die auf den Cursor reagieren." },
     },
   },
   pt: {
@@ -153,7 +153,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Nutricionista", desc: "Site com painel de administração e integração de pagamentos Stripe." },
       athlete: { name: "Atleta e criadora de conteúdo", desc: "Site com editor de conteúdos próprio, para publicar sem depender de um programador." },
       events: { name: "Marca de eventos", desc: "Revista digital com painel editorial em Sanity e uma cena 3D." },
-      designer: { name: "Designer gráfica", desc: "Portfólio visual." },
+      designer: { name: "Designer gráfica", desc: "Portfólio com uma secção por disciplina (branding, packaging, editorial, fotografia e ilustração), scroll suave e cartões que reagem ao cursor." },
     },
   },
   ca: {
@@ -169,7 +169,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Nutricionista", desc: "Web amb panell d’administració i integració de pagaments amb Stripe." },
       athlete: { name: "Esportista i creadora de contingut", desc: "Web amb un editor de continguts propi per publicar sense dependre d’un desenvolupador." },
       events: { name: "Marca d’esdeveniments", desc: "Revista digital amb panell editorial a Sanity i una escena 3D." },
-      designer: { name: "Dissenyadora gràfica", desc: "Portfoli visual." },
+      designer: { name: "Dissenyadora gràfica", desc: "Portfoli amb una secció per disciplina (branding, packaging, editorial, fotografia i il·lustració), scroll suau i targetes que reaccionen al cursor." },
     },
   },
   gl: {
@@ -185,7 +185,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Nutricionista", desc: "Web con panel de administración e integración de pagamentos con Stripe." },
       athlete: { name: "Deportista e creadora de contido", desc: "Web cun editor de contidos propio para publicar sen depender dun desenvolvedor." },
       events: { name: "Marca de eventos", desc: "Revista dixital con panel editorial en Sanity e unha escena 3D." },
-      designer: { name: "Deseñadora gráfica", desc: "Portfolio visual." },
+      designer: { name: "Deseñadora gráfica", desc: "Portfolio cunha sección por disciplina (branding, packaging, editorial, fotografía e ilustración), scroll suave e tarxetas que reaccionan ao cursor." },
     },
   },
   ja: {
@@ -201,7 +201,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "栄養士", desc: "管理画面と Stripe 決済連携を備えたウェブサイト。" },
       athlete: { name: "アスリート兼コンテンツクリエイター", desc: "開発者に頼らず公開できる独自のコンテンツエディター付きウェブサイト。" },
       events: { name: "イベントブランド", desc: "Sanity の編集パネルと 3D シーンを備えたデジタルマガジン。" },
-      designer: { name: "グラフィックデザイナー", desc: "ビジュアルポートフォリオ。" },
+      designer: { name: "グラフィックデザイナー", desc: "分野ごとのセクション（ブランディング、パッケージ、エディトリアル、写真、イラスト）、滑らかなスクロール、カーソルに反応するカードを備えたポートフォリオ。" },
     },
   },
   zh: {
@@ -217,7 +217,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "营养师", desc: "带管理后台并集成 Stripe 支付的网站。" },
       athlete: { name: "运动员兼内容创作者", desc: "自带内容编辑器的网站，无需开发者即可发布内容。" },
       events: { name: "活动品牌", desc: "带 Sanity 编辑后台和 3D 场景的数字杂志。" },
-      designer: { name: "平面设计师", desc: "视觉作品集。" },
+      designer: { name: "平面设计师", desc: "按领域分区（品牌、包装、编辑设计、摄影和插画）的作品集，带平滑滚动和随光标变化的卡片。" },
     },
   },
   ar: {
@@ -233,7 +233,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "أخصائية تغذية", desc: "موقع بلوحة إدارة وتكامل مدفوعات Stripe." },
       athlete: { name: "رياضية وصانعة محتوى", desc: "موقع بمحرر محتوى خاص للنشر دون الاعتماد على مطوّر." },
       events: { name: "علامة فعاليات", desc: "مجلة رقمية بلوحة تحرير في Sanity ومشهد ثلاثي الأبعاد." },
-      designer: { name: "مصممة جرافيك", desc: "معرض أعمال بصري." },
+      designer: { name: "مصممة جرافيك", desc: "معرض أعمال بقسم لكل تخصص (الهوية البصرية والتغليف والتصميم التحريري والتصوير والرسم)، مع تمرير سلس وبطاقات تتفاعل مع المؤشر." },
     },
   },
   ru: {
@@ -249,7 +249,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Нутрициолог", desc: "Сайт с панелью администратора и интеграцией платежей Stripe." },
       athlete: { name: "Спортсменка и автор контента", desc: "Сайт с собственным редактором контента, чтобы публиковать без разработчика." },
       events: { name: "Бренд мероприятий", desc: "Цифровой журнал с редакционной панелью в Sanity и 3D-сценой." },
-      designer: { name: "Графический дизайнер", desc: "Визуальное портфолио." },
+      designer: { name: "Графический дизайнер", desc: "Портфолио с разделом на каждое направление (брендинг, упаковка, редакционный дизайн, фотография и иллюстрация), плавной прокруткой и карточками, которые реагируют на курсор." },
     },
   },
   ko: {
@@ -265,7 +265,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "영양사", desc: "관리자 패널과 Stripe 결제 연동을 갖춘 웹사이트." },
       athlete: { name: "운동선수 겸 콘텐츠 크리에이터", desc: "개발자 없이도 게시할 수 있는 자체 콘텐츠 편집기가 있는 웹사이트." },
       events: { name: "이벤트 브랜드", desc: "Sanity 편집 패널과 3D 장면을 갖춘 디지털 매거진." },
-      designer: { name: "그래픽 디자이너", desc: "비주얼 포트폴리오." },
+      designer: { name: "그래픽 디자이너", desc: "분야별 섹션(브랜딩, 패키지, 편집, 사진, 일러스트레이션), 부드러운 스크롤, 커서에 반응하는 카드를 갖춘 포트폴리오." },
     },
   },
   hi: {
@@ -281,7 +281,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "न्यूट्रिशनिस्ट", desc: "एडमिन पैनल और Stripe भुगतान इंटीग्रेशन वाली वेबसाइट।" },
       athlete: { name: "एथलीट और कंटेंट क्रिएटर", desc: "अपने कंटेंट एडिटर वाली वेबसाइट, ताकि डेवलपर के बिना प्रकाशित किया जा सके।" },
       events: { name: "इवेंट ब्रांड", desc: "Sanity एडिटोरियल पैनल और 3D दृश्य वाली डिजिटल पत्रिका।" },
-      designer: { name: "ग्राफ़िक डिज़ाइनर", desc: "विज़ुअल पोर्टफ़ोलियो।" },
+      designer: { name: "ग्राफ़िक डिज़ाइनर", desc: "हर विधा के लिए एक सेक्शन (ब्रांडिंग, पैकेजिंग, एडिटोरियल, फ़ोटोग्राफ़ी और इलस्ट्रेशन), स्मूद स्क्रॉल और कर्सर पर प्रतिक्रिया देने वाले कार्ड वाला पोर्टफ़ोलियो।" },
     },
   },
   tr: {
@@ -297,7 +297,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Diyetisyen", desc: "Yönetim paneli ve Stripe ödeme entegrasyonu olan web sitesi." },
       athlete: { name: "Sporcu ve içerik üreticisi", desc: "Bir geliştiriciye bağlı kalmadan yayın yapabilmesi için kendi içerik editörü olan web sitesi." },
       events: { name: "Etkinlik markası", desc: "Sanity editör paneli ve 3D sahnesi olan dijital dergi." },
-      designer: { name: "Grafik tasarımcı", desc: "Görsel portfolyo." },
+      designer: { name: "Grafik tasarımcı", desc: "Her disiplin için bir bölümü (marka kimliği, ambalaj, editoryal, fotoğraf ve illüstrasyon), yumuşak kaydırması ve imlece tepki veren kartları olan bir portfolyo." },
     },
   },
   nl: {
@@ -313,7 +313,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Voedingsdeskundige", desc: "Website met beheerpaneel en Stripe-betalingsintegratie." },
       athlete: { name: "Sporter en contentmaker", desc: "Website met een eigen content-editor om te publiceren zonder ontwikkelaar." },
       events: { name: "Evenementenmerk", desc: "Digitaal magazine met een Sanity-redactiepaneel en een 3D-scène." },
-      designer: { name: "Grafisch ontwerper", desc: "Visueel portfolio." },
+      designer: { name: "Grafisch ontwerper", desc: "Portfolio met één sectie per discipline (branding, verpakking, editorial, fotografie en illustratie), vloeiend scrollen en kaarten die op de cursor reageren." },
     },
   },
   sv: {
@@ -329,7 +329,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Nutritionist", desc: "Webbplats med adminpanel och Stripe-betalningar." },
       athlete: { name: "Idrottare och innehållsskapare", desc: "Webbplats med egen innehållsredigerare för att publicera utan utvecklare." },
       events: { name: "Eventvarumärke", desc: "Digitalt magasin med redaktionspanel i Sanity och en 3D-scen." },
-      designer: { name: "Grafisk designer", desc: "Visuell portfolio." },
+      designer: { name: "Grafisk designer", desc: "Portfolio med en sektion per disciplin (varumärken, förpackningar, redaktionellt, foto och illustration), mjuk scrollning och kort som reagerar på markören." },
     },
   },
   pl: {
@@ -345,7 +345,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Dietetyczka", desc: "Strona z panelem administracyjnym i integracją płatności Stripe." },
       athlete: { name: "Sportsmenka i twórczyni treści", desc: "Strona z własnym edytorem treści, by publikować bez programisty." },
       events: { name: "Marka eventowa", desc: "Cyfrowy magazyn z panelem redakcyjnym w Sanity i sceną 3D." },
-      designer: { name: "Graficzka", desc: "Portfolio wizualne." },
+      designer: { name: "Graficzka", desc: "Portfolio z sekcją dla każdej dziedziny (branding, opakowania, edytorstwo, fotografia i ilustracja), płynnym przewijaniem i kartami reagującymi na kursor." },
     },
   },
   vi: {
@@ -361,7 +361,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
       nutrition: { name: "Chuyên gia dinh dưỡng", desc: "Website có trang quản trị và tích hợp thanh toán Stripe." },
       athlete: { name: "Vận động viên và nhà sáng tạo nội dung", desc: "Website có trình soạn nội dung riêng để đăng bài mà không cần lập trình viên." },
       events: { name: "Thương hiệu sự kiện", desc: "Tạp chí số với trang biên tập trên Sanity và một cảnh 3D." },
-      designer: { name: "Nhà thiết kế đồ họa", desc: "Portfolio hình ảnh." },
+      designer: { name: "Nhà thiết kế đồ họa", desc: "Portfolio chia mỗi lĩnh vực một phần (thương hiệu, bao bì, dàn trang, nhiếp ảnh và minh họa), cuộn mượt và thẻ phản hồi theo con trỏ." },
     },
   },
 };
