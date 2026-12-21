@@ -52,11 +52,12 @@ export function UmbralProvider({ children }: { children: ReactNode }) {
   /**
    * Card → case study, as a colour wipe:
    *
-   *   open   — a panel in the project's own colour opens out of the card
-   *            (clip-path, so nothing is scaled or distorted) and the
-   *            project's name rises through a mask, letter by letter, in
-   *            white, where the case study prints it. Next mounts the page
-   *            underneath meanwhile;
+   *   open   — a panel in the project's own colour grows out of the card to
+   *            fill the screen (a transform from the card's box, so it runs
+   *            on the compositor; corners straighten as it grows) and the
+   *            project's name stands up letter by letter, the way the titles
+   *            rise out of the sand, with no mask to clip the italic. Next
+   *            mounts the page underneath meanwhile;
    *   reveal — once the page is there the colour wipes away upwards,
    *            uncovering it, while the name glides onto the real heading
    *            and takes its colour; then it hands over to the heading.
@@ -107,17 +108,38 @@ export function UmbralProvider({ children }: { children: ReactNode }) {
       shell.replaceChildren(veil, mask);
       shell.style.setProperty("--umbral-accent", color);
       shell.hidden = false;
-      const inset = (t: number, r: number, b: number, l: number, round: number) =>
-        `inset(${t}px ${r}px ${b}px ${l}px round ${round}px)`;
-      gsap.set(shell, {
-        opacity: 1,
-        clipPath: inset(
-          Math.max(0, rect.top),
-          Math.max(0, vw - rect.right),
-          Math.max(0, vh - rect.bottom),
-          Math.max(0, rect.left),
-          18,
-        ),
+      gsap.set(shell, { opacity: 1 });
+      // A long word ("RECORDATORIOS") must fit the phone's width whole:
+      // shrink the type until the widest word fits, never cut a letter.
+      const room = mask.clientWidth;
+      const widest = Math.max(
+        0,
+        ...Array.from(title.children, (word) => (word as HTMLElement).offsetWidth),
+      );
+      if (room && widest > room) {
+        const size = parseFloat(getComputedStyle(title).fontSize);
+        title.style.fontSize = `${Math.floor((size * room) / widest)}px`;
+      }
+      // The panel starts as the card: its box, its rounded corners (kept
+      // round under the uneven scale by giving each axis its own radius).
+      const sx = Math.max(0.05, rect.width / vw);
+      // The panel is as tall as the large viewport (under the phone's bars).
+      const sy = Math.max(0.05, rect.height / (veil.offsetHeight || vh));
+      gsap.set(veil, {
+        transformOrigin: "0 0",
+        x: rect.left,
+        y: rect.top,
+        scaleX: sx,
+        scaleY: sy,
+        borderRadius: `${18 / sx}px / ${18 / sy}px`,
+        force3D: true,
+      });
+      gsap.set(letters, {
+        opacity: 0,
+        rotationX: 72,
+        yPercent: 8,
+        transformPerspective: 700,
+        transformOrigin: "50% 88%",
       });
       setMateriaPalette(color, materia.secondary);
       materia.warp.target = 1;
@@ -195,12 +217,8 @@ export function UmbralProvider({ children }: { children: ReactNode }) {
         } else {
           handoff.to(title, { opacity: 0, duration: 0.3 }, 0);
         }
-        // The colour wipes away upwards and uncovers the page.
-        handoff.to(
-          veil,
-          { clipPath: "inset(0% 0% 100% 0%)", duration: 0.8, ease: "expo.inOut" },
-          0,
-        );
+        // The colour slides away upwards and uncovers the page.
+        handoff.to(veil, { yPercent: -100, duration: 0.8, ease: "expo.inOut", force3D: true }, 0);
         handoff.to(title, { color: color, duration: 0.45, ease: "power2.out" }, 0.2);
         // The real heading is underneath, in place: hand over to it.
         handoff.to(title, { opacity: 0, duration: 0.18, ease: "power1.out" }, 0.72);
@@ -223,18 +241,31 @@ export function UmbralProvider({ children }: { children: ReactNode }) {
       });
       timelines.push(open);
       open
-        .to(shell, { clipPath: inset(0, 0, 0, 0, 0), duration: 0.7, ease: "expo.inOut" }, 0)
-        .fromTo(
-          letters,
-          { yPercent: 118, rotate: 8 },
+        .to(
+          veil,
           {
+            x: 0,
+            y: 0,
+            scaleX: 1,
+            scaleY: 1,
+            borderRadius: "0px / 0px",
+            duration: 0.72,
+            ease: "expo.inOut",
+            force3D: true,
+          },
+          0,
+        )
+        .to(
+          letters,
+          {
+            opacity: 1,
+            rotationX: 0,
             yPercent: 0,
-            rotate: 0,
-            duration: 0.75,
+            duration: 0.8,
             ease: "expo.out",
             stagger: Math.min(0.03, 0.45 / Math.max(1, letters.length)),
           },
-          0.32,
+          0.36,
         );
       // While the route loads the name keeps drifting closer, so the wait
       // reads as a camera move rather than a frozen frame. Its own timeline:

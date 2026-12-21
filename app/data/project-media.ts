@@ -9,17 +9,17 @@ export const PROJECT_MEDIA: Record<string, ProjectMedia> = {
   salon: {
     src: "/projects/salon.jpg",
     mobile: "/projects/salon-mobile.jpg",
-    title: "Salón de belleza",
+    title: "AGL Beauty Salon",
   },
   recordatorios: {
     src: "/projects/recordatorios.jpg",
     mobile: "/projects/recordatorios-mobile.jpg",
-    title: "Recordatorios",
+    title: "Recordatorios Élite",
   },
   passwordmanager: {
     src: "/projects/passwordmanager.jpg",
     mobile: "/projects/passwordmanager-mobile.jpg",
-    title: "Password Vault",
+    title: "Contras",
   },
   regla: {
     src: "/projects/regla.jpg",

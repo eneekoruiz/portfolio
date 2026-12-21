@@ -36,9 +36,9 @@ import { PremiumWorkRow } from "./projects/PremiumWorkRow";
 import { SkeletonRow } from "./projects/SkeletonRow";
 
 const PROJECT_NAV_NAMES: Record<string, string> = {
-  salon: "Salón de belleza",
-  recordatorios: "Recordatorios",
-  passwordmanager: "Password Vault",
+  salon: "AGL Beauty Salon",
+  recordatorios: "Recordatorios Élite",
+  passwordmanager: "Contras",
   regla: "Ayudándonos",
   "who-are-ya-backend": "Who Are Ya?",
   rides24ofiziala: "Rides24",

@@ -14,9 +14,9 @@ import {
 } from "../../lib/sand-rise";
 
 /** When a title starts to rise, from the moment it comes into view. */
-const CHAPTER_RISE_AT = 0.5;
+const CHAPTER_RISE_AT = 0.3;
 /** Section titles are smaller and lower on the page: a shorter lead-in still. */
-const SECTION_RISE_AT = 0.32;
+const SECTION_RISE_AT = 0.1;
 
 /** Joined scripts lose their shaping when split: they rise as whole words. */
 const JOINED_SCRIPT = /[\u0590-\u08ff\u0900-\u0dff]/u;
@@ -102,7 +102,9 @@ export function ChapterTitle({
     // it waits for its shot.
     const onScreen = () => {
       const box = el.getBoundingClientRect();
-      return box.top < window.innerHeight * 0.85 && box.bottom > 0;
+      // As soon as it is really in: when it waited for the middle of the
+      // screen, a quick scroll showed the section before its title.
+      return box.top < window.innerHeight * 0.96 && box.bottom > 0;
     };
     if (el.dataset.shown === "true" && onScreen()) return;
     delete el.dataset.shown;
@@ -164,9 +166,14 @@ export function ChapterTitle({
     // crosses all its thresholds while it is still in the bottom band of the
     // screen, and then no further report comes. So while it is near (any part
     // in view), every scroll checks whether it has reached its shot.
+    // The page is still settling right after mount (the hero has not taken
+    // its height yet) and a title far below can look on screen: wait a beat.
+    const mountedAt = performance.now();
+    const settleTimer = window.setTimeout(() => onScroll(), 450);
     const check = () => {
       frame = 0;
       if (played || !near || !onScreen()) return;
+      if (performance.now() - mountedAt < 400 && window.scrollY === 0) return;
       played = true;
       stop();
       play();
@@ -175,6 +182,7 @@ export function ChapterTitle({
       if (!frame) frame = requestAnimationFrame(check);
     };
     const stop = () => {
+      window.clearTimeout(settleTimer);
       io.disconnect();
       window.removeEventListener("scroll", onScroll);
       if (frame) cancelAnimationFrame(frame);

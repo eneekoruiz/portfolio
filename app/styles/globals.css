@@ -1153,3 +1153,23 @@ a[role="button"]:active,
     animation: none !important;
   }
 }
+
+/* ── Full-screen layers on phones ────────────────────────────────────────────
+   On iOS the toolbars shrink and slide away while scrolling and the page is
+   drawn under them. A fixed layer with `inset: 0` only reaches the small
+   viewport, so a band of bare page showed under it at the bottom (and its
+   edge was visible as a "layer"). These layers take the large viewport. */
+@supports (height: 100lvh) {
+  body::after,
+  .hud-vignette,
+  .materia-canvas,
+  .cinematic-overture,
+  .page-transition-overlay,
+  .cmd-overlay,
+  .language-scrim,
+  [data-project-atmosphere],
+  .umbral-surface {
+    bottom: auto !important;
+    height: 100lvh !important;
+  }
+}

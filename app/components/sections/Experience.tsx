@@ -59,14 +59,16 @@ export function Experience({ lang }: { lang: Lang }) {
           <div className="xp-body">
             <h3 className="xp-role">{copy.clientsTitle}</h3>
             <ol className="xp-clients" role="list">
-              {CLIENT_PROJECTS.map(({ key, stack, caseStudy }, i) => {
+              {CLIENT_PROJECTS.map(({ key, brand, stack, caseStudy }, i) => {
                 const item = copy.clients[key];
                 if (!item) return null;
                 const inner = (
                   <>
                     <span className="xp-client-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                     <span className="xp-client-main">
-                      <span data-project-title className="xp-client-name">{item.name}</span>
+                      <span data-project-title className="xp-client-name">{brand}</span>
+                      {/* What it is, in the reader's language: "Salón de belleza". */}
+                      <span className="xp-client-kind">{item.name}</span>
                       <span className="xp-client-desc">{item.desc}</span>
                     </span>
                     <span className="xp-client-stack">{stack.join(" · ")}</span>

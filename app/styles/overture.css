@@ -19,94 +19,17 @@
   will-change: transform;
 }
 
-/* The gust: a soft band of warm light that crosses ahead of the wind. */
-.overture-gust {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 45vw;
-  z-index: 6;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(
-    100deg,
-    transparent 0%,
-    color-mix(in srgb, #e8c99a 26%, transparent) 45%,
-    color-mix(in srgb, #fff8ea 30%, transparent) 55%,
-    transparent 100%
-  );
+/* The welcome word, set like the chapter titles but a little smaller. */
+.overture-stage {
+  padding: 4vh 6vw;
 }
-
-/* Grains the letters break into. */
-.overture-sand {
-  position: absolute;
-  z-index: 12;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--ink) 85%, #8a6a3d);
-  pointer-events: none;
-}
-.overture-sand[data-tone="light"] {
-  background: #c9a878;
-}
-
-/* Film grain: SVG noise, no external asset. */
-.overture-grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 5;
-  opacity: 0;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-}
-
-/* Volumetric light: warm like the sand at the centre, brand at the edge. */
-.overture-bloom {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 900px;
-  height: 900px;
-  margin: -450px 0 0 -450px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--page) 70%, #e8c99a) 0%,
-    rgba(var(--brand-rgb), 0.06) 38%,
-    transparent 70%
-  );
-  filter: blur(50px);
-  transform: scale(0.3);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Each letter rises through its own mask, tipping forward in 3D. */
 .overture-word {
-  display: flex;
-  perspective: 700px;
+  font-size: clamp(3.2rem, 13vw, 10rem);
 }
-/* Each mask reaches past its letter (the B's bowl, the o's overshoot, the
-   lean of the 3D tip) and gives the room back with a negative margin, so no
-   letter shows cut while it rises. */
-.overture-mask {
-  display: inline-block;
-  overflow: hidden;
-  font-size: clamp(3.2rem, 9vw, 7.5rem);
-  padding: 0.12em 0.08em 0.16em;
-  margin: -0.12em -0.08em -0.16em;
-}
-.overture-char {
-  display: inline-block;
-  font-family: "Materia Sans", var(--font-sans);
-  font-weight: 900;
-  font-size: 1em;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  color: var(--ink);
-  transform: translateY(105%) rotateX(-60deg);
-  transform-origin: 50% 100%;
+/* Lying in the sand until the script lifts it (no flash of the whole word
+   before the first frame). */
+.cinematic-overture .chapter-char {
+  opacity: 0;
 }
 
 .overture-skip {
@@ -137,4 +60,18 @@
   .cinematic-overture {
     display: none;
   }
+}
+
+/* The welcome sits on a wide, clearly visible patch of the same sand as the
+   hero: the word is pressed out of it, then sinks back in. */
+.cinematic-overture .chapter-sand {
+  inset: -30% -20%;
+  -webkit-mask-image: radial-gradient(ellipse 60% 52% at 50% 52%, #000 34%, transparent 80%);
+  mask-image: radial-gradient(ellipse 60% 52% at 50% 52%, #000 34%, transparent 80%);
+}
+.cinematic-overture .chapter-ground {
+  opacity: 1;
+}
+.cinematic-overture .chapter-ground::after {
+  background: color-mix(in srgb, var(--page) 18%, transparent);
 }
