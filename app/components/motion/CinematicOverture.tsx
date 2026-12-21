@@ -160,6 +160,27 @@ export function CinematicOverture({ lang, onHandoff, onComplete }: CinematicOver
       );
     };
 
+    // The same rings, inside the letter: they start at its foot, where the
+    // sand gives way, and run up through the stroke (a copy of the glyph,
+    // clipped to its shape, in overture.css). Only two custom properties
+    // move, no layout.
+    const ringIn = (char: HTMLElement | undefined, strength = 0.95) => {
+      if (!char) return;
+      gsap.fromTo(
+        char,
+        { "--ring": 0, "--ring-o": 0 },
+        {
+          keyframes: [
+            { "--ring-o": strength, duration: 0.3, ease: "power1.out" },
+            { "--ring-o": 0, duration: 1.1, ease: "power2.in" },
+          ],
+          "--ring": 1.15,
+          duration: 1.4,
+          ease: "power2.out",
+        },
+      );
+    };
+
     // Resting geometry, read before anything moves.
     const boxes = chars.map((char) => char.getBoundingClientRect());
 
@@ -192,7 +213,17 @@ export function CinematicOverture({ lang, onHandoff, onComplete }: CinematicOver
         RISE_FROM - 0.4,
       ).to(gust, { opacity: 0, duration: 0.4 }, ">-0.4");
     }
-    addRise(tl, chars, RISE_FROM, boxes, (_, b) => ripple(b));
+    addRise(tl, chars, RISE_FROM, boxes, (i, b) => {
+      ripple(b);
+      ringIn(chars[i]);
+    });
+
+    // While the word stands, one slow wave runs through it from left to
+    // right, the sand still settling inside the letters.
+    const WAVE_AT = RISE_FROM + RISE_SWEEP + 0.35;
+    chars.forEach((char, i) =>
+      tl.add(() => ringIn(char, 0.7), WAVE_AT + (i / Math.max(1, chars.length - 1)) * 0.55),
+    );
 
     // The word stands and holds still: the moment to let the page go.
     // Releasing the lock switches motion back on, which restyles the page
@@ -216,7 +247,10 @@ export function CinematicOverture({ lang, onHandoff, onComplete }: CinematicOver
         SINK_AT - 0.3,
       ).to(gust, { opacity: 0, duration: 0.35 }, ">-0.35");
     }
-    addSink(tl, chars, SINK_AT, boxes, (_, b) => ripple(b));
+    addSink(tl, chars, SINK_AT, boxes, (i, b) => {
+      ripple(b);
+      ringIn(chars[i]);
+    });
 
     // As the last letters go down, the curtain slides off with the wind and
     // the hero's crane shot starts under it: the name rises from the same
@@ -258,7 +292,7 @@ export function CinematicOverture({ lang, onHandoff, onComplete }: CinematicOver
         <div className="chapter-title overture-word" data-size="chapter" dir="auto">
           <span className="chapter-word" data-face="serif">
             {revealUnits(word, lang).map((char, i) => (
-              <span key={i} className="chapter-char" data-rise-char>
+              <span key={i} className="chapter-char" data-rise-char data-ch={char === " " ? "\u00A0" : char}>
                 {char === " " ? "\u00A0" : char}
               </span>
             ))}

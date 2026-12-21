@@ -75,3 +75,32 @@
 .cinematic-overture .chapter-ground::after {
   background: color-mix(in srgb, var(--page) 18%, transparent);
 }
+
+/* Rings inside the letters: the ripple the letter leaves in the sand runs
+   up through its own stroke. A copy of the glyph (attr), clipped to its
+   shape, carries three concentric rings centred at the letter's foot;
+   the script grows --ring (0 → 1) and fades --ring-o. Without
+   background-clip: text the copy simply stays invisible. */
+.cinematic-overture .chapter-char[data-ch] {
+  position: relative;
+}
+.cinematic-overture .chapter-char[data-ch]::after {
+  content: attr(data-ch);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: transparent;
+  text-shadow: none;
+  --r: calc(var(--ring, 0) * 1.25em);
+  /* Each ring has a shadow side and a lit side, like a ripple in wet sand:
+     it reads on the sand-coloured letter and on the inked one alike. */
+  --ring-lit: color-mix(in srgb, var(--sand-tint) 40%, #fff);
+  --ring-dim: color-mix(in srgb, var(--ink) 55%, var(--sand-tint));
+  background:
+    radial-gradient(circle at 50% 96%, transparent calc(var(--r) - 0.1em), var(--ring-dim) calc(var(--r) - 0.08em), var(--ring-lit) calc(var(--r) - 0.04em), transparent var(--r)),
+    radial-gradient(circle at 50% 96%, transparent calc(var(--r) - 0.42em), var(--ring-dim) calc(var(--r) - 0.4em), var(--ring-lit) calc(var(--r) - 0.36em), transparent calc(var(--r) - 0.32em)),
+    radial-gradient(circle at 50% 96%, transparent calc(var(--r) - 0.74em), var(--ring-dim) calc(var(--r) - 0.72em), var(--ring-lit) calc(var(--r) - 0.68em), transparent calc(var(--r) - 0.64em));
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: var(--ring-o, 0);
+}

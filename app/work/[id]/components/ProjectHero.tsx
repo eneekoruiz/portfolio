@@ -184,6 +184,10 @@ export function ProjectHero({
   }, [shouldLoad, visible, screenInView, allowed, isInteracting, videoUrl]);
 
   const disableStudio = projectId === "rides24ofiziala";
+  // Width of the longest word of the title, in em of its face.
+  const longestWord = (
+    Math.max(4, ...title.split(/\s+/).map((word) => word.length)) * 0.66
+  ).toFixed(2);
 
   const enterStudio = () => {
     // Open from anywhere in the hero: nobody has to discover that the page
@@ -1057,9 +1061,12 @@ export function ProjectHero({
               className="relative flex flex-col items-center justify-center will-change-transform pointer-events-none"
             >
               <h1
-                className="font-black uppercase italic tracking-[-0.05em] leading-[0.85] text-center max-w-[1200px]"
+                className="font-black uppercase italic tracking-[-0.05em] leading-[0.85] text-center max-w-[1200px] px-[0.08em]"
                 style={{
-                  fontSize: "clamp(3rem, 11vw, 9rem)",
+                  // The longest word must fit the screen whole (about 0.6em a
+                  // letter in this face, plus the italic's lean): on a narrow
+                  // phone "RECORDATORIOS" at 11vw ran past both edges.
+                  fontSize: `min(clamp(3rem, 11vw, 9rem), calc((100vw - 3rem) / ${longestWord}))`,
                   color: accent,
                   textShadow: `0 30px 100px ${accent}40`,
                 }}
