@@ -31,4 +31,9 @@ export const PROJECT_MEDIA: Record<string, ProjectMedia> = {
     mobile: "/projects/who-are-ya-backend-mobile.jpg",
     title: "Who Are Ya?",
   },
+  tabs: {
+    src: "/projects/tabs.jpg",
+    mobile: "/projects/tabs-mobile.jpg",
+    title: "Tabs & Chords",
+  },
 };

@@ -24,6 +24,7 @@ export function useDnaColors(
       deportista: "#d9633a",
       eventos: "#4b5bd6",
       disenadora: "#b5508f",
+      tabs: "#2b8a7e",
     };
 
     // 1. Immediate priority: Hovered project in Selected Works

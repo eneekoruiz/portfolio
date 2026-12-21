@@ -6,6 +6,7 @@ const PROJECT_IDS = [
   "passwordmanager",
   "regla",
   "who-are-ya-backend",
+  "tabs",
   "rides24ofiziala",
 ];
 
@@ -54,6 +55,15 @@ const customStacks: Record<string, string[]> = {
     "EJS",
     "GitHub Actions",
   ],
+  tabs: [
+    "JavaScript",
+    "Web Audio API",
+    "AlphaTab",
+    "PWA",
+    "Service Worker",
+    "Tauri",
+    "Playwright",
+  ],
   rides24ofiziala: ["Java", "Swing", "JAX-WS", "ObjectDB", "JUnit", "Mockito"],
 };
 
@@ -63,6 +73,7 @@ const FALLBACK_TAGS: Record<string, string> = {
   passwordmanager: "Crypto & WebAuthn",
   regla: "Seguimiento del ciclo",
   "who-are-ya-backend": "Backend / REST API",
+  tabs: "Web Audio / DSP",
   rides24ofiziala: "SOAP / Distributed",
 };
 
@@ -77,6 +88,8 @@ const FALLBACK_DESCS: Record<string, string> = {
     "Seguimiento del ciclo menstrual, privado por defecto y sin conexión, con informes en PDF.",
   "who-are-ya-backend":
     "API REST en Node.js, Express y MongoDB, con panel de administración por sesión y CI.",
+  tabs:
+    "Tablaturas interactivas con AlphaTab, afinador por micrófono con Web Audio y uso completo sin conexión.",
   rides24ofiziala:
     "Proyecto de la carrera: servicio SOAP con JAX-WS, transacciones JPA con rollback y tests con JUnit y Mockito.",
 };

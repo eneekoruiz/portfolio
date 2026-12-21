@@ -53,7 +53,16 @@ export const PROJ_THEMES: Record<string, ProjectTheme> = {
     hasAudit: true,
   },
 
-
+  tabs: {
+    color: "#2b8a7e",
+    rgb: "43, 138, 126",
+    img: "radial-gradient(ellipse at 50% 120%, rgba(43,138,126,0.2) 0%, transparent 75%)",
+    gradient:
+      "radial-gradient(at 0% 0%, rgba(43,138,126,0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(43,138,126,0.08) 0px, transparent 50%)",
+    progress: 4,
+    btnText: "Ver Detalles",
+    hasAudit: true,
+  },
   recordatorios: {
     color: "#5688ec",
     rgb: "86, 136, 236",

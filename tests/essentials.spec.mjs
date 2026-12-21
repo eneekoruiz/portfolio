@@ -6,7 +6,7 @@ import { test, expect } from "@playwright/test";
  */
 
 // Deployed projects in the reel. The salon (client work) opens from Experience.
-const LIVE = ["recordatorios", "passwordmanager", "regla", "who-are-ya-backend"];
+const LIVE = ["recordatorios", "passwordmanager", "regla", "who-are-ya-backend", "tabs"];
 
 async function home(page) {
   await page.goto("/");
