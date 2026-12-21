@@ -6,6 +6,14 @@ import type { Lang } from "../../types";
 import { WELCOME_WORDS } from "../../data/welcome";
 import { lockBodyScroll } from "../../lib/body-scroll-lock";
 import { useMotionPolicy } from "../../hooks/useMotionEnabled";
+import {
+  CRANE,
+  addRise,
+  addSink,
+  groundFrom,
+  letterFrom,
+  RISE_SWEEP,
+} from "../../lib/sand-rise";
 
 const SKIP_LABELS: Record<Lang, string> = {
   es: "Saltar",
@@ -42,41 +50,6 @@ function revealUnits(word: string, lang: Lang): string[] {
   );
 }
 
-/**
- * Breaks a letter into grains of sand that the wind carries to the right.
- * Plain dots that only translate, scale and fade; removed when they land.
- */
-function scatter(container: HTMLElement, char: HTMLElement) {
-  const box = char.getBoundingClientRect();
-  const home = container.getBoundingClientRect();
-  if (box.width === 0) return;
-  const grains: HTMLElement[] = [];
-  const frag = document.createDocumentFragment();
-  for (let i = 0; i < GRAINS_PER_LETTER; i++) {
-    const grain = document.createElement("span");
-    grain.className = "overture-sand";
-    const size = 2.5 + Math.random() * 4;
-    grain.style.width = grain.style.height = `${size}px`;
-    grain.style.left = `${box.left - home.left + box.width * (0.15 + Math.random() * 0.7)}px`;
-    grain.style.top = `${box.top - home.top + box.height * (0.2 + Math.random() * 0.65)}px`;
-    if (i % 3 === 0) grain.dataset.tone = "light";
-    frag.appendChild(grain);
-    grains.push(grain);
-  }
-  container.appendChild(frag);
-  for (const grain of grains) {
-    gsap.to(grain, {
-      x: 120 + Math.random() * 320,
-      y: -70 + Math.random() * 100,
-      scale: 0.25,
-      opacity: 0,
-      duration: 1 + Math.random() * 0.7,
-      ease: "power2.out",
-      onComplete: () => grain.remove(),
-    });
-  }
-}
-
 interface CinematicOvertureProps {
   lang: Lang;
   /**
@@ -88,27 +61,21 @@ interface CinematicOvertureProps {
   onComplete: (skipped: boolean) => void;
 }
 
-/** Grains of sand each letter breaks into when the wind takes it. */
-const GRAINS_PER_LETTER = 16;
-
 /**
  * CinematicOverture — the "Bienvenido" prologue, ≈ 4 s, one GSAP timeline.
  *
- *   Act 1 · Awakening — film grain and a soft bloom, nothing else.
- *   Act 2 · Presence  — the welcome word rises letter by letter through a
- *           mask and holds a breath.
- *   Act 3 · Wind      — a gust crosses from the left. Each letter, as it is
- *           reached, wears away from its left edge and breaks into grains
- *           of sand that fly on with the wind. The same wind slides the
- *           curtain off the hero, left to right, and the hero's crane shot
- *           starts under it (onHandoff): the wind that took the welcome is
- *           the wind that lifts the name.
+ *   Act 1 · Sand     — grain, and the camera tilts down onto a bed of sand.
+ *   Act 2 · Welcome  — the word stands up out of the sand exactly as every
+ *           title on the page does (lib/sand-rise): the wind crosses, each
+ *           letter unfolds, gains depth and sheds the sand, with a ripple.
+ *   Act 3 · Hand-off — the wind returns and the word lies back down into the
+ *           sand, letter by letter; the curtain slides off with it and the
+ *           hero's crane shot starts underneath (onHandoff), so the name rises
+ *           from the same sand the welcome sank into.
  *
  * Performance: only transform, opacity and clip-path are animated (no layout,
- * no animated blur radius); the bloom is a pre-blurred gradient that only
- * scales, the curtain is a gradient sheet that only translates, and the
- * grains (≈ 90 dots) live for about a second. The overlay is removed from the
- * DOM when it finishes.
+ * no animated blur radius); the curtain is a gradient sheet that only
+ * translates. The overlay is removed from the DOM when it finishes.
  * Escape, Enter, Space or a click end it at once; the skip button is only
  * visible when it has keyboard focus.
  */
@@ -169,10 +136,32 @@ export function CinematicOverture({ lang, onHandoff, onComplete }: CinematicOver
     const q = <T extends Element>(selector: string) =>
       container.querySelector<T>(selector);
     const grain = q<HTMLElement>(".overture-grain");
-    const bloom = q<HTMLElement>(".overture-bloom");
     const sheet = q<HTMLElement>(".overture-sheet");
-    const gust = q<HTMLElement>(".overture-gust");
-    const chars = Array.from(container.querySelectorAll<HTMLElement>(".overture-char"));
+    const stage = q<HTMLElement>(".overture-stage");
+    const ground = q<HTMLElement>("[data-chapter-ground]");
+    const gust = q<HTMLElement>("[data-chapter-gust]");
+    const chars = Array.from(container.querySelectorAll<HTMLElement>("[data-rise-char]"));
+    if (!stage) return;
+
+    // The same ripple every title leaves in the sand, under each letter.
+    const ripple = (b: DOMRect) => {
+      const home = stage.getBoundingClientRect();
+      const ring = document.createElement("span");
+      ring.className = "chapter-ripple";
+      ring.setAttribute("aria-hidden", "true");
+      ring.style.left = `${b.left - home.left + b.width / 2}px`;
+      ring.style.top = `${b.bottom - home.top - b.height * 0.1}px`;
+      ring.style.width = `${b.width * 1.5}px`;
+      stage.appendChild(ring);
+      gsap.fromTo(
+        ring,
+        { scale: 0.2, opacity: 0.55 },
+        { scale: 1.6, opacity: 0, duration: 1.1, ease: "power2.out", force3D: false, onComplete: () => ring.remove() },
+      );
+    };
+
+    // Resting geometry, read before anything moves.
+    const boxes = chars.map((char) => char.getBoundingClientRect());
 
     const tl = gsap.timeline({
       defaults: { ease: "power3.out" },
@@ -183,59 +172,61 @@ export function CinematicOverture({ lang, onHandoff, onComplete }: CinematicOver
       },
     });
     tlRef.current = tl;
+    tl.set(chars, letterFrom());
+    if (ground) tl.set(ground, { ...groundFrom(), opacity: 0 });
 
-    // Act 1 · Awakening (compositor-only: opacity and scale).
-    tl.to(grain, { opacity: 0.05, duration: 0.9, ease: "power2.inOut" }, 0)
-      .to(bloom, { opacity: 1, scale: 1, duration: 1.6, ease: "expo.out" }, 0.2);
+    // Act 1 · The sand. Grain, and the camera tilts down onto the sand bed.
+    tl.to(grain, { opacity: 0.05, duration: 0.9, ease: "power2.inOut" }, 0);
+    if (ground) {
+      tl.to(ground, { opacity: 1, duration: 0.6, ease: "power1.out" }, 0.1)
+        .to(ground, { rotationX: 0, scale: 1, duration: CRANE * 0.8, ease: "power3.inOut" }, 0.1);
+    }
 
-    // Act 2 · Presence. The word rises through a mask.
-    tl.fromTo(
-      chars,
-      { y: 0, yPercent: 105, rotationX: -60 },
-      { yPercent: 0, rotationX: 0, duration: 0.8, stagger: 0.05, ease: "expo.out" },
-      0.75,
-    );
-
-    // The word has landed and holds still: the moment to let the page go.
-    // Releasing the lock switches motion back on, which restyles the page
-    // once; done here it costs nothing visible, and the sand under the
-    // curtain is already drawing when the wind uncovers it.
-    tl.add(() => {
-      unlock();
-      for (const type of scrollIntents)
-        window.addEventListener(type, onScrollIntent, { passive: true });
-    }, 2.08);
-
-    // Act 3 · Wind. A soft band of light crosses first; every letter wears
-    // away from its left edge when the wind reaches it, and breaks into
-    // grains that fly on to the right.
-    const WIND_AT = 2.3;
-    const LETTER_GAP = Math.min(0.06, 0.55 / Math.max(1, chars.length));
+    // Act 2 · The word stands up out of the sand, as every title does.
+    const RISE_FROM = 0.6;
     if (gust) {
       tl.fromTo(
         gust,
         { xPercent: -100, opacity: 0 },
-        { xPercent: 160, opacity: 1, duration: 1.3, ease: "power1.inOut" },
-        WIND_AT - 0.25,
+        { xPercent: 100, opacity: 1, duration: RISE_SWEEP + 0.7, ease: "power1.inOut" },
+        RISE_FROM - 0.4,
+      ).to(gust, { opacity: 0, duration: 0.4 }, ">-0.4");
+    }
+    addRise(tl, chars, RISE_FROM, boxes, (_, b) => ripple(b));
+
+    // The word stands and holds still: the moment to let the page go.
+    // Releasing the lock switches motion back on, which restyles the page
+    // once; done here it costs nothing visible, and the hero's sand under the
+    // curtain is already drawing when it is uncovered.
+    const HOLD = RISE_FROM + RISE_SWEEP + 1.05;
+    tl.add(() => {
+      unlock();
+      for (const type of scrollIntents)
+        window.addEventListener(type, onScrollIntent, { passive: true });
+    }, HOLD - 0.15);
+
+    // Act 3 · The wind comes back and the word lies down into the sand,
+    // letter by letter, left to right: the rise played backwards.
+    const SINK_AT = HOLD + 0.18;
+    if (gust) {
+      tl.fromTo(
+        gust,
+        { xPercent: -100, opacity: 0 },
+        { xPercent: 100, opacity: 1, duration: RISE_SWEEP + 0.6, ease: "power1.inOut" },
+        SINK_AT - 0.3,
       ).to(gust, { opacity: 0, duration: 0.35 }, ">-0.35");
     }
-    chars.forEach((char, i) => {
-      const at = WIND_AT + i * LETTER_GAP;
-      tl.add(() => scatter(container, char), at).to(
-        char,
-        { clipPath: "inset(-20% -20% -20% 105%)", x: 10, duration: 0.42, ease: "power2.in" },
-        at,
-      );
-    });
+    addSink(tl, chars, SINK_AT, boxes, (_, b) => ripple(b));
 
-    // The bloom opens, the curtain slides off the hero with the wind, and
-    // the hero's crane shot starts under it.
-    const SLIDE_AT = WIND_AT + 0.35;
-    tl.to(bloom, { opacity: 0, scale: 1.4, duration: 0.6, ease: "power2.in" }, SLIDE_AT - 0.2)
-      .to(grain, { opacity: 0, duration: 0.5 }, SLIDE_AT)
+    // As the last letters go down, the curtain slides off with the wind and
+    // the hero's crane shot starts under it: the name rises from the same
+    // sand the welcome sank into.
+    const SLIDE_AT = SINK_AT + 0.45;
+    tl.to(grain, { opacity: 0, duration: 0.5 }, SLIDE_AT)
       .set(container, { pointerEvents: "none" }, SLIDE_AT)
       .add(() => onHandoffRef.current?.(), SLIDE_AT)
-      .to(sheet, { xPercent: 100, duration: 1.05, ease: "power2.inOut" }, SLIDE_AT);
+      .to(sheet, { xPercent: 100, duration: 1.1, ease: "power2.inOut" }, SLIDE_AT)
+      .to(stage, { xPercent: 12, opacity: 0, duration: 0.8, ease: "power2.in" }, SLIDE_AT + 0.1);
 
     return () => {
       unlock();
@@ -256,18 +247,22 @@ export function CinematicOverture({ lang, onHandoff, onComplete }: CinematicOver
     >
       <div className="overture-sheet" aria-hidden="true" />
       <div className="overture-grain" aria-hidden="true" />
-      <div className="overture-bloom" aria-hidden="true" />
-      <div className="overture-gust" aria-hidden="true" />
 
-      <div className="relative z-10 flex flex-col items-center">
-        <div className="overture-word" aria-hidden="true" dir="auto">
-          {revealUnits(word, lang).map((char, i) => (
-            <span key={i} className="overture-mask">
-              <span className="overture-char">
+      {/* The welcome is set like the titles: the serif face, standing up out
+          of its own patch of sand (project-reel.css, .chapter-*). */}
+      <div className="overture-stage chapter-root relative z-10" data-chapter="chapter" aria-hidden="true">
+        <div className="chapter-sand">
+          <div className="chapter-ground" data-chapter-ground />
+          <div className="chapter-gust" data-chapter-gust />
+        </div>
+        <div className="chapter-title overture-word" data-size="chapter" dir="auto">
+          <span className="chapter-word" data-face="serif">
+            {revealUnits(word, lang).map((char, i) => (
+              <span key={i} className="chapter-char" data-rise-char>
                 {char === " " ? "\u00A0" : char}
               </span>
-            </span>
-          ))}
+            ))}
+          </span>
         </div>
       </div>
 

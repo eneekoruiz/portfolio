@@ -218,15 +218,15 @@ const DEFAULT_THEME = {
 
 const PROJECT_SUMMARIES: Record<string, { name: string; langs: string[] }> = {
   salon: {
-    name: "Salón de belleza",
+    name: "AGL Beauty Salon",
     langs: ["React", "TypeScript", "Next.js", "Firebase", "Google Calendar API", "Resend"],
   },
   recordatorios: {
-    name: "Recordatorios PWA",
+    name: "Recordatorios Élite",
     langs: ["React", "TypeScript", "PWA", "Zustand", "Prisma", "PostgreSQL", "MCP"],
   },
   passwordmanager: {
-    name: "Password Vault",
+    name: "Contras",
     langs: ["React", "TypeScript", "Web Crypto", "AES-GCM", "WebAuthn", "Firebase"],
   },
   regla: {
@@ -244,19 +244,19 @@ const PROJECT_SUMMARIES: Record<string, { name: string; langs: string[] }> = {
 
 
   nutricion: {
-    name: "Nutricionista",
+    name: "Alba Rogado",
     langs: ["Next.js", "TypeScript", "Firebase", "Stripe", "Zod"],
   },
   deportista: {
-    name: "Deportista",
+    name: "Mugituzfit",
     langs: ["Next.js", "React", "TypeScript", "Supabase"],
   },
   eventos: {
-    name: "Marca de eventos",
+    name: "RAK$ CLUB",
     langs: ["Next.js", "TypeScript", "Sanity", "Three.js", "React Three Fiber"],
   },
   disenadora: {
-    name: "Diseñadora gráfica",
+    name: "Nayla Aguado",
     langs: ["React", "TypeScript", "Vite", "Framer Motion", "Lenis"],
   },
 };
@@ -663,6 +663,19 @@ export default function ProjectPage() {
               <span className="xs:hidden">{TX[lang]?.back ?? "Back"}</span>
             </span>
           </button>
+          <div className="flex items-center gap-1">
+          {liveUrl && (
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Web · ${TX[lang]?.openDirect ?? "Open in a new tab"}`}
+              className="flex min-h-11 items-center gap-1.5 px-3 text-xs font-semibold text-ink outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-full"
+            >
+              Web
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          )}
           {githubUrl && (
             <a
               href={githubUrl}
@@ -674,6 +687,7 @@ export default function ProjectPage() {
               GitHub
             </a>
           )}
+          </div>
         </div>
       </header>
 

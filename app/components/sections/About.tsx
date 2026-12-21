@@ -24,12 +24,14 @@ function ValueCard({ item, index, motion }: { item: Tx["vals"][number]; index: n
       className={`materia-surface philosophy-card relative flex min-h-40 flex-col overflow-hidden rounded-[24px] border border-ink/15 p-5 md:p-6 ${index === 0 ? "bg-brand/5" : "bg-page/75"}`}
     >
       <div ref={visualRef} data-bento-visual className="relative z-10">
-        <span className="philosophy-icon mb-6 flex h-11 w-11 items-center justify-center rounded-[14px] text-brand" aria-hidden="true">
-          <Icon size={20} strokeWidth={1.75} />
-        </span>
-        <h3 className="mb-3 text-xl font-bold leading-tight tracking-[-0.04em] text-ink md:text-2xl">
-          {title}
-        </h3>
+        <div className="mb-3 flex items-center gap-3">
+          <span className="philosophy-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] text-brand" aria-hidden="true">
+            <Icon size={19} strokeWidth={1.75} />
+          </span>
+          <h3 className="min-w-0 text-xl font-bold leading-tight tracking-[-0.04em] text-ink md:text-[1.4rem]">
+            {title}
+          </h3>
+        </div>
         <p className="text-sm leading-relaxed text-lead">{description}</p>
       </div>
     </article>

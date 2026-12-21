@@ -14,19 +14,19 @@ const PLATES: Record<
 > = {
   salon: {
     number: "01",
-    title: "Salón de belleza",
+    title: "AGL Beauty Salon",
     mark: "SB",
     file: "scheduler/index.ts",
   },
   recordatorios: {
     number: "02",
-    title: "Recordatorios PWA",
+    title: "Recordatorios Élite",
     mark: "TSK",
     file: "sync/syncManager.ts",
   },
   passwordmanager: {
     number: "03",
-    title: "Password Vault",
+    title: "Contras",
     mark: "SEC",
     file: "cryptoVault.ts",
   },
@@ -50,25 +50,25 @@ const PLATES: Record<
   },
   nutricion: {
     number: "07",
-    title: "Nutricionista",
+    title: "Alba Rogado",
     mark: "NU",
     file: "api/webhooks/stripe/route.ts",
   },
   deportista: {
     number: "08",
-    title: "Deportista",
+    title: "Mugituzfit",
     mark: "FIT",
     file: "admin/EditableField.tsx",
   },
   eventos: {
     number: "09",
-    title: "Marca de eventos",
+    title: "RAK$ CLUB",
     mark: "3D",
     file: "AirplaneExperience.tsx",
   },
   disenadora: {
     number: "10",
-    title: "Diseñadora gráfica",
+    title: "Nayla Aguado",
     mark: "DG",
     file: "components/TiltCard.tsx",
   },

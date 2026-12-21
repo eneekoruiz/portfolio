@@ -43,6 +43,7 @@ import { TX } from "../../../data/translations";
 import { ProjectVisual } from "../../../components/motion/ProjectVisual";
 import { PROJECT_MEDIA } from "../../../data/project-media";
 import { CODE_SNIPPETS } from "../../../data/projects";
+import { canEmbed } from "../../../data/live-urls";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -89,7 +90,9 @@ export function ProjectHero({
   const staticStudioLayout = !allowed;
   const [embeddingOrigin, setEmbeddingOrigin] = useState<string | null>(null);
   useEffect(() => setEmbeddingOrigin(window.location.origin), []);
-  const embeddingAllowed = embeddingOrigin !== null;
+  // Only sites that allow framing get the live frame; the others refuse it
+  // and would leave a black screen, so they get a card that opens them.
+  const embeddingAllowed = embeddingOrigin !== null && canEmbed(liveUrl);
   const heroRef = useRef<HTMLDivElement>(null);
   const bgImageRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);

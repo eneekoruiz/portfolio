@@ -6,8 +6,9 @@
 }
 .projects-reel-item {
   display: flex;
-  flex: 0 0 min(86vw, 1080px);
-  height: min(calc(100svh - 9rem), 680px);
+  /* As wide as the screen allows, with the next card peeking in. */
+  flex: 0 0 min(88vw, 1240px);
+  height: min(calc(100svh - 9rem), 720px);
   min-width: 0;
   min-height: 0;
 }
@@ -119,8 +120,8 @@
 }
 @media (max-width: 767px) {
   .projects-reel-item {
-    /* The next card peeks in: there is more to the side. */
-    flex-basis: calc(100vw - 3.75rem);
+    /* Nearly the whole width; the next card still peeks in. */
+    flex-basis: calc(100vw - 2.6rem);
     height: min(calc(100svh - 10.5rem), 620px);
   }
   .projects-reel-item [data-expanded="true"] .work-preview {
@@ -295,12 +296,8 @@
    "MIS proyectos." gets a screen of its own before the reel, like the name
    on the hero: the projects are the point of the page. */
 .projects-chapter {
-  /* Skipped until it nears the screen, so its title font isn't requested
-     with the first paint of the hero. */
-  content-visibility: auto;
-  contain-intrinsic-size: auto min(90svh, 860px);
   display: flex;
-  min-height: min(90svh, 860px);
+  min-height: min(70svh, 700px);
   /* The wind below carries the words past the edge: no sideways scroll. */
   overflow-x: clip;
   view-timeline: --chapter block;
@@ -451,63 +448,60 @@
   }
 }
 
-/* Leaving "Mis proyectos": the wind that raised the title takes it away. From
-   the moment the title passes the middle of the screen, every letter is
-   carried to the right, the later ones further, so the word comes apart like
-   sand blown off a ridge; the words thin out and the sand under them fades
-   while the first project takes the screen. The letters move with the
-   `translate` and `rotate` properties, which add to the transform the rise
-   leaves on them instead of fighting it. Scroll-driven in CSS: it runs on the
-   compositor, backwards too, and costs no script. Where the browser has no
-   scroll timelines the title simply scrolls away. */
-@supports (animation-timeline: view()) {
+/* From "Mis proyectos" to the first project, the way a case study opens:
+   the title holds the screen (sticky) while the reel rises from depth,
+   tilted back like the studio screen, and as it arrives the title recedes,
+   smaller and higher, and fades. One scroll, no pin, no gap, and nothing is
+   cut: the title stays whole. Scroll-driven in CSS (compositor, reversible).
+   Without scroll timelines the title simply sits above the reel. */
+@supports (animation-timeline: view()) and (timeline-scope: --reel) {
   @media (prefers-reduced-motion: no-preference) {
-    /* No fill: outside its range (the title resting, or long gone) the
-       animation is not in effect, so the letters are not kept on layers of
-       their own. The range ends only once the title is off the top. */
-    .projects-chapter .chapter-char {
-      animation: chapter-blown linear none;
-      animation-timeline: --chapter;
-      animation-range: cover 50% cover 92%;
+    .projects-reel-stage {
+      timeline-scope: --reel;
     }
-    .projects-chapter .chapter-word {
-      animation: chapter-thin linear none;
-      animation-timeline: --chapter;
-      animation-range: cover 50% cover 92%;
+    .projects-chapter {
+      position: sticky;
+      top: 0;
+      z-index: 0;
+      min-height: 100svh;
+      animation: chapter-recede linear both;
+      animation-timeline: --reel;
+      animation-range: entry 0% entry 85%;
     }
-    .projects-chapter .chapter-sand {
-      animation: chapter-sand-away linear none;
-      animation-timeline: --chapter;
-      animation-range: cover 50% cover 92%;
+    .projects-reel-viewport {
+      position: relative;
+      z-index: 1;
+      view-timeline: --reel block;
+      perspective: 1400px;
+    }
+    .projects-reel-nav {
+      position: relative;
+      z-index: 1;
+    }
+    .projects-reel-viewport > .projects-reel {
+      transform-origin: 50% 0%;
+      animation: reel-rise linear both;
+      animation-timeline: --reel;
+      animation-range: entry 0% entry 90%;
     }
   }
 }
-@keyframes chapter-blown {
-  0% {
-    translate: 0 0;
-    rotate: 0deg;
-  }
-  62%,
-  100% {
-    translate: calc(3vw + var(--k, 0) * 2.4vw) calc(var(--j, 0) * 0.9vw - 1.5vw);
-    rotate: calc(var(--j, 0) * 5deg);
+@keyframes chapter-recede {
+  to {
+    translate: 0 -16svh;
+    scale: 0.8;
+    opacity: 0;
   }
 }
-@keyframes chapter-thin {
-  0%,
-  14% {
+@keyframes reel-rise {
+  from {
+    translate: 0 8svh;
+    rotate: x 16deg;
+    scale: 0.84;
+    opacity: 0;
+  }
+  45% {
     opacity: 1;
-  }
-  62%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes chapter-sand-away {
-  48%,
-  100% {
-    opacity: 0;
-    transform: translateY(-6%) scale(1.05);
   }
 }
 .github-title {
@@ -561,10 +555,7 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 86vw auto 620px;
 }
-#skills,
-#values,
-#contact,
-#github {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
-}
+/* Whole sections are NOT skipped: Safari has no scroll anchoring, so a
+   section swapping its placeholder height for its real one above the reader
+   moved the page under their finger (the jumps when scrolling a little down
+   and back up). */

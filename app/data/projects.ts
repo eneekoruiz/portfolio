@@ -22,8 +22,8 @@ export const PROJECTS_CONTENT: Record<
 > = {
   salon: {
     es: {
-      title: "Salón de belleza",
-      subtitle: "Reservas online para un salón",
+      title: "AGL Beauty Salon",
+      subtitle: "Reservas online para un salón de belleza",
       role: "Desarrollador full stack · proyecto para clienta",
       objective: "La clienta llevaba la agenda a mano y por teléfono. Necesitaba que sus clientas reservaran solas, sin dobles reservas, y seguir viendo todo en su Google Calendar.",
       algorithmH: "Servicios con tiempo de espera",
@@ -36,8 +36,8 @@ export const PROJECTS_CONTENT: Record<
       techBadges: ["React", "TypeScript", "Next.js", "Firebase", "Google Calendar API", "Resend"],
     },
     en: {
-      title: "Beauty salon",
-      subtitle: "Online booking for a salon",
+      title: "AGL Beauty Salon",
+      subtitle: "Online booking for a beauty salon",
       role: "Full stack developer · client project",
       objective: "The owner ran her diary by hand and over the phone. She needed clients to book on their own, with no double bookings, while still seeing everything in her Google Calendar.",
       algorithmH: "Services with waiting time",
@@ -50,8 +50,8 @@ export const PROJECTS_CONTENT: Record<
       techBadges: ["React", "TypeScript", "Next.js", "Firebase", "Google Calendar API", "Resend"],
     },
     eu: {
-      title: "Edertasun-aretoa",
-      subtitle: "Online erreserbak areto batentzat",
+      title: "AGL Beauty Salon",
+      subtitle: "Online erreserbak edertasun-areto batentzat",
       role: "Full stack garatzailea · bezero-proiektua",
       objective: "Jabeak agenda eskuz eta telefonoz eramaten zuen. Bezeroek beraiek erreserbatzea behar zuen, erreserba bikoitzik gabe, eta dena bere Google Calendarren ikusten jarraitzea.",
       algorithmH: "Itxaronaldia duten zerbitzuak",
@@ -66,7 +66,7 @@ export const PROJECTS_CONTENT: Record<
   },
   recordatorios: {
     es: {
-      title: "Recordatorios PWA",
+      title: "Recordatorios Élite",
       subtitle: "PWA offline-first con sincronización incremental",
       role: "Desarrollador Full Stack",
       objective:
@@ -93,7 +93,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     en: {
-      title: "Recordatorios PWA",
+      title: "Recordatorios Élite",
       subtitle: "Offline-first PWA with incremental sync",
       role: "Full Stack Developer",
       objective:
@@ -120,7 +120,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     eu: {
-      title: "Recordatorios PWA",
+      title: "Recordatorios Élite",
       subtitle: "Offline-first PWA, sinkronizazio inkrementalarekin",
       role: "Full Stack Garatzailea",
       objective:
@@ -149,7 +149,7 @@ export const PROJECTS_CONTENT: Record<
   },
   passwordmanager: {
     es: {
-      title: "Password Vault",
+      title: "Contras",
       subtitle: "Cifrado en el cliente y desbloqueo con passkey",
       role: "Desarrollador Full Stack",
       objective:
@@ -174,7 +174,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     en: {
-      title: "Password Vault",
+      title: "Contras",
       subtitle: "Client-side encryption and passkey unlock",
       role: "Full Stack Developer",
       objective:
@@ -199,7 +199,7 @@ export const PROJECTS_CONTENT: Record<
       ],
     },
     eu: {
-      title: "Password Vault",
+      title: "Contras",
       subtitle: "Bezeroan zifratzea eta passkey bidez desblokeatzea",
       role: "Full Stack Garatzailea",
       objective:
@@ -391,8 +391,8 @@ export const PROJECTS_CONTENT: Record<
   },
   nutricion: {
     es: {
-      title: "Nutricionista",
-      subtitle: "Web, panel y pagos con Stripe",
+      title: "Alba Rogado",
+      subtitle: "Web de una nutricionista, con panel y pagos con Stripe",
       role: "Desarrollador full stack · proyecto para clienta",
       objective: "Una nutricionista quería captar clientes desde su web, vender sus planes en línea y cambiar textos, servicios y testimonios sin pedírselo a nadie.",
       algorithmH: "Panel de administración",
@@ -405,8 +405,8 @@ export const PROJECTS_CONTENT: Record<
       techBadges: ["Next.js", "TypeScript", "Firebase", "Stripe", "Zod", "Tailwind"],
     },
     en: {
-      title: "Nutritionist",
-      subtitle: "Website, admin panel and Stripe payments",
+      title: "Alba Rogado",
+      subtitle: "A nutritionist’s website, with admin panel and Stripe payments",
       role: "Full stack developer · client project",
       objective: "A nutritionist wanted her website to bring in clients, sell her plans online and let her change copy, services and testimonials without asking anyone.",
       algorithmH: "Admin panel",
@@ -419,8 +419,8 @@ export const PROJECTS_CONTENT: Record<
       techBadges: ["Next.js", "TypeScript", "Firebase", "Stripe", "Zod", "Tailwind"],
     },
     eu: {
-      title: "Nutrizionista",
-      subtitle: "Webgunea, panela eta Stripe ordainketak",
+      title: "Alba Rogado",
+      subtitle: "Nutrizionista baten webgunea, panela eta Stripe ordainketak",
       role: "Full stack garatzailea · bezero-proiektua",
       objective: "Nutrizionista batek bere webgunetik bezeroak erakarri, bere planak online saldu eta testuak, zerbitzuak eta testigantzak inori eskatu gabe aldatu nahi zituen.",
       algorithmH: "Administrazio-panela",
@@ -435,8 +435,8 @@ export const PROJECTS_CONTENT: Record<
   },
   deportista: {
     es: {
-      title: "Deportista y creadora de contenido",
-      subtitle: "Web que ella misma edita",
+      title: "Mugituzfit",
+      subtitle: "Entrenamiento online: una web que la deportista edita sola",
       role: "Desarrollador full stack · proyecto para clienta",
       objective: "Ella cambia programas, fotos y textos a menudo. El objetivo era que pudiera hacerlo sola, sobre la propia web, sin depender de un desarrollador.",
       algorithmH: "Editar sobre la página",
@@ -449,8 +449,8 @@ export const PROJECTS_CONTENT: Record<
       techBadges: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind", "Framer Motion"],
     },
     en: {
-      title: "Athlete and content creator",
-      subtitle: "A website she edits herself",
+      title: "Mugituzfit",
+      subtitle: "Online training: a website the athlete edits herself",
       role: "Full stack developer · client project",
       objective: "She changes programmes, photos and copy often. The goal was for her to do it alone, on the site itself, without depending on a developer.",
       algorithmH: "Editing on the page",
@@ -463,8 +463,8 @@ export const PROJECTS_CONTENT: Record<
       techBadges: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind", "Framer Motion"],
     },
     eu: {
-      title: "Kirolaria eta eduki-sortzailea",
-      subtitle: "Berak editatzen duen webgunea",
+      title: "Mugituzfit",
+      subtitle: "Online entrenamendua: kirolariak berak editatzen duen webgunea",
       role: "Full stack garatzailea · bezero-proiektua",
       objective: "Programak, argazkiak eta testuak sarri aldatzen ditu. Helburua berak bakarrik egin ahal izatea zen, webgunean bertan, garatzaile baten menpe egon gabe.",
       algorithmH: "Orrian bertan editatu",
@@ -479,8 +479,8 @@ export const PROJECTS_CONTENT: Record<
   },
   eventos: {
     es: {
-      title: "Marca de eventos",
-      subtitle: "Revista digital con escena 3D",
+      title: "RAK$ CLUB",
+      subtitle: "Revista digital de una marca de eventos, con escena 3D",
       role: "Desarrollador full stack · proyecto para cliente",
       objective: "Una marca de eventos quería una revista digital propia: publicar artículos, ediciones y galerías sin pedir un despliegue cada vez, y una portada que se recordara.",
       algorithmH: "Panel editorial en Sanity",
@@ -493,8 +493,8 @@ export const PROJECTS_CONTENT: Record<
       techBadges: ["Next.js", "TypeScript", "Sanity", "Three.js", "React Three Fiber", "GSAP"],
     },
     en: {
-      title: "Events brand",
-      subtitle: "Digital magazine with a 3D scene",
+      title: "RAK$ CLUB",
+      subtitle: "An events brand’s digital magazine, with a 3D scene",
       role: "Full stack developer · client project",
       objective: "An events brand wanted its own digital magazine: publish articles, issues and galleries without asking for a deploy each time, and a front page people remember.",
       algorithmH: "Editorial panel in Sanity",
@@ -507,8 +507,8 @@ export const PROJECTS_CONTENT: Record<
       techBadges: ["Next.js", "TypeScript", "Sanity", "Three.js", "React Three Fiber", "GSAP"],
     },
     eu: {
-      title: "Ekitaldi-marka",
-      subtitle: "Aldizkari digitala 3D eszena batekin",
+      title: "RAK$ CLUB",
+      subtitle: "Ekitaldi-marka baten aldizkari digitala, 3D eszenarekin",
       role: "Full stack garatzailea · bezero-proiektua",
       objective: "Ekitaldi-marka batek bere aldizkari digitala nahi zuen: artikuluak, aleak eta galeriak argitaratu, aldi bakoitzean zabaltzerik eskatu gabe, eta gogoratzeko moduko azala.",
       algorithmH: "Argitalpen-panela Sanityn",
@@ -523,8 +523,8 @@ export const PROJECTS_CONTENT: Record<
   },
   disenadora: {
     es: {
-      title: "Diseñadora gráfica",
-      subtitle: "Portfolio visual",
+      title: "Nayla Aguado",
+      subtitle: "Portfolio visual de una diseñadora gráfica",
       role: "Desarrollador frontend · proyecto para clienta",
       objective: "Una diseñadora gráfica necesitaba un portfolio donde su trabajo fuera lo primero: branding, packaging, editorial, fotografía, merchandising e ilustración.",
       algorithmH: "React, Vite y CSS Modules",
@@ -537,8 +537,8 @@ export const PROJECTS_CONTENT: Record<
       techBadges: ["React", "TypeScript", "Vite", "Framer Motion", "Lenis", "CSS Modules"],
     },
     en: {
-      title: "Graphic designer",
-      subtitle: "Visual portfolio",
+      title: "Nayla Aguado",
+      subtitle: "A graphic designer’s visual portfolio",
       role: "Frontend developer · client project",
       objective: "A graphic designer needed a portfolio where her work comes first: branding, packaging, editorial, photography, merchandise and illustration.",
       algorithmH: "React, Vite and CSS Modules",
@@ -551,8 +551,8 @@ export const PROJECTS_CONTENT: Record<
       techBadges: ["React", "TypeScript", "Vite", "Framer Motion", "Lenis", "CSS Modules"],
     },
     eu: {
-      title: "Diseinatzaile grafikoa",
-      subtitle: "Portfolio bisuala",
+      title: "Nayla Aguado",
+      subtitle: "Diseinatzaile grafiko baten portfolio bisuala",
       role: "Frontend garatzailea · bezero-proiektua",
       objective: "Diseinatzaile grafiko batek bere lana lehenik ageri zen portfolio bat behar zuen: branding-a, packaging-a, editoriala, argazkigintza, merchandisinga eta ilustrazioa.",
       algorithmH: "React, Vite eta CSS Modules",

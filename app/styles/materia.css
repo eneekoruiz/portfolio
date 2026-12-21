@@ -378,50 +378,14 @@ html[data-umbral]::view-transition-new(project-surface) {
   background: var(--surface-color);
   color: white;
 }
-.skill-orbit {
-  position: relative;
-  perspective: 900px;
-  touch-action: pan-y;
-}
-.skill-orbit[data-orbit-active] {
-  height: 160px;
-  cursor: grab;
-  user-select: none;
-}
-.skill-orbit[data-orbit-active]:active {
-  cursor: grabbing;
-}
 .skill-orbit-pill {
-  border-color: color-mix(in srgb, var(--surface-color) 55%, transparent);
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--surface-color) 20%, var(--page)),
-    color-mix(in srgb, var(--surface-color) 7%, var(--page))
-  );
-  box-shadow: 0 8px 24px -15px var(--surface-color);
   white-space: nowrap;
-  position: relative;
   direction: ltr;
   unicode-bidi: isolate;
-}
-.skill-orbit-pill::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: 1px solid var(--surface-color);
-  background: linear-gradient(130deg, #ffffff70, transparent 60%);
-  opacity: calc(var(--pill-light, 0) * 0.65);
-  pointer-events: none;
 }
 .philosophy-card:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 4px;
-}
-.skill-orbit[data-orbit-active] .skill-orbit-pill {
-  position: absolute;
-  left: 50%;
-  top: 50%;
 }
 html[data-lite="1"] .materia-surface {
   background: var(--page);
@@ -618,10 +582,7 @@ html[dir="rtl"] .hero-prism {
   .project-visual-frame {
     transform: none !important;
   }
-  .skill-orbit-pill::after {
-    display: none;
   }
-}
 
 /* Portalled to the document so animated navigation controls cannot become its
    containing block. Position is measured only when opened or resized. */
@@ -1161,8 +1122,11 @@ body::after {
    same type, so the handoff onto the real page is a dissolve, not a cut. */
 .umbral-veil {
   position: absolute;
-  inset: 0;
-  clip-path: inset(0% 0% 0% 0%);
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100lvh;
+  will-change: transform;
   /* The project's own colour, lit from above so it reads as a surface. */
   background:
     radial-gradient(
@@ -1198,7 +1162,7 @@ body::after {
    strokes above and below, or the last letter shows cut for a moment. */
 .umbral-word {
   display: inline-block;
-  overflow: hidden;
+  overflow: visible;
   white-space: nowrap;
   padding: 0.14em 0.32em 0.18em 0.16em;
   margin: -0.14em -0.32em -0.18em -0.16em;
@@ -1496,6 +1460,12 @@ body.studio-active [data-umbral-destination] {
   line-height: 1.05;
   letter-spacing: -0.01em;
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.xp-client-kind {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  opacity: 0.7;
 }
 .xp-client-desc {
   font-size: 0.95rem;

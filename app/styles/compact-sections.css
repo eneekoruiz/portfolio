@@ -102,32 +102,36 @@
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
-#skills .skill-orbit {
-  margin-top: 0.85rem;
-  min-height: 110px;
-  gap: 0.5rem;
-}
-#skills .skill-orbit[data-orbit-active] {
-  height: 140px;
+#skills .skill-chips {
+  gap: 0.45rem;
 }
 #skills .skill-orbit-pill {
-  padding: 0.35rem 0.65rem;
+  padding: 0.32rem 0.6rem;
   border-radius: 8px;
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1.25;
-  background: color-mix(in srgb, var(--page) 90%, var(--surface-color));
-  border: 1px solid color-mix(in srgb, var(--surface-color) 40%, var(--ink) 15%);
-  box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--surface-color) 25%, transparent);
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--lead);
+  background: color-mix(in srgb, var(--page) 92%, var(--surface-color));
+  border: 1px solid color-mix(in srgb, var(--surface-color) 22%, var(--ink) 10%);
+  letter-spacing: 0.01em;
+  transition: translate 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, color 0.25s;
 }
-#skills .skill-orbit-pill > span {
-  width: 6px;
-  height: 6px;
-  margin-inline-end: 6px;
-  border-radius: 50%;
-  color: var(--surface-color);
+/* The stack used most: ink, not grey, and a touch larger. */
+#skills .skill-orbit-pill[data-core] {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--surface-color) 55%, var(--ink) 10%);
+  background: color-mix(in srgb, var(--page) 84%, var(--surface-color));
+}
+@media (hover: hover) {
+  #skills .skill-orbit-pill:hover {
+    translate: 0 -2px;
+    color: var(--ink);
+    border-color: var(--surface-color);
+  }
 }
 #skills .skill-orbit-help {
   margin-top: 0.6rem;

@@ -1,32 +1,5 @@
 import { test, expect } from "@playwright/test";
 
-test.afterEach(async ({ page }, info) => {
-  if (info.status === info.expectedStatus) return;
-  await info.attach("orbit-cleanup-state", {
-    body: JSON.stringify(
-      await page
-        .locator("[data-skill-card]")
-        .first()
-        .evaluate((card) => ({
-          motion: document.documentElement.dataset.motion,
-          active: card
-            .querySelector(".skill-orbit")
-            ?.getAttribute("data-orbit-active"),
-          pills: [...card.querySelectorAll("[data-orbit-pill]")].map(
-            (pill) => ({
-              text: pill.textContent,
-              hasStyle: pill.hasAttribute("style"),
-              style: pill.getAttribute("style"),
-              css: pill.style.cssText,
-              html: pill.outerHTML,
-            }),
-          ),
-        })),
-    ),
-    contentType: "application/json",
-  });
-});
-
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     if (window.top !== window) return;
@@ -54,87 +27,29 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test("technology orbits auto-run under shared motion control and release styles when paused", async ({
-  page,
-}, info) => {
-  test.skip(
-    info.project.name !== "desktop",
-    "Orbit motion is desktop-only by default",
-  );
-  await page.addInitScript(() => {
-    window.__orbitResizeDeliveries = [];
-    const NativeResizeObserver = window.ResizeObserver;
-    window.ResizeObserver = class extends NativeResizeObserver {
-      constructor(callback) {
-        super((entries, observer) => {
-          const orbit = entries.find((entry) =>
-            entry.target.matches(".skill-orbit"),
-          );
-          if (orbit)
-            window.__orbitResizeDeliveries.push({
-              target: orbit.target,
-              deliver: () => callback(entries, observer),
-            });
-          callback(entries, observer);
-        });
-      }
-    };
-    sessionStorage.setItem("portfolio-motion-enabled", "true");
-    Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 16 });
-    Object.defineProperty(navigator, "deviceMemory", { get: () => 8 });
-  });
+test("technology cards lay every name out flat, main stack first", async ({ page }) => {
   await page.goto("/");
   const card = page.locator("[data-skill-card]").first();
   await card.scrollIntoViewIfNeeded();
-  const orbit = card.locator(".skill-orbit");
-  const motionToggle = page.locator("[data-motion-toggle]");
-  await expect(motionToggle).toHaveAttribute("aria-pressed", "true");
-  await expect(card.getByRole("button")).toHaveCount(0);
-  await orbit.scrollIntoViewIfNeeded();
-  await expect(orbit).toHaveAttribute("data-orbit-active", "true");
-  await expect(orbit).toBeVisible();
-  // Expanding the card can put the orbit below the viewport. Offscreen motion
-  // intentionally pauses, so observe it before asserting rotation.
-  await orbit.scrollIntoViewIfNeeded();
-  await expect(orbit).toBeInViewport();
-  const pill = orbit.locator("[data-orbit-pill]").first();
-  const initial = await pill.getAttribute("style");
-  await expect.poll(() => pill.getAttribute("style")).not.toBe(initial);
-  await orbit.focus();
-  const beforeDrag = await pill.getAttribute("style");
-  const box = await orbit.boundingBox();
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(box.x + box.width / 2 + 65, box.y + box.height / 2, {
-    steps: 8,
-  });
-  await page.mouse.up();
-  await expect.poll(() => pill.getAttribute("style")).not.toBe(beforeDrag);
-  await motionToggle.click();
-  await expect(motionToggle).toHaveAttribute("aria-pressed", "false");
-  await expect(page.locator("[data-orbit-active]")).toHaveCount(0);
-  // A queued notification from the retired observer must not restart the orbit.
-  const delivered = await card.locator(".skill-orbit").evaluate((orbit) => {
-    const notifications = window.__orbitResizeDeliveries.filter(
-      (notification) => notification.target === orbit,
-    );
-    for (const notification of notifications) notification.deliver();
-    return notifications.length;
-  });
-  expect(delivered).toBeGreaterThan(0);
-  await page.waitForTimeout(250);
-  for (const chip of await card.locator("[data-orbit-pill]").all()) {
-    await expect(chip).toBeVisible();
-    await expect
-      .poll(() => chip.evaluate((element) => element.style.cssText))
-      .toBe("");
-    await expect(chip).toHaveCSS("transform", "none");
-    await expect(chip).toHaveCSS("opacity", "1");
-  }
-  await motionToggle.click();
-  await expect(motionToggle).toHaveAttribute("aria-pressed", "true");
-  await expect(orbit).toHaveAttribute("data-orbit-active", "true");
-  await page.screenshot({ path: info.outputPath("technology-orbits.png") });
+  const pills = card.locator("[data-orbit-pill]");
+  expect(await pills.count()).toBeGreaterThan(3);
+  // Flat chips: no inline transforms, no overlap between neighbours.
+  const boxes = await pills.evaluateAll((els) =>
+    els.map((el) => {
+      const r = el.getBoundingClientRect();
+      return { x: r.x, y: r.y, w: r.width, h: r.height, style: el.getAttribute("style") ?? "", core: el.hasAttribute("data-core") };
+    }),
+  );
+  for (const b of boxes) expect(b.style).not.toContain("transform");
+  for (let i = 0; i < boxes.length; i++)
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i], b = boxes[j];
+      const overlap = a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.y + b.h - 1 && b.y < a.y + a.h - 1;
+      expect(overlap).toBe(false);
+    }
+  // The main stack leads: no core chip after a secondary one.
+  const firstRest = boxes.findIndex((b) => !b.core);
+  if (firstRest >= 0) expect(boxes.slice(firstRest).some((b) => b.core)).toBe(false);
 });
 
 test("hero is static by default on touch and pointer letters recover after interrupted hover", async ({

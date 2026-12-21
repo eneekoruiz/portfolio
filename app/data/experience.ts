@@ -9,6 +9,8 @@ import type { Lang } from "../types";
 
 export interface ClientProject {
   key: string;
+  /** The project's own name, as its site shows it (same in every language). */
+  brand: string;
   stack: readonly string[];
   /** Case study (/work/<id>) the card opens, when the project has one. */
   caseStudy?: string;
@@ -24,11 +26,11 @@ export const CLIENTS_DATES = "04/2026 – 08/2026";
 
 /** Stacks as in the CV. */
 export const CLIENT_PROJECTS: readonly ClientProject[] = [
-  { key: "salon", stack: ["React", "TypeScript", "Firebase", "Resend"], caseStudy: "salon" },
-  { key: "nutrition", stack: ["Next.js", "Firebase", "Stripe"], caseStudy: "nutricion" },
-  { key: "athlete", stack: ["React", "Supabase"], caseStudy: "deportista" },
-  { key: "events", stack: ["Next.js", "Three.js", "Sanity"], caseStudy: "eventos" },
-  { key: "designer", stack: ["React", "Framer Motion"], caseStudy: "disenadora" },
+  { key: "salon", brand: "AGL Beauty Salon", stack: ["React", "TypeScript", "Firebase", "Resend"], caseStudy: "salon" },
+  { key: "nutrition", brand: "Alba Rogado", stack: ["Next.js", "Firebase", "Stripe"], caseStudy: "nutricion" },
+  { key: "athlete", brand: "Mugituzfit", stack: ["React", "Supabase"], caseStudy: "deportista" },
+  { key: "events", brand: "RAK$ CLUB", stack: ["Next.js", "Three.js", "Sanity"], caseStudy: "eventos" },
+  { key: "designer", brand: "Nayla Aguado", stack: ["React", "Framer Motion"], caseStudy: "disenadora" },
 ];
 
 export interface ExperienceCopy {

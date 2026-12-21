@@ -79,3 +79,33 @@ export function clearRise(chars: HTMLElement[]) {
     char.style.removeProperty("--sand");
   }
 }
+
+/**
+ * The rise played backwards: each letter, when the wind reaches it, takes the
+ * sand back (--sand 0 → 1), loses its depth and lies down into its mould,
+ * fading as it goes. Used by the welcome word, so it leaves the screen the
+ * way every title arrives.
+ */
+export function addSink(
+  tl: gsap.core.Timeline,
+  chars: HTMLElement[],
+  at: number,
+  boxes: DOMRect[],
+  onLetter?: (index: number, box: DOMRect) => void,
+  sweep = RISE_SWEEP * 0.8,
+) {
+  const delays = riseDelays(boxes, sweep);
+  chars.forEach((char, i) => {
+    const t = at + delays[i];
+    if (onLetter) tl.add(() => onLetter(i, boxes[i]), t + 0.25);
+    tl.to(char, { "--sand": 1, duration: 0.35, ease: "power2.out" }, t)
+      .to(char, { "--name-dig": 0, duration: 0.4, ease: "power2.in" }, t + 0.1)
+      .to(
+        char,
+        { rotationX: 72, scale: 0.9, yPercent: 6, duration: 0.55, ease: "power3.in", transformPerspective: 700, transformOrigin: "50% 88%" },
+        t + 0.15,
+      )
+      .to(char, { opacity: 0, duration: 0.3, ease: "power1.in" }, t + 0.42);
+  });
+  return { end: at + sweep + 0.72 };
+}
