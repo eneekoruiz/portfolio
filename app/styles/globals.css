@@ -42,6 +42,9 @@
 }
 
 html {
+  /* iOS paints this under its toolbars and in the scroll bounce: without it
+     a white band showed at the bottom of the page. */
+  background-color: var(--page);
   scroll-behavior: smooth;
   overscroll-behavior-y: none;
   overflow-x: clip;
@@ -1171,5 +1174,13 @@ a[role="button"]:active,
   .umbral-surface {
     bottom: auto !important;
     height: 100lvh !important;
+  }
+
+  /* The case study hero while GSAP pins it: ScrollTrigger writes the height
+     it measured on load in px (the small viewport), so when Safari's toolbars
+     slid away the hero's tinted layer stopped short of the bottom. */
+  .pin-spacer > [data-studio-phase] {
+    height: 100lvh !important;
+    max-height: none !important;
   }
 }
