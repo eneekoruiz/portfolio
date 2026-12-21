@@ -40,37 +40,64 @@ function Chip({ name }: { name: string }) {
 
 /**
  * Closed, the languages keep to one line: as many whole chips as fit, then
- * "+N" for the rest. The count is measured, not guessed from the number of
- * languages, so three long names never push "+N" onto a second line.
- * Open, every language shows, wrapping as needed.
+ * "+N" for the rest, right after the last chip (not at the far end of the
+ * row). The chips are measured in an invisible copy, so three long names
+ * never push "+N" onto a second line. Open, every language shows, wrapping.
  */
 function LangChips({ languages, open }: { languages: string[]; open: boolean }) {
-  const rowRef = useRef<HTMLSpanElement>(null);
-  const [hidden, setHidden] = useState(0);
+  const wrapRef = useRef<HTMLSpanElement>(null);
+  const measureRef = useRef<HTMLSpanElement>(null);
+  const [shown, setShown] = useState(languages.length);
   useLayoutEffect(() => {
-    const row = rowRef.current;
-    if (!row || open) return;
+    const wrap = wrapRef.current;
+    const ruler = measureRef.current;
+    if (!wrap || !ruler || open) return;
     const measure = () => {
-      const chips = Array.from(row.children) as HTMLElement[];
-      const top = chips[0]?.offsetTop ?? 0;
-      setHidden(chips.filter((chip) => chip.offsetTop > top + 2).length);
+      const available = wrap.clientWidth;
+      const items = Array.from(ruler.children) as HTMLElement[];
+      const more = items.pop();
+      const gap = 6;
+      const moreW = (more?.offsetWidth ?? 32) + gap;
+      let used = 0;
+      let fit = 0;
+      for (let i = 0; i < items.length; i++) {
+        const w = items[i].offsetWidth + (i > 0 ? gap : 0);
+        const rest = items.length - (i + 1);
+        if (used + w + (rest > 0 ? moreW : 0) > available) break;
+        used += w;
+        fit = i + 1;
+      }
+      setShown(Math.max(1, fit));
     };
     measure();
     const ro = new ResizeObserver(measure);
-    ro.observe(row);
+    ro.observe(wrap);
     return () => ro.disconnect();
   }, [open, languages]);
   if (languages.length === 0) return null;
+  const hidden = open ? 0 : Math.max(0, languages.length - shown);
+  const visible = open ? languages : languages.slice(0, shown);
   return (
-    <span className="flex min-w-0 items-center gap-1.5">
-      <span ref={rowRef} className="repo-chips flex min-w-0 flex-1 flex-wrap gap-1.5" data-open={open || undefined}>
-        {languages.map((l) => (
+    <span ref={wrapRef} className="relative flex min-w-0 flex-1 items-center">
+      <span className="repo-chips flex min-w-0 flex-wrap gap-1.5" data-open={open || undefined}>
+        {visible.map((l) => (
           <Chip key={l} name={l} />
         ))}
+        {hidden > 0 && (
+          <span className="repo-card-more inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-semibold text-lead">
+            +{hidden}
+          </span>
+        )}
       </span>
-      {!open && hidden > 0 && (
-        <span className="repo-card-more inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-semibold text-lead">
-          +{hidden}
+      {/* The ruler: every chip and a "+N", laid out on one line, unseen. */}
+      {!open && (
+        <span ref={measureRef} className="pointer-events-none invisible absolute left-0 top-0 flex gap-1.5 whitespace-nowrap" aria-hidden="true">
+          {languages.map((l) => (
+            <Chip key={l} name={l} />
+          ))}
+          <span className="repo-card-more inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-semibold text-lead">
+            +{languages.length}
+          </span>
         </span>
       )}
     </span>

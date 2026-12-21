@@ -53,7 +53,7 @@ test("first visit shows content without an intro or GitHub request", async ({
   expect(result.width).toBeLessThanOrEqual(page.viewportSize().width + 1);
   expect(result.sections.slice(0, 2)).toEqual(["hero", "work"]);
   expect(result.sections).toEqual(
-    expect.arrayContaining(["github", "about", "skills", "values", "contact"]),
+    expect.arrayContaining(["github", "experience", "about", "skills", "contact"]),
   );
   await expect(page.locator("#expertise, [data-marquee-active]")).toHaveCount(
     0,

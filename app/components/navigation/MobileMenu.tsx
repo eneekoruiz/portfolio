@@ -70,7 +70,7 @@ export function MobileMenu({
           {UI_COPY[lang].navigation}
         </h2>
         <nav className="flex flex-col gap-4">
-          {[0, 2, 6, 3, 1, 4, 5].map((i) => (
+          {[0, 2, 6, 3, 1, 5].map((i) => (
             <a
               key={t.hrefs[i]}
               ref={(element) => {

@@ -3,7 +3,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { SpringValue } from "../../lib/spring";
 import { useMotionEnabled } from "../../hooks/useMotionEnabled";
-import { KineticText } from "../motion/KineticText";
+import { ChapterTitle } from "../motion/ChapterTitle";
 
 export function SectionFrame({
   id,
@@ -82,17 +82,14 @@ export function SectionFrame({
       aria-labelledby={`${id}-heading`}
       className={`editorial-section relative z-10 mx-auto max-w-[1440px] px-5 py-10 md:px-10 md:py-14 lg:py-16 ${className}`}
     >
-      <header data-section-reveal className="mb-6 md:mb-8">
+      <header className="section-head mb-8 md:mb-12">
         {/* One quiet eyebrow, no numbering or monospace capitals. */}
-        <p className="mb-3 text-sm font-semibold tracking-[-0.01em] text-brand md:text-base">
+        <p data-section-reveal className="mb-3 text-sm font-semibold tracking-[-0.01em] text-brand md:text-base">
           {label}
         </p>
-        <h2
-          id={`${id}-heading`}
-          className="max-w-5xl text-balance text-[clamp(2.25rem,5.6vw,5.5rem)] font-black leading-[0.98] tracking-[-0.035em] text-ink [overflow-wrap:anywhere] min-w-0"
-        >
-          <KineticText text={title} enabled={motion} wrap />
-        </h2>
+        {/* Every section title is born like the name: out of the sand, in the
+            hero's faces (ChapterTitle), not in the body sans. */}
+        <ChapterTitle id={`${id}-heading`} text={title} size="section" motionEnabled={motion} />
       </header>
       {children}
     </section>

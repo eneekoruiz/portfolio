@@ -40,7 +40,7 @@ test("scrolling never writes to the root element's style", async ({ page }) => {
       attributeFilter: ["style"],
     });
   });
-  for (const id of ["work", "about", "skills", "values", "github", "contact"]) {
+  for (const id of ["work", "experience", "about", "skills", "github", "contact"]) {
     await page.evaluate((id) => document.getElementById(id)?.scrollIntoView({ block: "start" }), id);
     await page.waitForTimeout(250);
   }

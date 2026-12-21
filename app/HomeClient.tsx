@@ -63,7 +63,6 @@ const MemoSkills = memo(Skills);
 const MemoProjects = memo(Projects);
 
 // Dynamic below-the-fold sections
-import { Philosophy as MemoPhilosophy } from "./components/sections/Philosophy";
 import { Contact as MemoContact } from "./components/sections/Contact";
 import { SiteFooter as MemoFooter } from "./components/sections/SiteFooter";
 
@@ -111,6 +110,10 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
   // The "Bienvenido" overture plays first; the hero's crane shot follows it.
   // Skipping the overture skips the hero shot too.
   const [overtureDone, setOvertureDone] = useState(false);
+  // The hero's shot starts while the overture's wind is still sliding its
+  // curtain away, so the two read as one movement.
+  const [heroGo, setHeroGo] = useState(false);
+  const handleOvertureHandoff = useCallback(() => setHeroGo(true), []);
   const handleOvertureEnd = useCallback(
     (skipped: boolean) => {
       setOvertureDone(true);
@@ -270,11 +273,11 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
         />
 
         {phase === "overture" && !overtureDone && (
-          <CinematicOverture lang={lang} onComplete={handleOvertureEnd} />
+          <CinematicOverture lang={lang} onHandoff={handleOvertureHandoff} onComplete={handleOvertureEnd} />
         )}
         <MemoHero
           t={t}
-          cinematicGo={overtureDone}
+          cinematicGo={heroGo || overtureDone}
           greeting={greeting}
           reduced={reduced}
           phase={phase}
@@ -298,7 +301,6 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
         <MemoExperience lang={lang} />
         <MemoAbout t={t} />
         <MemoSkills t={t} lang={lang} />
-        <MemoPhilosophy t={t} />
         <MemoContact t={t} lang={lang} />
         <MemoFooter t={t} />
       </main>

@@ -134,7 +134,7 @@ export function Hero({
             </div>
             <div className="block">
               <KineticText
-                text="Ruiz."
+                text="Ruiz"
                 enabled={enabled && !intro}
                 entrance={false}
                 interactive={true}

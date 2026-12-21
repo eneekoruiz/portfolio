@@ -176,7 +176,7 @@ test("Arabic and Hindi keep connected words and Japanese headings fit narrow vie
     await page.locator("#skills h2").scrollIntoViewIfNeeded();
     if (lang !== "ja") {
       const words = await page
-        .locator("#skills h2 [data-kinetic-char]")
+        .locator("#skills h2 .chapter-char")
         .allTextContents();
       expect(words.some((word) => Array.from(word).length > 2)).toBe(true);
     }
@@ -256,7 +256,7 @@ test("touch main navigation keeps every chapter reachable without covering proje
   await page.evaluate(() => {
     window.__chapterDocument = "same-document";
   });
-  for (const id of ["work", "about", "skills", "values", "contact"]) {
+  for (const id of ["work", "experience", "about", "skills", "contact"]) {
     const trigger = page.getByRole("button", {
       name: UI_COPY.es.openMenu,
       exact: true,
