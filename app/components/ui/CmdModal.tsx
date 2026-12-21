@@ -113,19 +113,20 @@ export function CmdModal({
     };
   }, [motion, dialogRef]);
 
-  type Item = { id: string; label: string; group: string; action: () => void };
+  type Item = { id: string; label: string; group: string; action: () => void; href?: string };
 
   const navItems = useMemo<Item[]>(
     () =>
       t.menu.map((label, i) => ({
         id: `n${i}`,
+        href: t.hrefs[i],
         label,
         group: t.cmdNav,
         action: () => {
           destination.current = document.getElementById(t.hrefs[i].slice(1));
           handleClose();
         },
-      })),
+      })).filter((item) => item.href !== "#values"), // merged into «Sobre mí»
     [t, handleClose],
   );
 

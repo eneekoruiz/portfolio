@@ -3,8 +3,49 @@
    statically, and only scales; the filament grows with scaleX, not width. */
 
 .cinematic-overture {
-  background: var(--page);
   contain: strict;
+}
+
+/* The curtain. Its left third fades from clear to the page colour, so when
+   the wind slides it off to the right the hero is uncovered behind a soft
+   front, not a hard edge. Wider than the screen and only translated. */
+.overture-sheet {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -50vw;
+  width: 150vw;
+  background: linear-gradient(90deg, transparent 0, var(--page) 33.4%);
+  will-change: transform;
+}
+
+/* The gust: a soft band of warm light that crosses ahead of the wind. */
+.overture-gust {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45vw;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    color-mix(in srgb, #e8c99a 26%, transparent) 45%,
+    color-mix(in srgb, #fff8ea 30%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+/* Grains the letters break into. */
+.overture-sand {
+  position: absolute;
+  z-index: 12;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 85%, #8a6a3d);
+  pointer-events: none;
+}
+.overture-sand[data-tone="light"] {
+  background: #c9a878;
 }
 
 /* Film grain: SVG noise, no external asset. */

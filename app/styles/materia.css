@@ -38,15 +38,24 @@
   font-family: "Title Eroded";
   src: url("/fonts/title-eroded.woff2") format("woff2");
   font-display: swap;
-  unicode-range: U+20, U+2E, U+41-45, U+47-50, U+52-55, U+58-59;
+  unicode-range: U+20, U+27, U+2D-2E, U+41-5A, U+B7, U+C0-C5, U+C7, U+C9-CE,
+    U+D2-D4, U+D6, U+D9, U+DC, U+106, U+110, U+11E, U+141, U+15A, U+15E;
+}
+/* Cyrillic in its own file: only fetched when a Russian title is on screen. */
+@font-face {
+  font-family: "Title Eroded";
+  src: url("/fonts/title-eroded-cyrillic.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+410-416, U+418-423, U+425, U+427-428, U+42B-42C, U+42E-42F;
 }
 @font-face {
   font-family: "Title Serif";
   src: url("/fonts/title-serif-italic.woff2") format("woff2");
   font-style: italic;
   font-display: swap;
-  unicode-range: U+20, U+2C, U+2E, U+30-39, U+41-5A, U+61-7A, U+B7, U+E0-E2,
-    U+E4, U+E9, U+F4, U+107, U+111, U+15B;
+  unicode-range: U+20-7E, U+B7, U+C0-107, U+10A-113, U+116-11B, U+11E-123,
+    U+126-127, U+12A-12B, U+12E-133, U+136-137, U+139-13E, U+141-148, U+14A-14D,
+    U+150-15B, U+15E-161, U+164-165, U+16A-17E, U+2019;
 }
 
 .kinetic-type {
@@ -1352,124 +1361,202 @@ body.studio-active [data-umbral-destination] {
 }
 
 /* ── Experience: internship card + client project grid ─────────────────── */
-.experience-layout {
+/* Experience as a timeline: dates in a narrow column, a thin rule down the
+   side, the internship as the lead entry and the client work as an index of
+   rows. No boxed cards, no pills: type and rules carry it, like the titles. */
+.xp-timeline {
   display: grid;
-  gap: 1rem;
+  gap: clamp(2.5rem, 6vw, 4.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.experience-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-}
-.experience-company {
-  margin-top: 0.35rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-.experience-desc {
-  margin-top: 1.1rem;
-  max-width: 62ch;
-  font-size: 1rem;
-  line-height: 1.65;
-}
-.experience-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 1rem;
-}
-.experience-stack li {
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-.experience-clients-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1.25rem;
-}
-.experience-clients-head time { font-size: 0.9rem; font-weight: 600; }
-.experience-clients {
+.xp-entry {
   display: grid;
-  gap: 0.75rem;
   grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  position: relative;
+  padding-inline-start: 1.25rem;
+  border-inline-start: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
 }
-@media (min-width: 640px) {
-  .experience-clients { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1024px) {
-  .experience-clients { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.experience-intern,
-.experience-client {
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.5s ease;
-}
-.experience-intern::after,
-.experience-client::after {
+.xp-entry::before {
+  /* The marker on the rule, sand-coloured like the titles. */
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: linear-gradient(90deg, var(--brand), transparent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
+  inset-inline-start: -5px;
+  top: 0.45rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--page);
+  border: 2px solid var(--brand);
 }
-@media (hover: hover) and (pointer: fine) {
-  .experience-intern:hover,
-  .experience-client:hover {
-    border-color: color-mix(in srgb, var(--brand) 35%, transparent);
-    box-shadow: 0 24px 48px -34px color-mix(in srgb, var(--brand) 60%, transparent);
+@media (min-width: 900px) {
+  .xp-entry {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-inline-start: 0;
+    border-inline-start: 0;
   }
-  .experience-intern:hover::after,
-  .experience-client:hover::after { transform: scaleX(1); }
+  .xp-entry::before { display: none; }
+  .xp-body {
+    padding-inline-start: 2.5rem;
+    border-inline-start: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  }
 }
-/* A client project with a case study opens it from its card. */
-.experience-client { display: flex; flex-direction: column; }
-.experience-open {
+.xp-when {
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--ink) 62%, transparent);
+  padding-top: 0.35rem;
+}
+.xp-role {
+  margin: 0;
+  font-family: "Title Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.xp-org {
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.xp-desc {
+  margin: 1rem 0 0;
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.6;
+  color: var(--lead);
+}
+.xp-stack {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+.xp-clients {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.xp-client-item {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.xp-client {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+  padding: 1.1rem 0.25rem;
+  color: var(--ink);
+  text-decoration: none;
+  isolation: isolate;
+}
+.xp-client::before {
+  /* Hover: the sand washes in from the start of the row. */
+  content: "";
+  position: absolute;
+  inset: 0 -0.75rem;
+  z-index: -1;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--page) 55%, #a8936a 22%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dark .xp-client::before { background: color-mix(in srgb, var(--page) 70%, #b4b8c4 18%); }
+[dir="rtl"] .xp-client::before { transform-origin: right center; }
+.xp-client-n {
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.xp-client-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.xp-client-name {
+  font-family: "Title Serif", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.xp-client-desc {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--lead);
+}
+.xp-client-stack {
+  grid-column: 2;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--ink) 62%, transparent);
+}
+.xp-client-open {
+  grid-column: 2;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  align-self: flex-start;
-  margin-top: auto;
-  padding-top: 0.9rem;
-  min-height: 44px;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
   font-size: 0.9rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--brand);
-  text-decoration: none;
+  white-space: nowrap;
 }
-.experience-open svg { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-.experience-open:hover svg,
-.experience-open:focus-visible svg { transform: translate(2px, -2px); }
-.experience-open:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 3px;
-  border-radius: 6px;
+.xp-client-arrow {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
-[dir="rtl"] .experience-open svg { transform: scaleX(-1); }
-[dir="rtl"] .experience-open:hover svg { transform: scaleX(-1) translate(2px, -2px); }
-
-/* Phones: the client projects read as a compact list, not five tall boxes. */
-@media (max-width: 639px) {
-  .experience-clients { gap: 0; }
-  .experience-client.materia-surface {
-    border-width: 0;
-    border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-    border-radius: 0;
-    background: transparent;
-    padding: 0.95rem 0.1rem;
-    box-shadow: none;
+@media (min-width: 900px) {
+  .xp-client {
+    grid-template-columns: 2.25rem minmax(0, 1.4fr) minmax(0, 1fr) auto;
+    align-items: center;
   }
-  .experience-client::after { display: none; }
-  .experience-client p { margin-top: 0.3rem; }
-  .experience-client .experience-stack { margin-top: 0.6rem; }
-  .experience-stack li { padding: 0.2rem 0.6rem; font-size: 0.76rem; }
-  .experience-clients-head { margin-top: 1rem; }
+  .xp-client-stack { grid-column: 3; grid-row: 1; text-align: end; }
+  .xp-client-open { grid-column: 4; grid-row: 1; margin-top: 0; justify-self: end; }
+}
+@media (hover: hover) {
+  .xp-client:hover::before { transform: scaleX(1); }
+  .xp-client:hover .xp-client-name { transform: translateX(0.4rem); }
+  [dir="rtl"] .xp-client:hover .xp-client-name { transform: translateX(-0.4rem); }
+  .xp-client:hover .xp-client-arrow {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+    transform: rotate(45deg);
+  }
+}
+.xp-client:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+[dir="rtl"] .xp-client-arrow svg { transform: scaleX(-1); }
+@media (prefers-reduced-motion: reduce) {
+  .xp-client::before,
+  .xp-client-name,
+  .xp-client-arrow { transition: none; }
 }

@@ -45,7 +45,7 @@ async function expectSettledHero(page) {
   await expect(heading).toBeVisible();
   await expect(heading.locator(".kinetic-type")).toHaveCount(2);
   await expect(heading.locator(".kinetic-type").nth(0)).toContainText("Eneko");
-  await expect(heading.locator(".kinetic-type").nth(1)).toContainText("Ruiz.");
+  await expect(heading.locator(".kinetic-type").nth(1)).toContainText("Ruiz");
   await expect
     .poll(() =>
       heading.evaluate((element) => {

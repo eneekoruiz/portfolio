@@ -273,14 +273,14 @@ test("project opens into a reversible desktop studio or readable static mobile s
   expect(errors).toEqual([]);
 });
 
-test("philosophy navigation and contact remain usable without ambient particles", async ({
+test("about navigation and contact remain usable without ambient particles", async ({
   page,
 }, info) => {
   await page.goto("/");
-  await expect(page.locator('a[href="#values"]').first()).toHaveCount(1);
-  const values = page.locator("#values");
+  await expect(page.locator('a[href="#about"]').first()).toHaveCount(1);
+  const values = page.locator("#about");
   await values.scrollIntoViewIfNeeded();
-  await expect(values.locator("[data-bento-visual]")).toHaveCount(6);
+  await expect(values.locator("[data-bento-visual]")).toHaveCount(3);
   await expect(page.locator("[data-network-particles]")).toHaveCount(0);
   await page.screenshot({ path: info.outputPath("philosophy-bento.png") });
   const copy = page.getByRole("button", { name: "Copiar correo", exact: true });

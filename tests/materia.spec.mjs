@@ -29,7 +29,7 @@ test.beforeEach(async ({ page }) => {
 async function home(page) {
   await page.goto("/");
   await expect(page.locator("#main-content")).toBeVisible();
-  await expect(page.locator("#hero h1")).toHaveText("EnekoEnekoRuiz.Ruiz.");
+  await expect(page.locator("#hero h1")).toHaveText("EnekoEnekoRuizRuiz");
   const motionState = await page.evaluate(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const touch = matchMedia(
@@ -297,7 +297,7 @@ test("first visit with reduced motion reaches readable content", async ({
   try {
     await page.goto("/");
     await expect(page.locator("#main-content")).toBeVisible();
-    await expect(page.locator("#hero h1")).toHaveText("EnekoEnekoRuiz.Ruiz.");
+    await expect(page.locator("#hero h1")).toHaveText("EnekoEnekoRuizRuiz");
     await expect(page.locator(".materia-canvas canvas")).toHaveCount(0);
     await expect(page.locator(".identity-splash, #preloader")).toHaveCount(0);
     expect(errors).toEqual([]);

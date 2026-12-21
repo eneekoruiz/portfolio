@@ -122,14 +122,14 @@ export function Navbar({
           className="navbar-brand n-el font-black text-[1rem] tracking-[-0.8px] text-ink no-underline shrink-0"
         >
           <span className="hidden min-[380px]:inline-flex">
-            {"Eneko.".split("").map((ch, i) => (
+            {"Eneko".split("").map((ch, i) => (
               <span key={i} className="navbar-brand-char" style={{ "--i": i } as React.CSSProperties}>
                 {ch}
               </span>
             ))}
           </span>
           <span className="inline-flex min-[380px]:hidden">
-            <span className="navbar-brand-char">E.</span>
+            <span className="navbar-brand-char">E</span>
           </span>
         </a>
 
@@ -144,7 +144,7 @@ export function Navbar({
             className="nav-ind absolute top-0 left-0 h-9 bg-black/5 dark:bg-white/10 rounded-full opacity-0"
             aria-hidden="true"
           />
-          {[0, 2, 6, 3, 1, 4, 5].map((i) => (
+          {[0, 2, 6, 3, 1, 5].map((i) => (
             <NavItem
               key={t.hrefs[i]}
               link={t.menu[i]}

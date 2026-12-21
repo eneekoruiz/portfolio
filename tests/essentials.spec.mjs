@@ -9,10 +9,14 @@ import { test, expect } from "@playwright/test";
 const LIVE = ["recordatorios", "passwordmanager", "regla", "who-are-ya-backend"];
 
 async function home(page) {
-  // Skip the welcome overture: it plays once per tab.
-  await page.addInitScript(() => sessionStorage.setItem("overture-seen", "1"));
   await page.goto("/");
-  await page.keyboard.press("Escape");
+  // Skip the welcome overture. A key pressed before the page is hydrated is
+  // lost, so keep asking until the overture has gone and the page is free.
+  const overture = page.locator(".cinematic-overture");
+  await expect(async () => {
+    await page.keyboard.press("Escape");
+    await expect(overture).toHaveCount(0, { timeout: 1000 });
+  }).toPass({ timeout: 20000 });
 }
 
 test("the hero shows the name and the role", async ({ page }) => {
@@ -59,18 +63,35 @@ test("the old salon address redirects to the anonymous one", async ({ page }) =>
   await expect(page).toHaveURL(/\/work\/salon$/);
 });
 
-test("about is three short claims, no filler paragraph", async ({ page }) => {
+test("about is one section: three values and the CV, no filler", async ({ page }) => {
   await home(page);
-  const claims = page.locator("#about .about-claim");
-  await expect(claims).toHaveCount(3);
-  await expect(claims.first()).toHaveText("Backend sólido");
-  await expect(page.locator("#about .about-copy")).toHaveCount(0);
+  const about = page.locator("#about");
+  await expect(about.locator("h2")).toHaveAttribute("aria-label", "Más allá del código");
+  await expect(about.locator("[data-bento-visual]")).toHaveCount(3);
+  await expect(about.locator(".about-claim, .about-copy")).toHaveCount(0);
+  await expect(page.locator("#philosophy")).toHaveCount(1);
+  await expect(page.locator("main > section#values")).toHaveCount(0);
+});
+
+test("every section title rises out of the sand as it scrolls in", async ({ page }) => {
+  await home(page);
+  for (const id of ["experience", "about", "skills", "contact"]) {
+    const title = page.locator(`#${id} .chapter-title`);
+    // Up into the reading area (titles wait while they are at the very
+    // bottom of the screen). The intro can reset the scroll while it
+    // settles, so scroll again until the title has risen.
+    await expect(async () => {
+      await title.evaluate((el) => el.scrollIntoView({ block: "center" }));
+      await expect(title).toHaveAttribute("data-shown", "true", { timeout: 1500 });
+    }).toPass({ timeout: 20000 });
+    await expect(title.locator(".chapter-word").first()).toHaveAttribute("data-face", "eroded");
+  }
 });
 
 test("the projects get a chapter title of their own", async ({ page }) => {
   await home(page);
   const title = page.locator("#work .projects-chapter h2");
-  await expect(title).toHaveAttribute("aria-label", "Mis proyectos.");
+  await expect(title).toHaveAttribute("aria-label", "Mis proyectos");
   await expect(title.locator('[data-face="eroded"]')).toHaveText("Mis");
 });
 

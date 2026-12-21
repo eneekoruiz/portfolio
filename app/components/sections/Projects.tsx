@@ -28,16 +28,7 @@ import {
 } from "../../lib/navigationPersistence";
 import { triggerTectonicImpact } from "../../lib/tectonic";
 
-import {
-  CRANE,
-  groundFrom,
-  GUST_AT,
-  letterFrom,
-  RISE_AT,
-  RISE_SWEEP,
-  addRise,
-  clearRise,
-} from "../../lib/sand-rise";
+import { ChapterTitle } from "../motion/ChapterTitle";
 
 // Subcomponents
 import { RepoRow } from "./projects/RepoRow";
@@ -93,154 +84,6 @@ if (typeof window !== "undefined") {
   ScrollTrigger.addEventListener("refresh", () => {
     root.style.removeProperty("scroll-behavior");
   });
-}
-
-/** When a chapter title starts to rise, from the moment it comes into view. */
-const CHAPTER_RISE_AT = 0.5;
-
-/** Joined scripts lose their shaping when split: they rise as whole words. */
-const JOINED_SCRIPT = /[\u0590-\u08ff\u0900-\u0dff]/u;
-
-function letterUnits(word: string): string[] {
-  if (JOINED_SCRIPT.test(word)) return [word];
-  if (typeof Intl.Segmenter !== "function") return Array.from(word);
-  return Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(word), (p) => p.segment);
-}
-
-/**
- * A section title set in the hero's own faces, alternating word by word:
- * the eroded stone for the first word, the serif italic for the next, and so
- * on ("MIS proyectos."). "GitHub · Actividad reciente" splits at the dot.
- * Scripts the subsets don't cover fall back to the page's sans per glyph.
- *
- * It is born the way the name is (lib/sand-rise): the first time it comes
- * into view, the sand under it tilts down into view, a gust crosses it and
- * every letter stands up out of its mould, gaining depth as the sand slides
- * off, with a ripple in the sand beneath. The small variant skips the sand
- * plane and only rises.
- */
-function ChapterTitle({
-  text,
-  className,
-  small,
-  motionEnabled,
-}: {
-  text: string;
-  className: string;
-  small?: boolean;
-  motionEnabled: boolean;
-}) {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const ref = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    const root = rootRef.current;
-    const el = ref.current;
-    if (!root || !el) return;
-    if (!motionEnabled) {
-      el.dataset.shown = "true";
-      return;
-    }
-    const chars = Array.from(el.querySelectorAll<HTMLElement>("[data-rise-char]"));
-    // Motion can switch on after a first render that showed the title
-    // straight away. If it is already on screen it stays as it is; if not,
-    // it waits for its shot.
-    const onScreen = () => {
-      const box = el.getBoundingClientRect();
-      return box.top < window.innerHeight * 0.85 && box.bottom > 0;
-    };
-    if (el.dataset.shown === "true" && onScreen()) return;
-    delete el.dataset.shown;
-    // Hidden from now until the shot starts (CSS), so it never flashes in
-    // whole before rising. Without this script it simply shows.
-    el.dataset.riseReady = "true";
-    const ground = root.querySelector<HTMLElement>("[data-chapter-ground]");
-    const gust = root.querySelector<HTMLElement>("[data-chapter-gust]");
-    let tl: gsap.core.Timeline | null = null;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        // The first report comes while the page is still settling (the hero
-        // has not taken its height yet) and can claim a title far below the
-        // fold is in view. Only play it when it really is on screen.
-        if (!onScreen()) return;
-        io.disconnect();
-        const boxes = chars.map((char) => char.getBoundingClientRect());
-        const rootBox = root.getBoundingClientRect();
-        gsap.set(chars, letterFrom());
-        if (ground && !small) gsap.set(ground, { ...groundFrom(), opacity: 0 });
-        el.dataset.shown = "true";
-        tl = gsap.timeline({
-          onComplete: () => {
-            gsap.set(chars, { clearProps: "transform,opacity" });
-            clearRise(chars);
-          },
-        });
-        // The same letters' rise as the name, on a shorter lead-in: the name
-        // has the welcome word before it, while this title is scrolled onto
-        // and must not keep the reader waiting. Small titles skip the crane.
-        const riseAt = small ? 0.05 : CHAPTER_RISE_AT;
-        if (ground && !small) {
-          tl.to(ground, { opacity: 1, duration: 0.5, ease: "power1.out" }, 0)
-            .to(ground, { rotationX: 0, scale: 1, duration: CRANE * 0.75, ease: "power3.inOut" }, 0);
-        }
-        if (gust && !small) {
-          tl.fromTo(
-            gust,
-            { xPercent: -100, opacity: 0 },
-            { xPercent: 100, opacity: 1, duration: RISE_SWEEP + 0.7, ease: "power1.inOut" },
-            CHAPTER_RISE_AT - (RISE_AT - GUST_AT),
-          ).to(gust, { opacity: 0, duration: 0.4 }, ">-0.4");
-        }
-        addRise(tl, chars, riseAt, boxes, (_, b) => {
-          if (small) return;
-          const ring = document.createElement("span");
-          ring.className = "chapter-ripple";
-          ring.setAttribute("aria-hidden", "true");
-          ring.style.left = `${b.left - rootBox.left + b.width / 2}px`;
-          ring.style.top = `${b.bottom - rootBox.top - b.height * 0.1}px`;
-          ring.style.width = `${b.width * 1.5}px`;
-          root.appendChild(ring);
-          gsap.fromTo(
-            ring,
-            { scale: 0.2, opacity: 0.55 },
-            { scale: 1.6, opacity: 0, duration: 1.1, ease: "power2.out", onComplete: () => ring.remove() },
-          );
-        });
-      },
-      { threshold: [0.35, 0.6, 1] },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      if (tl) {
-        tl.progress(1);
-        tl.kill();
-      }
-      root.querySelectorAll(".chapter-ripple").forEach((ring) => ring.remove());
-    };
-  }, [motionEnabled, small, text]);
-  const parts = text.includes(" · ") ? text.split(" · ") : text.split(/(?<=\S)\s+/u);
-  return (
-    <div ref={rootRef} className={className} data-chapter={small ? "small" : "full"}>
-      {!small && (
-        <div className="chapter-sand" aria-hidden="true">
-          <div className="chapter-ground" data-chapter-ground />
-          <div className="chapter-gust" data-chapter-gust />
-        </div>
-      )}
-      <h2 ref={ref} className="chapter-title" data-small={small ? "true" : undefined} aria-label={text}>
-        {parts.map((word, i) => (
-          <span key={i} className="chapter-word" data-face={i % 2 === 0 ? "eroded" : "serif"} aria-hidden="true">
-            {letterUnits(word).map((unit, k) => (
-              <span key={k} className="chapter-char" data-rise-char>
-                {unit}
-              </span>
-            ))}
-          </span>
-        ))}
-      </h2>
-    </div>
-  );
 }
 
 interface ProjectsProps {
@@ -567,8 +410,18 @@ export function Projects({
             activity: one image, no second WebGL scene. */}
         <div className="github-sand" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1200px] px-5 md:px-8">
-        <div className="flex items-end justify-between pb-4 border-b border-black/7 dark:border-white/10 mb-1">
-          <ChapterTitle text={t.ghLb || "GitHub · Actividad"} className="github-title" small motionEnabled={motionEnabled} />
+        <div className="pb-4 border-b border-black/7 dark:border-white/10 mb-1">
+          {/* "GitHub · Actividad reciente": the source as a quiet eyebrow, the
+              title on its own line, in the sand faces like every section. */}
+          <p className="github-eyebrow mb-2 text-sm font-semibold tracking-[-0.01em] text-brand md:text-base">
+            {(t.ghLb || "GitHub · Actividad").split(" · ")[0]}
+          </p>
+          <ChapterTitle
+            text={(t.ghLb || "GitHub · Actividad").split(" · ").slice(1).join(" ") || t.ghLb}
+            className="github-title"
+            size="section"
+            motionEnabled={motionEnabled}
+          />
         </div>
 
         <div className="min-h-[200px]">

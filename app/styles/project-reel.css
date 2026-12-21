@@ -298,9 +298,12 @@
   /* Skipped until it nears the screen, so its title font isn't requested
      with the first paint of the hero. */
   content-visibility: auto;
-  contain-intrinsic-size: auto min(78svh, 760px);
+  contain-intrinsic-size: auto min(90svh, 860px);
   display: flex;
-  min-height: min(78svh, 760px);
+  min-height: min(90svh, 860px);
+  /* The wind below carries the words past the edge: no sideways scroll. */
+  overflow-x: clip;
+  view-timeline: --chapter block;
   align-items: center;
   justify-content: center;
   padding-block: 2rem 3rem;
@@ -318,10 +321,19 @@
   line-height: 0.92;
   color: var(--ink);
 }
-.chapter-title[data-small="true"] {
+.chapter-title[data-size="small"],
+.chapter-title[data-size="section"] {
   justify-content: flex-start;
-  font-size: clamp(2.4rem, 7.5vw, 5.25rem);
   text-align: start;
+}
+.chapter-title[data-size="small"] {
+  font-size: clamp(2.4rem, 7.5vw, 5.25rem);
+}
+/* Section titles: big enough to carry the eroded stone, smaller than a chapter. */
+.chapter-title[data-size="section"] {
+  font-size: clamp(2.6rem, 7.4vw, 6.25rem);
+  line-height: 0.95;
+  column-gap: 0.2em;
 }
 .chapter-word {
   display: inline-block;
@@ -343,18 +355,16 @@
     calc(var(--dx) * 5) calc(var(--dy) * 5) 0 color-mix(in srgb, var(--side-live) 80%, #000),
     calc(var(--dx) * 8) calc(var(--dy) * 12) 0.25em color-mix(in srgb, var(--side-live) 7%, transparent);
 }
-.chapter-title[data-small="true"] .chapter-char {
+.chapter-title[data-size="small"] .chapter-char {
   text-shadow: none;
 }
 .chapter-title[data-rise-ready="true"]:not([data-shown="true"]) .chapter-char {
   opacity: 0;
 }
-.projects-chapter,
-.github-title {
+.chapter-root {
   --sand-tint: color-mix(in srgb, var(--page) 62%, #a8936a);
 }
-.dark .projects-chapter,
-.dark .github-title {
+.dark .chapter-root {
   --sand-tint: color-mix(in srgb, var(--page) 22%, #b4b8c4);
 }
 .chapter-title {
@@ -367,9 +377,16 @@
 /* The sand the chapter title stands up from: a still of the hero's sand,
    seen from above at rest and tilted towards the horizon at the start of
    the shot (crane), faded at the edges so it reads as ground, not a box. */
-.projects-chapter {
+.chapter-root {
   position: relative;
   isolation: isolate;
+}
+/* Section titles sit at the start of the line: their sand lies under them,
+   not centred on the page. */
+.chapter-root[data-chapter="section"] .chapter-sand {
+  inset: -38% -6% -30% -8%;
+  -webkit-mask-image: radial-gradient(ellipse 58% 62% at 34% 54%, #000 26%, transparent 76%);
+  mask-image: radial-gradient(ellipse 58% 62% at 34% 54%, #000 26%, transparent 76%);
 }
 .chapter-sand {
   position: absolute;
@@ -387,7 +404,6 @@
   background: url("/textures/sand-light.webp") center / cover no-repeat;
   opacity: 0.85;
   transform-origin: 50% 55%;
-  will-change: transform;
 }
 .dark .chapter-ground {
   background-image: url("/textures/sand-dark.webp");
@@ -432,6 +448,66 @@
 @media (prefers-reduced-motion: reduce) {
   .chapter-title[data-rise-ready="true"]:not([data-shown="true"]) .chapter-char {
     opacity: 1;
+  }
+}
+
+/* Leaving "Mis proyectos": the wind that raised the title takes it away. From
+   the moment the title passes the middle of the screen, every letter is
+   carried to the right, the later ones further, so the word comes apart like
+   sand blown off a ridge; the words thin out and the sand under them fades
+   while the first project takes the screen. The letters move with the
+   `translate` and `rotate` properties, which add to the transform the rise
+   leaves on them instead of fighting it. Scroll-driven in CSS: it runs on the
+   compositor, backwards too, and costs no script. Where the browser has no
+   scroll timelines the title simply scrolls away. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* No fill: outside its range (the title resting, or long gone) the
+       animation is not in effect, so the letters are not kept on layers of
+       their own. The range ends only once the title is off the top. */
+    .projects-chapter .chapter-char {
+      animation: chapter-blown linear none;
+      animation-timeline: --chapter;
+      animation-range: cover 50% cover 92%;
+    }
+    .projects-chapter .chapter-word {
+      animation: chapter-thin linear none;
+      animation-timeline: --chapter;
+      animation-range: cover 50% cover 92%;
+    }
+    .projects-chapter .chapter-sand {
+      animation: chapter-sand-away linear none;
+      animation-timeline: --chapter;
+      animation-range: cover 50% cover 92%;
+    }
+  }
+}
+@keyframes chapter-blown {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  62%,
+  100% {
+    translate: calc(3vw + var(--k, 0) * 2.4vw) calc(var(--j, 0) * 0.9vw - 1.5vw);
+    rotate: calc(var(--j, 0) * 5deg);
+  }
+}
+@keyframes chapter-thin {
+  0%,
+  14% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes chapter-sand-away {
+  48%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6%) scale(1.05);
   }
 }
 .github-title {
