@@ -47,18 +47,27 @@ test("experience shows the internship and the five client projects", async ({ pa
 
 const CLIENT_CASES = ["salon", "nutricion", "deportista", "eventos", "disenadora"];
 
+const CLIENT_SITES = {
+  salon: ["AGL Beauty Salon", "https://agpeluqueria.vercel.app"],
+  nutricion: ["Alba Rogado", "https://albarogado.vercel.app"],
+  deportista: ["Mugituzfit", "https://mugituzfit.vercel.app"],
+  eventos: ["RAK$ CLUB", "https://revista-omega.vercel.app"],
+  disenadora: ["Nayla Aguado", "https://portfolio-nayla-one.vercel.app"],
+};
+
 for (const id of CLIENT_CASES) {
-  test(`the ${id} case study stays anonymous`, async ({ page }) => {
+  test(`the ${id} case study shows its real name and its live site`, async ({ page }) => {
+    const [name, site] = CLIENT_SITES[id];
     await page.goto(`/work/${id}`);
-    await expect(page.locator("h1").first()).toBeVisible();
-    // Client work never links, embeds or names a client site or repository.
-    await expect(page.locator('main a[href^="http"], iframe')).toHaveCount(0);
+    await expect(page.locator("h1").first()).toContainText(name, { ignoreCase: true });
+    // The real deployment, one click from the header.
+    await expect(page.locator(`header a[href="${site}"]`)).toHaveCount(1);
+    // Client repositories are private: no GitHub link.
     await expect(page.locator('header a[href*="github.com"]')).toHaveCount(0);
-    await expect(page.locator("body")).not.toContainText(/AG Beauty|AGL/);
   });
 }
 
-test("the old salon address redirects to the anonymous one", async ({ page }) => {
+test("the old salon address redirects to the case study", async ({ page }) => {
   await page.goto("/work/ana-peluquera");
   await expect(page).toHaveURL(/\/work\/salon$/);
 });
