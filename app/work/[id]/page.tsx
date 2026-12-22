@@ -109,6 +109,12 @@ const THEMES: Record<
     accent: "#00ff41",
     label: "BACKEND / API REST",
   },
+  tabs: {
+    helixA: "#b3361b",
+    helixB: "#234a73",
+    accent: "#b3361b",
+    label: "WEB AUDIO / PWA",
+  },
   rides24ofiziala: {
     helixA: "#f59e0b",
     helixB: "#fbbf24",
@@ -202,6 +208,12 @@ const FLOW_STEPS: Record<string, readonly string[]> = {
     "Next.js lee de Sanity",
     "portada: escena R3F ligada al scroll",
   ],
+  tabs: [
+    "acordes de la hoja → compases y patrón de rasgueo",
+    "planificador sobre el reloj de Web Audio (140 ms por delante)",
+    "micrófono → autocorrelación / McLeod → nota y cents",
+    "Service Worker: catálogo y audio sin conexión",
+  ],
   disenadora: [
     "Lenis: scroll suave",
     "parallax por sección",
@@ -237,6 +249,10 @@ const PROJECT_SUMMARIES: Record<string, { name: string; langs: string[] }> = {
   "who-are-ya-backend": {
     name: "Who Are Ya?",
     langs: ["Node.js", "Express", "MongoDB", "Mongoose", "EJS"],
+  },
+  tabs: {
+    name: "Tabs & Chords",
+    langs: ["JavaScript", "Web Audio API", "AlphaTab", "PWA", "Tauri", "Playwright"],
   },
   rides24ofiziala: {
     name: "Rides24",
@@ -441,6 +457,7 @@ export default function ProjectPage() {
     regla: "https://github.com/eneekoruiz/regla",
     "who-are-ya-backend": "https://github.com/eneekoruiz/who-are-ya-backend",
     rides24ofiziala: "https://github.com/eneekoruiz/Rides24ofiziala",
+    tabs: "https://github.com/eneekoruiz/tabs",
   };
 
   const liveUrl = LIVE_URLS[safeId] ?? null;

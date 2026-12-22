@@ -131,4 +131,17 @@ export const nl: ProjectTexts = {
     outcomeP: "Portfolio opgeleverd aan de klant om haar werk te presenteren.",
     codeSpotlight: "src/components/TiltCard.tsx",
   },
+  tabs: {
+    title: "Tabs & Chords",
+    subtitle: "Spelen met een band, zingen en stemmen, ook offline",
+    role: "Full-stackontwikkelaar · eigen project",
+    objective: "Ik wilde een oefentool voor gitaar, bas en zang zonder advertenties en zonder afhankelijk te zijn van het netwerk: een nummer openen, het spelen met een band die de akkoorden volgt, het zingen met een toonhoogtegids en het instrument stemmen, alles in de browser, ook in een oefenruimte zonder bereik.",
+    algorithmH: "Een band die in de maat blijft",
+    algorithmP: "De Play Along-modus plant elke aanslag vooruit op de klok van Web Audio. Als de browser timers afremt, slaat hij aanslagen die te laat komen over in plaats van ze allemaal tegelijk te spelen; als iOS het geluid onderbreekt, pauzeert hij; en hij compenseert de vertraging van bluetooth-oordopjes. Een tempotrainer verhoogt de snelheid met 5% bij elke ronde van de lus.",
+    supabaseH: "Stemapparaat, zanggids en gecontroleerde akkoorden",
+    supabaseP: "Het stemapparaat bepaalt de frequentie van de microfoon met autocorrelatie en de zanggids gebruikt de McLeod-methode (Pitchy). AlphaTab speelt Guitar Pro- en MusicXML-bestanden af. Elk nummer in de catalogus doorstaat een harmoniecontrole die de toonsoort schat, en akkoordenbladen zijn te importeren en exporteren als ChordPro.",
+    outcomeH: "Gepubliceerd en getest",
+    outcomeP: "Een PWA op Vercel die dankzij een Service Worker offline werkt, plus een desktop-app met Tauri. Meer dan 60 unittests en meer dan 400 Playwright-tests, met toegankelijkheidsaudits via axe-core.",
+    codeSpotlight: "src/playalong/PlayAlongEngine.js",
+  },
 };

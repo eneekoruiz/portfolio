@@ -9,6 +9,7 @@ export const LIVE_URLS: Record<string, string | null> = {
   passwordmanager: "https://passwordmanager-alpha.vercel.app",
   regla: "https://ayudandonos.vercel.app",
   "who-are-ya-backend": "https://who-are-ya-backend.onrender.com",
+  tabs: "https://tabsandchords.vercel.app",
   rides24ofiziala: null, // a Java desktop app: no deployment, it has a video
   nutricion: "https://albarogado.vercel.app",
   deportista: "https://mugituzfit.vercel.app",

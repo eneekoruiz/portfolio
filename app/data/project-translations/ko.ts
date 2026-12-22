@@ -131,4 +131,17 @@ export const ko: ProjectTexts = {
     outcomeP: "작업을 소개할 수 있도록 클라이언트에게 납품한 포트폴리오입니다.",
     codeSpotlight: "src/components/TiltCard.tsx",
   },
+  tabs: {
+    title: "Tabs & Chords",
+    subtitle: "밴드와 합주하고, 노래하고, 튜닝까지. 오프라인에서도",
+    role: "풀스택 개발자 · 개인 프로젝트",
+    objective: "광고 없이, 네트워크에 기대지 않는 기타·베이스·보컬 연습 도구가 필요했습니다. 곡을 열고, 코드를 따라 연주하는 밴드와 함께 치고, 음정 가이드를 보며 노래하고, 악기를 튜닝하는 것까지 모두 브라우저에서, 신호가 잡히지 않는 합주실에서도 할 수 있게 했습니다.",
+    algorithmH: "박자를 놓치지 않는 밴드",
+    algorithmP: "Play Along 모드는 모든 스트로크를 Web Audio 시계 위에 미리 예약합니다. 브라우저가 타이머를 늦추면 늦게 도착한 스트로크를 한꺼번에 몰아서 치지 않고 건너뛰고, iOS가 오디오를 중단하면 일시 정지하며, 블루투스 이어폰의 지연도 보정합니다. 템포 트레이너는 루프가 한 바퀴 돌 때마다 속도를 5%씩 올립니다.",
+    supabaseH: "튜너, 노래 가이드, 검증된 코드",
+    supabaseP: "튜너는 자기상관으로 마이크의 주파수를 구하고, 노래 가이드는 McLeod 방법(Pitchy)을 사용합니다. AlphaTab은 Guitar Pro와 MusicXML 파일을 재생합니다. 카탈로그의 모든 곡은 조성을 추정하는 화성 검사를 통과했고, 코드 악보는 ChordPro 형식으로 가져오고 내보낼 수 있습니다.",
+    outcomeH: "배포 및 테스트 완료",
+    outcomeP: "Service Worker 덕분에 오프라인에서도 동작하는 Vercel의 PWA이며, Tauri로 만든 데스크톱 앱도 있습니다. 60개가 넘는 단위 테스트와 400개가 넘는 Playwright 테스트가 있고, axe-core로 접근성을 점검합니다.",
+    codeSpotlight: "src/playalong/PlayAlongEngine.js",
+  },
 };

@@ -41,6 +41,7 @@ const PROJECT_NAV_NAMES: Record<string, string> = {
   passwordmanager: "Contras",
   regla: "Ayudándonos",
   "who-are-ya-backend": "Who Are Ya?",
+  tabs: "Tabs & Chords",
   rides24ofiziala: "Rides24",
 };
 

@@ -566,6 +566,50 @@ export const PROJECTS_CONTENT: Record<
       techBadges: ["React", "TypeScript", "Vite", "Framer Motion", "Lenis", "CSS Modules"],
     },
   },
+  tabs: {
+    es: {
+      title: "Tabs & Chords",
+      subtitle: "Tocar con banda, cantar y afinar, también sin conexión",
+      role: "Desarrollador Full Stack · proyecto personal",
+      objective: "Quería una herramienta de ensayo para guitarra, bajo y voz sin anuncios ni dependencia de la red: abrir una canción, tocarla con una banda que sigue los acordes, cantarla con una guía de entonación y afinar el instrumento, todo en el navegador y también en un local sin cobertura.",
+      algorithmH: "Una banda que no se desincroniza",
+      algorithmP: "El modo Play Along programa cada golpe por adelantado sobre el reloj de Web Audio. Si el navegador frena los temporizadores, salta los golpes que llegan tarde en vez de tocarlos todos a la vez; si iOS interrumpe el audio, se pausa; y compensa la latencia de los auriculares Bluetooth. Un entrenador de tempo sube la velocidad un 5 % en cada vuelta del bucle.",
+      supabaseH: "Afinador, guía de canto y acordes verificados",
+      supabaseP: "El afinador saca la frecuencia del micrófono por autocorrelación y la guía de canto usa el método McLeod (Pitchy). AlphaTab reproduce archivos Guitar Pro y MusicXML. Cada canción del catálogo pasa una comprobación de armonía que estima la tonalidad, y las hojas se importan y exportan en ChordPro.",
+      outcomeH: "Publicado y con tests",
+      outcomeP: "PWA en Vercel que funciona sin conexión gracias a un Service Worker, y app de escritorio con Tauri. Tiene más de 60 pruebas unitarias y más de 400 de Playwright, con auditorías de accesibilidad con axe-core.",
+      codeSpotlight: "src/playalong/PlayAlongEngine.js",
+      techBadges: ["JavaScript", "Web Audio API", "AlphaTab", "PWA", "Service Worker", "Tauri", "Playwright", "axe-core"],
+    },
+    en: {
+      title: "Tabs & Chords",
+      subtitle: "Play with a band, sing and tune up, even offline",
+      role: "Full Stack Developer · personal project",
+      objective: "I wanted a practice tool for guitar, bass and voice with no ads and no reliance on the network: open a song, play it with a band that follows the chords, sing it with a pitch guide and tune the instrument, all in the browser and even in a rehearsal room with no signal.",
+      algorithmH: "A band that stays in time",
+      algorithmP: "Play Along schedules every strum ahead of time on the Web Audio clock. When the browser throttles timers it skips the strums that arrive late instead of firing them all at once; when iOS interrupts the audio it pauses; and it compensates for the latency of Bluetooth headphones. A tempo trainer raises the speed by 5% on every pass of the loop.",
+      supabaseH: "Tuner, singing guide and verified chords",
+      supabaseP: "The tuner finds the microphone's frequency by autocorrelation and the singing guide uses the McLeod method (Pitchy). AlphaTab plays Guitar Pro and MusicXML files. Every song in the catalogue passes a harmony check that estimates its key, and sheets can be imported and exported as ChordPro.",
+      outcomeH: "Published and tested",
+      outcomeP: "A PWA on Vercel that works offline thanks to a Service Worker, plus a desktop app built with Tauri. It has more than 60 unit tests and more than 400 Playwright tests, with accessibility audits using axe-core.",
+      codeSpotlight: "src/playalong/PlayAlongEngine.js",
+      techBadges: ["JavaScript", "Web Audio API", "AlphaTab", "PWA", "Service Worker", "Tauri", "Playwright", "axe-core"],
+    },
+    eu: {
+      title: "Tabs & Chords",
+      subtitle: "Taldearekin jo, abestu eta afinatu, baita konexiorik gabe ere",
+      role: "Full Stack Garatzailea · proiektu pertsonala",
+      objective: "Gitarra, baxu eta ahotserako entsegu-tresna bat nahi nuen, iragarkirik gabe eta sarearen menpe egon gabe: abesti bat ireki, akordeei jarraitzen dien talde batekin jo, afinazio-gida batekin abestu eta instrumentua afinatu, dena nabigatzailean, baita estaldurarik gabeko lokal batean ere.",
+      algorithmH: "Desinkronizatzen ez den taldea",
+      algorithmP: "Play Along moduak kolpe bakoitza aldez aurretik programatzen du Web Audioren erlojuaren gainean. Nabigatzaileak tenporizadoreak moteltzen dituenean, berandu iristen diren kolpeak saltatzen ditu guztiak batera jo beharrean; iOSek audioa eteten duenean, pausatu egiten da; eta Bluetooth entzungailuen latentzia konpentsatzen du. Tempo-entrenatzaile batek abiadura % 5 igotzen du begiztaren itzuli bakoitzean.",
+      supabaseH: "Afinagailua, kantu-gida eta egiaztatutako akordeak",
+      supabaseP: "Afinagailuak mikrofonoaren maiztasuna autokorrelazioz ateratzen du eta kantu-gidak McLeod metodoa (Pitchy) erabiltzen du. AlphaTab-ek Guitar Pro eta MusicXML fitxategiak jotzen ditu. Katalogoko abesti bakoitzak harmonia-egiaztapen bat gainditzen du tonalitatea kalkulatuz, eta orriak ChordPro formatuan inportatu eta esportatzen dira.",
+      outcomeH: "Argitaratuta eta testekin",
+      outcomeP: "Vercelen argitaratutako PWA, Service Worker bati esker konexiorik gabe dabilena, eta Tauri-rekin egindako mahaigaineko aplikazioa. 60 unitate-test baino gehiago eta Playwright-en 400 baino gehiago ditu, axe-core bidezko irisgarritasun-auditoriekin.",
+      codeSpotlight: "src/playalong/PlayAlongEngine.js",
+      techBadges: ["JavaScript", "Web Audio API", "AlphaTab", "PWA", "Service Worker", "Tauri", "Playwright", "axe-core"],
+    },
+  },
 };
 
 /**
@@ -582,6 +626,29 @@ for (const [lang, projects] of Object.entries(PROJECT_TRANSLATIONS)) {
 }
 
 export const CODE_SNIPPETS: Record<string, string> = {
+  tabs: `// src/playalong/PlayAlongEngine.js — planificador de la banda (extracto)
+_schedule() {
+  const { ctx, model } = this;
+  const cpb = model.meter.cellsPerBar;
+  while (this._nextTime < ctx.currentTime + LOOKAHEAD) {
+    if (this.loop && this._nextCell >= this.loop.endBar * cpb) {
+      this._nextCell = this.loop.startBar * cpb;
+      // Entrenador de tempo: cada vuelta del bucle, un poco más rápido
+      if (this.trainer && this.speed < this.trainer.target) {
+        this.speed = Math.min(this.trainer.target, this.speed + this.trainer.step);
+        this.onSpeedChange(this.speed);
+      }
+    }
+    // Un temporizador frenado despierta tarde: los golpes pasados se
+    // saltan en silencio, la banda nunca toca una ráfaga para alcanzar
+    if (this._nextTime >= ctx.currentTime - LATE_TOLERANCE) {
+      this._playCell(this._nextCell, this._nextTime);
+    }
+    this._marks.push({ time: this._nextTime, cell: this._nextCell, dur: this.cellDuration });
+    this._nextCell += 1;
+    this._nextTime += this.cellDuration;
+  }
+}`,
   salon: `// packages/scheduler/src/index.ts — ¿cabe la cita? (extracto)
 export const isOverlap = (a: Interval, b: Interval, buffer: number = 0): boolean => {
   return a.start < (b.end + buffer) && (a.end + buffer) > b.start;

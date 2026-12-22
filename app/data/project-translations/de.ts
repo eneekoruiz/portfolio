@@ -131,4 +131,17 @@ export const de: ProjectTexts = {
     outcomeP: "Portfolio an die Kundin übergeben, um ihre Arbeit zu präsentieren.",
     codeSpotlight: "src/components/TiltCard.tsx",
   },
+  tabs: {
+    title: "Tabs & Chords",
+    subtitle: "Mit Band spielen, singen und stimmen, auch offline",
+    role: "Full-Stack-Entwickler · eigenes Projekt",
+    objective: "Ich wollte ein Übungswerkzeug für Gitarre, Bass und Gesang, ohne Werbung und ohne Abhängigkeit vom Netz: einen Song öffnen, ihn mit einer Band spielen, die den Akkorden folgt, ihn mit einer Intonationshilfe singen und das Instrument stimmen, alles im Browser, auch in einem Proberaum ohne Empfang.",
+    algorithmH: "Eine Band, die im Takt bleibt",
+    algorithmP: "Der Play-Along-Modus plant jeden Anschlag im Voraus auf der Uhr von Web Audio. Bremst der Browser die Timer aus, überspringt er verspätete Anschläge, statt sie alle auf einmal zu spielen; unterbricht iOS das Audio, pausiert er; und er gleicht die Latenz von Bluetooth-Kopfhörern aus. Ein Tempotrainer erhöht die Geschwindigkeit bei jedem Schleifendurchlauf um 5 %.",
+    supabaseH: "Stimmgerät, Gesangshilfe und geprüfte Akkorde",
+    supabaseP: "Das Stimmgerät bestimmt die Frequenz des Mikrofons per Autokorrelation, die Gesangshilfe nutzt die McLeod-Methode (Pitchy). AlphaTab spielt Guitar-Pro- und MusicXML-Dateien ab. Jeder Song im Katalog besteht eine Harmonieprüfung, die seine Tonart schätzt, und Akkordblätter lassen sich als ChordPro importieren und exportieren.",
+    outcomeH: "Veröffentlicht und getestet",
+    outcomeP: "Eine PWA auf Vercel, die dank eines Service Workers offline funktioniert, dazu eine Desktop-App mit Tauri. Über 60 Unit-Tests und mehr als 400 Playwright-Tests, mit Barrierefreiheitsprüfungen über axe-core.",
+    codeSpotlight: "src/playalong/PlayAlongEngine.js",
+  },
 };

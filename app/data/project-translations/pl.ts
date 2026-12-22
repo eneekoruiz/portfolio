@@ -131,4 +131,17 @@ export const pl: ProjectTexts = {
     outcomeP: "Portfolio przekazane klientce do prezentowania jej pracy.",
     codeSpotlight: "src/components/TiltCard.tsx",
   },
+  tabs: {
+    title: "Tabs & Chords",
+    subtitle: "Graj z zespołem, śpiewaj i strój, także offline",
+    role: "Full Stack Developer · projekt własny",
+    objective: "Chciałem narzędzia do ćwiczeń na gitarze, basie i wokalu bez reklam i bez zależności od sieci: otworzyć piosenkę, zagrać ją z zespołem, który podąża za akordami, zaśpiewać z podpowiedzią intonacji i nastroić instrument — wszystko w przeglądarce, nawet w sali prób bez zasięgu.",
+    algorithmH: "Zespół, który nie gubi rytmu",
+    algorithmP: "Tryb Play Along planuje każde uderzenie z wyprzedzeniem na zegarze Web Audio. Gdy przeglądarka spowalnia timery, pomija spóźnione uderzenia zamiast grać je wszystkie naraz; gdy iOS przerywa dźwięk, wstrzymuje odtwarzanie; kompensuje też opóźnienie słuchawek Bluetooth. Trener tempa podnosi prędkość o 5% przy każdym przejściu pętli.",
+    supabaseH: "Stroik, przewodnik śpiewu i sprawdzone akordy",
+    supabaseP: "Stroik wyznacza częstotliwość z mikrofonu metodą autokorelacji, a przewodnik śpiewu korzysta z metody McLeoda (Pitchy). AlphaTab odtwarza pliki Guitar Pro i MusicXML. Każda piosenka w katalogu przechodzi kontrolę harmonii, która szacuje jej tonację, a arkusze akordów można importować i eksportować w formacie ChordPro.",
+    outcomeH: "Opublikowany i przetestowany",
+    outcomeP: "PWA na Vercelu, która działa offline dzięki Service Workerowi, oraz aplikacja desktopowa w Tauri. Ponad 60 testów jednostkowych i ponad 400 testów Playwright, z audytami dostępności w axe-core.",
+    codeSpotlight: "src/playalong/PlayAlongEngine.js",
+  },
 };

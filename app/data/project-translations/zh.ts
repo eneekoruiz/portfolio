@@ -131,4 +131,17 @@ export const zh: ProjectTexts = {
     outcomeP: "作品集已交付给客户，用于展示她的作品。",
     codeSpotlight: "src/components/TiltCard.tsx",
   },
+  tabs: {
+    title: "Tabs & Chords",
+    subtitle: "跟乐队合奏、唱歌、调音，离线也能用",
+    role: "全栈开发 · 个人项目",
+    objective: "我想要一个没有广告、不依赖网络的吉他、贝斯和人声练习工具：打开一首歌，跟着一支按和弦伴奏的乐队弹，看着音准指引唱，再给乐器调音，全部在浏览器里完成，在没有信号的排练室里也能用。",
+    algorithmH: "不会跑拍的乐队",
+    algorithmP: "Play Along 模式在 Web Audio 的时钟上提前安排每一次扫弦。浏览器节流计时器时，迟到的扫弦会被跳过，而不是一下子全部补上；iOS 中断音频时会自动暂停；还会补偿蓝牙耳机的延迟。速度训练器每循环一遍就把速度提高 5%。",
+    supabaseH: "调音器、演唱指引和经过校验的和弦",
+    supabaseP: "调音器用自相关算法求出麦克风的频率，演唱指引使用 McLeod 方法（Pitchy）。AlphaTab 负责播放 Guitar Pro 和 MusicXML 文件。曲库里的每首歌都通过了估算调性的和声检查，和弦谱可以用 ChordPro 格式导入和导出。",
+    outcomeH: "已上线并有测试",
+    outcomeP: "部署在 Vercel 上的 PWA，借助 Service Worker 可离线使用，另有用 Tauri 打包的桌面应用。拥有 60 多个单元测试和 400 多个 Playwright 测试，并用 axe-core 做无障碍审查。",
+    codeSpotlight: "src/playalong/PlayAlongEngine.js",
+  },
 };

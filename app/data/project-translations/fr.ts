@@ -131,4 +131,17 @@ export const fr: ProjectTexts = {
     outcomeP: "Portfolio livré à la cliente pour présenter son travail.",
     codeSpotlight: "src/components/TiltCard.tsx",
   },
+  tabs: {
+    title: "Tabs & Chords",
+    subtitle: "Jouer avec un groupe, chanter et s'accorder, même hors ligne",
+    role: "Développeur Full Stack · projet personnel",
+    objective: "Je voulais un outil de répétition pour la guitare, la basse et la voix, sans publicité et sans dépendre du réseau : ouvrir une chanson, la jouer avec un groupe qui suit les accords, la chanter avec un guide de justesse et accorder l'instrument, le tout dans le navigateur, même dans un local de répétition sans couverture.",
+    algorithmH: "Un groupe qui ne se désynchronise pas",
+    algorithmP: "Le mode Play Along programme chaque coup à l'avance sur l'horloge de Web Audio. Quand le navigateur ralentit les minuteurs, il saute les coups arrivés en retard au lieu de les jouer tous à la fois ; quand iOS interrompt l'audio, il se met en pause ; et il compense la latence des écouteurs Bluetooth. Un entraîneur de tempo augmente la vitesse de 5 % à chaque passage de la boucle.",
+    supabaseH: "Accordeur, guide de chant et accords vérifiés",
+    supabaseP: "L'accordeur trouve la fréquence du micro par autocorrélation et le guide de chant utilise la méthode McLeod (Pitchy). AlphaTab lit les fichiers Guitar Pro et MusicXML. Chaque chanson du catalogue passe une vérification harmonique qui estime sa tonalité, et les grilles d'accords s'importent et s'exportent au format ChordPro.",
+    outcomeH: "Publié et testé",
+    outcomeP: "Une PWA sur Vercel qui fonctionne hors ligne grâce à un Service Worker, et une application de bureau avec Tauri. Plus de 60 tests unitaires et plus de 400 tests Playwright, avec des audits d'accessibilité via axe-core.",
+    codeSpotlight: "src/playalong/PlayAlongEngine.js",
+  },
 };

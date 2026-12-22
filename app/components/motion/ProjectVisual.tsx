@@ -73,6 +73,12 @@ const PLATES: Record<
     mark: "DG",
     file: "components/TiltCard.tsx",
   },
+  tabs: {
+    number: "11",
+    title: "Tabs & Chords",
+    mark: "TAB",
+    file: "audio/PitchDetector.js",
+  },
 };
 
 /** These are source-grounded visual studies, never screenshots of invented interfaces. */

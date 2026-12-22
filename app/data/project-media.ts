@@ -51,4 +51,9 @@ export const PROJECT_MEDIA: Record<string, ProjectMedia> = {
     mobile: "/projects/disenadora-mobile.jpg",
     title: "Nayla Aguado",
   },
+  tabs: {
+    src: "/projects/tabs.jpg",
+    mobile: "/projects/tabs-mobile.jpg",
+    title: "Tabs & Chords",
+  },
 };

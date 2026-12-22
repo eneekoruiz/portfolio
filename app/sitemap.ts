@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "deportista",
       "eventos",
       "disenadora",
+      "tabs",
     ].map((id) => ({
       url: `${domain}/work/${id}`,
       lastModified,
