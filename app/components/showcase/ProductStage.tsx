@@ -3,6 +3,13 @@ import { PROJECTS, type ProjectId } from "../../data/showcase";
 import { SNIPPETS } from "../../data/snippets";
 import { Code } from "./Code";
 
+/** When its pictures come: near the screen, ahead of time, or with the page. */
+const LOADING = {
+  lazy: { loading: "lazy" },
+  soon: { loading: "eager", fetchPriority: "low" },
+  now: { loading: "eager", fetchPriority: "high", decoding: "sync" },
+} as const;
+
 /**
  * The product itself, standing in space: its screen on a computer and, in
  * front, on a phone (only the phone on small screens). The card and the case
@@ -12,15 +19,14 @@ import { Code } from "./Code";
 export function ProductStage({
   id,
   small = false,
-  eager = false,
+  load = "lazy",
 }: {
   id: ProjectId;
   /** It only ever shows at tile size: ask for smaller files. */
   small?: boolean;
-  eager?: boolean;
+  load?: keyof typeof LOADING;
 }) {
   const { media } = PROJECTS[id];
-  const load = eager ? ({ loading: "eager", decoding: "sync" } as const) : ({ loading: "lazy" } as const);
   return (
     <div className="stage" data-code={media ? undefined : ""}>
       <div className="stage-scene">
@@ -33,7 +39,7 @@ export function ProductStage({
               height={900}
               sizes={small ? "(max-width: 899px) 1px, 600px" : "(max-width: 899px) 1px, 1120px"}
               draggable={false}
-              {...load}
+              {...LOADING[load]}
             />
           ) : (
             <Code text={SNIPPETS[id]} />
@@ -48,7 +54,7 @@ export function ProductStage({
               height={1266}
               sizes={small ? "(max-width: 899px) 40vw, 160px" : "(max-width: 899px) 70vw, 260px"}
               draggable={false}
-              {...load}
+              {...LOADING[load]}
             />
           </div>
         )}

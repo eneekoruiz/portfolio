@@ -1,16 +1,13 @@
 "use client";
 
-import { useRef } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { useSpringHover } from "../../hooks/useSpringHover";
-import { useMotionPolicy } from "../../hooks/useMotionEnabled";
-import { SignatureLink } from "../ui/SignatureLink";
-import { SandField } from "../motion/SandField";
-import { triggerTectonicImpact } from "../../lib/tectonic";
-import type { Tx } from "../../types";
+import { useRef, type CSSProperties, type MouseEvent } from "react";
 import { useHeroCamera } from "../../hooks/useHeroCamera";
+import { useMotionEnabled } from "../../hooks/useMotionEnabled";
 import { useNameFit } from "../../hooks/useNameFit";
 import { useTypeMorph } from "../../hooks/useTypeMorph";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { triggerTectonicImpact } from "../../lib/tectonic";
+import { SandField } from "../motion/SandField";
 
 /**
  * The name, letter by letter. The numbers are how each one leans (degrees)
@@ -22,11 +19,8 @@ const NAME: [letter: string, lean: number, drop: number][][] = [
   [["R", 1.5, -0.02], ["u", -2.1, 0.024], ["i", 2.8, -0.03], ["z", -1.3, 0.015]],
 ];
 
-interface HeroProps {
-  t: Tx;
-  reduced: boolean;
-  phase: string;
-}
+/** A button on the sand hits it. */
+const hit = (event: MouseEvent) => triggerTectonicImpact(event.clientX, event.clientY, 1.15);
 
 /**
  * The first screen: a bed of sand seen from above and the name standing on it
@@ -34,46 +28,25 @@ interface HeroProps {
  * changes typeface now and then (useTypeMorph), gives under the pointer, and
  * turns into a skyline when the page scrolls on (useHeroCamera).
  */
-export function Hero({ t, reduced, phase }: HeroProps) {
-  const { enabled: motion } = useMotionPolicy();
-  const enabled = motion && !reduced;
+export function Hero({ intro }: { intro: boolean }) {
+  const { t } = useLocale();
+  const enabled = useMotionEnabled();
   const heroRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const intro = phase === "overture";
   useNameFit(titleRef);
   useHeroCamera(heroRef, enabled && !intro);
   useTypeMorph(titleRef, enabled && !intro);
-  const contactRef = useSpringHover<HTMLAnchorElement>(enabled, 6);
 
-  const scrollTo = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-      return;
-    triggerTectonicImpact(event.clientX, event.clientY, 1.15);
-    const target = document.getElementById(id);
-    if (!target) return;
-    event.preventDefault();
-    if (enabled && window.__lenis)
-      window.__lenis.scrollTo(target, { offset: -90 });
-    else
-      window.scrollTo({
-        top: Math.max(0, target.getBoundingClientRect().top + scrollY - 90),
-        behavior: "instant",
-      });
-    history.replaceState(null, "", `#${id}`);
-    target.setAttribute("tabindex", "-1");
-    target.focus({ preventScroll: true });
-  };
   return (
     <section
       ref={heroRef}
       id="hero"
-      aria-label="Eneko Ruiz"
+      className="hero"
       data-cinematic={intro ? "" : undefined}
       data-cursor-draw={enabled ? "" : undefined}
-      className="materia-hero relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pt-24 pb-8 md:px-10 md:pt-28 md:pb-12"
     >
       <SandField stageRef={heroRef} titleRef={titleRef} enabled={enabled} standing={!intro} />
-      <div className="hero-composition relative z-10 mx-auto my-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center py-2 text-center md:py-3">
+      <div className="hero-words">
         <h1 ref={titleRef} data-sand-name dir="ltr" className="hero-title">
           <span className="sr-only">Eneko Ruiz</span>
           {NAME.map((line, i) => (
@@ -83,7 +56,7 @@ export function Hero({ t, reduced, phase }: HeroProps) {
                   key={j}
                   data-letter
                   className="sand-letter"
-                  style={{ "--lean": `${lean}deg`, "--off": `${drop}em` } as React.CSSProperties}
+                  style={{ "--lean": `${lean}deg`, "--off": `${drop}em` } as CSSProperties}
                 >
                   {letter}
                 </span>
@@ -91,39 +64,17 @@ export function Hero({ t, reduced, phase }: HeroProps) {
             </span>
           ))}
         </h1>
-        <p
-          data-cine-ui
-          data-sand-calm
-          className="mt-5 max-w-2xl px-4 text-lg font-semibold tracking-tight text-ink md:mt-7 md:text-xl"
-        >
+        <p data-cine-ui data-sand-calm className="hero-role">
           {t.role}
         </p>
       </div>
-      <div
-        data-cine-ui
-        className="relative z-10 mx-auto flex w-full max-w-[1440px] shrink-0 flex-wrap items-center justify-center gap-3 py-2.5 md:justify-between md:gap-6 md:py-3.5"
-      >
-        <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3">
-          <SignatureLink
-            label={t.ctaWork}
-            kind="work"
-            onClick={(e) => scrollTo(e, "work")}
-          />
-          <a
-            ref={contactRef}
-            data-magnetic-contact
-            href="#contact"
-            onClick={(e) => scrollTo(e, "contact")}
-            className="materia-button border border-ink/20 text-ink"
-          >
-            {t.ctaContact}
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        </div>
-        <span className="hidden items-center gap-2.5 text-sm font-medium text-lead md:flex">
-          {t.scroll}
-          <ArrowDown size={14} aria-hidden="true" />
-        </span>
+      <div data-cine-ui className="hero-actions">
+        <a href="#work" className="pill" onClick={hit}>
+          {t.cta.work}
+        </a>
+        <a href="#contact" className="pill pill-ghost" onClick={hit}>
+          {t.cta.contact}
+        </a>
       </div>
     </section>
   );

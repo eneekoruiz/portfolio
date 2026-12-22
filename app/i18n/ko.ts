@@ -19,11 +19,7 @@ const ko: Dictionary = {
     skills: "잘 다루는 {기술}",
     contact: "이야기 나눠요",
   },
-  cta: {
-    work: "프로젝트 보기",
-    contact: "연락하기",
-    cv: "이력서 보기",
-  },
+  cta: { work: "프로젝트 보기", contact: "연락하기", cv: "이력서 보기" },
   projects: {
     explore: "프로젝트 살펴보기",
     details: "자세히",
@@ -31,11 +27,10 @@ const ko: Dictionary = {
     demo: "데모 보기",
     prev: "이전 프로젝트",
     next: "다음 프로젝트",
-    all: "모든 프로젝트",
     problem: "문제",
     madeWith: "사용 기술",
     personal: "개인 프로젝트",
-    university: "대학 프로젝트",
+    university: "대학교 팀 프로젝트",
     client: "클라이언트 프로젝트",
     loading: "불러오는 중…",
     waking: "아무도 플레이하지 않으면 서버가 잠들어요. 깨어나는 데 1분쯤 걸릴 수 있습니다.",
@@ -44,7 +39,6 @@ const ko: Dictionary = {
     open: "저장소 보기",
     live: "사이트 보기",
     empty: "아직 설명이 없습니다.",
-    updated: "업데이트",
     more: "GitHub에서 더 보기",
     error: "활동을 불러오지 못했습니다. GitHub에서 모두 볼 수 있어요.",
   },
@@ -56,7 +50,13 @@ const ko: Dictionary = {
   about: {
     text: "2027년 3월에 UPV/EHU(바스크 대학교) 컴퓨터공학 과정을 마칩니다. 그동안 스타트업에서 일했고, 고객 다섯 곳의 웹사이트를 만들었으며, 제 하루를 정리하는 앱도 직접 만들었습니다.",
     ci: "Recordatorios의 모든 변경은 이 단계를 거칩니다",
-    steps: ["로직 테스트", "실제 브라우저 테스트", "코드 보안 분석", "유출된 키 검사", "알려진 취약점이 있는 의존성"],
+    steps: [
+      "로직 테스트",
+      "실제 브라우저 테스트",
+      "코드 보안 분석",
+      "유출된 키 검사",
+      "알려진 취약점이 있는 의존성",
+    ],
     spoken: ["바스크어 C1", "스페인어 모국어", "영어 C1"],
     certificates: "요청 시 증명서 제공",
     sand: "표지의 모래와 글자는 3D 엔진 없이 처음부터 직접 만든 3D 장면입니다.",
@@ -69,14 +69,13 @@ const ko: Dictionary = {
   contact: {
     line: "2027년 3월부터 주니어 포지션 가능 · 도노스티아 또는 원격",
     write: "메일 보내기",
-    connect: "연결하기",
-    profile: "프로필 보기",
     copy: "이메일 주소 복사",
     copied: "이메일 주소를 복사했습니다.",
     copyFailed: "복사할 수 없습니다. 주소를 선택해 복사해 주세요.",
   },
   ui: {
     skip: "본문으로 이동",
+    skipIntro: "건너뛰기",
     navigation: "주요 탐색",
     openMenu: "메뉴 열기",
     close: "닫기",
@@ -84,36 +83,28 @@ const ko: Dictionary = {
     newTab: "새 탭에서 열기",
     siteCode: "이 사이트의 코드",
     search: "검색",
-    searchPlaceholder: "섹션 검색...",
-    searchKeys: "↑ ↓와 Enter로 선택",
-    searchTouch: "옵션을 선택하세요",
-    options: "개 옵션",
     noResults: "검색 결과가 없습니다",
-    retry: "다른 검색어를 입력하거나 Esc를 눌러 닫으세요.",
-    goTo: "이동",
     language: "언어",
-    searchLanguage: "언어 검색",
-    noLanguages: "언어를 찾을 수 없습니다",
     theme: "테마 변경",
     motionPause: "애니메이션 일시 정지",
     motionResume: "애니메이션 활성화",
-    tiltEnable: "기울기 제어 활성화",
-    tiltEnabled: "기울기 제어가 활성화되었습니다",
-    tiltTouch: "터치 동작을 사용하세요",
+  },
+  lab: {
+    word: "모래에 써 보세요",
+    write: "쓰기",
+    wind: "바람",
+    hint: "드래그하면 고랑이, 탭하면 물결이 생겨요",
   },
   cv: {
     unavailable: "이력서를 표시할 수 없습니다",
     fallback: "위 버튼을 눌러 새 탭에서 이력서를 열어 주세요.",
   },
-  lost: {
-    title: "이 페이지를 찾을 수 없습니다.",
-    text: "포트폴리오로 돌아가 계속 둘러보세요.",
-    home: "홈으로 돌아가기",
-  },
+  lost: { title: "이 페이지를 찾을 수 없습니다.", home: "홈으로 돌아가기" },
   cases: {
     recordatorios: {
       line: "제 하루를 정리하는 앱, 오프라인에서도 됩니다",
-      problem: "장보기, 헬스장, 청소, 한 해의 목표를 한곳에 모으고 싶었습니다. 바로 열리고 신호가 없어도 되는 앱으로요.",
+      problem:
+        "장보기, 헬스장, 청소, 한 해의 목표를 한곳에 모으고 싶었습니다. 바로 열리고 신호가 없어도 되는 앱으로요.",
       how: {
         title: "먼저 휴대폰에, 그다음 클라우드에",
         text: "변경 사항은 바로 기기에 저장되고 대기열에서 기다립니다. 연결되면 바뀐 것만 보내고 다른 기기에 실시간으로 알립니다.",
@@ -156,10 +147,7 @@ const ko: Dictionary = {
         title: "서버가 아무것도 읽지 못하는 동기화",
         text: "여러 기기에서 쓰려면 기록이 기기를 떠나기 전에 종단 간 암호화됩니다. API에는 암호문만 있습니다. 화면은 React로 만들었고, Capacitor로 iOS와 Android 프로젝트를 준비해 두었습니다.",
       },
-      result: {
-        title: "진료 때 가져갈 보고서",
-        text: "주기를 PDF로 정리해 병원에 가져갈 수 있습니다.",
-      },
+      result: { title: "진료 때 가져갈 보고서", text: "주기를 PDF로 정리해 병원에 가져갈 수 있습니다." },
     },
     "who-are-ya-backend": {
       line: "축구 선수 맞히기 게임의 백엔드",
@@ -197,7 +185,8 @@ const ko: Dictionary = {
     },
     rides24ofiziala: {
       line: "Java로 만든 카풀",
-      problem: "운전자가 운행을 올리고 승객이 좌석을 예약하는 데스크톱 앱으로, 비즈니스 로직을 화면과 분리했습니다.",
+      problem:
+        "운전자가 운행을 올리고 승객이 좌석을 예약하는 데스크톱 앱으로, 비즈니스 로직을 화면과 분리했습니다.",
       how: {
         title: "하나의 퍼사드, 두 가지 모드",
         text: "Swing 화면은 비즈니스 퍼사드(BLFacade)하고만 이야기합니다. 같은 앱이 ObjectDB와 함께 로컬로도, JAX-WS로 퍼사드를 SOAP 웹 서비스로 공개하는 클라이언트–서버 방식으로도 실행됩니다.",
@@ -291,10 +280,7 @@ const ko: Dictionary = {
         title: "작업을 돋보이게 하는 움직임",
         text: "Lenis로 부드러운 스크롤, 섹션마다 패럴랙스, Framer Motion 스프링으로 커서 쪽으로 기우는 카드. 움직임은 이미지와 경쟁하지 않고 이미지를 받쳐 줍니다.",
       },
-      result: {
-        title: "납품 완료",
-        text: "작업을 소개할 수 있도록 클라이언트에게 납품한 포트폴리오입니다.",
-      },
+      result: { title: "납품 완료", text: "작업을 소개할 수 있도록 클라이언트에게 납품한 포트폴리오입니다." },
     },
   },
 };

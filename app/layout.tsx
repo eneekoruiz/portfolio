@@ -1,136 +1,93 @@
-import { ClientThemeProvider } from "./components/ui/ClientThemeProvider";
+import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { SkipLink } from "./components/ui/SkipLink";
-import "./styles/globals.css";
-import "./styles/materia.css";
-import "./styles/overture.css";
-import "./styles/editorial.css";
-import "./styles/titles.css";
-import "./styles/compact-sections.css";
-import "./styles/project-preview.css";
-import "./styles/project-reel.css";
-import "./styles/contact-expression.css";
+import type { ReactNode } from "react";
 import { IntroProvider } from "./components/IntroProvider";
-import { EasterEgg } from "./components/ui/EasterEgg";
-import { SmoothScroll } from "./components/motion/SmoothScroll";
-
-import { MateriaLayer } from "./components/motion/MateriaLayer";
-import { UmbralProvider } from "./components/motion/UmbralProvider";
+import { DemoProvider } from "./components/showcase/Demo";
+import { JourneyProvider } from "./components/showcase/JourneyProvider";
+import { ClientThemeProvider } from "./components/ui/ClientThemeProvider";
+import { ConsoleNote } from "./components/ui/ConsoleNote";
 import { CustomCursor } from "./components/ui/CustomCursor";
-import { baseMetadata, jsonLd } from "./lib/metadata";
+import { SkipLink } from "./components/ui/SkipLink";
+import { dirOf } from "./i18n/config";
+import { LocaleProvider } from "./i18n/LocaleProvider";
+import { getLocale } from "./i18n/server";
+import { CV } from "./data/links";
+import { jsonLd, siteMetadata } from "./lib/metadata";
+import "./styles/globals.css";
+import "./styles/fonts.css";
+import "./styles/hero.css";
+import "./styles/nav.css";
+import "./styles/overture.css";
+import "./styles/titles.css";
+import "./styles/showcase.css";
+import "./styles/sections.css";
 
-export const metadata = baseMetadata;
 export const dynamic = "force-dynamic";
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export async function generateMetadata(): Promise<Metadata> {
+  const { lang, t } = await getLocale();
+  return siteMetadata(lang, t);
+}
+
+export const viewport: Viewport = { themeColor: "#f2efe8", colorScheme: "light dark" };
+
+/** Little memory, or ?lite=1: the site loads without its heavy scenes. */
+const LITE = `
+(function () {
+  try {
+    if (new URLSearchParams(location.search).get("lite") === "1") localStorage.setItem("lite", "1");
+    if (localStorage.getItem("lite") !== "1" && !(navigator.deviceMemory <= 1)) return;
+    window.__LITE = true;
+    document.documentElement.setAttribute("data-lite", "1");
+  } catch (e) {}
+})();`;
+
+/** Without JavaScript nothing waits for an entrance that will never come. */
+const NO_SCRIPT = `
+.cinematic-overture { display: none !important; }
+[data-letter], [data-cine-ui] { opacity: 1 !important; transform: none !important; }`;
+
+export default async function RootLayout({ children }: { children: ReactNode }) {
   const nonce = (await headers()).get("x-nonce") || "";
+  const { lang, t } = await getLocale();
 
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang={lang} dir={dirOf(lang)} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#f2efe8" />
-        <meta name="color-scheme" content="light dark" />
-        <link
-          rel="preload"
-          href="/fonts/roboto-flex-latin.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        {/* The hero name's resting face: tiny subset, needed on first paint. */}
-        <link
-          rel="preload"
-          href="/fonts/instrument-serif-italic.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preconnect"
-          href="https://eneko-ruiz-curriculum.vercel.app"
-        />
+        {["roboto-flex-latin", "instrument-serif-italic"].map((font) => (
+          <link
+            key={font}
+            rel="preload"
+            href={`/fonts/${font}.woff2`}
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        ))}
+        <link rel="preconnect" href={CV} />
         <script
           nonce={nonce}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(lang, t)) }}
         />
-        {/* Lite mode / Device memory detection script */}
-        <script
-          nonce={nonce}
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var q = new URLSearchParams(location.search);
-                  if (q.get('lite') === '1') {
-                    window.__LITE = true;
-                    localStorage.setItem('lite', '1');
-                    document.documentElement.setAttribute('data-lite', '1');
-                    return;
-                  }
-                  if (localStorage.getItem('lite') === '1') {
-                    window.__LITE = true;
-                    document.documentElement.setAttribute('data-lite', '1');
-                    return;
-                  }
-                  var dm = navigator.deviceMemory || 0;
-                  if (dm && dm <= 1) {
-                    window.__LITE = true;
-                    document.documentElement.setAttribute('data-lite', '1');
-                  }
-                } catch (e) {}
-              })();
-            `.replace(/\s{2,}/g, " "),
-          }}
-        />
-        {/* Elite Graceful Degradation for JS-disabled clients */}
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: LITE }} />
         <noscript>
-          <style
-            nonce={nonce}
-            dangerouslySetInnerHTML={{
-              __html: `
-                #main-content {
-                  visibility: visible !important;
-                  opacity: 1 !important;
-                }
-                .preloader-container, .splash-container, .identity-splash, #preloader, #splash, .cinematic-overture {
-                  display: none !important;
-                }
-                [data-letter], [data-cine-ui],
-                .title-char, .word-inner, .about-reveal, .animate-char {
-                  opacity: 1 !important;
-                  transform: none !important;
-                }
-              `,
-            }}
-          />
+          <style nonce={nonce} dangerouslySetInnerHTML={{ __html: NO_SCRIPT }} />
         </noscript>
       </head>
       <body>
-        <SkipLink />
-        <div
-          id="scroll-progress"
-          className="fixed top-0 left-0 w-full h-[2px] bg-brand origin-left z-[9999] scale-x-0"
-        />
-        <ClientThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem={true}
-          nonce={nonce}
-        >
-          <CustomCursor />
-          <SmoothScroll />
-          <EasterEgg />
-
-          <IntroProvider>
-            <MateriaLayer />
-            <UmbralProvider>{children}</UmbralProvider>
-          </IntroProvider>
-        </ClientThemeProvider>
+        <LocaleProvider lang={lang} dictionary={t}>
+          <SkipLink />
+          <ClientThemeProvider attribute="class" defaultTheme="system" enableSystem nonce={nonce}>
+            <CustomCursor />
+            <ConsoleNote />
+            <IntroProvider>
+              <DemoProvider>
+                <JourneyProvider>{children}</JourneyProvider>
+              </DemoProvider>
+            </IntroProvider>
+          </ClientThemeProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

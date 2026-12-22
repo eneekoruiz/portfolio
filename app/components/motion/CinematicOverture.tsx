@@ -2,37 +2,13 @@
 
 import { useCallback, useEffect, useRef, type CSSProperties } from "react";
 import gsap from "gsap";
-import type { Lang } from "../../types";
-import { WELCOME } from "../../data/welcome";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { lockBodyScroll } from "../../lib/body-scroll-lock";
 import { playFilm, type Playing } from "../../lib/sand/film";
 import { heroStage, type Letter } from "../../lib/sand/stage";
 import { useMotionPolicy } from "../../hooks/useMotionEnabled";
 import { letterUnits } from "../../lib/titles";
 import { titleLetters } from "./SandField";
-
-const SKIP_LABELS: Record<Lang, string> = {
-  es: "Saltar",
-  en: "Skip",
-  eu: "Saltatu",
-  fr: "Passer",
-  it: "Salta",
-  de: "Überspringen",
-  pt: "Pular",
-  ca: "Omet",
-  gl: "Omitir",
-  ja: "スキップ",
-  zh: "跳过",
-  ar: "تخطي",
-  ru: "Пропустить",
-  ko: "건너뛰기",
-  hi: "छोड़ें",
-  tr: "Geç",
-  nl: "Overslaan",
-  sv: "Hoppa över",
-  pl: "Pomiń",
-  vi: "Bỏ qua",
-};
 
 /** Roughly how long the word is, for its size: a CJK letter takes two. */
 const wordUnits = (word: string) =>
@@ -45,12 +21,6 @@ const wordUnits = (word: string) =>
   );
 
 const WAYS_OUT = ["keydown", "pointerdown", "wheel", "touchmove"] as const;
-
-interface CinematicOvertureProps {
-  lang: Lang;
-  /** The opening is over, or was never shown. */
-  onComplete: () => void;
-}
 
 /** How long the opening waits for the sand before it plays without it. */
 const PATIENCE_MS = 1500;
@@ -73,7 +43,7 @@ const fitted = (title: HTMLElement) =>
  * lends it the words, which are real text, and the way out: any key, click,
  * swipe or turn of the wheel goes straight to the page.
  */
-export function CinematicOverture({ lang, onComplete }: CinematicOvertureProps) {
+export function CinematicOverture({ onComplete }: { onComplete: () => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const skipRef = useRef<() => void>(() => {});
   const motionAllowed = useMotionPolicy().allowed;
@@ -82,8 +52,8 @@ export function CinematicOverture({ lang, onComplete }: CinematicOvertureProps) 
     onCompleteRef.current = onComplete;
   });
 
-  const [welcome, iam] = WELCOME[lang] ?? WELCOME.en;
-  const skipLabel = SKIP_LABELS[lang] ?? SKIP_LABELS.en;
+  const { t } = useLocale();
+  const [welcome, iam] = t.welcome;
 
   /** The ripple a letter leaves in the sand also runs up its own stroke. */
   const ring = useCallback((char: HTMLElement, strength = 0.95) => {
@@ -220,7 +190,7 @@ export function CinematicOverture({ lang, onComplete }: CinematicOvertureProps) 
         </div>
       ))}
       <button type="button" onClick={() => skipRef.current()} className="overture-skip">
-        {skipLabel}
+        {t.ui.skipIntro}
       </button>
     </div>
   );

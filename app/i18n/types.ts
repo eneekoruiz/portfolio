@@ -36,7 +36,6 @@ export interface Dictionary {
     demo: string;
     prev: string;
     next: string;
-    all: string;
     problem: string;
     madeWith: string;
     personal: string;
@@ -45,7 +44,7 @@ export interface Dictionary {
     loading: string;
     waking: string;
   };
-  repos: { open: string; live: string; empty: string; updated: string; more: string; error: string };
+  repos: { open: string; live: string; empty: string; more: string; error: string };
   experience: { role: string; text: string; clients: string };
   about: {
     text: string;
@@ -60,17 +59,10 @@ export interface Dictionary {
   };
   /** Backend, frontend, systems, data, AI. */
   skills: { areas: readonly string[]; hint: string };
-  contact: {
-    line: string;
-    write: string;
-    connect: string;
-    profile: string;
-    copy: string;
-    copied: string;
-    copyFailed: string;
-  };
+  contact: { line: string; write: string; copy: string; copied: string; copyFailed: string };
   ui: {
     skip: string;
+    skipIntro: string;
     navigation: string;
     openMenu: string;
     close: string;
@@ -78,24 +70,15 @@ export interface Dictionary {
     newTab: string;
     siteCode: string;
     search: string;
-    searchPlaceholder: string;
-    searchKeys: string;
-    searchTouch: string;
-    options: string;
     noResults: string;
-    retry: string;
-    goTo: string;
     language: string;
-    searchLanguage: string;
-    noLanguages: string;
     theme: string;
     motionPause: string;
     motionResume: string;
-    tiltEnable: string;
-    tiltEnabled: string;
-    tiltTouch: string;
   };
+  /** The sand to play with (/lab). */
+  lab: { word: string; write: string; wind: string; hint: string };
   cv: { unavailable: string; fallback: string };
-  lost: { title: string; text: string; home: string };
+  lost: { title: string; home: string };
   cases: Record<ProjectId, CaseText>;
 }

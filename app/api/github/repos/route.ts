@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { safeHomepage } from "../../../data/live-urls";
+import { safeHomepage } from "../../../data/showcase";
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || process.env.GITHUB_API_TOKEN;
 const GITHUB_USER = "eneekoruiz";

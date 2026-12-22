@@ -2,7 +2,7 @@
 export const LANG_LABELS = {
   es: "Español",
   en: "English",
-  eu: "Euskera",
+  eu: "Euskara",
   fr: "Français",
   it: "Italiano",
   de: "Deutsch",

@@ -1,0 +1,31 @@
+/** The dot of a language, in the colour people know it by. */
+const COLORS: Record<string, string> = {
+  TypeScript: "#3178c6",
+  JavaScript: "#f0c400",
+  Python: "#3776ab",
+  Java: "#b07219",
+  C: "#6b6b6b",
+  "C++": "#f34b7d",
+  Rust: "#dea584",
+  Shell: "#4eaa25",
+  HTML: "#e34c26",
+  CSS: "#663399",
+  SCSS: "#c6538c",
+  EJS: "#a91e50",
+  Dockerfile: "#2496ed",
+  Makefile: "#427819",
+  Swift: "#f05138",
+  Kotlin: "#a97bff",
+  PLpgSQL: "#336790",
+  React: "#38bfe0",
+  "Next.js": "#7a7a7a",
+  "Node.js": "#339933",
+  Express: "#8a8a8a",
+  Firebase: "#f5a100",
+  MongoDB: "#47a248",
+  Capacitor: "#119eff",
+  "Tailwind CSS": "#06b6d4",
+  PWA: "#5a0fc8",
+};
+
+export const techColor = (name: string) => COLORS[name] ?? "#8f8a80";

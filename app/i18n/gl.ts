@@ -19,11 +19,7 @@ const gl: Dictionary = {
     skills: "{Tecnoloxías} que domino",
     contact: "Falemos",
   },
-  cta: {
-    work: "Proxectos",
-    contact: "Contacto",
-    cv: "Ver currículo",
-  },
+  cta: { work: "Proxectos", contact: "Contacto", cv: "Ver currículo" },
   projects: {
     explore: "Explorar proxecto",
     details: "Detalles",
@@ -31,11 +27,10 @@ const gl: Dictionary = {
     demo: "Ver a demo",
     prev: "Proxecto anterior",
     next: "Seguinte proxecto",
-    all: "Todos os proxectos",
     problem: "O problema",
     madeWith: "Feito con",
     personal: "Proxecto persoal",
-    university: "Proxecto da carreira",
+    university: "Proxecto da carreira, en equipo",
     client: "Proxecto para cliente",
     loading: "Cargando…",
     waking: "O servidor dorme cando ninguén xoga. Pode tardar un minuto en espertar.",
@@ -44,7 +39,6 @@ const gl: Dictionary = {
     open: "Ver repositorio",
     live: "Ver a web",
     empty: "Aínda sen descrición.",
-    updated: "Actualizado",
     more: "Máis en GitHub",
     error: "Non se puido cargar a actividade. Tela toda en GitHub.",
   },
@@ -75,14 +69,13 @@ const gl: Dictionary = {
   contact: {
     line: "Dispoñible para unha posición junior desde marzo de 2027 · Donostia ou en remoto",
     write: "Escríbeme",
-    connect: "Conectar",
-    profile: "Ver perfil",
     copy: "Copiar correo",
     copied: "Correo copiado.",
     copyFailed: "Non se puido copiar. Selecciona o enderezo para copialo.",
   },
   ui: {
     skip: "Saltar ao contido principal",
+    skipIntro: "Omitir",
     navigation: "Navegación principal",
     openMenu: "Abrir menú",
     close: "Pechar",
@@ -90,32 +83,23 @@ const gl: Dictionary = {
     newTab: "Abrir nunha nova lapela",
     siteCode: "Código desta web",
     search: "Buscar",
-    searchPlaceholder: "Buscar…",
-    searchKeys: "Usa ↑ ↓ e Intro para navegar",
-    searchTouch: "Selecciona unha opción",
-    options: "opcións",
     noResults: "Sen resultados",
-    retry: "Proba outra busca ou preme Esc para pechar.",
-    goTo: "NAVEGAR",
     language: "Idioma",
-    searchLanguage: "Buscar idioma",
-    noLanguages: "Non se atoparon idiomas",
     theme: "Cambiar tema",
     motionPause: "Pausar animacións",
     motionResume: "Activar animacións",
-    tiltEnable: "Activar inclinación",
-    tiltEnabled: "Inclinación activada",
-    tiltTouch: "Usa o xesto táctil",
+  },
+  lab: {
+    word: "Escribe na area",
+    write: "Escribir",
+    wind: "Vento",
+    hint: "Arrastra para abrir un suco, toca para facer ondas",
   },
   cv: {
     unavailable: "Non se puido mostrar o currículo",
     fallback: "Usa o botón de arriba para abrir o currículo nunha lapela nova.",
   },
-  lost: {
-    title: "Esta páxina saíu do mapa.",
-    text: "Volvamos ao portfolio para seguir explorando.",
-    home: "Volver ao inicio",
-  },
+  lost: { title: "Esta páxina saíu do mapa.", home: "Volver ao inicio" },
   cases: {
     recordatorios: {
       line: "A app coa que organizo o meu día, con ou sen conexión",
@@ -153,7 +137,8 @@ const gl: Dictionary = {
     },
     regla: {
       line: "Seguimento do ciclo menstrual, privado por defecto",
-      problem: "Os datos do ciclo son do máis íntimo que garda un móbil. Aquí quedan no teu: non fai falta conta e funciona sen conexión.",
+      problem:
+        "Os datos do ciclo son do máis íntimo que garda un móbil. Aquí quedan no teu: non fai falta conta e funciona sen conexión.",
       how: {
         title: "Predí tamén cando o ciclo é irregular",
         text: "Os ciclos recentes pesan máis e os atípicos, menos. Así a predición segue servindo con ciclos irregulares ou coa síndrome de ovario poliquístico (SOP).",
@@ -254,7 +239,8 @@ const gl: Dictionary = {
     },
     deportista: {
       line: "Adestramento en liña: unha web que a deportista edita ela mesma",
-      problem: "Cambia a miúdo programas, fotos e textos. O obxectivo era que o fixese soa, na propia web, sen depender dun desenvolvedor.",
+      problem:
+        "Cambia a miúdo programas, fotos e textos. O obxectivo era que o fixese soa, na propia web, sen depender dun desenvolvedor.",
       how: {
         title: "Edición na propia páxina",
         text: "Coa sesión de administradora, a web pasa a modo edición: cada texto e imaxe edítase no seu sitio e gárdase en Supabase cando o campo perde o foco, no idioma que se está vendo. Pode agochar ou amosar bloques e reordenar listas arrastrándoas.",
@@ -297,10 +283,7 @@ const gl: Dictionary = {
         title: "Movemento ao servizo do traballo",
         text: "Scroll suave con Lenis, parallax por sección e tarxetas que se inclinan cara ao cursor con resortes de Framer Motion. O movemento acompaña as imaxes en vez de competir con elas.",
       },
-      result: {
-        title: "Entregado",
-        text: "Portfolio entregado á clienta para presentar o seu traballo.",
-      },
+      result: { title: "Entregado", text: "Portfolio entregado á clienta para presentar o seu traballo." },
     },
   },
 };

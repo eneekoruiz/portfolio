@@ -1,107 +1,102 @@
 "use client";
 
-import type { MouseEvent } from "react";
-import { ArrowUpRight } from "lucide-react";
-import type { Lang } from "../../types";
-import { SectionFrame } from "./SectionFrame";
-import { useUmbral } from "../motion/UmbralProvider";
-import { PROJ_THEMES, DEFAULT_THEME } from "../../data/config";
-import { saveNavState } from "../../lib/navigationPersistence";
-import {
-  CLIENT_PROJECTS,
-  CLIENTS_DATES,
-  EXPERIENCE,
-  INTERNSHIP,
-  OPEN_PROJECT,
-} from "../../data/experience";
+import { useId, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { CLIENTS, PROJECTS, type ProjectId } from "../../data/showcase";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { plainClick } from "../../lib/plain-click";
+import { getReturnPoint } from "../../lib/return-point";
+import { useJourney } from "../showcase/JourneyProvider";
+import { ProjectName } from "../showcase/ProjectName";
+import { ProductStage } from "../showcase/ProductStage";
+import { Section } from "./Section";
 
-/** "React · Supabase · PostgreSQL": the stack read as a line, not as pills. */
-function StackLine({ stack }: { stack: readonly string[] }) {
-  if (stack.length === 0) return null;
-  return <p className="xp-stack">{stack.join(" · ")}</p>;
+/** From one month to another, the way each language says it. */
+function Period({ from, to }: { from: string; to: string }) {
+  const { lang } = useLocale();
+  const text = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric", timeZone: "UTC" }).formatRange(
+    new Date(from),
+    new Date(to),
+  );
+  // The server and the browser may not agree on a space.
+  return (
+    <span className="period" suppressHydrationWarning>
+      {text}
+    </span>
+  );
 }
 
 /**
- * Experience, the strongest part of the CV, set as a timeline rather than a
- * wall of cards: dates on the left, the internship as the lead entry, and
- * the client projects as an index of rows (no client names), each row the
- * link into its case study.
+ * One client. Closed, only the edge with its name shows, like the spine of a
+ * book on a shelf; open, it is a card like the ones of my own projects.
  */
-export function Experience({ lang }: { lang: Lang }) {
-  const copy = EXPERIENCE[lang] ?? EXPERIENCE.es;
-  const navigate = useUmbral();
-  const openLabel = OPEN_PROJECT[lang] ?? OPEN_PROJECT.es;
-
-  // Same hand-off into the case study as a card in the projects reel; a
-  // modified click (new tab, etc.) is left to the browser.
-  const openCaseStudy = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+function Panel({ id, i, open, onOpen }: { id: ProjectId; i: number; open: boolean; onOpen: (i: number) => void }) {
+  const { t } = useLocale();
+  const journey = useJourney();
+  const panel = useRef<HTMLElement>(null);
+  const body = useId();
+  const { name, face, tone } = PROJECTS[id];
+  const explore = (event: MouseEvent) => {
+    if (!plainClick(event) || !panel.current) return;
     event.preventDefault();
-    saveNavState({ openIdx: null, scrollY: window.scrollY });
-    navigate({ source: event.currentTarget, id, color: (PROJ_THEMES[id] ?? DEFAULT_THEME).color, url: `/work/${id}` });
+    journey.open(id, panel.current);
   };
-
   return (
-    <SectionFrame id="experience" title={copy.title} gesture="stamp">
-      <ol className="xp-timeline relative z-10" role="list">
-        <li className="xp-entry" data-section-reveal>
-          <time className="xp-when">{INTERNSHIP.dates}</time>
-          <div className="xp-body">
-            <h3 className="xp-role">{copy.internRole}</h3>
-            <p className="xp-org">{INTERNSHIP.company}</p>
-            <p className="xp-desc">{copy.internDesc}</p>
-            <StackLine stack={INTERNSHIP.stack} />
-          </div>
-        </li>
+    <article
+      ref={panel}
+      className="panel tinted"
+      data-project-card={id}
+      data-open={open ? "" : undefined}
+      style={{ "--tone": tone, "--i": i } as CSSProperties}
+    >
+      <h4 className="panel-spine">
+        <button type="button" aria-expanded={open} aria-controls={body} onClick={() => onOpen(i)}>
+          <span data-face={face} dir="ltr">
+            {name}
+          </span>
+        </button>
+      </h4>
+      <div id={body} className="panel-body" inert={!open}>
+        <div className="panel-text">
+          <ProjectName id={id} as="p" />
+          <p className="project-card-line">{t.cases[id].line}</p>
+          <a href={`/work/${id}`} className="pill project-card-link" onClick={explore}>
+            {t.projects.explore}
+          </a>
+        </div>
+        <ProductStage id={id} small />
+      </div>
+    </article>
+  );
+}
 
-        <li className="xp-entry" data-section-reveal>
-          <time className="xp-when">{CLIENTS_DATES}</time>
-          <div className="xp-body">
-            <h3 className="xp-role">{copy.clientsTitle}</h3>
-            <ol className="xp-clients" role="list">
-              {CLIENT_PROJECTS.map(({ key, brand, stack, caseStudy }, i) => {
-                const item = copy.clients[key];
-                if (!item) return null;
-                const inner = (
-                  <>
-                    <span className="xp-client-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="xp-client-main">
-                      <span data-project-title className="xp-client-name">{brand}</span>
-                      {/* What it is, in the reader's language: "Salón de belleza". */}
-                      <span className="xp-client-kind">{item.name}</span>
-                      <span className="xp-client-desc">{item.desc}</span>
-                    </span>
-                    <span className="xp-client-stack">{stack.join(" · ")}</span>
-                    {caseStudy && (
-                      <span className="xp-client-open">
-                        {openLabel}
-                        <span className="xp-client-arrow" aria-hidden="true">
-                          <ArrowUpRight size={16} strokeWidth={2} />
-                        </span>
-                      </span>
-                    )}
-                  </>
-                );
-                return (
-                  <li key={key} className="xp-client-item">
-                    {caseStudy ? (
-                      <a
-                        href={`/work/${caseStudy}`}
-                        onClick={(event) => openCaseStudy(event, caseStudy)}
-                        className="xp-client experience-client experience-open"
-                      >
-                        {inner}
-                      </a>
-                    ) : (
-                      <div className="xp-client experience-client">{inner}</div>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </li>
-      </ol>
-    </SectionFrame>
+/** Where I have worked, and who for. */
+export function Experience() {
+  const { t } = useLocale();
+  // Back from a client's case study: its panel is the open one.
+  const [open, setOpen] = useState(() =>
+    Math.max(0, (CLIENTS as readonly ProjectId[]).indexOf(getReturnPoint()?.id ?? CLIENTS[0])),
+  );
+  return (
+    <Section id="experience" gesture="stamp">
+      <article className="job">
+        <h3>SST Pro Dynamics</h3>
+        <div>
+          <p className="job-role">
+            {t.experience.role}
+            <Period from="2026-05-01" to="2026-08-01" />
+          </p>
+          <p className="job-text">{t.experience.text}</p>
+        </div>
+      </article>
+      <header className="deck-head">
+        <h3>{t.experience.clients}</h3>
+        <Period from="2026-04-01" to="2026-08-01" />
+      </header>
+      <div className="deck" data-first={open === 0 ? "" : undefined} style={{ "--open": open } as CSSProperties}>
+        {CLIENTS.map((id, i) => (
+          <Panel key={id} id={id} i={i} open={i === open} onOpen={setOpen} />
+        ))}
+      </div>
+    </Section>
   );
 }

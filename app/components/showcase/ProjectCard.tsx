@@ -1,35 +1,34 @@
 "use client";
 
-import { useId, useRef, type CSSProperties, type MouseEvent } from "react";
+import { memo, useId, useRef, type CSSProperties, type MouseEvent } from "react";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { PROJECTS, type ProjectId } from "../../data/showcase";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useMotionEnabled } from "../../hooks/useMotionEnabled";
 import { useTilt } from "../../hooks/useTilt";
+import { plainClick } from "../../lib/plain-click";
+import { DemoLink } from "./Demo";
 import { useJourney } from "./JourneyProvider";
 import { ProductStage } from "./ProductStage";
 import { ProjectName } from "./ProjectName";
-
-/** A click that asks for a new tab or window belongs to the browser. */
-export const plainClick = (event: MouseEvent) =>
-  event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
 
 interface ProjectCardProps {
   id: ProjectId;
   /** The sheet with the short version of the story is up. */
   open: boolean;
   onToggle: (id: ProjectId) => void;
-  eager?: boolean;
+  /** One of the first: its product loads before it is needed. */
+  soon?: boolean;
 }
 
 /**
  * A project on its own sand: what it is called, what it is, and the product
- * itself. The whole card opens the case study; "Detalles" lifts a sheet with
- * the short version without leaving the reel.
+ * itself. A click anywhere on the card opens the case study; "Detalles" lifts
+ * a sheet with the short version without leaving the reel.
  */
-export function ProjectCard({ id, open, onToggle, eager }: ProjectCardProps) {
+export const ProjectCard = memo(function ProjectCard({ id, open, onToggle, soon }: ProjectCardProps) {
   const { t } = useLocale();
-  const { tone, stack, repo, site } = PROJECTS[id];
+  const { tone, stack, repo } = PROJECTS[id];
   const copy = t.cases[id];
   const card = useRef<HTMLElement>(null);
   const details = useRef<HTMLButtonElement>(null);
@@ -41,6 +40,10 @@ export function ProjectCard({ id, open, onToggle, eager }: ProjectCardProps) {
     if (!plainClick(event) || !card.current) return;
     event.preventDefault();
     journey.open(id, card.current);
+  };
+  /** The links and buttons on it answer for themselves. */
+  const onCard = (event: MouseEvent) => {
+    if (!(event.target as Element).closest("a, button, .project-sheet")) explore(event);
   };
   const close = () => {
     onToggle(id);
@@ -54,11 +57,12 @@ export function ProjectCard({ id, open, onToggle, eager }: ProjectCardProps) {
       data-project-card={id}
       data-open={open ? "" : undefined}
       style={{ "--tone": tone } as CSSProperties}
+      onClick={onCard}
       onKeyDown={(event) => {
         if (open && event.key === "Escape") close();
       }}
     >
-      <ProductStage id={id} eager={eager} />
+      <ProductStage id={id} load={soon ? "soon" : "lazy"} />
       <div className="project-card-text" inert={open}>
         <div>
           <ProjectName id={id} />
@@ -69,7 +73,7 @@ export function ProjectCard({ id, open, onToggle, eager }: ProjectCardProps) {
             {stack.slice(0, 5).join(" · ")}
           </p>
           <div className="project-card-actions">
-            <a href={`/work/${id}`} className="pill project-card-link" draggable={false} onClick={explore}>
+            <a href={`/work/${id}`} className="pill project-card-link" onClick={explore}>
               {t.projects.explore}
               <ArrowRight size={17} aria-hidden="true" className="flip-rtl" />
             </a>
@@ -77,6 +81,7 @@ export function ProjectCard({ id, open, onToggle, eager }: ProjectCardProps) {
               ref={details}
               type="button"
               className="pill pill-ghost"
+              data-details
               aria-expanded={open}
               aria-controls={sheet}
               onClick={() => onToggle(id)}
@@ -104,12 +109,7 @@ export function ProjectCard({ id, open, onToggle, eager }: ProjectCardProps) {
               {t.projects.explore}
               <ArrowRight size={16} aria-hidden="true" className="flip-rtl" />
             </a>
-            {site && (
-              <a href={site} target="_blank" rel="noopener noreferrer">
-                {t.projects.demo}
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            )}
+            <DemoLink id={id}>{t.projects.demo}</DemoLink>
             {repo && (
               <a href={repo} target="_blank" rel="noopener noreferrer">
                 {t.projects.code}
@@ -121,4 +121,4 @@ export function ProjectCard({ id, open, onToggle, eager }: ProjectCardProps) {
       </div>
     </article>
   );
-}
+});

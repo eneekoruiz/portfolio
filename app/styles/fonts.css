@@ -1,0 +1,55 @@
+@font-face {
+  font-family: "Materia Sans";
+  src: url("/fonts/roboto-flex-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-stretch: 25% 151%;
+  font-display: swap;
+}
+/* The faces of the name and of the section titles: an editorial serif, a
+   worn stamp and a code face. Subsets of the letters they use; anything else
+   falls back glyph by glyph. */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  unicode-range: U+20-7E, U+AB, U+B7, U+BB, U+C0-107, U+10A-113, U+116-11B,
+    U+11E-123, U+126-127, U+12A-12B, U+12E-133, U+136-137, U+139-13E,
+    U+141-148, U+14A-14D, U+150-15B, U+15E-161, U+164-165, U+16A-17E,
+    U+2013-2014, U+2019, U+201C-201D, U+2026;
+}
+@font-face {
+  font-family: "Rubik Dirt";
+  src: url("/fonts/rubik-dirt.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+20, U+24, U+26-27, U+2D, U+3F, U+41-5A, U+B7, U+C0-C4, U+C7-CF, U+D1-D6,
+    U+D9-DC, U+106, U+110, U+11E, U+130, U+141, U+143, U+15A, U+15E, U+17B,
+    U+1EC6, U+1EF0, U+2019;
+}
+/* Cyrillic in its own file: only fetched when a Russian title is on screen. */
+@font-face {
+  font-family: "Rubik Dirt";
+  src: url("/fonts/rubik-dirt-cyrillic.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+410-416, U+418-423, U+425, U+427-428, U+42B-42C, U+42E-42F;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/space-mono-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+20, U+27, U+2D, U+30-39, U+45, U+49, U+4B, U+4E-4F, U+52, U+55, U+5A,
+    U+61-7A, U+E0-E1, U+E3-E4, U+E7-EB, U+ED, U+F1-F4, U+F6, U+F9-FA, U+FC,
+    U+2019;
+}
+:root {
+  --face-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --face-stone: "Rubik Dirt", "Materia Sans", var(--font-sans), sans-serif;
+  --face-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+/* The serif has no Vietnamese: better one other face than two in a word. */
+:lang(vi) {
+  --face-serif: "Times New Roman", Georgia, serif;
+}

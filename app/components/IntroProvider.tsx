@@ -1,4 +1,5 @@
 "use client";
+
 import {
   createContext,
   useCallback,
@@ -9,65 +10,43 @@ import {
   type ReactNode,
 } from "react";
 
-export type IntroPhase = "checking" | "overture" | "ready";
-
-interface IntroContextValue {
-  phase: IntroPhase;
-  setPhase: (phase: IntroPhase) => void;
-  markSeen: () => void;
+interface Intro {
+  /** The opening is on, or about to be: the cover waits under it. */
+  playing: boolean;
+  finish: () => void;
 }
 
-const IntroContext = createContext<IntroContextValue | null>(null);
+const IntroContext = createContext<Intro | null>(null);
 
-const STORAGE_KEY = "portfolio_intro_seen_v5";
-
-function shouldPlayIntro(): boolean {
-  if (typeof window === "undefined") return false;
+/**
+ * It plays every time the home page loads, reloads included. A link to a
+ * section or to another page goes straight there, and so does anyone who
+ * asked for less movement.
+ */
+function wanted() {
+  if (location.pathname !== "/" || (location.hash && location.hash !== "#hero")) return false;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   try {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return false;
-    if (sessionStorage.getItem("portfolio-motion-enabled") === "false")
-      return false;
-    // The prologue plays on every load, reloads included; only a deep link
-    // to another section goes straight to it.
-    const hash = window.location.hash;
-    return !hash || hash === "#hero";
+    if (sessionStorage.getItem("portfolio-motion-enabled") === "false") return false;
   } catch {
-    return false;
+    /* Storage may be unavailable. */
   }
+  return true;
 }
 
-/** Content is readable in the server response; decoration never gates navigation. */
 export function IntroProvider({ children }: { children: ReactNode }) {
-  const [phase, setPhase] = useState<IntroPhase>("overture");
-
+  // The server's page says it is playing, so the cover never flashes before it.
+  const [playing, setPlaying] = useState(true);
+  const finish = useCallback(() => setPlaying(false), []);
   useEffect(() => {
-    if (!shouldPlayIntro()) {
-      setPhase("ready");
-    }
-  }, []);
-
-  const markSeen = useCallback(() => {
-    try {
-      if (typeof window !== "undefined") {
-        sessionStorage.setItem(STORAGE_KEY, "true");
-      }
-    } catch {}
-    setPhase("ready");
-  }, []);
-
-  const value = useMemo(
-    () => ({ phase, setPhase, markSeen }),
-    [phase, markSeen],
-  );
-
-  return (
-    <IntroContext.Provider value={value}>{children}</IntroContext.Provider>
-  );
+    if (!wanted()) finish();
+  }, [finish]);
+  const value = useMemo(() => ({ playing, finish }), [playing, finish]);
+  return <IntroContext.Provider value={value}>{children}</IntroContext.Provider>;
 }
 
 export function useIntro() {
-  const context = useContext(IntroContext);
-  if (!context) throw new Error("useIntro must be used inside IntroProvider");
-  return context;
+  const intro = useContext(IntroContext);
+  if (!intro) throw new Error("useIntro must be used inside IntroProvider");
+  return intro;
 }

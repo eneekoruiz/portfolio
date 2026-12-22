@@ -15,7 +15,7 @@
     "test:motion": "node scripts/check-materia.mjs",
     "test:e2e": "playwright test",
     "test:changed": "playwright test --only-changed=origin/main",
-    "check-i18n": "npx tsx scripts/check-i18n.ts",
+    "check-i18n": "npx tsx scripts/check-i18n.mts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

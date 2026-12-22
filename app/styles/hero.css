@@ -1,0 +1,232 @@
+/* ── Letters on the sand (lib/sand/stage) ───────────────────────────────────
+   A title is real text standing on a bed of sand. Where there is a GPU the
+   canvas behind it draws the letters' stone walls and their shadow, and the
+   text is only their faces; without one, the same stone is a stack of
+   shadows. The stage tilts canvas and text with one matrix, measured from
+   the corner of each. */
+:root {
+  --stone: #a59a86;
+  --stone-foot: #857b6c;
+  --stone-shade: rgb(70 66 84 / 0.3);
+  /* Sand on the face of a letter that is still coming up. */
+  --sand-tint: color-mix(in srgb, var(--page) 62%, #a8936a);
+}
+.dark {
+  --stone: #4a5268;
+  --stone-foot: #2b3040;
+  --stone-shade: rgb(0 0 0 / 0.5);
+  --sand-tint: color-mix(in srgb, var(--page) 22%, #b4b8c4);
+}
+.sand-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sand-letter,
+.sand-title .title-letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  --d: calc(0.0105em * var(--name-dig, 1));
+  color: color-mix(in srgb, var(--sand-tint) calc(var(--sand, 0) * 100%), var(--ink));
+  text-shadow:
+    0 var(--d) 0 var(--stone),
+    0 calc(var(--d) * 2) 0 var(--stone),
+    0 calc(var(--d) * 3) 0 var(--stone),
+    0 calc(var(--d) * 4) 0 color-mix(in srgb, var(--stone) 66%, var(--stone-foot)),
+    0 calc(var(--d) * 5) 0 color-mix(in srgb, var(--stone) 33%, var(--stone-foot)),
+    0 calc(var(--d) * 6) 0 var(--stone-foot),
+    0 calc(var(--d) * 7) 0 var(--stone-foot),
+    calc(var(--d) * 5) calc(var(--d) * 12) 0.09em var(--stone-shade);
+}
+[data-relief] .sand-letter,
+[data-relief] .title-letter,
+.sand-title[data-kind="written"] .title-letter {
+  text-shadow: none;
+}
+/* Read at rest: the stage measures the text with everything switched off. */
+[data-measuring],
+[data-measuring] * {
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ── The cover ── */
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 5rem clamp(1.25rem, 4vw, 4rem) clamp(2rem, 6svh, 4rem);
+}
+.hero-words {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hero-role {
+  margin-top: clamp(1.6rem, 4.6svh, 3rem);
+  max-width: 24ch;
+  font-size: clamp(1.25rem, 2.1vw, 1.85rem);
+  font-weight: 550;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+@media (min-width: 768px) {
+  .hero-role {
+    max-width: none;
+  }
+}
+.hero-actions {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.hero-actions .pill {
+  min-height: 54px;
+  padding-inline: 1.9rem;
+  background: var(--ink);
+  color: var(--page);
+  font-size: 1.05rem;
+}
+.hero-actions .pill-ghost {
+  background: color-mix(in srgb, var(--page) 55%, transparent);
+  color: var(--ink);
+}
+.hero-ground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+/* The bed melts into the page by itself, but the long shadows on it do not:
+   when the camera tips over they would end in a straight cut. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 24%;
+  pointer-events: none;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--page) 70%, transparent) 60%, var(--page));
+}
+/* The size here is a stand-in until useNameFit works out how big the name
+   can be on this screen. */
+.hero-title {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(4rem, 23vw, 8rem);
+  line-height: 0.82;
+  text-align: center;
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+  transform-origin: 0 0;
+}
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: clamp(5.6rem, 30vh, 22rem);
+  }
+}
+.hero-line {
+  display: block;
+}
+.hero-line + .hero-line {
+  margin-top: 0.02em;
+}
+/* Under the welcome until the opening raises it (lib/sand/film). If the
+   script never takes over, everything shows by itself. */
+[data-cinematic] .hero-title .sand-letter,
+[data-cinematic] [data-cine-ui] {
+  opacity: 0;
+  animation: cine-failsafe 0.4s ease 12s forwards;
+}
+@keyframes cine-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+/* The name's faces (lib/name-faces.ts, useTypeMorph). The resting face is
+   the serif italic, the one the name shows most; the carved, eroded stone
+   and the code face are passing moments of the cycle; the title's font size is
+   that face's fitted size (useNameFit), and every other face scales from it
+   by --face-fit. Line boxes keep the resting face's height in every face, so
+   a change of face never moves the text under the name. The space between
+   letters is a margin, not letter-spacing: browsers do not agree on which
+   side of a lone letter that goes. */
+.hero-title .sand-letter {
+  font-family: var(--face-serif);
+  font-style: italic;
+  font-weight: 400;
+  margin-inline-end: -0.01em;
+  font-size: calc(var(--face-fit, 1) * 1em);
+  line-height: calc(0.82 / var(--face-fit, 1));
+  /* Top, not baseline: every face's box then fills the line exactly, while
+     on the baseline each face's metrics would make the line a little taller
+     or shorter and nudge the text below. */
+  vertical-align: top;
+}
+/* On phones the name may run almost to the screen's edges. */
+@media (max-width: 767px) {
+  .hero-title {
+    width: calc(100% + 24px);
+    margin-inline: -12px;
+  }
+}
+.hero-title[data-face="eroded"] {
+  --face-fit: var(--fit-eroded, 1);
+  text-transform: uppercase;
+}
+.hero-title[data-face="eroded"] .sand-letter {
+  font-family: var(--face-stone);
+  font-style: normal;
+  margin-inline-end: 0.015em;
+  translate: 0 var(--off, 0em);
+  rotate: var(--lean, 0deg);
+}
+.hero-title[data-face="mono"] {
+  --face-fit: var(--fit-mono, 1);
+  text-transform: lowercase;
+}
+.hero-title[data-face="mono"] .sand-letter {
+  font-family: var(--face-mono);
+  font-style: normal;
+  font-weight: 700;
+  margin-inline-end: -0.04em;
+}
+
+/* A change of face (useTypeMorph): each letter fades into the grains that
+   replace it, and back out of them. Only during a change, so the intro's own
+   opacity tweens never meet a transition. */
+.hero-title[data-morphing] .sand-letter {
+  transition: opacity 0.15s linear;
+}
+.hero-title .sand-letter[data-morph="hidden"] {
+  opacity: 0 !important;
+}
+.sand-morph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  pointer-events: none;
+}

@@ -44,7 +44,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
     name: "Recordatorios Élite",
     face: "serif",
     kind: "personal",
-    tone: "#2b5fd0",
+    tone: "#2859c6",
     stack: ["React", "TypeScript", "PWA", "IndexedDB", "Zustand", "Node.js", "Express", "Prisma", "PostgreSQL", "Server-Sent Events", "JWT", "MCP", "Gemini"],
     repo: `${GITHUB}/recordatorios`,
     site: "https://recordatorios-delta.vercel.app",
@@ -68,7 +68,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
     name: "Ayudándonos",
     face: "serif",
     kind: "personal",
-    tone: "#b53c4e",
+    tone: "#ad384a",
     stack: ["React", "TypeScript", "Tailwind CSS", "Capacitor", "Node.js", "Express", "PostgreSQL", "JWT"],
     repo: `${GITHUB}/regla`,
     site: "https://ayudandonos.vercel.app",
@@ -104,13 +104,13 @@ export const PROJECTS: Record<ProjectId, Project> = {
     name: "Rides24",
     face: "mono",
     kind: "university",
-    tone: "#85560a",
+    tone: "#835409",
     stack: ["Java", "Swing", "JAX-WS", "JPA", "ObjectDB", "JUnit", "Mockito"],
     repo: `${GITHUB}/Rides24ofiziala`,
     site: null,
     media: false,
     flow: ["Swing", "JAX-WS · SOAP", "BLFacade", "JPA · rollback", "ObjectDB"],
-    file: "dataAccess/DataAccess.java",
+    file: "src/main/java/dataAccess/DataAccess.java",
   },
   salon: {
     name: "AGL Beauty Salon",
@@ -181,12 +181,6 @@ export const isProjectId = (value: unknown): value is ProjectId =>
 export function nextProject(id: ProjectId): ProjectId {
   const group: readonly ProjectId[] = (REEL as readonly ProjectId[]).includes(id) ? REEL : CLIENTS;
   return group[(group.indexOf(id) + 1) % group.length];
-}
-
-/** Links of a repository whose own page on GitHub has no homepage set. */
-export function knownSite(repository: string): string | null {
-  const id = repository.toLowerCase();
-  return isProjectId(id) ? PROJECTS[id].site : null;
 }
 
 /** A homepage worth linking: an absolute https URL, nothing else. */

@@ -19,11 +19,7 @@ const zh: Dictionary = {
     skills: "我擅长的{技术}",
     contact: "聊聊吧",
   },
-  cta: {
-    work: "浏览作品",
-    contact: "取得联系",
-    cv: "查看简历",
-  },
+  cta: { work: "浏览作品", contact: "取得联系", cv: "查看简历" },
   projects: {
     explore: "探索项目",
     details: "详情",
@@ -31,11 +27,10 @@ const zh: Dictionary = {
     demo: "查看演示",
     prev: "上一个项目",
     next: "下一个项目",
-    all: "所有项目",
     problem: "问题",
     madeWith: "技术栈",
     personal: "个人项目",
-    university: "大学项目",
+    university: "大学团队项目",
     client: "客户项目",
     loading: "加载中…",
     waking: "没人玩时服务器会休眠，唤醒可能需要一分钟。",
@@ -44,7 +39,6 @@ const zh: Dictionary = {
     open: "查看仓库",
     live: "查看线上版本",
     empty: "暂无描述。",
-    updated: "更新于",
     more: "更多 GitHub 仓库",
     error: "无法加载动态，全部内容都在 GitHub 上。",
   },
@@ -69,14 +63,13 @@ const zh: Dictionary = {
   contact: {
     line: "2027年3月起可入职初级岗位 · 多诺斯蒂亚或远程",
     write: "给我发邮件",
-    connect: "建立联系",
-    profile: "查看个人资料",
     copy: "复制邮箱地址",
     copied: "邮箱地址已复制。",
     copyFailed: "无法复制。请选择邮箱地址并复制。",
   },
   ui: {
     skip: "跳至主要内容",
+    skipIntro: "跳过",
     navigation: "主导航",
     openMenu: "打开菜单",
     close: "关闭",
@@ -84,32 +77,15 @@ const zh: Dictionary = {
     newTab: "在新标签页中打开",
     siteCode: "本站代码",
     search: "搜索",
-    searchPlaceholder: "搜索栏目…",
-    searchKeys: "使用 ↑ ↓ 和 Enter 进行选择",
-    searchTouch: "选择一个选项",
-    options: "个选项",
     noResults: "没有结果",
-    retry: "尝试其他搜索词，或按 Esc 关闭。",
-    goTo: "栏目导航",
     language: "语言",
-    searchLanguage: "搜索语言",
-    noLanguages: "未找到语言",
     theme: "切换主题",
     motionPause: "暂停动画",
     motionResume: "启用动画",
-    tiltEnable: "启用倾斜控制",
-    tiltEnabled: "已启用倾斜控制",
-    tiltTouch: "请使用触控操作",
   },
-  cv: {
-    unavailable: "无法显示简历",
-    fallback: "请使用上方按钮在新标签页中打开简历。",
-  },
-  lost: {
-    title: "这个页面迷路了。",
-    text: "返回作品集，继续探索吧。",
-    home: "返回首页",
-  },
+  lab: { word: "在沙上写字", write: "书写", wind: "起风", hint: "拖动划出沟痕，轻点泛起涟漪" },
+  cv: { unavailable: "无法显示简历", fallback: "请使用上方按钮在新标签页中打开简历。" },
+  lost: { title: "这个页面迷路了。", home: "返回首页" },
   cases: {
     recordatorios: {
       line: "我用来安排每一天的应用，联网或离线都能用",
@@ -129,7 +105,8 @@ const zh: Dictionary = {
     },
     passwordmanager: {
       line: "在浏览器里加密一切的密码管理器",
-      problem: "把密码交到别人手里，要求未免太高。在这里，密码先在你的浏览器里加密再保存，传到云端的内容只有你自己能读。",
+      problem:
+        "把密码交到别人手里，要求未免太高。在这里，密码先在你的浏览器里加密再保存，传到云端的内容只有你自己能读。",
       how: {
         title: "主密码不会保存在任何地方",
         text: "密钥由它经 PBKDF2 迭代 60 万次得出，想靠穷举猜中代价极高。每个条目都用 AES-256-GCM 和独立的初始化向量加密。",
@@ -154,10 +131,7 @@ const zh: Dictionary = {
         title: "同步时服务器什么也读不到",
         text: "要在多台设备上使用时，记录在离开设备前会先做端到端加密，API 里只有密文。界面使用 React，并用 Capacitor 准备好了 iOS 和 Android 项目。",
       },
-      result: {
-        title: "带去就诊的报告",
-        text: "把周期汇总成一份 PDF，方便带去看医生。",
-      },
+      result: { title: "带去就诊的报告", text: "把周期汇总成一份 PDF，方便带去看医生。" },
     },
     "who-are-ya-backend": {
       line: "猜足球运动员小游戏的后端",
@@ -210,7 +184,8 @@ const zh: Dictionary = {
     },
     salon: {
       line: "美容院的在线预约",
-      problem: "店主过去靠手写和电话管理预约。她需要顾客能自己预约、不会重复预约，同时还能在她的 Google 日历里看到所有安排。",
+      problem:
+        "店主过去靠手写和电话管理预约。她需要顾客能自己预约、不会重复预约，同时还能在她的 Google 日历里看到所有安排。",
       how: {
         title: "带等待时间的服务",
         text: "染发有一段操作、一段等待药剂起效的时间，再有一段操作。我把每项服务建模成这三个阶段：等待时间可以留给另一位顾客，而两段操作永远不会重叠。",
@@ -226,7 +201,8 @@ const zh: Dictionary = {
     },
     nutricion: {
       line: "营养师的网站，带管理后台和 Stripe 支付",
-      problem: "一位营养师希望网站能为她带来客户、在线销售她的方案，并且能自己修改文案、服务和评价，而不必求人。",
+      problem:
+        "一位营养师希望网站能为她带来客户、在线销售她的方案，并且能自己修改文案、服务和评价，而不必求人。",
       how: {
         title: "管理后台",
         text: "一个受保护的后台，用于编辑内容、服务和评价，并处理表单提交的咨询。Next.js 服务端路由、Firebase 和 Zod 校验。",
@@ -251,14 +227,12 @@ const zh: Dictionary = {
         title: "把 Supabase 当作 CMS",
         text: "文案存放在 Supabase 的一张表里，每种语言一列，按键 upsert 保存。图片上传到 Supabase Storage。她还管理评价、咨询和课程访问权限。",
       },
-      result: {
-        title: "无需帮助即可发布",
-        text: "所有内容修改都在网站上完成，无需写代码，也无需重新部署。",
-      },
+      result: { title: "无需帮助即可发布", text: "所有内容修改都在网站上完成，无需写代码，也无需重新部署。" },
     },
     eventos: {
       line: "活动品牌的数字杂志，带一个 3D 场景",
-      problem: "一个活动品牌想要自己的数字杂志：发布文章、期刊和图集时不必每次都请人部署，还要有一个让人记得住的首页。",
+      problem:
+        "一个活动品牌想要自己的数字杂志：发布文章、期刊和图集时不必每次都请人部署，还要有一个让人记得住的首页。",
       how: {
         title: "Sanity 编辑后台",
         text: "文章、期刊、活动和图集都是 Sanity 模式，带草稿、审核中和已发布三种状态。Studio 内嵌在网站里。读者可以投稿，稿件会进入 Sanity 等待审核。",
@@ -267,10 +241,7 @@ const zh: Dictionary = {
         title: "随滚动而动的 3D 场景",
         text: "首页是一个 React Three Fiber 场景：飞机随滚动移动，并在每一帧做阻尼处理，让运动保持顺滑。",
       },
-      result: {
-        title: "团队自己发布",
-        text: "内容从 Sanity 发布，无需写代码，也无需重新部署。",
-      },
+      result: { title: "团队自己发布", text: "内容从 Sanity 发布，无需写代码，也无需重新部署。" },
     },
     disenadora: {
       line: "平面设计师的视觉作品集",
@@ -283,10 +254,7 @@ const zh: Dictionary = {
         title: "为作品服务的动效",
         text: "用 Lenis 实现平滑滚动，每个板块有视差效果，卡片借助 Framer Motion 的弹簧朝光标倾斜。动效衬托图片，而不是与之争夺注意力。",
       },
-      result: {
-        title: "已交付",
-        text: "作品集已交付给客户，用于展示她的作品。",
-      },
+      result: { title: "已交付", text: "作品集已交付给客户，用于展示她的作品。" },
     },
   },
 };

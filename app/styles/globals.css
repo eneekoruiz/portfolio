@@ -1,841 +1,148 @@
 @tailwind base;
-@tailwind components;
 @tailwind utilities;
 
-/* ── 1. DESIGN TOKENS & FLUID TYPE ── */
+/* ── Colours ── */
 :root {
   --page: #f2efe8;
   --ink: #111317;
   --lead: #55565c;
   --brand: #1f4bff;
-  --brand-rgb: 31, 75, 255;
-  --ember: #ff4d1a;
-  --chapter: var(--brand);
-  --line: rgba(17, 19, 23, 0.08);
+  --line: rgb(17 19 23 / 0.12);
   --font-sans: "Materia Sans", system-ui, -apple-system, sans-serif;
-  --ease-cut: cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-drift: cubic-bezier(0.45, 0, 0.55, 1);
-  --fs-xl: clamp(3.5rem, 12vw, 9rem);
-  --fs-lg: clamp(2.5rem, 8vw, 5rem);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 .dark {
   --page: #0b0d10;
   --ink: #ece8df;
-  --lead: #9a9aa3;
-  --brand: #6f8cff;
-  --brand-rgb: 111, 140, 255;
-  --ember: #ff6a3d;
-  --line: rgba(236, 232, 223, 0.08);
+  --lead: #a3a3ac;
+  --brand: #7f99ff;
+  --line: rgb(236 232 223 / 0.15);
 }
 
-/* ── 2. BASE RESET & BROWSER SURFACES ── */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-font-smoothing: antialiased;
+/* ── The page ── */
+* {
   -webkit-tap-highlight-color: transparent;
 }
-
 html {
-  /* iOS paints this under its toolbars and in the scroll bounce: without it
-     a white band showed at the bottom of the page. */
-  background-color: var(--page);
-  scroll-behavior: smooth;
-  overscroll-behavior-y: none;
+  /* iOS paints this under its bars and in the bounce at both ends. */
+  background: var(--page);
+  color-scheme: light;
   overflow-x: clip;
+  overscroll-behavior-y: none;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   -webkit-font-smoothing: antialiased;
-  /* No optimizeLegibility: it slows text layout on long pages on phones, and
-     kerning and ligatures are on by default anyway. */
-  caret-color: var(--brand);
-  text-underline-offset: 0.25em;
+  scrollbar-color: color-mix(in srgb, var(--ink) 32%, transparent) transparent;
 }
-
+html.dark {
+  color-scheme: dark;
+}
 body {
-  font-family: var(--font-sans);
+  overflow-x: clip;
   background: var(--page);
   color: var(--ink);
-  overflow-x: clip;
-  transition:
-    background 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    color 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    border-color 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  will-change: auto;
+  font-family: var(--font-sans);
 }
-
-/* Accessible focus ring system across all interactive controls */
 :focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 3px;
 }
-
-/* Tabular figures for telemetry, metrics, and timestamps */
-[data-metric-visual],
-[data-stat],
-time {
-  font-variant-numeric: tabular-nums;
-}
-
-::-webkit-scrollbar {
-  width: 14px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background-color: rgba(var(--brand-rgb), 0.3);
-  border-radius: 20px;
-  border: 4px solid var(--page);
-  background-clip: content-box;
-}
-::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(var(--brand-rgb), 0.6);
-}
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(var(--brand-rgb), 0.3) transparent;
-}
-
 ::selection {
-  background: rgba(var(--brand-rgb), 0.2);
-  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 32%, transparent);
 }
-.dark ::selection {
-  background: rgba(var(--brand-rgb), 0.4);
-  color: #ffffff;
+/* Joined scripts break when their letters are spaced out. */
+:is(:lang(ar), :lang(hi)) :is(h1, h2, h3, h4, p, a, button, span) {
+  letter-spacing: normal;
+}
+.skip-link {
+  position: fixed;
+  z-index: 100001;
+  top: 12px;
+  left: 50%;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 600;
+  translate: -50%;
+}
+.skip-link:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
 }
 
-/* ── 3. CUSTOM CURSOR ── */
+/* ── Cursor ── */
+.custom-cursor,
+.custom-cursor-visual {
+  width: 48px;
+  height: 48px;
+}
+.custom-cursor-visual {
+  border: 2px solid transparent;
+  background: #fff;
+  transform: scale(0.333333);
+  transition:
+    transform 0.15s ease-out,
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out;
+}
+[data-hovering="true"] .custom-cursor-visual {
+  border-color: #fff;
+  background: transparent;
+  transform: none;
+}
+/* Over the sand, a stylus. */
+[data-draw="true"] .custom-cursor-visual {
+  border-color: rgb(255 255 255 / 0.85);
+  background: radial-gradient(circle, #fff 0 2.5px, transparent 3px);
+  transform: scale(0.7);
+}
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
   .has-custom-cursor,
-  .has-custom-cursor body,
-  .has-custom-cursor a,
-  .has-custom-cursor button,
-  .has-custom-cursor [role="button"],
-  .has-custom-cursor input,
-  .has-custom-cursor textarea,
-  .has-custom-cursor select {
+  .has-custom-cursor * {
     cursor: none !important;
   }
 }
 
-/* When motion is disabled or user prefers reduced motion, reveal native cursor and hide custom cursor */
-html.reveal-cursor,
-html.reveal-cursor body,
-html.reveal-cursor a,
-html.reveal-cursor button,
-html.reveal-cursor [role="button"],
-html.reveal-cursor input,
-html.reveal-cursor textarea,
-html.reveal-cursor select {
-  cursor: auto !important;
-}
-
-/* Cursor Shake Pulse */
-@media (max-width: 767px) {
-  * {
-    cursor: auto !important;
-  }
-}
-
-/* SOTD Grade Polish */
-#scroll-progress {
-  background: var(--chapter, var(--brand));
-  box-shadow: 0 0 12px var(--chapter, var(--brand));
-}
-@property --beam-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-.title-char {
-  display: inline-block;
-  will-change: transform, opacity;
-}
-
-/* Button Aura: subtle diffused glow using a pseudo-element behind the button */
-.btn-aura {
-  position: relative;
-  /* allow glow to escape the element bounds */
-  overflow: visible !important;
-}
-.btn-aura::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%) scale(0.9);
-  width: 220%;
-  height: 220%;
-  border-radius: inherit;
-  z-index: -1;
-  pointer-events: none;
-  background: rgba(var(--brand-rgb), 0.22);
-  filter: blur(22px);
-  opacity: 0;
-  transition:
-    opacity 0.18s cubic-bezier(0.2, 0.9, 0.2, 1),
-    transform 0.28s cubic-bezier(0.2, 0.9, 0.2, 1);
-}
-.btn-aura[data-aura-color]::before {
-  background: var(--aura-color);
-}
-.btn-aura:hover::before {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-/* Respect reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .btn-aura::before,
-  .btn-aura:hover::before {
-    transition: none !important;
-    opacity: 0 !important;
-    transform: none !important;
-  }
-}
-@keyframes grain {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  10% {
-    transform: translate(-2%, -2%);
-  }
-  30% {
-    transform: translate(2%, 2%);
-  }
-  50% {
-    transform: translate(-2%, 1%);
-  }
-  70% {
-    transform: translate(1%, -2%);
-  }
-  90% {
-    transform: translate(-1%, 2%);
-  }
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9990;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-size: 256px 256px;
-}
-
-/* FIX #10: Disable grain on mobile for performance */
-@media (max-width: 768px) {
-  body::after {
-    display: none;
-  }
-}
-
-/* Disable heavy visuals when lite mode is active */
-html[data-lite="1"] body::after {
-  display: none !important;
-}
-html[data-lite="1"] html,
-html[data-lite="1"] body,
-html[data-lite="1"] a,
-html[data-lite="1"] button {
-  cursor: auto !important;
-}
-
-/* ── 5. GLOBAL ANIMATION DEFAULTS ── */
-
-/* ── 22. PLATFORM OVERLAYS — Clean Mode ── */
-#vercel-toolbar,
-[id^="vercel-toolbar"] {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-/* Optimization: Smooth scroll but snappy response */
-html {
-  scroll-behavior: smooth;
-}
-
-/* ── 6. SCROLL REVEAL — Optimized for smooth entrance ── */
-.sr {
-  opacity: 0;
-  transform: translateY(30px);
-  will-change: opacity, transform;
-}
-.sr.in {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ── 7. BUTTON STATES — GPU-accelerated ── */
-@keyframes btn-scan {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100%);
-  }
-}
-@keyframes dot-bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-.btn-bit {
-  position: absolute;
-  font-family: monospace;
-  font-size: 10px;
-  color: var(--brand);
-  opacity: 0.6;
-  pointer-events: none;
-  line-height: 1;
-  animation: bit-fly 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-}
-@keyframes bit-fly {
-  from {
-    transform: translateY(0);
-    opacity: 0.7;
-  }
-  to {
-    transform: translateY(-30px);
-    opacity: 0;
-  }
-}
-.btn-done-ripple {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  pointer-events: none;
-  animation: ripple-out 0.6s ease-out forwards;
-}
-@keyframes ripple-out {
-  from {
-    transform: scale(0.8);
-    opacity: 0.8;
-  }
-  to {
-    transform: scale(1.6);
-    opacity: 0;
-  }
-}
-.portal-swirl-spin {
-  animation: spin 0.7s linear;
-  border-radius: 50%;
-}
-@keyframes spin {
-  from {
-    transform: rotate(0);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-.portal-warp-text {
-  animation: warp-chars 0.4s ease-out;
-}
-@keyframes warp-chars {
-  0% {
-    letter-spacing: -0.2em;
-    opacity: 0.3;
-  }
-  100% {
-    letter-spacing: normal;
-    opacity: 1;
-  }
-}
-.branch-icon-pop {
-  animation: pop 0.25s var(--ease-reveal);
-}
-@keyframes pop {
-  0% {
-    transform: scale(0);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-@keyframes studio-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
-  }
-  70% {
-    box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-  }
-}
-.studio-pulse {
-  animation: studio-pulse 2s infinite;
-}
-
-.hud-vignette {
-  position: fixed;
-  inset: 0;
-  z-index: 9995;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at center,
-    transparent 45%,
-    color-mix(in oklab, var(--chapter, transparent) 10%, rgba(17, 19, 23, 0.07)) 100%
-  );
-  /* Plain alpha, no blend mode: a full-screen multiply layer had to be
-     re-composited over everything on every frame. */
-}
-/* Softer and wider than it used to be: on a phone the old circle reached the
-   corners at 42% black and turned the cream buttons grey. */
-.dark .hud-vignette {
-  background: radial-gradient(
-    ellipse at center,
-    transparent 58%,
-    color-mix(in oklab, var(--chapter) 14%, rgba(0, 0, 0, 0.24)) 100%
-  );
-}
-
-/* ── 8. WORK PAGE: Terrain mesh canvas ── */
-
-/* ── 9. WORK PAGE: Accordion ── */
-[data-accordion] {
-  overflow: hidden;
-}
-
-/* ── 14. PRINT / PDF CV (Dossier Edition) ── */
-@media print {
-  /* Ajustes base */
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-    transition: none !important;
-    animation: none !important;
-  }
-
-  /* Ocultar interfaz y multimedia */
-  nav,
-  header,
-  button,
-  video,
-  canvas,
-  iframe,
-  [data-scroll],
-  .animate-bounce {
-    display: none !important;
-  }
-
-  /* RESET DE ALTURAS */
-  body,
-  main,
-  section,
-  div,
-  article {
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-    position: static !important;
-  }
-
-  /* FORZAR VISIBILIDAD (GSAP bypass) */
-  .sr,
-  .reveal-sec,
-  .work-row-anim,
-  [style*="opacity"],
-  [class*="opacity-0"],
-  .opacity-0,
-  .translate-y-full {
-    opacity: 1 !important;
-    transform: none !important;
-    visibility: visible !important;
-  }
-
-  /* ACORDEONES ABIERTOS */
-  [style*="grid-template-rows: 0fr"],
-  [style*="grid-template-rows"] {
-    grid-template-rows: 1fr !important;
-    opacity: 1 !important;
-  }
-
-  /* CADA SECCIÓN EN PÁGINA NUEVA */
-  section {
-    page-break-before: always !important;
-    break-before: page !important;
-    padding-top: 2rem !important;
-    padding-bottom: 2rem !important;
-  }
-  section:first-of-type {
-    page-break-before: avoid !important;
-    break-before: auto !important;
-  }
-
-  /* EVITAR CORTES POR LA MITAD */
-  .work-row-anim,
-  h1,
-  h2,
-  h3,
-  h4,
-  p,
-  img,
-  .border-b {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
-
-  @page {
-    margin: 1.5cm;
-    size: A4;
-  }
-
-  body {
-    font-family: var(--font-sans) !important;
-    background: var(--page) !important;
-    color: var(--ink) !important;
-  }
-  body::after {
-    display: none !important;
-  }
-}
-
-/* ── 15. RESPONSIVE: Mobile performance ── */
-@media (max-width: 768px) {
-  h1,
-  h2,
-  h3 {
-    overflow-wrap: normal;
-    word-break: normal;
-    hyphens: none;
-  }
-}
-
-/* ── 16. REDUCED MOTION ── */
-@media (prefers-reduced-motion: reduce) {
-  body::after {
-    animation: none !important;
-  }
-}
-
-.glass-hud {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(28px) saturate(220%);
-  -webkit-backdrop-filter: blur(28px) saturate(220%);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.01),
-    0 8px 32px -4px rgba(0, 0, 0, 0.04),
-    0 16px 48px -12px rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.dark .glass-hud {
-  background: rgba(10, 10, 10, 0.55);
-  backdrop-filter: blur(28px) saturate(220%);
-  -webkit-backdrop-filter: blur(28px) saturate(220%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.15),
-    0 12px 40px -6px rgba(0, 0, 0, 0.4),
-    0 24px 64px -12px rgba(0, 0, 0, 0.55),
-    inset 0 1px 1px rgba(255, 255, 255, 0.06);
-}
-
-/* ── 20. CMD MODAL ── */
-.cmd-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 8vh;
-  /* Frosted, not see-through: the page under the search must not compete. */
-  background: color-mix(in srgb, var(--page) 62%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  backdrop-filter: blur(18px) saturate(1.2);
-  animation: cmd-fade-in 0.18s ease-out both;
-}
-
-.cmd-option:hover,
-.cmd-option-active {
-  background-color: color-mix(in srgb, var(--brand) 7%, transparent);
-}
-
-@keyframes cmd-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.cmd-box {
-  width: 90%;
-  max-width: 520px;
-  max-height: min(78dvh, 560px);
-  background: var(--page);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.35);
-  animation: cmd-pop-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
-  overflow: hidden;
-}
-/* The box takes focus so the keyboard works at once; it never draws a ring
-   (that was the odd blue frame on phones). The input shows the caret. */
-.cmd-box:focus,
-.cmd-box:focus-visible {
-  outline: none;
-}
-.cmd-box input[type="search"] {
-  -webkit-appearance: none;
-  appearance: none;
-}
-.cmd-box input[type="search"]::-webkit-search-cancel-button {
-  display: none;
-}
-/* Phones: a full-screen sheet, so the keyboard never uncovers the page. */
-@media (max-width: 767px) {
-  .cmd-overlay {
-    padding: 0;
-    background: var(--page);
-  }
-  .cmd-box {
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    max-height: none;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    padding-top: env(safe-area-inset-top);
-    animation-name: cmd-sheet-in;
-  }
-}
-@keyframes cmd-sheet-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cmd-overlay,
-  .cmd-box {
-    animation: none;
-  }
-}
-
-@keyframes cmd-pop-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-.dark .cmd-box {
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-}
-
-/* ── 21. VIEW TRANSITIONS (Circular Expansion) ── */
+/* ── Light and dark: the other theme opens in a circle (ThemeToggle) ── */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-::view-transition-old(root) {
-  z-index: 1;
+/* ── Without movement ── */
+html[data-motion="off"] :is(*, *::before, *::after) {
+  animation: none !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
 }
-
-::view-transition-new(root) {
-  z-index: 2147483647;
-}
-/* -- BINARY STREAM BUTTON ANIMATIONS -- */
-@keyframes btnStream {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-40px);
-    opacity: 0;
-  }
-}
-
-.btn-bit-stream {
-  position: absolute;
-  font-family: monospace;
-  font-size: 10px;
-  pointer-events: none;
-  user-select: none;
-  animation: btnStream linear infinite;
-  will-change: transform, opacity;
-}
-/* ── 22. PLATFORM OVERLAYS — Clean Mode ── */
-#vercel-toolbar,
-[id^="vercel-toolbar"] {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-/* ── 25. PREMIUM SCROLL HINT ANIMATION ── */
-@keyframes scroll-dot {
-  0% {
-    transform: translateY(-2px);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  60% {
-    transform: translateY(6px);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(14px);
-    opacity: 0;
-  }
-}
-.animate-scroll-dot {
-  animation: scroll-dot 1.8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
-}
-
-.portal-eclipse-overlay {
-  background:
-    radial-gradient(
-      circle at center,
-      rgba(var(--brand-rgb), 0.16),
-      transparent 42%
-    ),
-    var(--page);
-}
-
-.portal-scan-field {
-  background:
-    linear-gradient(
-      115deg,
-      transparent 0%,
-      rgba(var(--brand-rgb), 0.1) 46%,
-      rgba(255, 255, 255, 0.22) 50%,
-      rgba(var(--brand-rgb), 0.1) 54%,
-      transparent 100%
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.055) 0,
-      rgba(255, 255, 255, 0.055) 1px,
-      transparent 1px,
-      transparent 5px
-    );
-  mix-blend-mode: screen;
-}
-
-.portal-eclipse-lens {
-  background:
-    radial-gradient(
-      circle,
-      rgba(255, 255, 255, 0.92) 0%,
-      rgba(var(--brand-rgb), 0.48) 28%,
-      rgba(var(--brand-rgb), 0.18) 52%,
-      transparent 72%
-    ),
-    conic-gradient(
-      from 90deg,
-      rgba(var(--brand-rgb), 0),
-      rgba(var(--brand-rgb), 0.55),
-      rgba(255, 255, 255, 0.35),
-      rgba(var(--brand-rgb), 0)
-    );
-  box-shadow:
-    0 0 44px rgba(var(--brand-rgb), 0.42),
-    inset 0 0 28px rgba(255, 255, 255, 0.25);
-  filter: saturate(1.35) blur(0.2px);
-  will-change: transform, opacity;
-}
-
-.portal-eclipse-ring {
-  border: 1px solid rgba(var(--brand-rgb), 0.62);
-  box-shadow:
-    inset 0 0 36px rgba(var(--brand-rgb), 0.28),
-    0 0 70px rgba(var(--brand-rgb), 0.36);
-  background: radial-gradient(
-    circle,
-    transparent 52%,
-    rgba(var(--brand-rgb), 0.18) 72%,
-    transparent 78%
-  );
-  will-change: transform, opacity;
-}
-
-/* Tactile micro-press feedback for interactive buttons (ui-ux-pro-max & make-interfaces-feel-better) */
-button:active:not(:disabled),
-a[role="button"]:active,
-.materia-button:active {
-  transform: scale(0.985);
-  transition: transform 0.08s ease-out;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .portal-scan-field {
-    opacity: 0.12 !important;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
   }
 }
 
-/* ── Full-screen layers on phones ────────────────────────────────────────────
-   On iOS the toolbars shrink and slide away while scrolling and the page is
-   drawn under them. A fixed layer with `inset: 0` only reaches the small
-   viewport, so a band of bare page showed under it at the bottom (and its
-   edge was visible as a "layer"). These layers take the large viewport. */
-@supports (height: 100lvh) {
-  body::after,
-  .hud-vignette,
-  .materia-canvas,
+/* ── On paper ── */
+@media print {
+  .navbar,
   .cinematic-overture,
-  .cmd-overlay,
-  .language-scrim,
-  [data-project-atmosphere],
-  .umbral-surface {
-    bottom: auto !important;
-    height: 100lvh !important;
+  .custom-cursor,
+  .project-pager,
+  .sieve,
+  iframe,
+  canvas {
+    display: none !important;
   }
-
-  /* The case study hero while GSAP pins it: ScrollTrigger writes the height
-     it measured on load in px (the small viewport), so when Safari's toolbars
-     slid away the hero's tinted layer stopped short of the bottom. */
-  :is(.pin-spacer, [data-studio-stage]) > [data-studio-phase] {
-    height: 100lvh !important;
-    max-height: none !important;
+  [data-cine-ui],
+  .sand-letter {
+    opacity: 1 !important;
+    animation: none !important;
   }
 }

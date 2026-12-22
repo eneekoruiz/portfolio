@@ -19,11 +19,7 @@ const tr: Dictionary = {
     skills: "Hâkim olduğum {teknolojiler}",
     contact: "Konuşalım",
   },
-  cta: {
-    work: "Projeleri gör",
-    contact: "İletişim",
-    cv: "Özgeçmişi görüntüle",
-  },
+  cta: { work: "Projeleri gör", contact: "İletişim", cv: "Özgeçmişi görüntüle" },
   projects: {
     explore: "Projeyi keşfet",
     details: "Ayrıntılar",
@@ -31,11 +27,10 @@ const tr: Dictionary = {
     demo: "Demoyu gör",
     prev: "Önceki proje",
     next: "Sonraki proje",
-    all: "Tüm Projeler",
     problem: "Sorun",
     madeWith: "Kullanılanlar",
     personal: "Kişisel proje",
-    university: "Üniversite projesi",
+    university: "Üniversite projesi, ekip çalışması",
     client: "Müşteri projesi",
     loading: "Yükleniyor…",
     waking: "Kimse oynamayınca sunucu uykuya geçer. Uyanması bir dakika sürebilir.",
@@ -44,7 +39,6 @@ const tr: Dictionary = {
     open: "Depoyu gör",
     live: "Siteyi gör",
     empty: "Henüz açıklama yok.",
-    updated: "Güncellendi",
     more: "GitHub'da daha fazla",
     error: "Etkinlik yüklenemedi. Tamamı GitHub’da.",
   },
@@ -75,14 +69,13 @@ const tr: Dictionary = {
   contact: {
     line: "Mart 2027'den itibaren junior pozisyona hazır · Donostia veya uzaktan",
     write: "Bana e-posta gönderin",
-    connect: "Bağlantı kur",
-    profile: "Profili görüntüle",
     copy: "E-posta adresini kopyala",
     copied: "E-posta adresi kopyalandı.",
     copyFailed: "Kopyalanamadı. Kopyalamak için adresi seçin.",
   },
   ui: {
     skip: "Ana içeriğe geç",
+    skipIntro: "Geç",
     navigation: "Ana gezinme",
     openMenu: "Menüyü aç",
     close: "Kapat",
@@ -90,36 +83,28 @@ const tr: Dictionary = {
     newTab: "Yeni sekmede aç",
     siteCode: "Bu sitenin kodu",
     search: "Ara",
-    searchPlaceholder: "Bölümlerde ara...",
-    searchKeys: "Gezinmek için ↑ ↓ ve Enter kullanın",
-    searchTouch: "Bir seçenek seçin",
-    options: "seçenek",
     noResults: "Sonuç bulunamadı",
-    retry: "Başka bir arama deneyin veya kapatmak için Esc tuşuna basın.",
-    goTo: "GEZİN",
     language: "Dil",
-    searchLanguage: "Dil ara",
-    noLanguages: "Dil bulunamadı",
     theme: "Temayı değiştir",
     motionPause: "Animasyonları duraklat",
     motionResume: "Animasyonları etkinleştir",
-    tiltEnable: "Eğim kontrolünü etkinleştir",
-    tiltEnabled: "Eğim kontrolü etkin",
-    tiltTouch: "Dokunmatik hareketleri kullanın",
+  },
+  lab: {
+    word: "Kuma yaz",
+    write: "Yaz",
+    wind: "Rüzgâr",
+    hint: "Sürükleyince iz açılır, dokununca dalga olur",
   },
   cv: {
     unavailable: "Özgeçmiş görüntülenemedi",
     fallback: "Özgeçmişi yeni sekmede açmak için yukarıdaki düğmeyi kullanın.",
   },
-  lost: {
-    title: "Bu sayfa haritanın dışına çıkmış.",
-    text: "Keşfetmeye devam etmek için portfolyoya dönelim.",
-    home: "Ana sayfaya dön",
-  },
+  lost: { title: "Bu sayfa haritanın dışına çıkmış.", home: "Ana sayfaya dön" },
   cases: {
     recordatorios: {
       line: "Günümü planladığım uygulama, internet olsa da olmasa da",
-      problem: "Alışveriş, spor salonu, temizlik ve yılın hedefleri için tek bir yer istedim: hemen açılsın, çekmeyen yerde de çalışsın.",
+      problem:
+        "Alışveriş, spor salonu, temizlik ve yılın hedefleri için tek bir yer istedim: hemen açılsın, çekmeyen yerde de çalışsın.",
       how: {
         title: "Önce telefonda, sonra bulutta",
         text: "Her değişiklik anında cihaza kaydedilir ve sırada bekler. Bağlantı gelince uygulama yalnızca değişeni gönderir ve diğer cihazlara gerçek zamanlı haber verir.",
@@ -203,7 +188,8 @@ const tr: Dictionary = {
     },
     rides24ofiziala: {
       line: "Java ile yolculuk paylaşımı",
-      problem: "Sürücülerin yolculuk yayınladığı, yolcuların koltuk ayırttığı bir masaüstü uygulaması; iş mantığı arayüzden ayrı tutulur.",
+      problem:
+        "Sürücülerin yolculuk yayınladığı, yolcuların koltuk ayırttığı bir masaüstü uygulaması; iş mantığı arayüzden ayrı tutulur.",
       how: {
         title: "Tek cephe, iki mod",
         text: "Swing arayüzü yalnızca iş cephesiyle (BLFacade) konuşur. Aynı uygulama yerelde ObjectDB ile ya da istemci–sunucu olarak çalışır; cephe JAX-WS ile SOAP web servisi olarak yayınlanır.",
@@ -297,10 +283,7 @@ const tr: Dictionary = {
         title: "İşe hizmet eden hareket",
         text: "Lenis ile yumuşak kaydırma, bölüm başına paralaks ve Framer Motion yaylarıyla imlece doğru eğilen kartlar. Hareket görsellerle yarışmak yerine onları destekler.",
       },
-      result: {
-        title: "Teslim edildi",
-        text: "İşini sunması için müşteriye teslim edilen portfolyo.",
-      },
+      result: { title: "Teslim edildi", text: "İşini sunması için müşteriye teslim edilen portfolyo." },
     },
   },
 };

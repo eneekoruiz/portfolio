@@ -29,14 +29,12 @@
   color: inherit;
   box-shadow: inset 0 0 0 1.5px currentColor;
 }
-.pill:focus-visible,
-.project-sheet a:focus-visible,
-.project-sheet-close:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-.pill:not(.pill-ghost):focus-visible {
+/* On coloured sand the blue ring of the rest of the site gets lost. */
+.tinted :focus-visible {
   outline-color: #fff;
+}
+.project-sheet :focus-visible {
+  outline-color: var(--brand);
 }
 @media (hover: hover) {
   .pill:hover {
@@ -245,14 +243,6 @@
   flex-wrap: wrap;
   gap: 0.6rem;
 }
-/* The whole card is the link; the other buttons stay above it. */
-.project-card-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 100cqw;
-  z-index: -1;
-}
 .project-card .stage {
   position: absolute;
   z-index: 1;
@@ -260,9 +250,6 @@
   inset-inline-end: -7%;
   width: 61%;
   translate: 0 -50%;
-}
-[dir="rtl"] .project-card .stage {
-  scale: 1;
 }
 .project-card .stage-scene {
   --turn: -17deg;
