@@ -51,7 +51,7 @@ export function About({ t }: { t: Tx }) {
   const linkRef = useSpringHover<HTMLAnchorElement>(motion);
 
   return (
-    <SectionFrame id="about" label={t.abLb} title={t.valH}>
+    <SectionFrame id="about" title={t.valH} gesture="type" accent="mono">
       {/* Old links to the values section land here. */}
       <span id="values" className="absolute top-0" aria-hidden="true" />
       <span id="philosophy" className="absolute top-0" aria-hidden="true" />

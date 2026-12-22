@@ -415,7 +415,7 @@ const GROUPS: { category: SkillCategory; labelIndex: number }[] = [
 export function Skills({ t }: { t: Tx; lang?: Lang }) {
   const { allowed, enabled } = useMotionPolicy();
   return (
-    <SectionFrame id="skills" index="03" label={t.skLb} title={t.skH}>
+    <SectionFrame id="skills" title={t.skH} gesture="flip">
       <div className="skills-grid grid">
         {GROUPS.map(({ category, labelIndex }) => (
           <SkillOrbit

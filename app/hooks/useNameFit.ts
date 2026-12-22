@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
-import { FACES, applyCase, faceFont } from "../lib/name-faces";
+import { FACES, applyCase, faceFont, loadFace } from "../lib/name-faces";
 
 /** Share of the title's width the widest line may fill. */
 const FILL_MOBILE = 0.97;
@@ -35,8 +35,8 @@ export function useNameFit(titleRef: RefObject<HTMLElement | null>) {
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const lines = (Array.from(title.children) as HTMLElement[]).map((line) =>
-      Array.from(line.querySelectorAll<HTMLElement>("[data-kinetic-char]"))
+    const lines = Array.from(title.querySelectorAll<HTMLElement>("[data-line]")).map((line) =>
+      Array.from(line.querySelectorAll<HTMLElement>("[data-letter]"))
         .map((char) => char.textContent ?? "")
         .filter((ch) => ch.trim()),
     );
@@ -93,9 +93,7 @@ export function useNameFit(titleRef: RefObject<HTMLElement | null>) {
     let alive = true;
     // Size with the real faces: until they load, the canvas would measure a
     // fallback.
-    Promise.all(
-      FACES.map((face) => document.fonts?.load(faceFont(face, REF_PX)).catch(() => [])),
-    ).then(() => {
+    Promise.all(FACES.map(loadFace)).then(() => {
       if (!alive) return;
       lastKey = "";
       schedule();

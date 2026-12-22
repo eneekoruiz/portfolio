@@ -6,100 +6,54 @@
   font-stretch: 25% 151%;
   font-display: swap;
 }
-/* The hero name's other selves (useTypeMorph). Subsets holding only the
-   letters of the name, so nothing else on the page can ever ask for them. */
+/* The faces of the name and of the section titles: an editorial serif, a
+   worn stamp and a code face. Subsets of the letters they use; anything else
+   falls back glyph by glyph. */
 @font-face {
-  font-family: "Name Eroded";
-  src: url("/fonts/name-eroded.woff2") format("woff2");
-  font-display: block;
-  unicode-range: U+2E, U+45, U+49, U+4B, U+4E-4F, U+52, U+55, U+5A, U+65,
-    U+69, U+6B, U+6E-6F, U+72, U+75, U+7A;
-}
-@font-face {
-  font-family: "Name Serif";
-  src: url("/fonts/name-serif-italic.woff2") format("woff2");
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-italic.woff2") format("woff2");
   font-style: italic;
+  font-weight: 400;
   font-display: block;
-  unicode-range: U+2E, U+45, U+49, U+4B, U+4E-4F, U+52, U+55, U+5A, U+65,
-    U+69, U+6B, U+6E-6F, U+72, U+75, U+7A;
+  unicode-range: U+20-7E, U+AB, U+B7, U+BB, U+C0-107, U+10A-113, U+116-11B,
+    U+11E-123, U+126-127, U+12A-12B, U+12E-133, U+136-137, U+139-13E,
+    U+141-148, U+14A-14D, U+150-15B, U+15E-161, U+164-165, U+16A-17E,
+    U+2013-2014, U+2019, U+201C-201D, U+2026;
 }
 @font-face {
-  font-family: "Name Mono";
-  src: url("/fonts/name-mono.woff2") format("woff2");
-  font-weight: 700;
-  font-display: block;
-  unicode-range: U+2E, U+45, U+49, U+4B, U+4E-4F, U+52, U+55, U+5A, U+65,
-    U+69, U+6B, U+6E-6F, U+72, U+75, U+7A;
-}
-
-/* Section titles in the hero's faces (ChapterTitle). Subsets of the letters
-   the titles use in every language; other scripts fall back per glyph. */
-@font-face {
-  font-family: "Title Eroded";
-  src: url("/fonts/title-eroded.woff2") format("woff2");
+  font-family: "Rubik Dirt";
+  src: url("/fonts/rubik-dirt.woff2") format("woff2");
   font-display: swap;
-  unicode-range: U+20, U+27, U+2D-2E, U+41-5A, U+B7, U+C0-C5, U+C7, U+C9-CE,
-    U+D2-D4, U+D6, U+D9, U+DC, U+106, U+110, U+11E, U+141, U+15A, U+15E;
+  unicode-range: U+20, U+27, U+2D, U+41-5A, U+B7, U+C0-C4, U+C7-CF, U+D1-D6,
+    U+D9-DC, U+106, U+110, U+11E, U+130, U+141, U+143, U+15A, U+15E, U+17B,
+    U+1EC6, U+1EF0, U+2019;
 }
 /* Cyrillic in its own file: only fetched when a Russian title is on screen. */
 @font-face {
-  font-family: "Title Eroded";
-  src: url("/fonts/title-eroded-cyrillic.woff2") format("woff2");
+  font-family: "Rubik Dirt";
+  src: url("/fonts/rubik-dirt-cyrillic.woff2") format("woff2");
   font-display: swap;
   unicode-range: U+410-416, U+418-423, U+425, U+427-428, U+42B-42C, U+42E-42F;
 }
 @font-face {
-  font-family: "Title Serif";
-  src: url("/fonts/title-serif-italic.woff2") format("woff2");
-  font-style: italic;
+  font-family: "Space Mono";
+  src: url("/fonts/space-mono-bold.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
-  unicode-range: U+20-7E, U+B7, U+C0-107, U+10A-113, U+116-11B, U+11E-123,
-    U+126-127, U+12A-12B, U+12E-133, U+136-137, U+139-13E, U+141-148, U+14A-14D,
-    U+150-15B, U+15E-161, U+164-165, U+16A-17E, U+2019;
+  unicode-range: U+20, U+27, U+2D, U+45, U+49, U+4B, U+4E-4F, U+52, U+55, U+5A,
+    U+61-7A, U+E0-E1, U+E3-E4, U+E7-EB, U+ED, U+F1-F4, U+F6, U+F9-FA, U+FC,
+    U+2019;
+}
+:root {
+  --face-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --face-stone: "Rubik Dirt", "Materia Sans", var(--font-sans), sans-serif;
+  --face-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+/* The serif has no Vietnamese: better one other face than two in a word. */
+:lang(vi) {
+  --face-serif: "Times New Roman", Georgia, serif;
 }
 
-.kinetic-type {
-  font-family: "Materia Sans", var(--font-sans);
-  font-variation-settings:
-    "wdth" var(--type-width, 100),
-    "wght" var(--type-weight, 850);
-  perspective: 1100px;
-  text-wrap: balance;
-}
-/* Only the hero name turns its letters in 3D. Elsewhere a preserve-3d
-   heading with backface-hidden letters made every letter of every title a
-   compositor layer, all page long (the audit counted 200+ layers). */
-.hero-title .kinetic-type {
-  transform-style: preserve-3d;
-}
-
-.kinetic-type [data-glyph] {
-  position: relative;
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .kinetic-type [data-glyph]::after {
-    content: attr(data-glyph);
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: var(--type-light, 0);
-    color: transparent;
-    background: radial-gradient(
-      160px circle at var(--glyph-light-x, 50%) var(--glyph-light-y, 50%),
-      #e1f9ff 0%,
-      #35b8ff 32%,
-      transparent 72%
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-  }
-}
-.kinetic-wrap {
-  text-wrap: balance;
-}
-[data-network-particles] {
-  opacity: 0.55;
-}
 .materia-surface.philosophy-card,
 #about .materia-surface,
 #contact > .materia-surface {
@@ -177,10 +131,6 @@
 .work-surface[data-expanded="true"] .work-project-title {
   color: var(--surface-color);
 }
-.work-lifecycle {
-  background: color-mix(in srgb, var(--surface-color) 7%, var(--page));
-  border-color: color-mix(in srgb, var(--surface-color) 25%, transparent);
-}
 .work-lens-panel {
   /* backwards, not both: at rest the panel keeps no transform (no layer). */
   animation: work-lens-in 460ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
@@ -200,15 +150,6 @@
   .work-lens-panel {
     animation: none;
   }
-}
-.work-lifecycle-track li:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 3px;
-  top: 12px;
-  height: calc(100% + 14px);
-  width: 1px;
-  background: color-mix(in srgb, var(--surface-color) 25%, transparent);
 }
 .work-project-action {
   box-shadow: 0 10px 30px -15px var(--surface-color);
@@ -253,52 +194,11 @@
 .work-expand-icon {
   transform: rotate(calc(var(--accordion-progress, 0) * 135deg));
 }
-.hero-prism {
-  margin-left: -5%;
-}
-.hero-light {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: var(--hero-light-energy, 0);
-  background: radial-gradient(
-    430px circle at var(--hero-light-x, 50%) var(--hero-light-y, 40%),
-    color-mix(in srgb, var(--brand) 15%, transparent),
-    transparent 75%
-  );
-}
-.hero-portrait-frame {
-  width: min(calc(100% - 2.5rem), 250px);
-  max-height: calc(100% - 4.5rem);
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #000;
-  border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
-  box-shadow: 0 24px 48px -24px
-    color-mix(in srgb, var(--brand) 28%, transparent);
-  transform: translateY(-50%) perspective(900px)
-    rotateX(var(--hero-tilt-x, 0deg)) rotateY(var(--hero-tilt-y, 0deg));
-}
-.hero-portrait {
-  aspect-ratio: 1;
-  border-radius: 50%;
-  /* Explicit video clipping prevents decoded frames bleeding outside the circle.
-     The outer frame keeps the original shadow and spring-driven tilt. */
-  clip-path: circle(50%);
-}
 .umbral-surface {
   will-change: transform;
 }
 .umbral-surface[hidden] {
   display: none;
-}
-[data-umbral-clone] {
-  border: 0;
-  border-radius: 0;
-}
-[data-umbral-clone] [data-project-title] {
-  z-index: 10;
 }
 html[data-umbral]::view-transition-group(*) {
   animation-duration: 300ms;
@@ -324,14 +224,6 @@ html[data-umbral]::view-transition-new(project-surface) {
   }
   .materia-button {
     transform: none !important;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .kinetic-type,
-  .kinetic-type [data-kinetic-char] {
-    transform: none !important;
-    opacity: 1 !important;
-    will-change: auto !important;
   }
 }
 .dna-static {
@@ -394,14 +286,8 @@ html[data-lite="1"] .materia-surface {
 }
 @media print {
   .materia-canvas,
-  .umbral-surface,
-  .hero-prism {
+  .umbral-surface {
     display: none !important;
-  }
-  .kinetic-type,
-  .kinetic-type [data-kinetic-char] {
-    transform: none !important;
-    opacity: 1 !important;
   }
 }
 
@@ -465,15 +351,6 @@ html[data-lite="1"] .materia-surface {
   text-align: left;
   mask-image: linear-gradient(black 78%, transparent);
 }
-.preview-pending-orbit {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid color-mix(in srgb, var(--surface-color) 50%, transparent);
-  border-radius: 50%;
-  color: var(--surface-color);
-}
 .project-visual-glint {
   position: absolute;
   inset: 0;
@@ -518,53 +395,9 @@ html[data-lite="1"] .materia-surface {
 html[dir="rtl"] .text-left {
   text-align: start;
 }
-html[dir="rtl"] .kinetic-type {
-  transform-origin: right center;
-}
-html[dir="rtl"] [dir="ltr"] .kinetic-type {
-  transform-origin: left center;
-}
-html:lang(ar) :is(h1, h2, h3, p, button, a, .kinetic-type),
-html:lang(hi) :is(h1, h2, h3, p, button, a, .kinetic-type) {
+/* Joined scripts break when their letters are spaced out. */
+html:is(:lang(ar), :lang(hi)) :is(h1, h2, h3, p, button, a) {
   letter-spacing: normal;
-}
-html:lang(ar) .kinetic-type {
-  font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
-  line-height: 1.35;
-}
-html:lang(hi) .kinetic-type {
-  font-family: "Nirmala UI", "Noto Sans Devanagari", sans-serif;
-  line-height: 1.25;
-}
-html:lang(ja) .kinetic-type {
-  font-family:
-    "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
-  line-height: 1.15;
-}
-html:lang(zh) .kinetic-type {
-  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-  line-height: 1.15;
-}
-html:lang(ko) .kinetic-type {
-  font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  line-height: 1.15;
-}
-html:is(:lang(ar), :lang(hi), :lang(ja), :lang(zh), :lang(ko))
-  #hero
-  [dir="ltr"]
-  .kinetic-type {
-  font-family: "Materia Sans", var(--font-sans);
-  line-height: inherit;
-}
-#hero .kinetic-type {
-  text-wrap: nowrap;
-}
-html[dir="rtl"] .work-lifecycle-track {
-  text-align: start;
-}
-html[dir="rtl"] .hero-prism {
-  margin-left: 0;
-  margin-inline-start: -5%;
 }
 @media (max-width: 767px) {
   .work-surface-header .project-visual {
@@ -648,15 +481,6 @@ html[dir="rtl"] .hero-prism {
 .materia-surface.philosophy-card {
   background: color-mix(in srgb, var(--page) 94%, transparent);
 }
-.hero-prism {
-  background-color: color-mix(in srgb, var(--page) 70%, transparent);
-}
-.hero-portrait-frame {
-  max-height: calc(100% - 8rem);
-}
-#hero > div:first-of-type + div {
-  flex-wrap: wrap;
-}
 html {
   overflow-x: clip;
 }
@@ -693,65 +517,10 @@ html[data-motion="off"] *::after {
 body::after {
   animation: none !important;
 }
-
-/* CSS owns decorative motion; only visible hosts promote a compositing layer. */
-.portfolio-marquee-track {
-  animation: portfolio-marquee var(--marquee-duration, 25s) linear infinite;
-  animation-play-state: paused;
-}
-[data-marquee-active="true"] .portfolio-marquee-track {
-  animation-play-state: running;
-  will-change: transform;
-}
-[data-marquee-active="true"]:hover .portfolio-marquee-track {
-  animation-play-state: paused;
-}
-@keyframes portfolio-marquee {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-.floating-node {
-  cursor: grab;
-}
-.floating-node[data-dragging="true"] {
-  cursor: grabbing;
-  z-index: 10;
-}
-.floating-node-visual {
-  animation: portfolio-float var(--float-duration, 7s) ease-in-out
-    var(--float-delay, 0s) 1;
-  animation-play-state: paused;
-}
-[data-floating-active="true"] .floating-node-visual {
-  animation-play-state: running;
-}
-@keyframes portfolio-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(10px, -12px, 0);
-  }
-}
 .custom-cursor,
 .custom-cursor-visual {
   width: 48px;
   height: 48px;
-}
-@keyframes delayed-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.animate-delayed-fade-in {
-  animation: delayed-fade-in 300ms both;
 }
 .custom-cursor-visual {
   background: white;
@@ -777,141 +546,119 @@ body::after {
   }
 }
 
-/* Hero cinematic: hidden from the first paint until the opening shot runs.
-   The failsafe reveals everything if the script never takes over. */
-#hero[data-cinematic] h1 [data-kinetic-char],
-#hero[data-cinematic] [data-cine-ui] {
-  opacity: 0;
-  animation: cine-failsafe 0.4s ease 12s forwards;
+/* ── Letters on the sand (lib/sand/stage) ───────────────────────────────────
+   A title is real text standing on a bed of sand. Where there is a GPU the
+   canvas behind it draws the letters' stone walls and their shadow, and the
+   text is only their faces; without one, the same stone is a stack of
+   shadows. The stage tilts canvas and text with one matrix, measured from
+   the corner of each. */
+:root {
+  --stone: #a59a86;
+  --stone-foot: #857b6c;
+  --stone-shade: rgb(70 66 84 / 0.3);
+  /* Sand on the face of a letter that is still coming up. */
+  --sand-tint: color-mix(in srgb, var(--page) 62%, #a8936a);
 }
-/* First frame of the crane shot, so the overture fades onto it without a cut:
-   the camera looks across the sand towards the horizon. */
-@media (prefers-reduced-motion: no-preference) {
-  #hero[data-cinematic] [data-hero-ground] {
-    transform: rotateX(62deg) scale(1.9);
-    animation: cine-flatten 0.6s ease 12s forwards;
-  }
+.dark {
+  --stone: #4a5268;
+  --stone-foot: #2b3040;
+  --stone-shade: rgb(0 0 0 / 0.5);
+  --sand-tint: color-mix(in srgb, var(--page) 22%, #b4b8c4);
 }
-@keyframes cine-failsafe {
-  to {
-    opacity: 1;
-  }
+.sand-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
-@keyframes cine-flatten {
-  to {
-    transform: none;
-  }
+.sand-letter,
+.sand-title .title-letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  --d: calc(0.0105em * var(--name-dig, 1));
+  color: color-mix(in srgb, var(--sand-tint) calc(var(--sand, 0) * 100%), var(--ink));
+  text-shadow:
+    0 var(--d) 0 var(--stone),
+    0 calc(var(--d) * 2) 0 var(--stone),
+    0 calc(var(--d) * 3) 0 var(--stone),
+    0 calc(var(--d) * 4) 0 color-mix(in srgb, var(--stone) 66%, var(--stone-foot)),
+    0 calc(var(--d) * 5) 0 color-mix(in srgb, var(--stone) 33%, var(--stone-foot)),
+    0 calc(var(--d) * 6) 0 var(--stone-foot),
+    0 calc(var(--d) * 7) 0 var(--stone-foot),
+    calc(var(--d) * 5) calc(var(--d) * 12) 0.09em var(--stone-shade);
+}
+[data-relief] .sand-letter,
+[data-relief] .title-letter,
+.sand-title[data-kind="written"] .title-letter {
+  text-shadow: none;
+}
+/* Read at rest: the stage measures the text with everything switched off. */
+[data-measuring],
+[data-measuring] * {
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+  animation: none !important;
+  transition: none !important;
 }
 
-/* ── Hero in 3D ─────────────────────────────────────────────────────────────
-   The hero is a small stage: the sand is a floor the camera can tilt, and the
-   name sits on a stand that follows the pointer. The intro (useHeroCinematic)
-   and the scroll exit (useHeroCamera) move the camera; the pointer
-   (useHeroLight) turns the stand and sets the extrusion direction. */
-#hero {
-  perspective: 1100px;
-  perspective-origin: 50% 42%;
-}
+/* ── Hero ── */
 .hero-ground {
   position: absolute;
   inset: 0;
   z-index: 0;
-  transform-origin: 50% 55%;
+  pointer-events: none;
+  transform-origin: 0 0;
 }
-/* The sand dissolves at both ends: under the navbar, and into the next
-   chapter, where the page's grain carries the texture on. Two static
-   gradients over the canvas, not a CSS mask: a mask over a canvas that
-   redraws every frame makes the browser re-composite the whole layer each
-   frame, which costs seconds of main thread on machines without a GPU. */
-.hero-ground::before,
-.hero-ground::after {
+/* The bed melts into the page by itself, but the long shadows on it do not:
+   when the camera tips over they would end in a straight cut. */
+#hero::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
+  inset: auto 0 0;
   z-index: 1;
+  height: 24%;
   pointer-events: none;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--page) 70%, transparent) 60%, var(--page));
 }
-.hero-ground::before {
-  top: 0;
-  height: 14%;
-  background: linear-gradient(to bottom, var(--page), transparent);
-}
-.hero-ground::after {
-  bottom: 0;
-  height: 20%;
-  background: linear-gradient(to top, var(--page), transparent);
-}
-.hero-viewport {
-  perspective: 1300px;
-  perspective-origin: 50% 50%;
-}
-.hero-camera,
-.hero-stage,
-.hero-title,
-.hero-title > div {
-  transform-style: preserve-3d;
-}
-.hero-stage {
-  transform: rotateX(var(--hero-tilt-x, 0deg)) rotateY(var(--hero-tilt-y, 0deg));
-}
-/* Extruded letters: stacked shadows in one solid side colour read as the
-   depth of solid type, and turn with the pointer. */
-/* One ink, one side colour: the name is a single slab, not two words in two
-   colours. Every line is stretched to the first line's width (useNameFit). */
+/* The size here is a stand-in until useNameFit works out how big the name
+   can be on this screen. */
 .hero-title {
-  --name-w: 86;
-  --side: color-mix(in srgb, var(--ink) 55%, #000);
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(4rem, 23vw, 8rem);
+  line-height: 0.82;
+  text-align: center;
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+  transform-origin: 0 0;
 }
-.dark .hero-title {
-  --side: color-mix(in srgb, currentColor 38%, var(--page));
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: clamp(5.6rem, 30vh, 22rem);
+  }
 }
-.hero-title > div + div {
+.hero-line {
+  display: block;
+}
+.hero-line + .hero-line {
   margin-top: 0.02em;
 }
-/* While the name rises out of the sand (useHeroCinematic) each letter carries
-   --name-dig, how far it stands out of the bed (0: flush, 1: full depth), and
-   --sand, how much sand still covers it (1: sand-coloured, 0: clean). */
-#hero {
-  --sand-tint: color-mix(in srgb, var(--page) 62%, #a8936a);
+/* Under the welcome until the opening raises it (lib/sand/film). If the
+   script never takes over, everything shows by itself. */
+[data-cinematic] .hero-title .sand-letter,
+[data-cinematic] [data-cine-ui] {
+  opacity: 0;
+  animation: cine-failsafe 0.4s ease 12s forwards;
 }
-/* Dark sand is pale grey-blue in the light of the scene: the name rising
-   out of it has to read against the dark page, not melt into it. */
-.dark #hero {
-  --sand-tint: color-mix(in srgb, var(--page) 22%, #b4b8c4);
-}
-.hero-title [data-kinetic-char] {
-  --dx: calc(var(--hero-depth-x, 0) * 0.008em * var(--name-dig, 1));
-  --dy: calc(var(--hero-depth-y, 0.6) * 0.008em * var(--name-dig, 1));
-  --side-live: color-mix(
-    in srgb,
-    var(--sand-tint) calc(var(--sand, 0) * 100%),
-    var(--side)
-  );
-  color: color-mix(
-    in srgb,
-    var(--sand-tint) calc(var(--sand, 0) * 100%),
-    currentColor
-  );
-  text-shadow:
-    var(--dx) var(--dy) 0 var(--side-live),
-    calc(var(--dx) * 2) calc(var(--dy) * 2) 0 var(--side-live),
-    calc(var(--dx) * 3) calc(var(--dy) * 3) 0 var(--side-live),
-    calc(var(--dx) * 4) calc(var(--dy) * 4) 0 var(--side-live),
-    calc(var(--dx) * 5) calc(var(--dy) * 5) 0 var(--side-live),
-    calc(var(--dx) * 6) calc(var(--dy) * 6) 0
-      color-mix(in srgb, var(--side-live) 80%, #000),
-    calc(var(--dx) * 10) calc(var(--dy) * 16) 0.25em
-      color-mix(in srgb, var(--side-live) 7%, transparent);
-}
-.hero-title [data-glyph]::after {
-  text-shadow: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-stage,
-  .hero-camera,
-  .hero-ground {
-    transform: none !important;
+@keyframes cine-failsafe {
+  to {
+    opacity: 1;
   }
 }
 
@@ -920,13 +667,14 @@ body::after {
    and the code face are passing moments of the cycle; the title's font size is
    that face's fitted size (useNameFit), and every other face scales from it
    by --face-fit. Line boxes keep the resting face's height in every face, so
-   a change of face never moves the text under the name. */
-.hero-title [data-kinetic-char] {
-  font-family: "Name Serif", Georgia, "Times New Roman", serif;
+   a change of face never moves the text under the name. The space between
+   letters is a margin, not letter-spacing: browsers do not agree on which
+   side of a lone letter that goes. */
+.hero-title .sand-letter {
+  font-family: var(--face-serif);
   font-style: italic;
   font-weight: 400;
-  font-variation-settings: normal;
-  letter-spacing: -0.01em;
+  margin-inline-end: -0.01em;
   font-size: calc(var(--face-fit, 1) * 1em);
   line-height: calc(0.82 / var(--face-fit, 1));
   /* Top, not baseline: every face's box then fills the line exactly, while
@@ -936,7 +684,8 @@ body::after {
 }
 /* On phones the name may run almost to the screen's edges. */
 @media (max-width: 767px) {
-  #hero .hero-title {
+  .hero-title {
+    width: calc(100% + 24px);
     margin-inline: -12px;
   }
 }
@@ -944,41 +693,31 @@ body::after {
   --face-fit: var(--fit-eroded, 1);
   text-transform: uppercase;
 }
-.hero-title[data-face="eroded"] [data-kinetic-char] {
-  font-family: "Name Eroded", "Materia Sans", sans-serif;
+.hero-title[data-face="eroded"] .sand-letter {
+  font-family: var(--face-stone);
   font-style: normal;
-  letter-spacing: 0.015em;
+  margin-inline-end: 0.015em;
+  translate: 0 var(--off, 0em);
+  rotate: var(--lean, 0deg);
 }
 .hero-title[data-face="mono"] {
   --face-fit: var(--fit-mono, 1);
   text-transform: lowercase;
 }
-.hero-title[data-face="mono"] [data-kinetic-char] {
-  font-family: "Name Mono", ui-monospace, "SF Mono", Menlo, monospace;
+.hero-title[data-face="mono"] .sand-letter {
+  font-family: var(--face-mono);
   font-style: normal;
   font-weight: 700;
-  letter-spacing: -0.04em;
+  margin-inline-end: -0.04em;
 }
-/* Carved letters never stand quite straight: each leans and sits a little
-   off the line, always the same way, so the sand engraving (which reads the
-   same transform) matches. */
-.hero-title[data-face="eroded"] > div:nth-child(1) [data-kinetic-char]:nth-child(1) { --sr: -2.4deg; --sy: 0.02em; }
-.hero-title[data-face="eroded"] > div:nth-child(1) [data-kinetic-char]:nth-child(2) { --sr: 1.8deg; --sy: -0.025em; }
-.hero-title[data-face="eroded"] > div:nth-child(1) [data-kinetic-char]:nth-child(3) { --sr: -1.2deg; --sy: 0.012em; }
-.hero-title[data-face="eroded"] > div:nth-child(1) [data-kinetic-char]:nth-child(4) { --sr: 2.6deg; --sy: -0.018em; }
-.hero-title[data-face="eroded"] > div:nth-child(1) [data-kinetic-char]:nth-child(5) { --sr: -1.6deg; --sy: 0.028em; }
-.hero-title[data-face="eroded"] > div:nth-child(2) [data-kinetic-char]:nth-child(1) { --sr: 1.5deg; --sy: -0.02em; }
-.hero-title[data-face="eroded"] > div:nth-child(2) [data-kinetic-char]:nth-child(2) { --sr: -2.1deg; --sy: 0.024em; }
-.hero-title[data-face="eroded"] > div:nth-child(2) [data-kinetic-char]:nth-child(3) { --sr: 2.8deg; --sy: -0.03em; }
-.hero-title[data-face="eroded"] > div:nth-child(2) [data-kinetic-char]:nth-child(4) { --sr: -1.3deg; --sy: 0.015em; }
 
 /* A change of face (useTypeMorph): each letter fades into the grains that
    replace it, and back out of them. Only during a change, so the intro's own
    opacity tweens never meet a transition. */
-.hero-title[data-morphing] [data-kinetic-char] {
+.hero-title[data-morphing] .sand-letter {
   transition: opacity 0.15s linear;
 }
-.hero-title [data-kinetic-char][data-morph="hidden"] {
+.hero-title .sand-letter[data-morph="hidden"] {
   opacity: 0 !important;
 }
 .sand-morph {
@@ -1175,40 +914,12 @@ body::after {
   transform-origin: 0 100%;
 }
 
-/* The hero name stays one colour under the pointer too: the light is a soft
-   sheen on the stone (light theme) or a warm sand glow (dark), not blue. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-title [data-glyph]::after {
-    background: radial-gradient(
-      150px circle at var(--glyph-light-x, 50%) var(--glyph-light-y, 50%),
-      rgba(255, 255, 255, 0.34) 0%,
-      transparent 70%
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-  }
-  .dark .hero-title [data-glyph]::after {
-    background: radial-gradient(
-      150px circle at var(--glyph-light-x, 50%) var(--glyph-light-y, 50%),
-      #c9b48a 0%,
-      transparent 70%
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-  }
-}
 /* The case study's title receives focus after the journey (for screen
    readers and keyboards); it is not an interactive control, so no ring. */
 [data-umbral-destination] h1:focus {
   outline: none;
 }
 
-/* The resting pose of the carved face, on the individual transform
-   properties so it composes with KineticText's per-letter transform. */
-.hero-title [data-kinetic-char] {
-  translate: 0 var(--sy, 0em);
-  rotate: var(--sr, 0deg);
-}
 /* Studio open (ProjectHero): the pinned hero must not be a containing block
    for the fixed studio. The pin keeps a transform on it, which made the
    studio sit lower than the top of the screen on phones. */
@@ -1379,7 +1090,7 @@ body.studio-active [data-umbral-destination] {
 }
 .xp-role {
   margin: 0;
-  font-family: "Title Serif", Georgia, serif;
+  font-family: var(--face-serif);
   font-style: italic;
   font-weight: 400;
   font-size: clamp(2rem, 4.4vw, 3.6rem);
@@ -1456,7 +1167,7 @@ body.studio-active [data-umbral-destination] {
   min-width: 0;
 }
 .xp-client-name {
-  font-family: "Title Serif", Georgia, serif;
+  font-family: var(--face-serif);
   font-style: italic;
   font-size: clamp(1.45rem, 2.6vw, 2.1rem);
   line-height: 1.05;

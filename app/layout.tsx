@@ -5,6 +5,7 @@ import "./styles/globals.css";
 import "./styles/materia.css";
 import "./styles/overture.css";
 import "./styles/editorial.css";
+import "./styles/titles.css";
 import "./styles/compact-sections.css";
 import "./styles/project-preview.css";
 import "./styles/project-reel.css";
@@ -43,7 +44,7 @@ export default async function RootLayout({
         {/* The hero name's resting face: tiny subset, needed on first paint. */}
         <link
           rel="preload"
-          href="/fonts/name-serif-italic.woff2"
+          href="/fonts/instrument-serif-italic.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
@@ -99,8 +100,7 @@ export default async function RootLayout({
                 .preloader-container, .splash-container, .identity-splash, #preloader, #splash, .cinematic-overture {
                   display: none !important;
                 }
-                #hero [data-hero-ground], #hero [data-hero-camera],
-                #hero [data-kinetic-char], #hero [data-cine-ui],
+                [data-letter], [data-cine-ui],
                 .title-char, .word-inner, .about-reveal, .animate-char {
                   opacity: 1 !important;
                   transform: none !important;

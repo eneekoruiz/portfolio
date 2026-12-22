@@ -1,9 +1,0 @@
-Subsets used only for the letters of the hero name (name-*.woff2):
-
-  name-eroded.woff2        Rubik Dirt           Copyright 2020 The Rubik Filtered Project Authors (https://github.com/NaN-xyz/Rubik-Filtered)
-  name-serif-italic.woff2  Instrument Serif     Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
-  name-mono.woff2          Space Mono           Copyright 2016 Google Inc. All Rights Reserved.
-
-All three are licensed under the SIL Open Font License, Version 1.1:
-https://openfontlicense.org/open-font-license-official-text/
-The full license text is the same as in OFL-RobotoFlex.txt in this folder.

@@ -3,20 +3,23 @@ import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { SpringValue } from "../../lib/spring";
 import { useMotionEnabled } from "../../hooks/useMotionEnabled";
-import { ChapterTitle } from "../motion/ChapterTitle";
+import { SandTitle } from "../motion/SandTitle";
+import { SectionTitle } from "../motion/SectionTitle";
+import type { Gesture } from "../../lib/title-gestures";
 
 export function SectionFrame({
   id,
-  label,
   title,
+  gesture,
+  accent,
   children,
   className = "",
 }: {
   id: string;
-  /** Section number; kept for callers, no longer printed. */
-  index?: string;
-  label: string;
   title: string;
+  /** How its title comes in, and the face of its strong word. */
+  gesture: Gesture | "written";
+  accent?: "stone" | "mono";
   children: ReactNode;
   className?: string;
 }) {
@@ -82,14 +85,12 @@ export function SectionFrame({
       aria-labelledby={`${id}-heading`}
       className={`editorial-section relative z-10 mx-auto max-w-[1440px] px-5 py-10 md:px-10 md:py-14 lg:py-16 ${className}`}
     >
-      <header className="section-head mb-8 md:mb-12">
-        {/* One quiet eyebrow, no numbering or monospace capitals. */}
-        <p data-section-reveal className="mb-3 text-sm font-semibold tracking-[-0.01em] text-brand md:text-base">
-          {label}
-        </p>
-        {/* Every section title is born like the name: out of the sand, in the
-            hero's faces (ChapterTitle), not in the body sans. */}
-        <ChapterTitle id={`${id}-heading`} text={title} size="section" motionEnabled={motion} />
+      <header className={gesture === "written" ? "" : "mb-8 md:mb-12"}>
+        {gesture === "written" ? (
+          <SandTitle id={`${id}-heading`} text={title} kind="written" />
+        ) : (
+          <SectionTitle id={`${id}-heading`} text={title} gesture={gesture} accent={accent} motion={motion} />
+        )}
       </header>
       {children}
     </section>

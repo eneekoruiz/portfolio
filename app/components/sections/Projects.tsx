@@ -28,7 +28,8 @@ import {
 } from "../../lib/navigationPersistence";
 import { triggerTectonicImpact } from "../../lib/tectonic";
 
-import { ChapterTitle } from "../motion/ChapterTitle";
+import { SandTitle } from "../motion/SandTitle";
+import { SectionTitle } from "../motion/SectionTitle";
 
 // Subcomponents
 import { RepoRow } from "./projects/RepoRow";
@@ -347,7 +348,7 @@ export function Projects({
         className="projects-reel-section relative z-[60] mx-auto max-w-[1440px] px-5 py-10 md:px-10 md:py-16"
       >
         <div className="projects-reel-stage">
-        <ChapterTitle text={t.woH} className="projects-chapter" motionEnabled={motionEnabled} />
+        <SandTitle text={t.woH} kind="stone" />
 
         <div className="projects-reel-viewport">
         <div ref={trackRef} className="projects-list projects-reel">
@@ -414,14 +415,11 @@ export function Projects({
         <div className="pb-4 border-b border-black/7 dark:border-white/10 mb-1">
           {/* "GitHub · Actividad reciente": the source as a quiet eyebrow, the
               title on its own line, in the sand faces like every section. */}
-          <p className="github-eyebrow mb-2 text-sm font-semibold tracking-[-0.01em] text-brand md:text-base">
-            {(t.ghLb || "GitHub · Actividad").split(" · ")[0]}
-          </p>
-          <ChapterTitle
+          <SectionTitle
+            id="github-heading"
             text={(t.ghLb || "GitHub · Actividad").split(" · ").slice(1).join(" ") || t.ghLb}
-            className="github-title"
-            size="section"
-            motionEnabled={motionEnabled}
+            gesture="wind"
+            motion={motionEnabled}
           />
         </div>
 

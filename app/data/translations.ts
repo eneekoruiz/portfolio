@@ -694,7 +694,7 @@ export const TX: Record<Lang, Tx> = {
       ["En curso", "Aprendizaje continuo"],
     ],
     skLb: "Stack",
-    skH: "Tecnologías que domino.",
+    skH: "{Tecnologías} que domino",
     skCats: [
       "Backend",
       "Frontend",
@@ -703,7 +703,7 @@ export const TX: Record<Lang, Tx> = {
       "IA y Agentes LLM",
     ],
     woLb: "Proyectos",
-    woH: "Mis proyectos.",
+    woH: "mis {proyectos}",
     projectWhoDesc:
       "Backend de un juego de adivinar futbolistas con Node.js, Express y MongoDB.",
     projectRidesDesc:
@@ -721,10 +721,10 @@ export const TX: Record<Lang, Tx> = {
     moreGh: "Más en GitHub",
     loading: "Cargando repos…",
     coLb: "Contacto",
-    coH: "Hablemos.",
+    coH: "Hablemos",
     coP: "Busco una posición junior como full stack, con enfoque en DevOps. Si construyes algo que valga la pena, me interesa.",
     valLb: "Filosofía",
-    valH: "Más allá del código.",
+    valH: "Más allá del {código}",
     vals: VALS_ES,
     cmdPh: "Buscar secciones…",
     cmdLang: "IDIOMA",

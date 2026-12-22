@@ -1,83 +1,5 @@
-/* Compact existing content without losing the rhythm of the section titles. */
-#about .about-composition {
-  gap: clamp(1.4rem, 3vw, 2.2rem);
-}
-#about .about-copy {
-  font-size: clamp(1.15rem, 2.2vw, 1.85rem);
-  line-height: 1.5;
-}
 #about .about-cv {
   margin-top: 1.25rem;
-}
-/* The short claims after the lead sentence: one per line, set large, so the
-   section reads at a glance on a phone instead of as a block of text. */
-#about .about-claims {
-  margin: clamp(1.4rem, 3vw, 2.2rem) 0 0;
-  padding: 0;
-  list-style: none;
-  max-width: 48rem;
-}
-#about .about-claim {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  padding-block: clamp(0.55rem, 1.2vw, 0.8rem);
-  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-  font-size: clamp(1.65rem, 4.2vw, 3rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-}
-#about .about-claim:last-child {
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-}
-#about .about-claim::before {
-  content: "";
-  flex: none;
-  width: 0.32em;
-  height: 0.32em;
-  border-radius: 999px;
-  background: var(--brand);
-  transform: translateY(-0.12em);
-}
-@media (max-width: 767px) {
-  #about .about-copy {
-    font-size: 1.05rem;
-    line-height: 1.55;
-    color: color-mix(in srgb, var(--ink) 78%, transparent);
-  }
-}
-#about .about-metrics {
-  gap: 0;
-}
-#about .about-metric {
-  min-width: 0;
-  min-height: 84px;
-  padding: clamp(0.7rem, 1.8vw, 1.2rem);
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-#about .about-metric + .about-metric {
-  border-inline-start: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-}
-#about .about-metric::before {
-  display: none;
-}
-#about .about-metric dl {
-  min-width: 0;
-}
-#about .about-metric dt {
-  margin-bottom: 0.5rem;
-  font-size: clamp(0.5625rem, 0.75vw, 0.6875rem);
-  line-height: 1.45;
-  letter-spacing: 0.06em;
-}
-#about .about-metric dd,
-#about .about-metric [data-metric-copy] dd {
-  font-size: clamp(1rem, 2.1vw, 1.7rem);
-  line-height: 1.15;
 }
 
 #skills .skills-grid {
@@ -188,11 +110,6 @@
     border-color: var(--surface-color);
   }
 }
-#skills .skill-orbit-help {
-  margin-top: 0.6rem;
-  font-size: 9px;
-  line-height: 1.5;
-}
 
 @media (min-width: 640px) and (max-width: 1279px) {
   #skills .skills-grid {
@@ -207,22 +124,8 @@
   }
 }
 @media (min-width: 1024px) {
-  #about .about-body:has(.about-copy) {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    column-gap: clamp(3rem, 6vw, 6rem);
-    align-items: start;
-  }
-  #about .about-copy {
-    grid-column: 1;
-  }
   #about .about-cv {
     grid-column: 1;
     justify-self: start;
-  }
-  #about .about-body:has(.about-copy) .about-claims {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    margin-top: 0.4rem;
   }
 }

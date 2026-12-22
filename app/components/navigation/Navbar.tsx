@@ -13,6 +13,8 @@ interface NavbarProps {
   t: Tx;
   lang: Lang;
   setLang: (l: Lang) => void;
+  /** The opening is playing: the bar comes in with the rest of the hero. */
+  intro: boolean;
   setCmd: (open: boolean) => void;
   setMenu: (open: boolean) => void;
   navInnerRef: React.RefObject<HTMLDivElement | null>;
@@ -25,6 +27,7 @@ export function Navbar({
   t,
   lang,
   setLang,
+  intro,
   setCmd,
   setMenu,
   navInnerRef,
@@ -106,10 +109,12 @@ export function Navbar({
   return (
     <header
       className="fixed top-3 left-1/2 z-[100] -translate-x-1/2 w-[calc(100dvw-2rem)] max-w-[940px]"
+      data-cinematic={intro ? "" : undefined}
       data-noprint
     >
       <div
         ref={shellRef}
+        data-cine-ui
         data-bare={!brandShown}
         className="flex items-center justify-between gap-2 md:gap-4 px-3 md:px-5 py-[.62rem] rounded-full glass-hud"
       >

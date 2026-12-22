@@ -87,10 +87,10 @@ export default function LabPage() {
       // As large as fits: 86% of the width, never taller than a third of
       // the screen.
       let size = H * 0.34;
-      o.font = `italic 400 ${size}px "Title Serif", Georgia, serif`;
+      o.font = `italic 400 ${size}px "Instrument Serif", Georgia, serif`;
       const measured = o.measureText(text).width || 1;
       size = Math.min(size, (size * W * 0.86) / measured);
-      o.font = `italic 400 ${size}px "Title Serif", Georgia, serif`;
+      o.font = `italic 400 ${size}px "Instrument Serif", Georgia, serif`;
       o.fillStyle = "#000";
       o.textAlign = "center";
       o.textBaseline = "middle";
@@ -342,7 +342,7 @@ export default function LabPage() {
     };
     const fonts = document.fonts;
     if (fonts?.load)
-      fonts.load(`italic 400 64px "Title Serif"`).then(start, start);
+      fonts.load(`italic 400 64px "Instrument Serif"`).then(start, start);
     else start();
 
     return () => {
@@ -381,7 +381,7 @@ export default function LabPage() {
         <div className="pointer-events-auto">
           <h1
             className="text-3xl italic leading-none tracking-[-0.02em] md:text-5xl"
-            style={{ fontFamily: '"Title Serif", Georgia, serif', fontWeight: 400 }}
+            style={{ fontFamily: '"Instrument Serif", Georgia, serif', fontWeight: 400 }}
           >
             {copy.title}
           </h1>

@@ -28,7 +28,7 @@ export interface NameFace {
 export const FACES: NameFace[] = [
   {
     id: "serif",
-    family: '"Name Serif"',
+    family: '"Instrument Serif"',
     style: "italic",
     weight: 400,
     transform: "none",
@@ -37,7 +37,7 @@ export const FACES: NameFace[] = [
   },
   {
     id: "eroded",
-    family: '"Name Eroded"',
+    family: '"Rubik Dirt"',
     style: "normal",
     weight: 400,
     transform: "upper",
@@ -46,7 +46,7 @@ export const FACES: NameFace[] = [
   },
   {
     id: "mono",
-    family: '"Name Mono"',
+    family: '"Space Mono"',
     style: "normal",
     weight: 700,
     transform: "lower",
@@ -55,12 +55,16 @@ export const FACES: NameFace[] = [
   },
 ];
 
+/** Loads a face for the letters of the name (a face is fetched by its letters). */
+export const loadFace = (face: NameFace) =>
+  document.fonts?.load(faceFont(face, 100), "Eneko RuizENEKORUIZ").catch(() => []);
+
 export function faceFont(face: NameFace, px: number) {
   return `${face.style} ${face.weight} ${px}px ${face.family}`;
 }
 
-export function applyCase(text: string, transform: string) {
-  if (transform === "upper" || transform === "uppercase") return text.toUpperCase();
-  if (transform === "lower" || transform === "lowercase") return text.toLowerCase();
+export function applyCase(text: string, transform: string, lang?: string) {
+  if (transform === "upper" || transform === "uppercase") return text.toLocaleUpperCase(lang);
+  if (transform === "lower" || transform === "lowercase") return text.toLocaleLowerCase(lang);
   return text;
 }

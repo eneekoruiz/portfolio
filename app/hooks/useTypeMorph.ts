@@ -2,8 +2,10 @@
 
 import { useEffect, type RefObject } from "react";
 import { triggerTectonicImpact } from "../lib/tectonic";
-import { FACES, faceFont, type FaceId } from "../lib/name-faces";
+import { FACES, loadFace, type FaceId } from "../lib/name-faces";
 import { isOverlayOpen } from "../lib/body-scroll-lock";
+import { getHeroStage, type StagedTitle } from "../lib/sand/stage";
+import gsap from "gsap";
 import {
   SandMorph,
   grainStep,
@@ -63,12 +65,14 @@ const css = (c: Rgb, alpha = 1) =>
  * ground: every few seconds the letters crumble into grains and settle into
  * the name's next face (STAGES, drawn by SandMorph).
  *
+ * The stone goes with them. As a letter crumbles its walls fall away from
+ * the ground up; when the grains have settled into the new one, sand pours
+ * down from its edge and builds them again in the new shape.
+ *
  * A click or a tap moves on to the next face at once; the pointer resting
  * on the name pauses the cycle. The cycle runs only while the hero is at
  * the top of the page and the tab is visible; scrolling away puts the
- * resting face back, so the scroll shot always sees the real name. While a
- * change is under way the name's shadow leaves the sand, and it comes back
- * engraved in the new face's shape.
+ * resting face back, so the scroll shot always sees the real name.
  *
  * Between changes nothing runs: one timer, no canvas.
  */
@@ -82,13 +86,13 @@ export function useTypeMorph(
     if (!title || !host || !enabled) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const chars = Array.from(
-      title.querySelectorAll<HTMLElement>("[data-kinetic-char]"),
+      title.querySelectorAll<HTMLElement>("[data-letter]"),
     ).filter((c) => c.textContent?.trim());
     if (chars.length === 0) return;
 
     // The other faces are tiny subsets: ask for them now, well before the
     // first change, so no grain ever settles into a fallback.
-    for (const face of FACES) document.fonts?.load(faceFont(face, 100)).catch(() => {});
+    for (const face of FACES) void loadFace(face);
 
     const phone = innerWidth < 768;
     const cores = navigator.hardwareConcurrency || 4;
@@ -101,6 +105,9 @@ export function useTypeMorph(
     const FRAME_BUDGET_MS = 12;
 
     let stage = 0;
+    /** The face the letters wear right now, change or no change. */
+    let face = 0;
+    let standing: Promise<boolean> = Promise.resolve(true);
     let hovering = false;
     let visible = true;
     let morph: SandMorph | null = null;
@@ -110,19 +117,60 @@ export function useTypeMorph(
     let cached: { cloud: GrainCloud; key: string } | null = null;
 
     const atTop = () => visible && scrollY < innerHeight * 0.35;
-    const sand = (shadow: number) =>
-      window.dispatchEvent(new CustomEvent("sand-name", { detail: { shadow } }));
-    const engrave = () => window.dispatchEvent(new Event("sand-glyphs"));
+    /**
+     * The name in each face, worked out for the sand (lib/sand/stage): made
+     * the first time a face appears, kept while the layout stays the same.
+     */
+    const staged = new Map<string, Promise<StagedTitle | null>>();
+    const stand = (index: number) => {
+      const stage = getHeroStage();
+      if (!stage) return Promise.resolve(false);
+      const key = `${STAGES[index].face}/${title.clientWidth}x${title.style.fontSize}`;
+      let ready = staged.get(key);
+      if (!ready) {
+        ready = stage.prepare(title, chars);
+        staged.set(key, ready);
+      }
+      return ready.then((prepared) => {
+        // Only if the name still wears that face.
+        if (!prepared || face !== index || getHeroStage() !== stage) return false;
+        stage.use(prepared);
+        return true;
+      });
+    };
+    /** Walls up or down, letter by letter. */
+    const walls = (char: HTMLElement, to: 0 | 1, seconds: number) => {
+      const stage = getHeroStage();
+      const letter = stage?.letters.find(({ el }) => el === char);
+      if (!stage || !letter) return;
+      gsap.to(letter, {
+        walls: to,
+        duration: seconds,
+        ease: to ? "power2.inOut" : "power2.out",
+        overwrite: true,
+        onUpdate: () => stage.wake(60),
+      });
+      if (to) {
+        stage.look.pour = 1;
+        gsap.to(stage.look, { pour: 0, duration: 0.8, delay: seconds * 0.6, overwrite: true });
+      }
+    };
     const setFace = (index: number) => {
+      face = index;
       const id = STAGES[index].face;
       if (id === STAGES[0].face) delete title.dataset.face;
       else title.dataset.face = id;
     };
     const hide = (char: HTMLElement) => {
       char.dataset.morph = "hidden";
+      walls(char, 0, 0.22);
     };
     const show = (char: HTMLElement) => {
       delete char.dataset.morph;
+      const round = face;
+      void standing.then(() => {
+        if (face === round && !char.dataset.morph) walls(char, 1, 0.55);
+      });
     };
     // The grains wear the letters' colours: the ink, a little of the sand
     // in it, and the extrusion's side colour for the shadow under each one.
@@ -170,11 +218,8 @@ export function useTypeMorph(
       const finish = () => {
         stage = target;
         delete title.dataset.morphing;
-        engrave();
-        sand(1);
         schedule(STAGES[target].hold);
       };
-      sand(0);
       title.dataset.morphing = "";
       try {
         morph = new SandMorph({
@@ -187,7 +232,10 @@ export function useTypeMorph(
           colors: colors(),
           shadow: !software(),
           maxDpr: software() ? 1 : 2,
-          swap: () => setFace(target),
+          swap: () => {
+            setFace(target);
+            standing = stand(target);
+          },
           sampleTarget: () => {
             const box = host.getBoundingClientRect();
             return sampleLetters(chars, step, box.left, box.top);
@@ -212,6 +260,8 @@ export function useTypeMorph(
         // No 2D canvas: change face without the sand.
         morph = null;
         setFace(target);
+        standing = stand(target);
+        for (const char of chars) show(char);
         finish();
         return;
       }
@@ -235,13 +285,12 @@ export function useTypeMorph(
       morph?.cancel();
       morph = null;
       delete title.dataset.morphing;
-      for (const char of chars) show(char);
       setFace(0);
       stage = 0;
       cached = null;
       if (changed) {
-        engrave();
-        sand(1);
+        standing = stand(0);
+        for (const char of chars) show(char);
       }
     };
 

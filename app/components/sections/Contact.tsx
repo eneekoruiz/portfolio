@@ -155,7 +155,7 @@ export function Contact({ t, lang = "es" }: { t: Tx; lang?: Lang }) {
   };
 
   return (
-    <SectionFrame id="contact" index="05" label={t.coLb} title={t.coH}>
+    <SectionFrame id="contact" title={t.coH} gesture="written">
       {/* One sentence that says when and where, then the channels as big
           typographic lines: no cards, no repeated address, nothing small. */}
       <p data-section-reveal className="contact-status">

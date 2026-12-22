@@ -74,7 +74,6 @@ body {
 }
 
 /* Tabular figures for telemetry, metrics, and timestamps */
-.tabular-nums,
 [data-metric-visual],
 [data-stat],
 time {
@@ -122,19 +121,6 @@ time {
   .has-custom-cursor select {
     cursor: none !important;
   }
-  .cur-dot,
-  .cur-ring {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 99999;
-    pointer-events: none;
-    border-radius: 9999px;
-    will-change: transform;
-  }
-  .custom-cursor-dot {
-    mix-blend-mode: difference;
-  }
 }
 
 /* When motion is disabled or user prefers reduced motion, reveal native cursor and hide custom cursor */
@@ -148,32 +134,9 @@ html.reveal-cursor textarea,
 html.reveal-cursor select {
   cursor: auto !important;
 }
-html.reveal-cursor .cur-dot,
-html.reveal-cursor .cur-ring {
-  display: none !important;
-}
 
 /* Cursor Shake Pulse */
-@keyframes cursorPulse {
-  0% {
-    box-shadow: 0 0 0 0px rgba(255, 255, 255, 0.7);
-  }
-  50% {
-    box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0px rgba(255, 255, 255, 0);
-  }
-}
-.cursor-shake-pulse {
-  animation: cursorPulse 0.25s ease-out infinite;
-}
-
 @media (max-width: 767px) {
-  .cur-dot,
-  .cur-ring {
-    display: none !important;
-  }
   * {
     cursor: auto !important;
   }
@@ -184,74 +147,10 @@ html.reveal-cursor .cur-ring {
   background: var(--chapter, var(--brand));
   box-shadow: 0 0 12px var(--chapter, var(--brand));
 }
-
-.glass-premium {
-  background: rgba(255, 255, 255, 0.01);
-  backdrop-filter: blur(28px) saturate(200%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
-}
-
-.dark .glass-premium {
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-/* Refined Grain */
-.grain-overlay {
-  opacity: 0.045 !important;
-  pointer-events: none;
-}
-
-/* ── 4. PREMIUM UTILITIES ── */
-.border-beam {
-  position: relative;
-}
-.border-beam::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    var(--beam-angle, 45deg),
-    transparent,
-    var(--brand),
-    transparent
-  );
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  -webkit-mask-composite: xor;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-.border-beam:hover::after {
-  opacity: 1;
-  animation: beam-rotate 4s linear infinite;
-}
-@keyframes beam-rotate {
-  from {
-    --beam-angle: 0deg;
-  }
-  to {
-    --beam-angle: 360deg;
-  }
-}
-
 @property --beam-angle {
   syntax: "<angle>";
   initial-value: 0deg;
   inherits: false;
-}
-
-.perspective-1000 {
-  perspective: 1000px;
 }
 
 .title-char {
@@ -345,34 +244,17 @@ body::after {
 html[data-lite="1"] body::after {
   display: none !important;
 }
-html[data-lite="1"] .cur-dot,
-html[data-lite="1"] .cur-ring {
-  display: none !important;
-}
 html[data-lite="1"] html,
 html[data-lite="1"] body,
 html[data-lite="1"] a,
 html[data-lite="1"] button {
   cursor: auto !important;
 }
-html[data-lite="1"] .will-gpu {
-  will-change: auto !important;
-  transform: none !important;
-}
 
 /* ── 5. GLOBAL ANIMATION DEFAULTS ── */
-/* Prevent forced layout calculations during animations */
-.will-gpu,
-.gpu-accelerated {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  perspective: 1000px;
-  will-change: transform, opacity;
-}
 
 /* ── 22. PLATFORM OVERLAYS — Clean Mode ── */
 #vercel-toolbar,
-.vercel-toolbar,
 [id^="vercel-toolbar"] {
   display: none !important;
   visibility: hidden !important;
@@ -504,33 +386,6 @@ html {
   animation: studio-pulse 2s infinite;
 }
 
-/* ── HUD SCANLINE ── */
-.hud-scanline {
-  position: fixed;
-  inset: 0;
-  z-index: 9996;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(var(--brand-rgb), 0.05) 50%,
-    transparent 100%
-  );
-  height: 100px;
-  width: 100%;
-  animation: hud-scan 12s linear infinite;
-  opacity: 0.3;
-}
-
-@keyframes hud-scan {
-  0% {
-    transform: translateY(-100vh);
-  }
-  100% {
-    transform: translateY(100vh);
-  }
-}
-
 .hud-vignette {
   position: fixed;
   inset: 0;
@@ -554,55 +409,11 @@ html {
   );
 }
 
-/* ── 7. WORK PAGE: DNA Helix ── */
-.helix-group {
-  transform-style: preserve-3d;
-}
-
 /* ── 8. WORK PAGE: Terrain mesh canvas ── */
 
 /* ── 9. WORK PAGE: Accordion ── */
 [data-accordion] {
   overflow: hidden;
-}
-
-/* ── 10. WORK PAGE: GlareCard ── */
-.glare-card {
-  transform: translateZ(0);
-}
-.glare-card:hover {
-  transform: translateZ(0) scale(1.012);
-}
-
-/* ── 11. CODE blocks: 2-space tabs, proper syntax spacing ── */
-.code-block pre {
-  tab-size: 2;
-  -moz-tab-size: 2;
-}
-
-/* ── 12. CYLINDER CAROUSEL ── */
-
-/* ── 13. SKILLS: Bento Glare ── */
-.bento-glow {
-  transform: translateZ(0);
-}
-.bento-glare::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle 200px at var(--gx, 50%) var(--gy, 50%),
-    rgba(255, 255, 255, 0.07),
-    transparent
-  );
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.bento-glare:hover::before {
-  opacity: 1;
 }
 
 /* ── 14. PRINT / PDF CV (Dossier Edition) ── */
@@ -616,17 +427,12 @@ html {
   }
 
   /* Ocultar interfaz y multimedia */
-  .cur-dot,
-  .cur-ring,
   nav,
   header,
   button,
-  .no-print,
   video,
   canvas,
   iframe,
-  .helix-group,
-  .helix-svg,
   [data-scroll],
   .animate-bounce {
     display: none !important;
@@ -649,12 +455,10 @@ html {
   .sr,
   .reveal-sec,
   .work-row-anim,
-  .glare-card,
   [style*="opacity"],
   [class*="opacity-0"],
   .opacity-0,
-  .translate-y-full,
-  .scale-0 {
+  .translate-y-full {
     opacity: 1 !important;
     transform: none !important;
     visibility: visible !important;
@@ -665,18 +469,6 @@ html {
   [style*="grid-template-rows"] {
     grid-template-rows: 1fr !important;
     opacity: 1 !important;
-  }
-
-  /* 🔥 LA MAGIA: DESENROLLAR EL CILINDRO 3D DE SKILLS */
-  .cyl-item,
-  .cylinder-wrapper {
-    position: relative !important;
-    transform: none !important;
-    display: inline-block !important;
-    margin-bottom: 1.5rem !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-    width: 100% !important;
   }
 
   /* CADA SECCIÓN EN PÁGINA NUEVA */
@@ -692,7 +484,6 @@ html {
   }
 
   /* EVITAR CORTES POR LA MITAD */
-  .glare-card,
   .work-row-anim,
   h1,
   h2,
@@ -722,16 +513,6 @@ html {
 
 /* ── 15. RESPONSIVE: Mobile performance ── */
 @media (max-width: 768px) {
-  .helix-group {
-    opacity: 0.25 !important;
-    filter: none !important;
-  }
-  canvas.terrain-mesh {
-    display: none !important;
-  }
-  .cylinder-wrapper {
-    pointer-events: none;
-  }
   h1,
   h2,
   h3 {
@@ -743,29 +524,9 @@ html {
 
 /* ── 16. REDUCED MOTION ── */
 @media (prefers-reduced-motion: reduce) {
-  .helix-group,
-  .helix-strand-a,
-  .helix-strand-b,
-  .helix-rung,
-  .cyl-item {
-    animation: none !important;
-    transition: none !important;
-  }
   body::after {
     animation: none !important;
   }
-}
-
-/* ── 17. DARK MODE: Helix glow amplification ── */
-.dark .helix-strand-a {
-  filter: drop-shadow(0 0 10px currentColor);
-}
-
-/* ── 18. SHADOW GLASS (Nav pill) ── */
-.shadow-glass {
-  box-shadow:
-    0 4px 30px rgba(0, 0, 0, 0.08),
-    0 0 0 1px rgba(0, 0, 0, 0.04);
 }
 
 .glass-hud {
@@ -794,15 +555,6 @@ html {
     0 12px 40px -6px rgba(0, 0, 0, 0.4),
     0 24px 64px -12px rgba(0, 0, 0, 0.55),
     inset 0 1px 1px rgba(255, 255, 255, 0.06);
-}
-
-/* ── 19. TRANSITION: Cinematic zoom-in page change ── */
-.page-transition-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9997;
-  pointer-events: none;
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ── 20. CMD MODAL ── */
@@ -952,42 +704,10 @@ html {
 }
 /* ── 22. PLATFORM OVERLAYS — Clean Mode ── */
 #vercel-toolbar,
-.vercel-toolbar,
 [id^="vercel-toolbar"] {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;
-}
-
-/* ── 23. 3D BENTO CARD FLIP EFFECT ── */
-.flip-wrap {
-  perspective: 1000px;
-  height: 100%;
-}
-.flip-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.8s var(--ease-reveal);
-  transform-style: preserve-3d;
-}
-@media (hover: hover) {
-  .flip-wrap:hover .flip-inner {
-    transform: rotateY(180deg);
-  }
-}
-.flip-front,
-.flip-back {
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.flip-back {
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform: rotateY(180deg);
 }
 
 /* ── 25. PREMIUM SCROLL HINT ANIMATION ── */
@@ -1010,64 +730,6 @@ html {
 }
 .animate-scroll-dot {
   animation: scroll-dot 1.8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
-}
-
-/* Contact cards: composited premium hover without layout work */
-.contact-card {
-  position: relative;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition:
-    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.contact-card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: 32px;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at 50% 0%,
-    rgba(var(--brand-rgb), 0.22),
-    transparent 58%
-  );
-  opacity: 0;
-  transform: translateZ(-1px);
-  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-@media (hover: hover) and (pointer: fine) {
-  .contact-card:hover {
-    transform: translate3d(0, -8px, 0) rotateX(3deg) rotateY(-3deg);
-    filter: drop-shadow(0 18px 34px rgba(var(--brand-rgb), 0.2));
-  }
-  .contact-card:hover::before {
-    opacity: 1;
-  }
-}
-
-/* ── 26. SIGNAL PRELOADER + ECLIPSE PORTAL ── */
-.preloader-signal-mask {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(var(--brand-rgb), 0.08),
-      transparent 18%,
-      transparent 74%,
-      rgba(var(--brand-rgb), 0.1)
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.035) 0,
-      rgba(255, 255, 255, 0.035) 1px,
-      transparent 1px,
-      transparent 4px
-    );
-  mix-blend-mode: overlay;
-  opacity: 0.55;
 }
 
 .portal-eclipse-overlay {
@@ -1146,14 +808,8 @@ a[role="button"]:active,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portal-scan-field,
-  .preloader-signal-mask {
+  .portal-scan-field {
     opacity: 0.12 !important;
-  }
-  .cursor-shake-pulse,
-  .grain-overlay,
-  .border-beam::after {
-    animation: none !important;
   }
 }
 
@@ -1167,7 +823,6 @@ a[role="button"]:active,
   .hud-vignette,
   .materia-canvas,
   .cinematic-overture,
-  .page-transition-overlay,
   .cmd-overlay,
   .language-scrim,
   [data-project-atmosphere],

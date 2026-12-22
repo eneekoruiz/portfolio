@@ -47,7 +47,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   es: {
     nav: "Experiencia",
     label: "Experiencia",
-    title: "Dónde he trabajado.",
+    title: "Dónde he {trabajado}",
     internRole: "Desarrollador Full Stack · Prácticas",
     internDesc:
       "Startup de software de gestión para estudios de música. El equipo técnico éramos mi tutor y yo, así que trabajé en todas las capas: frontend en React, backend en Supabase y base de datos PostgreSQL, donde diseñé tablas y consultas para nuevas funcionalidades.",

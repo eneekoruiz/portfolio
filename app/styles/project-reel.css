@@ -113,11 +113,6 @@
   transform: scaleX(0);
   transform-origin: left;
 }
-
-/* Open details: same footprint, the story makes room. */
-.projects-reel-item [data-expanded="true"] .work-hook {
-  display: none;
-}
 @media (max-width: 767px) {
   .projects-reel-item {
     /* Nearly the whole width; the next card still peeks in. */
@@ -125,11 +120,6 @@
     height: min(calc(100svh - 10.5rem), 620px);
   }
   .projects-reel-item [data-expanded="true"] .work-preview {
-    display: none;
-  }
-}
-@media (max-height: 640px) {
-  .projects-reel-item .work-hook {
     display: none;
   }
 }
@@ -171,9 +161,6 @@
     flex-wrap: nowrap;
     overflow: hidden;
     mask-image: linear-gradient(90deg, black 80%, transparent);
-  }
-  .projects-reel-item [data-expanded="true"] .work-subtitle {
-    display: none;
   }
 }
 
@@ -292,178 +279,14 @@
   pointer-events: none;
 }
 
-/* ── Chapter titles (ChapterTitle) ──────────────────────────────────────────
-   "Mis proyectos" opens the reel: room to breathe, not a screen of nothing
-   (a whole empty screen read as a gap, above all on phones). */
-.projects-chapter {
-  display: flex;
-  min-height: clamp(14rem, 34svh, 26rem);
-  /* The wind below carries the words past the edge: no sideways scroll. */
-  overflow-x: clip;
-  view-timeline: --chapter block;
-  align-items: center;
-  justify-content: center;
-  padding-block: 2rem 3rem;
-  text-align: center;
-}
-.chapter-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  column-gap: 0.22em;
-  row-gap: 0;
-  margin: 0;
-  font-size: clamp(3.6rem, 15vw, 13rem);
-  line-height: 0.92;
-  color: var(--ink);
-}
-.chapter-title[data-size="small"],
-.chapter-title[data-size="section"] {
-  justify-content: flex-start;
-  text-align: start;
-}
-.chapter-title[data-size="small"] {
-  font-size: clamp(2.4rem, 7.5vw, 5.25rem);
-}
-/* Section titles: big enough to carry the eroded stone, smaller than a chapter. */
-.chapter-title[data-size="section"] {
-  font-size: clamp(2.6rem, 7.4vw, 6.25rem);
-  line-height: 0.95;
-  column-gap: 0.2em;
-}
-.chapter-word {
-  display: inline-block;
-  white-space: nowrap;
-}
-/* Every letter rises on its own (lib/sand-rise, as the hero name does) and
-   rests standing out of the page with the same extruded depth. */
-.chapter-char {
-  display: inline-block;
-  --dx: calc(0 * 0.008em * var(--name-dig, 1));
-  --dy: calc(0.55 * 0.008em * var(--name-dig, 1));
-  --side-live: color-mix(in srgb, var(--sand-tint) calc(var(--sand, 0) * 100%), var(--side));
-  color: color-mix(in srgb, var(--sand-tint) calc(var(--sand, 0) * 100%), currentColor);
-  text-shadow:
-    var(--dx) var(--dy) 0 var(--side-live),
-    calc(var(--dx) * 2) calc(var(--dy) * 2) 0 var(--side-live),
-    calc(var(--dx) * 3) calc(var(--dy) * 3) 0 var(--side-live),
-    calc(var(--dx) * 4) calc(var(--dy) * 4) 0 var(--side-live),
-    calc(var(--dx) * 5) calc(var(--dy) * 5) 0 color-mix(in srgb, var(--side-live) 80%, #000),
-    calc(var(--dx) * 8) calc(var(--dy) * 12) 0.25em color-mix(in srgb, var(--side-live) 7%, transparent);
-}
-.chapter-title[data-size="small"] .chapter-char {
-  text-shadow: none;
-}
-.chapter-title[data-rise-ready="true"]:not([data-shown="true"]) .chapter-char {
-  opacity: 0;
-}
-.chapter-root {
-  --sand-tint: color-mix(in srgb, var(--page) 62%, #a8936a);
-}
-.dark .chapter-root {
-  --sand-tint: color-mix(in srgb, var(--page) 22%, #b4b8c4);
-}
-.chapter-title {
-  --side: color-mix(in srgb, currentColor 30%, var(--page));
-}
-.dark .chapter-title {
-  --side: color-mix(in srgb, currentColor 38%, var(--page));
-}
-
-/* The sand the chapter title stands up from: a still of the hero's sand,
-   seen from above at rest and tilted towards the horizon at the start of
-   the shot (crane), faded at the edges so it reads as ground, not a box. */
-.chapter-root {
-  position: relative;
-  isolation: isolate;
-}
-/* Section titles sit at the start of the line: their sand lies under them,
-   not centred on the page. */
-.chapter-root[data-chapter="section"] .chapter-sand {
-  inset: -38% -6% -30% -8%;
-  -webkit-mask-image: radial-gradient(ellipse 58% 62% at 34% 54%, #000 26%, transparent 76%);
-  mask-image: radial-gradient(ellipse 58% 62% at 34% 54%, #000 26%, transparent 76%);
-}
-.chapter-sand {
-  position: absolute;
-  inset: -6% -4%;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  perspective: 900px;
-  -webkit-mask-image: radial-gradient(ellipse 62% 54% at 50% 52%, #000 30%, transparent 78%);
-  mask-image: radial-gradient(ellipse 62% 54% at 50% 52%, #000 30%, transparent 78%);
-}
-.chapter-ground {
-  position: absolute;
-  inset: 0;
-  background: url("/textures/sand-light.webp") center / cover no-repeat;
-  opacity: 0.85;
-  transform-origin: 50% 55%;
-}
-.dark .chapter-ground {
-  background-image: url("/textures/sand-dark.webp");
-}
-.chapter-ground::after {
-  /* A veil of the page colour keeps the title crisp on the sand. */
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: color-mix(in srgb, var(--page) 45%, transparent);
-}
-/* The gust: a band of light that crosses the sand just ahead of the letters. */
-.chapter-gust {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, #fff 34%, transparent) 50%, transparent 70%);
-  mix-blend-mode: soft-light;
-}
-.chapter-ripple {
-  position: absolute;
-  z-index: -1;
-  aspect-ratio: 4 / 1;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--sand-tint) 70%, var(--ink) 30%);
-  box-shadow: 0 0 0.6rem color-mix(in srgb, var(--sand-tint) 60%, transparent);
-  translate: -50% -50%;
-  pointer-events: none;
-}
-.chapter-word[data-face="eroded"] {
-  font-family: "Title Eroded", "Materia Sans", var(--font-sans), sans-serif;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-}
-.chapter-word[data-face="serif"] {
-  font-family: "Title Serif", Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-}
-@media (prefers-reduced-motion: reduce) {
-  .chapter-title[data-rise-ready="true"]:not([data-shown="true"]) .chapter-char {
-    opacity: 1;
-  }
-}
-
-/* From "Mis proyectos" to the first project. Each piece follows its own
-   way through the screen (view()), so no shared timeline scope and no sticky
-   screen is needed: the reel rises from depth, tilted back like the studio
-   screen, while the title above it recedes as it leaves the top. Compositor
-   driven and reversible. Where scroll timelines are missing (some iOS
-   versions) both simply sit in place: same layout, nothing empty, nothing
-   cut. */
+/* The reel comes up from the same low angle as the title over it (the camera
+   of lib/sand/title), and lies flat by the time it can be read. Compositor
+   driven and reversible; where scroll timelines are missing it simply sits
+   in place. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .projects-reel-stage {
       perspective: 1400px;
-    }
-    .projects-chapter .chapter-title {
-      animation: chapter-recede linear both;
-      animation-timeline: view();
-      animation-range: exit 10% exit 100%;
     }
     .projects-reel-viewport {
       transform-origin: 50% 0%;
@@ -471,13 +294,6 @@
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }
-  }
-}
-@keyframes chapter-recede {
-  to {
-    translate: 0 -6svh;
-    scale: 0.86;
-    opacity: 0;
   }
 }
 @keyframes reel-rise {
@@ -491,10 +307,6 @@
     opacity: 1;
   }
 }
-.github-title {
-  padding-bottom: 1rem;
-}
-
 /* GitHub rows, closed: the languages keep to one line (LangChips counts the
    ones that wrap out of sight and shows them as "+N"). */
 .repo-chips:not([data-open]) {

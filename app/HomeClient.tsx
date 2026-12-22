@@ -13,7 +13,6 @@ import { getFeaturedProjects } from "./lib/github";
 // ── Hooks ──────────────────────────────────────────────────────────────────
 import { usePreferredMotion } from "./hooks/usePreferredMotion";
 import { useMotionEnabled } from "./hooks/useMotionEnabled";
-import { useGreeting } from "./hooks/useGreeting";
 import { useTheme } from "next-themes";
 import { useTranslations } from "./hooks/useTranslations";
 import { useScrollReveal } from "./hooks/useScrollReveal";
@@ -107,21 +106,6 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
   // Intro phase state machine hook
   const { phase, ready, onOvertureComplete } =
     useIntroPhase(mounted);
-  // The "Bienvenido" overture plays first; the hero's crane shot follows it.
-  // Skipping the overture skips the hero shot too.
-  const [overtureDone, setOvertureDone] = useState(false);
-  // The hero's shot starts while the overture's wind is still sliding its
-  // curtain away, so the two read as one movement.
-  const [heroGo, setHeroGo] = useState(false);
-  const handleOvertureHandoff = useCallback(() => setHeroGo(true), []);
-  const handleOvertureEnd = useCallback(
-    (skipped: boolean) => {
-      setOvertureDone(true);
-      if (skipped) onOvertureComplete();
-    },
-    [onOvertureComplete],
-  );
-
   // Modal and menu state managers
   const [cmd, setCmd] = useModalState();
   const [menu, setMenu] = useMobileMenu();
@@ -148,7 +132,6 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
   // GSAP visuals & entry stagger sequences
   useGsapOrchestration(main, ready, reduced);
 
-  const greeting = useGreeting(t.times, t.greetingFn);
   const featuredProjects = useMemo(
     () => (t ? getFeaturedProjects(t) : initialGitHubData.top3),
     [t, initialGitHubData.top3],
@@ -264,6 +247,7 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
           t={t}
           lang={lang}
           setLang={setLang}
+          intro={phase === "overture"}
           setCmd={setCmd}
           setMenu={setMenu}
           navInnerRef={navInner}
@@ -272,18 +256,10 @@ export default function HomeClient({ initialGitHubData }: HomeClientProps) {
           onNavContainerLeave={onNavContainerLeave}
         />
 
-        {phase === "overture" && !overtureDone && (
-          <CinematicOverture lang={lang} onHandoff={handleOvertureHandoff} onComplete={handleOvertureEnd} />
+        {phase === "overture" && (
+          <CinematicOverture lang={lang} onComplete={onOvertureComplete} />
         )}
-        <MemoHero
-          t={t}
-          cinematicGo={heroGo || overtureDone}
-          greeting={greeting}
-          reduced={reduced}
-          phase={phase}
-          lang={lang}
-          onIntroComplete={onOvertureComplete}
-        />
+        <MemoHero t={t} reduced={reduced} phase={phase} />
         <MemoProjects
           t={t}
           lang={lang}

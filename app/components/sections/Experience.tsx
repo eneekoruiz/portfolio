@@ -42,7 +42,7 @@ export function Experience({ lang }: { lang: Lang }) {
   };
 
   return (
-    <SectionFrame id="experience" label={copy.label} title={copy.title}>
+    <SectionFrame id="experience" title={copy.title} gesture="stamp">
       <ol className="xp-timeline relative z-10" role="list">
         <li className="xp-entry" data-section-reveal>
           <time className="xp-when">{INTERNSHIP.dates}</time>
