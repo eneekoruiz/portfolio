@@ -376,7 +376,7 @@
   .project-card .stage {
     position: relative;
     inset: auto;
-    width: 64%;
+    width: min(64%, 300px);
     flex: none;
     margin: 1.9rem auto 0;
     translate: none;

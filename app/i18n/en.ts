@@ -28,7 +28,6 @@ const en: Dictionary = {
     prev: "Previous project",
     next: "Next project",
     problem: "The problem",
-    madeWith: "Built with",
     personal: "Personal project",
     university: "University project, built as a team",
     client: "Client project",

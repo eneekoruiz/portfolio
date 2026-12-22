@@ -28,7 +28,6 @@ const gl: Dictionary = {
     prev: "Proxecto anterior",
     next: "Seguinte proxecto",
     problem: "O problema",
-    madeWith: "Feito con",
     personal: "Proxecto persoal",
     university: "Proxecto da carreira, en equipo",
     client: "Proxecto para cliente",

@@ -9,6 +9,7 @@ import { Code } from "../../components/showcase/Code";
 import { DemoLink } from "../../components/showcase/Demo";
 import { useJourney } from "../../components/showcase/JourneyProvider";
 import { ProductStage } from "../../components/showcase/ProductStage";
+import { Stack } from "../../components/showcase/Stack";
 import { ProjectName } from "../../components/showcase/ProjectName";
 import { nextProject, PROJECTS, type ProjectId } from "../../data/showcase";
 import { SNIPPETS } from "../../data/snippets";
@@ -107,8 +108,8 @@ export function CaseStudy({ id }: { id: ProjectId }) {
           <h2>{result.title}</h2>
           <p>{result.text}</p>
           <dl>
-            <dt>{t.projects.madeWith}</dt>
-            <dd dir="ltr">{stack.join(" · ")}</dd>
+            <dt>{t.projects[kind]}</dt>
+            <Stack as="dd" names={stack} />
           </dl>
           <p className="case-links">
             <DemoLink id={id} className="pill pill-ink">
@@ -120,7 +121,6 @@ export function CaseStudy({ id }: { id: ProjectId }) {
               </a>
             )}
           </p>
-          <p className="case-kind">{t.projects[kind]}</p>
         </section>
       </main>
 

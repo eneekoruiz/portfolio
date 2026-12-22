@@ -28,7 +28,6 @@ const vi: Dictionary = {
     prev: "Dự án trước",
     next: "Dự án tiếp theo",
     problem: "Vấn đề",
-    madeWith: "Làm bằng",
     personal: "Dự án cá nhân",
     university: "Dự án đại học, làm theo nhóm",
     client: "Dự án cho khách hàng",

@@ -28,7 +28,6 @@ const nl: Dictionary = {
     prev: "Vorig project",
     next: "Volgend project",
     problem: "Het probleem",
-    madeWith: "Gemaakt met",
     personal: "Eigen project",
     university: "Studieproject, in teamverband",
     client: "Klantproject",

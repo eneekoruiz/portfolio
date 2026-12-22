@@ -37,7 +37,6 @@ export interface Dictionary {
     prev: string;
     next: string;
     problem: string;
-    madeWith: string;
     personal: string;
     university: string;
     client: string;

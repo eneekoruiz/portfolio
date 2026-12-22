@@ -533,7 +533,7 @@
   .panel .stage {
     position: relative;
     inset: auto;
-    width: 58%;
+    width: min(58%, 260px);
     margin: 1.7rem auto 0;
     translate: none;
   }
@@ -1274,11 +1274,6 @@
   gap: 0.7rem;
   margin-top: clamp(1.8rem, 4svh, 2.6rem);
 }
-.case-kind {
-  margin-top: 1.6rem;
-  color: var(--lead);
-  font-size: 1.1rem;
-}
 .case-next {
   --size: clamp(3.4rem, 9.6vw, 9.5rem);
   position: relative;
@@ -1345,12 +1340,12 @@
   .case-next .stage {
     position: relative;
     inset: auto;
-    width: 62%;
+    width: min(62%, 320px);
     margin: 2.2rem auto 0;
     translate: none;
   }
   .case-next .stage[data-code] {
-    width: 88%;
+    width: min(88%, 520px);
   }
 }
 

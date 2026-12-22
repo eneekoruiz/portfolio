@@ -28,7 +28,6 @@ const hi: Dictionary = {
     prev: "पिछला प्रोजेक्ट",
     next: "अगला प्रोजेक्ट",
     problem: "समस्या",
-    madeWith: "इनसे बना",
     personal: "निजी प्रोजेक्ट",
     university: "विश्वविद्यालय का टीम प्रोजेक्ट",
     client: "क्लाइंट प्रोजेक्ट",

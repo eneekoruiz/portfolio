@@ -28,7 +28,6 @@ const ko: Dictionary = {
     prev: "이전 프로젝트",
     next: "다음 프로젝트",
     problem: "문제",
-    madeWith: "사용 기술",
     personal: "개인 프로젝트",
     university: "대학교 팀 프로젝트",
     client: "클라이언트 프로젝트",

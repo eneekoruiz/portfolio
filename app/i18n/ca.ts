@@ -28,7 +28,6 @@ const ca: Dictionary = {
     prev: "Projecte anterior",
     next: "Projecte següent",
     problem: "El problema",
-    madeWith: "Fet amb",
     personal: "Projecte personal",
     university: "Projecte de la carrera, en equip",
     client: "Projecte per a client",

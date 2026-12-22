@@ -28,7 +28,6 @@ const pt: Dictionary = {
     prev: "Projeto anterior",
     next: "Próximo projeto",
     problem: "O problema",
-    madeWith: "Feito com",
     personal: "Projeto pessoal",
     university: "Projeto universitário, em equipa",
     client: "Projeto para cliente",

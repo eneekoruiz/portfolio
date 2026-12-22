@@ -28,7 +28,6 @@ const tr: Dictionary = {
     prev: "Önceki proje",
     next: "Sonraki proje",
     problem: "Sorun",
-    madeWith: "Kullanılanlar",
     personal: "Kişisel proje",
     university: "Üniversite projesi, ekip çalışması",
     client: "Müşteri projesi",

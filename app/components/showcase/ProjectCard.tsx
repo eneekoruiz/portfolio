@@ -11,6 +11,7 @@ import { DemoLink } from "./Demo";
 import { useJourney } from "./JourneyProvider";
 import { ProductStage } from "./ProductStage";
 import { ProjectName } from "./ProjectName";
+import { Stack } from "./Stack";
 
 interface ProjectCardProps {
   id: ProjectId;
@@ -69,9 +70,7 @@ export const ProjectCard = memo(function ProjectCard({ id, open, onToggle, soon 
           <p className="project-card-line">{copy.line}</p>
         </div>
         <div>
-          <p className="project-card-stack" dir="ltr">
-            {stack.slice(0, 5).join(" · ")}
-          </p>
+          <Stack className="project-card-stack" names={stack.slice(0, 5)} />
           <div className="project-card-actions">
             <a href={`/work/${id}`} className="pill project-card-link" onClick={explore}>
               {t.projects.explore}

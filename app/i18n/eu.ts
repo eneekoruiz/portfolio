@@ -28,7 +28,6 @@ const eu: Dictionary = {
     prev: "Aurreko proiektua",
     next: "Hurrengo proiektua",
     problem: "Arazoa",
-    madeWith: "Honekin egina",
     personal: "Proiektu pertsonala",
     university: "Graduko proiektua, taldean egina",
     client: "Bezero batentzako proiektua",

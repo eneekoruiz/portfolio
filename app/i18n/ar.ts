@@ -28,7 +28,6 @@ const ar: Dictionary = {
     prev: "المشروع السابق",
     next: "المشروع التالي",
     problem: "المشكلة",
-    madeWith: "التقنيات المستخدمة",
     personal: "مشروع شخصي",
     university: "مشروع جامعي ضمن فريق",
     client: "مشروع لعميل",

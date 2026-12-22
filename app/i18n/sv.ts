@@ -28,7 +28,6 @@ const sv: Dictionary = {
     prev: "Föregående projekt",
     next: "Nästa projekt",
     problem: "Problemet",
-    madeWith: "Byggt med",
     personal: "Eget projekt",
     university: "Universitetsprojekt, i team",
     client: "Kundprojekt",

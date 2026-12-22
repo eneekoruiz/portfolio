@@ -28,7 +28,6 @@ const zh: Dictionary = {
     prev: "上一个项目",
     next: "下一个项目",
     problem: "问题",
-    madeWith: "技术栈",
     personal: "个人项目",
     university: "大学团队项目",
     client: "客户项目",

@@ -28,7 +28,6 @@ const ja: Dictionary = {
     prev: "前のプロジェクト",
     next: "次のプロジェクト",
     problem: "課題",
-    madeWith: "使用技術",
     personal: "個人プロジェクト",
     university: "大学のチームプロジェクト",
     client: "クライアント案件",
