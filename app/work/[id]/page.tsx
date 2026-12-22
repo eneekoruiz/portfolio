@@ -109,9 +109,9 @@ const THEMES: Record<
     label: "BACKEND / API REST",
   },
   tabs: {
-    helixA: "#2b8a7e",
-    helixB: "#e0874f",
-    accent: "#2b8a7e",
+    helixA: "#b3361b",
+    helixB: "#234a73",
+    accent: "#b3361b",
     label: "WEB AUDIO / PWA",
   },
   rides24ofiziala: {
@@ -208,9 +208,9 @@ const FLOW_STEPS: Record<string, readonly string[]> = {
     "portada: escena R3F ligada al scroll",
   ],
   tabs: [
-    "micrófono → Web Audio AnalyserNode",
-    "autocorrelación → frecuencia → nota y cents",
-    "AlphaTab: Guitar Pro / MusicXML + soundfont",
+    "acordes de la hoja → compases y patrón de rasgueo",
+    "planificador sobre el reloj de Web Audio (140 ms por delante)",
+    "micrófono → autocorrelación / McLeod → nota y cents",
     "Service Worker: catálogo y audio sin conexión",
   ],
   disenadora: [

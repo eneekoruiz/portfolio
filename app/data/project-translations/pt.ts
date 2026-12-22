@@ -131,4 +131,17 @@ export const pt: ProjectTexts = {
     outcomeP: "Portfólio entregue à cliente para apresentar o seu trabalho.",
     codeSpotlight: "src/components/TiltCard.tsx",
   },
+  tabs: {
+    title: "Tabs & Chords",
+    subtitle: "Tocar com banda, cantar e afinar, também sem ligação",
+    role: "Desenvolvedor Full Stack · projeto pessoal",
+    objective: "Queria uma ferramenta de ensaio para guitarra, baixo e voz, sem anúncios nem dependência da rede: abrir uma canção, tocá-la com uma banda que segue os acordes, cantá-la com um guia de entoação e afinar o instrumento, tudo no navegador e também numa sala de ensaio sem cobertura.",
+    algorithmH: "Uma banda que não se dessincroniza",
+    algorithmP: "O modo Play Along agenda cada batida com antecedência no relógio do Web Audio. Se o navegador abrandar os temporizadores, salta as batidas que chegam atrasadas em vez de as tocar todas de uma vez; se o iOS interromper o áudio, faz pausa; e compensa a latência dos auscultadores Bluetooth. Um treinador de tempo aumenta a velocidade 5 % em cada volta do ciclo.",
+    supabaseH: "Afinador, guia de canto e acordes verificados",
+    supabaseP: "O afinador obtém a frequência do microfone por autocorrelação e o guia de canto usa o método McLeod (Pitchy). O AlphaTab reproduz ficheiros Guitar Pro e MusicXML. Cada canção do catálogo passa uma verificação harmónica que estima a tonalidade, e as folhas de acordes importam-se e exportam-se em ChordPro.",
+    outcomeH: "Publicado e com testes",
+    outcomeP: "PWA na Vercel que funciona sem ligação graças a um Service Worker, e aplicação de secretária com Tauri. Tem mais de 60 testes unitários e mais de 400 de Playwright, com auditorias de acessibilidade com axe-core.",
+    codeSpotlight: "src/playalong/PlayAlongEngine.js",
+  },
 };

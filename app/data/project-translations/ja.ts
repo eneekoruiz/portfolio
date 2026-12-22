@@ -131,4 +131,17 @@ export const ja: ProjectTexts = {
     outcomeP: "作品紹介のためにクライアントへ納品したポートフォリオです。",
     codeSpotlight: "src/components/TiltCard.tsx",
   },
+  tabs: {
+    title: "Tabs & Chords",
+    subtitle: "バンドと合奏、歌、チューニング。オフラインでも",
+    role: "フルスタック開発者 · 個人プロジェクト",
+    objective: "広告がなく、ネットワークにも頼らない、ギター・ベース・ボーカルの練習ツールが欲しいと思っていました。曲を開き、コードに合わせて演奏するバンドと一緒に弾き、音程ガイドを見ながら歌い、楽器をチューニングする。そのすべてをブラウザで、電波の届かないスタジオでもできるようにしました。",
+    algorithmH: "ずれないバンド",
+    algorithmP: "Play Along モードは、すべてのストロークを Web Audio の時計の上で先回りしてスケジュールします。ブラウザがタイマーを間引いたときは遅れて届いたストロークをまとめて鳴らさずにスキップし、iOS が音声を中断したときは一時停止し、Bluetooth イヤホンの遅延も補正します。テンポトレーナーはループが一周するたびに速度を 5% 上げます。",
+    supabaseH: "チューナー、歌のガイド、検証済みのコード",
+    supabaseP: "チューナーは自己相関でマイクの周波数を求め、歌のガイドは McLeod 法（Pitchy）を使います。AlphaTab は Guitar Pro と MusicXML のファイルを再生します。カタログの全曲が調を推定するハーモニーチェックを通過しており、コード譜は ChordPro 形式で読み込みと書き出しができます。",
+    outcomeH: "公開済み、テスト付き",
+    outcomeP: "Service Worker によりオフラインでも動く Vercel 上の PWA で、Tauri によるデスクトップアプリもあります。60 以上のユニットテストと 400 以上の Playwright テストがあり、axe-core でアクセシビリティを監査しています。",
+    codeSpotlight: "src/playalong/PlayAlongEngine.js",
+  },
 };

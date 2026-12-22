@@ -131,4 +131,17 @@ export const vi: ProjectTexts = {
     outcomeP: "Portfolio đã bàn giao cho khách hàng để giới thiệu tác phẩm của cô.",
     codeSpotlight: "src/components/TiltCard.tsx",
   },
+  tabs: {
+    title: "Tabs & Chords",
+    subtitle: "Chơi cùng ban nhạc, hát và lên dây, kể cả khi ngoại tuyến",
+    role: "Lập trình viên Full Stack · dự án cá nhân",
+    objective: "Tôi muốn có một công cụ tập luyện cho guitar, bass và giọng hát, không quảng cáo và không phụ thuộc vào mạng: mở một bài hát, chơi cùng một ban nhạc đi theo hợp âm, hát theo hướng dẫn cao độ và lên dây nhạc cụ, tất cả ngay trong trình duyệt, kể cả trong phòng tập không có sóng.",
+    algorithmH: "Ban nhạc không lệch nhịp",
+    algorithmP: "Chế độ Play Along lên lịch trước từng cú quạt đàn trên đồng hồ của Web Audio. Khi trình duyệt làm chậm bộ hẹn giờ, nó bỏ qua những cú quạt đến muộn thay vì chơi dồn tất cả một lúc; khi iOS ngắt âm thanh, nó tạm dừng; và nó bù độ trễ của tai nghe Bluetooth. Bộ luyện tốc độ tăng tốc độ thêm 5% sau mỗi vòng lặp.",
+    supabaseH: "Bộ lên dây, hướng dẫn hát và hợp âm đã kiểm chứng",
+    supabaseP: "Bộ lên dây tìm tần số từ micro bằng phương pháp tự tương quan, còn phần hướng dẫn hát dùng phương pháp McLeod (Pitchy). AlphaTab phát các tệp Guitar Pro và MusicXML. Mỗi bài trong thư viện đều qua bước kiểm tra hòa âm để ước lượng tông của bài, và bảng hợp âm có thể nhập và xuất ở định dạng ChordPro.",
+    outcomeH: "Đã phát hành và có kiểm thử",
+    outcomeP: "Một PWA trên Vercel chạy được khi ngoại tuyến nhờ Service Worker, cùng ứng dụng máy tính làm bằng Tauri. Có hơn 60 bài kiểm thử đơn vị và hơn 400 bài kiểm thử Playwright, kèm kiểm tra khả năng tiếp cận bằng axe-core.",
+    codeSpotlight: "src/playalong/PlayAlongEngine.js",
+  },
 };

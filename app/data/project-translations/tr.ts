@@ -131,4 +131,17 @@ export const tr: ProjectTexts = {
     outcomeP: "İşini sunması için müşteriye teslim edilen portfolyo.",
     codeSpotlight: "src/components/TiltCard.tsx",
   },
+  tabs: {
+    title: "Tabs & Chords",
+    subtitle: "Grupla çal, şarkı söyle ve akort et, çevrimdışı da",
+    role: "Full Stack Geliştirici · kişisel proje",
+    objective: "Gitar, bas ve vokal için reklamsız ve ağa bağımlı olmayan bir prova aracı istiyordum: bir şarkıyı açmak, akorları takip eden bir grupla çalmak, bir entonasyon rehberiyle söylemek ve enstrümanı akort etmek; hepsi tarayıcıda, çekmeyen bir prova odasında bile.",
+    algorithmH: "Tempodan kaymayan bir grup",
+    algorithmP: "Play Along modu her vuruşu Web Audio saatinde önceden planlar. Tarayıcı zamanlayıcıları yavaşlatırsa geç kalan vuruşları hepsini birden çalmak yerine atlar; iOS sesi keserse duraklar; Bluetooth kulaklıkların gecikmesini de telafi eder. Tempo antrenörü döngünün her turunda hızı %5 artırır.",
+    supabaseH: "Akort aleti, şarkı rehberi ve doğrulanmış akorlar",
+    supabaseP: "Akort aleti mikrofonun frekansını otokorelasyonla bulur, şarkı rehberi McLeod yöntemini (Pitchy) kullanır. AlphaTab, Guitar Pro ve MusicXML dosyalarını çalar. Katalogdaki her şarkı tonunu tahmin eden bir armoni kontrolünden geçer; akor sayfaları ChordPro biçiminde içe ve dışa aktarılır.",
+    outcomeH: "Yayında ve test edilmiş",
+    outcomeP: "Bir Service Worker sayesinde çevrimdışı çalışan, Vercel'de yayınlanmış bir PWA ve Tauri ile hazırlanmış bir masaüstü uygulaması. 60'tan fazla birim testi ve 400'den fazla Playwright testi var; erişilebilirlik denetimleri axe-core ile yapılıyor.",
+    codeSpotlight: "src/playalong/PlayAlongEngine.js",
+  },
 };
