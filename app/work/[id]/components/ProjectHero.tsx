@@ -54,6 +54,8 @@ interface ProjectHeroProps {
   title: string;
   subtitle: string;
   accent: string;
+  /** The accent adjusted to read as display type on this theme's page. */
+  titleAccent?: string;
   accentBg: string;
   liveUrl?: string;
   githubUrl?: string;
@@ -72,6 +74,7 @@ export function ProjectHero({
   title,
   subtitle,
   accent,
+  titleAccent,
   accentBg,
   liveUrl,
   githubUrl,
@@ -1067,7 +1070,7 @@ export function ProjectHero({
                   // letter in this face, plus the italic's lean): on a narrow
                   // phone "RECORDATORIOS" at 11vw ran past both edges.
                   fontSize: `min(clamp(3rem, 11vw, 9rem), calc((100vw - 3rem) / ${longestWord}))`,
-                  color: accent,
+                  color: titleAccent ?? accent,
                   textShadow: `0 30px 100px ${accent}40`,
                 }}
               >
