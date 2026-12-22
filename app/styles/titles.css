@@ -85,10 +85,10 @@
   transform-origin: 0 0;
 }
 /* The word fills the width it has: --wide is its length in em. */
-.sand-title[data-kind="stone"] {
+.sand-title {
   padding-block: clamp(4.5rem, 15svh, 10rem) clamp(4rem, 13svh, 9rem);
 }
-.sand-title[data-kind="stone"] .sand-title-text {
+.sand-title .sand-title-text {
   font-size: min(calc(87cqw / var(--wide)), 40svh);
 }
 .sand-title-big {
@@ -121,20 +121,4 @@
   .sand-title-after {
     font-size: 0.62em;
   }
-}
-.sand-title[data-kind="written"] {
-  padding-block: clamp(3.5rem, 12svh, 8rem) clamp(3rem, 10svh, 7rem);
-}
-.sand-title[data-kind="written"] .sand-title-text {
-  font-size: min(calc(118cqw / var(--wide)), 34svh, 17rem);
-}
-.sand-title[data-kind="written"] .sand-title-big {
-  font-family: var(--face-serif);
-  font-style: italic;
-  text-transform: none;
-}
-.sand-title[data-kind="written"] .title-letter {
-  margin-inline-end: -0.015em;
-  /* The groove shows through the ink. */
-  color: color-mix(in srgb, var(--ink) 80%, transparent);
 }

@@ -5,8 +5,19 @@
 const locks = new Set<symbol>();
 /** The ones that stop the movement of the site too (only the opening does). */
 const motionLocks = new Set<symbol>();
-const PROPERTIES = ["overflow", "padding-right", "touch-action"] as const;
+/**
+ * The scroll is taken from the root: on `body`, `overflow` would make it a
+ * scroller of its own, which lets go of everything sticky and of the
+ * animations tied to the scroll while something is open.
+ */
+const HELD = [
+  ["root", "overflow"],
+  ["body", "padding-right"],
+  ["body", "touch-action"],
+] as const;
 let before: string[] = [];
+const styleOf = (where: "root" | "body") =>
+  (where === "root" ? document.documentElement : document.body).style;
 
 export const isMotionLocked = () => motionLocks.size > 0;
 /** Something covers the page: the canvases under it can rest. */
@@ -16,14 +27,13 @@ const tell = () => window.dispatchEvent(new Event("portfolio-overlay-changed"));
 
 export function lockBodyScroll({ pauseMotion = true }: { pauseMotion?: boolean } = {}) {
   const lock = Symbol("overlay");
-  const { style } = document.body;
   if (!locks.size) {
-    before = PROPERTIES.map((property) => style.getPropertyValue(property));
+    before = HELD.map(([where, property]) => styleOf(where).getPropertyValue(property));
     // The room of the scrollbar stays, so nothing moves sideways.
     const gutter = window.innerWidth - document.documentElement.clientWidth;
-    style.setProperty("overflow", "hidden");
-    style.setProperty("touch-action", "none");
-    if (gutter > 0) style.setProperty("padding-right", `${gutter}px`);
+    styleOf("root").setProperty("overflow", "hidden");
+    styleOf("body").setProperty("touch-action", "none");
+    if (gutter > 0) styleOf("body").setProperty("padding-right", `${gutter}px`);
   }
   locks.add(lock);
   if (pauseMotion) motionLocks.add(lock);
@@ -31,7 +41,8 @@ export function lockBodyScroll({ pauseMotion = true }: { pauseMotion?: boolean }
   return () => {
     if (!locks.delete(lock)) return;
     motionLocks.delete(lock);
-    if (!locks.size) PROPERTIES.forEach((property, i) => style.setProperty(property, before[i]));
+    if (!locks.size)
+      HELD.forEach(([where, property], i) => styleOf(where).setProperty(property, before[i]));
     tell();
   };
 }

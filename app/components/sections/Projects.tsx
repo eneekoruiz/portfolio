@@ -41,7 +41,7 @@ export function Projects() {
 
   return (
     <section ref={section} id="work" className="projects" aria-label={plainTitle(t.titles.work)}>
-      <SandTitle text={t.titles.work} kind="stone" />
+      <SandTitle text={t.titles.work} />
       <div ref={track} className="project-reel">
         {REEL.map((id, i) => (
           <ProjectCard key={id} id={id} open={open === id} onToggle={toggle} soon={i < 2} />

@@ -10,6 +10,8 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: "http://localhost:3100",
+    // The site answers in the language of the browser: the tests read Spanish.
+    locale: "es-ES",
     headless: true,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",

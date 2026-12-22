@@ -9,15 +9,19 @@ import { test, expect } from "@playwright/test";
  *    every animated section and restyled the whole page on open and close.
  * 2. Scrolling must not write to the root element's style: a custom property
  *    on <html> restyles every element on the page.
- * 3. Vertical scroll never moves the projects reel (no scroll-jacking).
+ * 3. An open panel holds the page still. The lock was once on <body>, which
+ *    made it a scroller of its own: everything sticky let go, and the page
+ *    kept moving behind the panel.
  * 4. The page keeps a small number of compositor layers (it once had 214).
  * 5. Opening a project's details doesn't block the main thread for long.
  */
 
 async function home(page) {
-  await page.addInitScript(() => sessionStorage.setItem("overture-seen", "1"));
   await page.goto("/");
-  await page.keyboard.press("Escape");
+  await expect(async () => {
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".cinematic-overture")).toHaveCount(0, { timeout: 1000 });
+  }).toPass({ timeout: 20000 });
   await expect(page.locator("#hero .hero-title")).toBeVisible();
   await page.waitForTimeout(1500);
 }
@@ -47,6 +51,29 @@ test("scrolling never writes to the root element's style", async ({ page }) => {
   expect(await page.evaluate(() => window.__rootWrites)).toBe(0);
 });
 
+test("an open panel holds the page still", async ({ page, isMobile }) => {
+  await page.goto("/work/recordatorios");
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => scrollTo({ top: innerHeight / 2, behavior: "instant" }));
+  await page.waitForTimeout(600);
+  const state = () =>
+    page.evaluate(() => [
+      Math.round(scrollY),
+      Math.round(document.querySelector(".case-hero-pin").getBoundingClientRect().top),
+      getComputedStyle(document.querySelector(".case-hero-stage")).translate,
+    ]);
+  const before = await state();
+  await page.evaluate(() => document.querySelector("[data-language-trigger]").click());
+  await expect(page.getByRole("dialog")).toBeVisible();
+  if (!isMobile) {
+    await page.mouse.move(200, 500);
+    await page.mouse.wheel(0, 700);
+  }
+  await page.waitForTimeout(500);
+  expect(await state()).toEqual(before);
+  await page.keyboard.press("Escape");
+});
+
 test("the page stays under the compositor layer budget", async ({ page, context, browserName }) => {
   test.skip(browserName !== "chromium", "layer tree is a Chromium DevTools API");
   await home(page);
@@ -56,7 +83,7 @@ test("the page stays under the compositor layer budget", async ({ page, context,
     if (event.layers) layers = event.layers;
   });
   await cdp.send("LayerTree.enable");
-  await page.evaluate(() => document.querySelector("#work .projects-reel")?.scrollIntoView({ block: "center" }));
+  await page.evaluate(() => document.querySelector("#work .project-reel")?.scrollIntoView({ block: "center" }));
   await page.waitForTimeout(1500);
   expect(layers.length).toBeGreaterThan(0);
   expect(layers.length).toBeLessThan(120);
@@ -70,7 +97,7 @@ test("opening a project's details doesn't block the page", async ({ page }) => {
     }).observe({ type: "longtask" });
   });
   await home(page);
-  await page.evaluate(() => document.querySelector("#work .projects-reel")?.scrollIntoView({ block: "center" }));
+  await page.evaluate(() => document.querySelector("#work .project-reel")?.scrollIntoView({ block: "center" }));
   await page.waitForTimeout(1500);
   await page.evaluate(() => (window.__longTasks = []));
   await page.locator("#work button[aria-expanded]").first().click();

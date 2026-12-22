@@ -49,7 +49,11 @@
   --face-stone: "Rubik Dirt", "Materia Sans", var(--font-sans), sans-serif;
   --face-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
-/* The serif has no Vietnamese: better one other face than two in a word. */
+/* The serif has no Vietnamese: better one other face than two in a word.
+   Names are the same in every language, so they keep theirs. */
 :lang(vi) {
   --face-serif: "Times New Roman", Georgia, serif;
+}
+:lang(vi) :is(.sand-letter, .navbar-brand, .project-name, .panel-spine *, .about-hello *, .footer span) {
+  --face-serif: "Instrument Serif", Georgia, serif;
 }

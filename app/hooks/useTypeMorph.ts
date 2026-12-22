@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
-import { triggerTectonicImpact } from "../lib/tectonic";
 import { FACES, loadFace, type FaceId } from "../lib/name-faces";
 import { isOverlayOpen } from "../lib/body-scroll-lock";
 import { getHeroStage, type StagedTitle } from "../lib/sand/stage";
@@ -242,7 +241,7 @@ export function useTypeMorph(
           },
           hide,
           show,
-          ripple: (x, y, strength) => triggerTectonicImpact(x, y, strength),
+          ripple: (x, y, strength) => getHeroStage()?.impactAt(x, y, strength),
           done: (cloud) => {
             const heavy = (morph?.cost ?? 0) > FRAME_BUDGET_MS;
             morph = null;
@@ -271,7 +270,7 @@ export function useTypeMorph(
         burst = setTimeout(() => {
           burst = null;
           if (morph)
-            triggerTectonicImpact(box.left + box.width / 2, box.top + box.height / 2, 1.8);
+            getHeroStage()?.impactAt(box.left + box.width / 2, box.top + box.height / 2, 1.8);
         }, BURST_MS);
       }
     };

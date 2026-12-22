@@ -10,16 +10,14 @@ import { TitleWords } from "./TitleWords";
 /**
  * A title on the sand (lib/sand/title): "mis PROYECTOS" stands on it in
  * stone, almost as wide as the screen, with the words around it small beside
- * it; "Hablemos" is written in it with a finger.
+ * it.
  */
 export function SandTitle({
   text,
-  kind,
   id,
   className = "",
 }: {
   text: string;
-  kind: "stone" | "written";
   id?: string;
   className?: string;
 }) {
@@ -42,11 +40,10 @@ export function SandTitle({
       host,
       title,
       letters: titleLetters(title),
-      kind,
       animate: allowed,
       moving: () => enabledRef.current,
     });
-  }, [kind, allowed, text]);
+  }, [allowed, text]);
 
   const words = titleWords(text);
   const big = words.filter(({ accent }) => accent);
@@ -56,7 +53,7 @@ export function SandTitle({
     : { before: [], big: words, after: [] };
 
   return (
-    <div ref={rootRef} className={`sand-title ${className}`} data-kind={kind}>
+    <div ref={rootRef} className={`sand-title ${className}`}>
       <div ref={hostRef} className="sand-still" aria-hidden="true" />
       <h2
         ref={titleRef}

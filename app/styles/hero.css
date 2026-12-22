@@ -41,8 +41,7 @@
     calc(var(--d) * 5) calc(var(--d) * 12) 0.09em var(--stone-shade);
 }
 [data-relief] .sand-letter,
-[data-relief] .title-letter,
-.sand-title[data-kind="written"] .title-letter {
+[data-relief] .title-letter {
   text-shadow: none;
 }
 /* Read at rest: the stage measures the text with everything switched off. */

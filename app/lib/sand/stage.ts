@@ -67,8 +67,6 @@ export interface StageOptions {
    * over whatever is behind it. Otherwise it has its own, in the page's colour.
    */
   shared?: boolean;
-  /** Its letters are drawn into the bed with a finger, not raised over it. */
-  written?: boolean;
   /** Ripples now and then while nobody touches the sand. */
   ambient?: boolean;
 }
@@ -547,10 +545,6 @@ export class SandStage implements Holder {
       }
       if (this.written.get(el) === key) continue;
       this.written.set(el, key);
-      if (this.o.written) {
-        el.style.opacity = Math.max(0, (drop - 0.75) * 4).toFixed(3);
-        continue;
-      }
       const k = eye[2] / (eye[2] + drop * depth);
       const tx = (eye[0] - letter.x - shift.x) * (1 - k);
       const ty = (eye[1] - letter.y - shift.y) * (1 - k);
@@ -660,12 +654,6 @@ export class SandStage implements Holder {
 
     this.on(document, "visibilitychange", wake);
     this.on(window, "portfolio-overlay-changed", wake);
-    this.on<CustomEvent<{ x?: number; y?: number; intensity?: number }>>(
-      window,
-      "tectonic-impact",
-      ({ detail }) =>
-        this.impactAt(detail?.x ?? innerWidth / 2, detail?.y ?? innerHeight / 2, detail?.intensity ?? 1),
-    );
     this.on<PointerEvent>(stage, "pointermove", this.onPointer, { passive: true });
     this.on<PointerEvent>(stage, "pointerdown", (event) => {
       this.onPointer(event);
@@ -697,7 +685,8 @@ export class SandStage implements Holder {
     }
   }
 
-  private impactAt(clientX: number, clientY: number, k: number) {
+  /** A blow on the sand at a point of the window. */
+  impactAt(clientX: number, clientY: number, k: number) {
     const box = this.o.stage.getBoundingClientRect();
     const x = clientX - box.left;
     const y = clientY - box.top;

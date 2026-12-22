@@ -79,7 +79,7 @@ export function Contact() {
   const { t } = useLocale();
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
-      <SandTitle id="contact-title" text={t.titles.contact} kind="stone" />
+      <SandTitle id="contact-title" text={t.titles.contact} />
       <div className="contact-body">
         <p className="contact-line">{t.contact.line}</p>
         <ul className="channels">

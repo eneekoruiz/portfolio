@@ -6,7 +6,7 @@ import { useMotionEnabled } from "../../hooks/useMotionEnabled";
 import { useNameFit } from "../../hooks/useNameFit";
 import { useTypeMorph } from "../../hooks/useTypeMorph";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { triggerTectonicImpact } from "../../lib/tectonic";
+import { getHeroStage } from "../../lib/sand/stage";
 import { SandField } from "../motion/SandField";
 
 /**
@@ -20,7 +20,7 @@ const NAME: [letter: string, lean: number, drop: number][][] = [
 ];
 
 /** A button on the sand hits it. */
-const hit = (event: MouseEvent) => triggerTectonicImpact(event.clientX, event.clientY, 1.15);
+const hit = (event: MouseEvent) => getHeroStage()?.impactAt(event.clientX, event.clientY, 1.15);
 
 /**
  * The first screen: a bed of sand seen from above and the name standing on it
