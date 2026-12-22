@@ -9,9 +9,9 @@ const IDLE = 0.12;
 const DRAG = 0.011;
 
 /**
- * The children of a list on a slow ring seen a little from above: the one in
- * front is large and low, the ones behind small and faint. Drag it, throw it,
- * scroll over it or use ← →. `on` lays the ring out; `running` lets it move.
+ * Turns a ring of names. Where each one stands is worked out by the styles
+ * (.skill-ring) from a single angle, --spin, which is all that changes here.
+ * Drag it, throw it, scroll over it or use ← →.
  */
 export function useOrbit(ringRef: RefObject<HTMLElement | null>, on: boolean, running: boolean) {
   const live = useRef(running);
@@ -24,28 +24,12 @@ export function useOrbit(ringRef: RefObject<HTMLElement | null>, on: boolean, ru
   useEffect(() => {
     const ring = ringRef.current;
     if (!ring || !on) return;
-    const items = Array.from(ring.children) as HTMLElement[];
     const angle = new SpringValue(0, 110, 19);
-    const slice = (Math.PI * 2) / items.length;
-    let rx = 0;
-    let ry = 0;
+    const slice = (Math.PI * 2) / ring.children.length;
     let seen = false;
     let focused = false;
     let drag: { id: number; x: number; from: number; speed: number; at: number } | null = null;
     let skipped = 0;
-
-    // A flat transform with the perspective worked out by hand: a real 3D one
-    // would keep a compositor layer per name, on screen or not.
-    const draw = () =>
-      items.forEach((item, i) => {
-        const a = i * slice + angle.value;
-        const depth = (Math.cos(a) + 1) / 2;
-        item.style.transform = `translate(-50%, -50%) translate(${(Math.sin(a) * rx * (0.9 + depth * 0.1)).toFixed(1)}px, ${(
-          Math.cos(a) * ry
-        ).toFixed(1)}px) scale(${(0.7 + depth * 0.42).toFixed(3)})`;
-        item.style.opacity = (0.42 + depth * 0.58).toFixed(2);
-        item.style.zIndex = String(Math.round(depth * 10));
-      });
 
     const tick = (_time: number, delta: number) => {
       const idle = !focused && !drag;
@@ -58,12 +42,12 @@ export function useOrbit(ringRef: RefObject<HTMLElement | null>, on: boolean, ru
       skipped = 0;
       if (idle) angle.target += seconds * IDLE;
       angle.step(seconds);
-      draw();
+      ring.style.setProperty("--spin", `${angle.value.toFixed(4)}rad`);
       if (!idle && angle.settled) gsap.ticker.remove(tick);
     };
     const go = () => {
       const moving = seen && live.current;
-      for (const item of items) item.style.willChange = moving ? "transform" : "";
+      ring.toggleAttribute("data-turning", moving);
       if (moving) gsap.ticker.add(tick);
       else gsap.ticker.remove(tick);
     };
@@ -110,16 +94,10 @@ export function useOrbit(ringRef: RefObject<HTMLElement | null>, on: boolean, ru
       go();
     };
 
-    const size = new ResizeObserver(() => {
-      rx = Math.max(60, (ring.clientWidth - Math.max(...items.map((item) => item.offsetWidth))) / 2);
-      ry = ring.clientHeight * 0.31;
-      draw();
-    });
     const sight = new IntersectionObserver(([entry]) => {
       seen = entry.isIntersecting;
       go();
     });
-    size.observe(ring);
     sight.observe(ring);
     ring.addEventListener("pointerdown", down);
     ring.addEventListener("pointermove", move);
@@ -132,7 +110,6 @@ export function useOrbit(ringRef: RefObject<HTMLElement | null>, on: boolean, ru
     wake.current = go;
     return () => {
       wake.current = () => {};
-      size.disconnect();
       sight.disconnect();
       gsap.ticker.remove(tick);
       ring.removeEventListener("pointerdown", down);
@@ -143,7 +120,7 @@ export function useOrbit(ringRef: RefObject<HTMLElement | null>, on: boolean, ru
       ring.removeEventListener("keydown", key);
       ring.removeEventListener("focus", focus);
       ring.removeEventListener("blur", blur);
-      for (const { style } of items) for (const name of ["transform", "opacity", "z-index", "will-change"]) style.removeProperty(name);
+      ring.removeAttribute("data-turning");
     };
   }, [ringRef, on]);
 }

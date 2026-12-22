@@ -339,11 +339,14 @@
 
 @media (max-width: 899px) {
   .project-card {
-    height: clamp(500px, 74svh, 660px);
+    display: flex;
+    height: clamp(540px, 78svh, 700px);
+    flex-direction: column;
     border-radius: 24px;
     --size: clamp(2.9rem, 14.4vw, 5.6rem);
   }
   .project-card-text {
+    order: -1;
     width: 100%;
     height: auto;
     justify-content: start;
@@ -359,17 +362,27 @@
   .project-card-stack {
     display: none;
   }
+  .project-card-actions {
+    gap: 0.5rem;
+  }
+  .project-card-actions .pill {
+    padding-inline: 1.2rem;
+  }
+  .project-card-actions svg {
+    display: none;
+  }
+  /* Under the buttons, however many lines the text takes, and out of the card
+     at the bottom. */
   .project-card .stage {
-    top: auto;
-    bottom: 0;
-    inset-inline: 0;
-    margin-inline: auto;
-    width: 62%;
-    translate: 0 40%;
+    position: relative;
+    inset: auto;
+    width: 64%;
+    flex: none;
+    margin: 1.9rem auto 0;
+    translate: none;
   }
   .project-card .stage[data-code] {
-    width: 84%;
-    translate: 0 22%;
+    width: 86%;
   }
   .project-card .stage-scene {
     --turn: -12deg;

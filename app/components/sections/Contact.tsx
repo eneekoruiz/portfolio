@@ -1,14 +1,59 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUpRight, Check, Copy, FileText, Github, Linkedin, Mail, type LucideIcon } from "lucide-react";
 import { EMAIL, GITHUB, LINKEDIN, SOURCE } from "../../data/links";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { SandTitle } from "../motion/SandTitle";
 
-/** The address, as large as fits, and a button for who would rather paste it. */
-function Email() {
+interface ChannelProps {
+  name: string;
+  /** What it says in large. */
+  value: string;
+  href: string;
+  icon: LucideIcon;
+  /** Its colour: the logo, the arrow and the line when it lights up. */
+  color: string;
+  /** The text on that colour. */
+  on?: string;
+  /** For a screen reader, instead of the name. */
+  label?: string;
+  children?: ReactNode;
+}
+
+/** One way to reach me, a whole line of the page wide. */
+function Channel({ name, value, href, icon: Icon, color, on = "#fff", label = name, children }: ChannelProps) {
+  const address = value === EMAIL;
+  const away = href.startsWith("https:");
+  return (
+    <li className="channel" style={{ "--channel": color, "--on": on } as CSSProperties}>
+      <Link
+        href={href}
+        className="channel-link"
+        aria-label={value.startsWith(name) ? value : `${label}: ${value}`}
+        {...(away ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
+        <span className="channel-name">
+          <span className="channel-icon">
+            <Icon size={20} aria-hidden="true" />
+          </span>
+          {name}
+        </span>
+        <span className="channel-value" data-address={address ? "" : undefined} dir={away || address ? "ltr" : undefined}>
+          {value}
+        </span>
+      </Link>
+      {children}
+      <span className="channel-arrow" aria-hidden="true">
+        <ArrowUpRight size={22} />
+      </span>
+    </li>
+  );
+}
+
+/** For who would rather paste the address than open their mail. */
+function CopyEmail() {
   const { t } = useLocale();
   const [copied, setCopied] = useState<boolean | null>(null);
   useEffect(() => {
@@ -21,18 +66,12 @@ function Email() {
       () => setCopied(true),
       () => setCopied(false),
     );
+  const Icon = copied ? Check : Copy;
   return (
-    <div className="contact-email">
-      <a href={`mailto:${EMAIL}`} aria-label={`${t.contact.write}: ${EMAIL}`} dir="ltr">
-        {EMAIL}
-      </a>
-      <button type="button" className="pill" onClick={copy}>
-        {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
-        <span role="status">
-          {copied === null ? t.contact.copy : copied ? t.contact.copied : t.contact.copyFailed}
-        </span>
-      </button>
-    </div>
+    <button type="button" className="channel-copy" onClick={copy}>
+      <Icon size={17} aria-hidden="true" />
+      <span role="status">{copied === null ? t.contact.copy : copied ? t.contact.copied : t.contact.copyFailed}</span>
+    </button>
   );
 }
 
@@ -40,26 +79,23 @@ export function Contact() {
   const { t } = useLocale();
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
-      <SandTitle id="contact-title" text={t.titles.contact} kind="written" />
-      <div className="contact-card tinted">
+      <SandTitle id="contact-title" text={t.titles.contact} kind="stone" />
+      <div className="contact-body">
         <p className="contact-line">{t.contact.line}</p>
-        <Email />
-        <ul className="contact-links">
-          <li>
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-              LinkedIn <ArrowUpRight size={26} aria-hidden="true" />
-            </a>
-          </li>
-          <li>
-            <a href={GITHUB} target="_blank" rel="noopener noreferrer">
-              GitHub <ArrowUpRight size={26} aria-hidden="true" />
-            </a>
-          </li>
-          <li>
-            <Link href="/curriculum">
-              {t.cta.cv} <ArrowRight size={26} aria-hidden="true" className="flip-rtl" />
-            </Link>
-          </li>
+        <ul className="channels">
+          <Channel
+            name="Email"
+            value={EMAIL}
+            href={`mailto:${EMAIL}`}
+            icon={Mail}
+            color="#c5221f"
+            label={t.contact.write}
+          >
+            <CopyEmail />
+          </Channel>
+          <Channel name="LinkedIn" value="in/eneekoruiz" href={LINKEDIN} icon={Linkedin} color="#0a66c2" />
+          <Channel name="GitHub" value="eneekoruiz" href={GITHUB} icon={Github} color="#8250df" />
+          <Channel name="CV" value={t.cta.cv} href="/curriculum" icon={FileText} color="#e8420f" on="#111317" />
         </ul>
       </div>
       <footer className="footer">

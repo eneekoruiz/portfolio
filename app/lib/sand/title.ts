@@ -55,6 +55,10 @@ export function sandTitle(o: SandTitleOptions): () => void {
   const climb = new SpringValue(0, 110, 22);
   const look = (seconds: number) => {
     const box = root.getBoundingClientRect();
+    // They stand where the word can grow to both sides without leaving the
+    // screen: in front of its middle, or near its start if that is at the edge.
+    const { offsetLeft: before, offsetWidth: wide } = title;
+    stage.eye.x = stage.pivot.x = (before + (wide * before) / Math.max(1, box.width - wide)) / box.width;
     const at = (box.top + box.height / 2) / innerHeight;
     climb.target = animate ? clamp((at - 0.16) / 0.84) : 0.3;
     if (seconds > 1) climb.snap(climb.target);

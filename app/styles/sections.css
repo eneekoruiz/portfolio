@@ -330,11 +330,12 @@
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: clamp(1.25rem, 4vw, 4.5rem);
 }
-.job h3 {
-  font-family: var(--face-stone);
-  font-size: clamp(2.9rem, 6.3vw, 6rem);
-  line-height: 0.94;
-  text-transform: uppercase;
+.job h3,
+.deck-head h3 {
+  font-family: var(--face-serif);
+  font-size: clamp(2.5rem, 4.6vw, 4.2rem);
+  font-style: italic;
+  line-height: 1;
 }
 .job-role {
   display: flex;
@@ -359,22 +360,17 @@
   gap: 0.25rem 1.5rem;
   margin: clamp(3rem, 9svh, 6rem) 0 1.4rem;
 }
-.deck-head h3 {
-  font-family: var(--face-serif);
-  font-size: clamp(2.2rem, 4vw, 3.6rem);
-  font-style: italic;
-  line-height: 1;
-}
 
 /* Five books on a shelf: each panel covers the one before and leaves its
    spine to be seen. Opening one only slides them. */
 .deck {
   --spine: clamp(64px, 6vw, 88px);
+  --radius: 28px;
   --way: 1;
   position: relative;
   height: clamp(440px, 64svh, 620px);
   overflow: clip;
-  border-radius: 28px;
+  border-radius: var(--radius);
 }
 [dir="rtl"] .deck {
   --way: -1;
@@ -384,15 +380,16 @@
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
-  width: calc(100% - 4 * var(--spine));
+  /* It goes on a little under the round corner of the next one. */
+  width: calc(100% - 4 * var(--spine) + var(--radius));
   overflow: clip;
-  border-start-start-radius: 28px;
-  border-end-start-radius: 28px;
+  border-start-start-radius: var(--radius);
+  border-end-start-radius: var(--radius);
   transform: translateX(calc(var(--way) * var(--i) * var(--spine)));
   transition: transform 0.85s var(--out);
 }
 .panel[data-open] ~ .panel {
-  transform: translateX(calc(var(--way) * (100% + (var(--i) - 1) * var(--spine))));
+  transform: translateX(calc(var(--way) * (100% - var(--radius) + (var(--i) - 1) * var(--spine))));
 }
 /* What lies on a page throws a little shadow on it. */
 .panel + .panel {
@@ -458,6 +455,12 @@
   align-items: start;
   justify-content: center;
   padding-inline-start: clamp(1.9rem, 3.6vw, 3.6rem);
+  transition: opacity 0.5s 0.25s;
+}
+/* Closed, all there is to read is the spine. */
+.panel:not([data-open]) .panel-text {
+  opacity: 0;
+  transition: opacity 0.2s;
 }
 .panel .pill {
   margin-top: clamp(1.6rem, 4svh, 2.6rem);
@@ -488,19 +491,21 @@
   /* The same shelf, lying down. */
   .deck {
     --spine: 62px;
-    height: calc(4 * var(--spine) + 452px);
-    border-radius: 24px;
+    --radius: 24px;
+    height: calc(4 * var(--spine) + 480px);
   }
   .panel {
     --size: clamp(2.7rem, 13vw, 4.4rem);
+    display: flex;
     width: 100%;
-    height: calc(100% - 4 * var(--spine));
+    height: calc(100% - 4 * var(--spine) + var(--radius));
+    flex-direction: column;
     inset-block: 0 auto;
-    border-radius: 24px 24px 0 0;
+    border-radius: var(--radius) var(--radius) 0 0;
     transform: translateY(calc(var(--i) * var(--spine)));
   }
   .panel[data-open] ~ .panel {
-    transform: translateY(calc(100% + (var(--i) - 1) * var(--spine)));
+    transform: translateY(calc(100% - var(--radius) + (var(--i) - 1) * var(--spine)));
   }
   .panel-spine {
     inset-block: 0 auto;
@@ -526,12 +531,11 @@
     margin-top: 1.15rem;
   }
   .panel .stage {
-    top: auto;
-    bottom: 0;
-    inset-inline: 0;
-    margin-inline: auto;
-    width: 54%;
-    translate: 0 46%;
+    position: relative;
+    inset: auto;
+    width: 58%;
+    margin: 1.7rem auto 0;
+    translate: none;
   }
   .panel .stage-scene {
     transform: rotateX(9deg) rotateY(-12deg);
@@ -744,6 +748,9 @@
   color: #fff;
 }
 .skill-ring {
+  --lie: 74px;
+  --far: 0.72;
+  --closer: 0.4;
   container-type: inline-size;
   position: relative;
   display: flex;
@@ -773,14 +780,23 @@
 .skill-ring[data-orbit]:active {
   cursor: grabbing;
 }
-/* Where each name is before the ring starts to turn (useOrbit). */
+/* A ring seen from a little above. Each name has its own angle, --a, and all
+   of them turn with --spin (useOrbit): the one in front is large and low, the
+   ones behind small and faint. */
 .skill-ring[data-orbit] li {
+  --turn: calc(var(--a) + var(--spin, 0rad));
+  --near: calc((cos(var(--turn)) + 1) / 2);
   position: absolute;
   top: 50%;
   left: 50%;
-  opacity: calc(0.71 + cos(var(--a)) * 0.29);
-  transform: translate(-50%, -50%) translate(calc(sin(var(--a)) * 34cqw), calc(cos(var(--a)) * 72px))
-    scale(calc(0.91 + cos(var(--a)) * 0.21));
+  z-index: calc(var(--near) * 10);
+  opacity: calc(0.45 + var(--near) * 0.55);
+  transform: translate(-50%, -50%)
+    translate(calc(sin(var(--turn)) * (50cqw - 50% - 2px)), calc(cos(var(--turn)) * var(--lie)))
+    scale(calc(var(--far) + var(--near) * var(--closer)));
+}
+.skill-ring[data-turning] li {
+  will-change: transform;
 }
 .skill-more {
   display: flex;
@@ -799,109 +815,268 @@
   .skill-card {
     border-radius: 24px;
   }
+  /* From edge to edge of the card: that is what keeps the names apart. */
   .skill-ring {
-    min-height: 212px;
+    --lie: 92px;
+    --far: 0.8;
+    --closer: 0.22;
+    min-height: 232px;
+    margin-inline: calc(-1 * clamp(1.4rem, 2.4vw, 2.25rem));
   }
   .skill-ring li {
-    font-size: 1.05rem;
+    padding: 0.55rem 0.8rem;
+    font-size: 1rem;
   }
 }
 
 /* ── Contact ── */
 .contact {
+  --edge: max(1.25rem, (100vw - 1360px) / 2);
   position: relative;
   overflow: clip;
   padding-bottom: calc(env(safe-area-inset-bottom) + 1.25rem);
 }
-.contact-card {
-  --tone: #1b3fae;
-  --dune: 30% 70%;
-  container-type: inline-size;
-  max-width: 1360px;
-  margin-inline: max(0.75rem, (100% - 1360px) / 2);
-  border-radius: 32px;
-  padding: clamp(2rem, 5.4vw, 5.5rem) clamp(1.4rem, 5.4vw, 5.5rem) clamp(1rem, 3vw, 3rem);
+.contact .sand-title {
+  padding-inline: var(--edge);
+  text-align: start;
+}
+.contact .sand-title-text {
+  font-size: min(calc((100cqw - 2 * var(--edge)) / var(--wide)), 24svh, 11.5rem);
+}
+.contact-body {
+  padding-inline: var(--edge);
 }
 .contact-line {
-  max-width: 30ch;
-  font-size: clamp(1.3rem, 2.4vw, 2.1rem);
-  font-weight: 550;
-  line-height: 1.3;
-  text-wrap: balance;
-}
-.contact-email {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.1rem 2rem;
-  margin-block: clamp(2.2rem, 7svh, 4.5rem);
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
 }
-/* Twenty letters of the serif, in one line whatever the screen. */
-.contact-email a {
-  border-radius: 8px;
-  font-family: var(--face-serif);
-  font-size: min(11.3cqw, 8.4rem);
-  font-style: italic;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  white-space: nowrap;
-  background: linear-gradient(currentColor, currentColor) 0 96% / 0 0.045em no-repeat;
-  transition: background-size 0.7s var(--out);
-}
-.contact-card :focus-visible {
-  outline-color: #fff;
-}
-@media (hover: hover) {
-  .contact-email a:hover {
-    background-size: 100% 0.045em;
-  }
-}
-.contact-links {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 3vw, 3rem);
-}
-.contact-links a {
-  display: flex;
-  min-height: 92px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  border-top: 2px solid rgb(255 255 255 / 0.55);
-  font-size: clamp(1.35rem, 2vw, 1.8rem);
-  font-weight: 650;
-  line-height: 1.15;
-}
-.contact-links svg {
+.contact-line::before {
+  content: "";
+  width: 0.62rem;
+  height: 0.62rem;
   flex: none;
-  transition: translate 0.4s var(--out);
+  border-radius: 50%;
+  background: #10b981;
+  translate: 0 -0.12em;
+}
+/* Every line has the same size: the largest at which the address, the longest
+   of them, still fits next to its logo and its buttons. */
+.channels {
+  container-type: inline-size;
+  border-bottom: 1px solid var(--line);
+}
+.channel {
+  --mark: var(--channel);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-inline-end: clamp(0rem, 1vw, 1rem);
+  transition: color 0.35s;
+}
+.dark .channel {
+  --mark: color-mix(in srgb, var(--channel) 62%, #fff);
+}
+/* Its colour glows behind the logo and, on hover, rises and fills the line. */
+.channel::before,
+.channel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(
+    ellipse 38% 140% at 0% 50%,
+    color-mix(in srgb, var(--channel) 13%, transparent),
+    transparent 75%
+  );
+  pointer-events: none;
+}
+[dir="rtl"] .channel::before {
+  scale: -1 1;
+}
+.channel::after {
+  z-index: -1;
+  background: var(--channel);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.6s var(--out);
+}
+.channel-link {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding-block: clamp(1.1rem, 2.4vw, 2rem);
+  padding-inline-start: clamp(0rem, 1vw, 1rem);
+}
+/* The whole line is the link; the copy button lies on top. */
+.channel-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.channel-link:focus-visible {
+  outline: none;
+}
+.channel-link:focus-visible::after {
+  outline: 3px solid var(--brand);
+  outline-offset: -3px;
+}
+.channel-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.channel-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  place-items: center;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--channel) 14%, var(--page));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mark) 34%, transparent);
+  color: var(--mark);
+  transition:
+    transform 0.6s var(--out),
+    background-color 0.35s,
+    color 0.35s;
+}
+.channel-value {
+  font-size: clamp(1.5rem, calc((100cqi - 34rem) / 12.8), 4.5rem);
+  font-weight: 900;
+  font-stretch: 70%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-align: start;
+  text-transform: uppercase;
+  transition: transform 0.6s var(--out);
+}
+.channel-value[data-address] {
+  text-transform: none;
+}
+.channel-arrow {
+  display: grid;
+  width: clamp(2.75rem, 4.4vw, 4rem);
+  aspect-ratio: 1;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--mark) 45%, transparent);
+  color: var(--mark);
+  pointer-events: none;
+  transition:
+    transform 0.6s var(--out),
+    background-color 0.35s,
+    color 0.35s;
+}
+.channel-copy {
+  position: relative;
+  display: inline-flex;
+  min-height: 46px;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--mark) 45%, transparent);
+  color: var(--mark);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.channel:has(.channel-link:active)::after {
+  transform: none;
+  transition-duration: 0.2s;
+}
+.channel:has(.channel-link:active) {
+  color: var(--on);
 }
 @media (hover: hover) {
-  .contact-links a:hover svg {
-    translate: 4px -4px;
+  .channel:hover {
+    --mark: var(--on);
+    color: var(--on);
+  }
+  .channel:hover::after {
+    transform: none;
+  }
+  .channel:hover .channel-icon {
+    background: color-mix(in srgb, var(--on) 16%, transparent);
+    transform: rotate(-8deg) scale(1.06);
+  }
+  .channel:hover .channel-value {
+    font-family: var(--face-serif);
+    font-size: clamp(1.5rem, calc((100cqi - 34rem) / 11.4), 5.1rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 0.88;
+    text-transform: none;
+    transform: translateX(0.6rem);
+  }
+  .channel:hover .channel-arrow {
+    background: var(--on);
+    color: var(--channel);
+    transform: rotate(45deg);
+  }
+  .channel-copy:hover {
+    background: var(--on);
+    color: var(--channel);
   }
 }
 @media (max-width: 767px) {
-  .contact-card {
-    border-radius: 26px;
+  .channel {
+    gap: 0.75rem;
   }
-  .contact-links {
+  .channel-link {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    gap: 0.6rem;
   }
-  .contact-links a {
-    min-height: 78px;
+  .channel-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .channel-value,
+  .channel:hover .channel-value {
+    font-size: clamp(1.05rem, calc((100cqi - 3.75rem) / 12.6), 2.6rem);
+  }
+  /* The line opens the mail; its only button copies the address. */
+  .channel-copy {
+    width: 46px;
+    justify-content: center;
+    padding: 0;
+  }
+  .channel-copy ~ .channel-arrow {
+    display: none;
+  }
+  .channel-copy span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 .footer {
   display: flex;
-  max-width: 1360px;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0 1.5rem;
-  margin-inline: auto;
-  padding: 1.1rem 1.5rem 0;
+  padding: clamp(1.5rem, 5svh, 3rem) var(--edge) 0;
   font-size: 1.05rem;
 }
 .footer span {
@@ -1159,24 +1334,23 @@
     font-size: 0.8rem;
   }
   .case-next {
-    min-height: 560px;
-    align-items: start;
+    height: 600px;
+    flex-direction: column;
+    align-items: stretch;
     --size: clamp(3.2rem, 16vw, 7rem);
   }
   .case-next-text {
     max-width: 100%;
   }
   .case-next .stage {
-    top: auto;
-    bottom: 0;
-    inset-inline: 0;
-    margin-inline: auto;
-    width: 58%;
-    translate: 0 48%;
+    position: relative;
+    inset: auto;
+    width: 62%;
+    margin: 2.2rem auto 0;
+    translate: none;
   }
   .case-next .stage[data-code] {
-    width: 84%;
-    translate: 0 30%;
+    width: 88%;
   }
 }
 
