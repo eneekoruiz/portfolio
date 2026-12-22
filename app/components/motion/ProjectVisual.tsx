@@ -6,6 +6,7 @@ import { PROJ_THEMES } from "../../data/config";
 import { PROJECT_MEDIA, type ProjectMedia } from "../../data/project-media";
 import { CODE_SNIPPETS } from "../../data/projects";
 import { useTranslations } from "../../hooks/useTranslations";
+import { readableAccent, SURFACES } from "../../lib/contrast";
 import "../../styles/project-visuals.css";
 
 const PLATES: Record<
@@ -303,6 +304,7 @@ export function ProjectVisual({
   const plate = PLATES[id];
   const unavailable = !media && !code;
   const title = media?.title ?? plate?.title ?? ui.preview;
+  const accent = PROJ_THEMES[id]?.color ?? "var(--brand)";
   return (
     <div
       data-project-visual={id}
@@ -313,7 +315,11 @@ export function ProjectVisual({
       className={`project-visual project-plate ${className}`}
       style={
         {
-          "--plate-accent": PROJ_THEMES[id]?.color ?? "var(--brand)",
+          "--plate-accent": accent,
+          // The 9px index reads on either theme's page (4.5:1); the plate's
+          // larger marks keep the pure project colour.
+          "--plate-accent-text": readableAccent(accent, SURFACES.light.page, SURFACES.light.ink),
+          "--plate-accent-text-dark": readableAccent(accent, SURFACES.dark.page, SURFACES.dark.ink),
         } as CSSProperties
       }
     >
