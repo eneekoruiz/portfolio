@@ -81,7 +81,9 @@ export function PremiumWorkRow({
   const panelId = `panel-${safeId}`;
   const theme = PROJ_THEMES[safeId] ?? DEFAULT_THEME;
   const copy = UI_COPY[lang];
-  const content = PROJECTS_CONTENT[safeId]?.[lang];
+  // Same fallback as the case study: the visitor's language, then English.
+  const content =
+    PROJECTS_CONTENT[safeId]?.[lang] ?? PROJECTS_CONTENT[safeId]?.en;
   const lens = [
     {
       label: copy.stages[0],
@@ -181,7 +183,7 @@ export function PremiumWorkRow({
             className="work-tech flex flex-wrap items-center gap-2"
             aria-label={copy.technologies}
           >
-            {proj.langs.map((language) => (
+            {proj.langs.slice(0, 3).map((language) => (
               <span
                 key={language}
                 className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-lead transition-colors hover:text-ink hover:border-ink/30"
@@ -194,6 +196,11 @@ export function PremiumWorkRow({
                 {language}
               </span>
             ))}
+            {proj.langs.length > 3 && (
+              <span className="text-xs font-medium text-lead">
+                +{proj.langs.length - 3}
+              </span>
+            )}
           </div>
         </div>
 
@@ -206,8 +213,9 @@ export function PremiumWorkRow({
             >
               {content?.title ?? proj.name.replace(/[-_]/g, " ")}
             </h3>
-            <p className="work-project-desc mt-3 max-w-xl text-sm leading-relaxed text-lead line-clamp-2 md:line-clamp-3 transition-all duration-300">
-              {content?.objective ?? proj.desc}
+            {/* One line of what it is: the case study tells the rest. */}
+            <p className="work-project-desc mt-2 max-w-xl text-sm leading-relaxed text-lead line-clamp-2 transition-all duration-300">
+              {content?.subtitle ?? proj.desc}
             </p>
           </div>
 

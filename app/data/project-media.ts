@@ -31,6 +31,26 @@ export const PROJECT_MEDIA: Record<string, ProjectMedia> = {
     mobile: "/projects/who-are-ya-backend-mobile.jpg",
     title: "Who Are Ya?",
   },
+  nutricion: {
+    src: "/projects/nutricion.jpg",
+    mobile: "/projects/nutricion-mobile.jpg",
+    title: "Alba Rogado",
+  },
+  deportista: {
+    src: "/projects/deportista.jpg",
+    mobile: "/projects/deportista-mobile.jpg",
+    title: "Mugituzfit",
+  },
+  eventos: {
+    src: "/projects/eventos.jpg",
+    mobile: "/projects/eventos-mobile.jpg",
+    title: "RAK$ CLUB",
+  },
+  disenadora: {
+    src: "/projects/disenadora.jpg",
+    mobile: "/projects/disenadora-mobile.jpg",
+    title: "Nayla Aguado",
+  },
   tabs: {
     src: "/projects/tabs.jpg",
     mobile: "/projects/tabs-mobile.jpg",

@@ -293,11 +293,11 @@
 }
 
 /* ── Chapter titles (ChapterTitle) ──────────────────────────────────────────
-   "MIS proyectos." gets a screen of its own before the reel, like the name
-   on the hero: the projects are the point of the page. */
+   "Mis proyectos" opens the reel: room to breathe, not a screen of nothing
+   (a whole empty screen read as a gap, above all on phones). */
 .projects-chapter {
   display: flex;
-  min-height: min(70svh, 700px);
+  min-height: clamp(14rem, 34svh, 26rem);
   /* The wind below carries the words past the edge: no sideways scroll. */
   overflow-x: clip;
   view-timeline: --chapter block;
@@ -448,59 +448,46 @@
   }
 }
 
-/* From "Mis proyectos" to the first project, the way a case study opens:
-   the title holds the screen (sticky) while the reel rises from depth,
-   tilted back like the studio screen, and as it arrives the title recedes,
-   smaller and higher, and fades. One scroll, no pin, no gap, and nothing is
-   cut: the title stays whole. Scroll-driven in CSS (compositor, reversible).
-   Without scroll timelines the title simply sits above the reel. */
-@supports (animation-timeline: view()) and (timeline-scope: --reel) {
+/* From "Mis proyectos" to the first project. Each piece follows its own
+   way through the screen (view()), so no shared timeline scope and no sticky
+   screen is needed: the reel rises from depth, tilted back like the studio
+   screen, while the title above it recedes as it leaves the top. Compositor
+   driven and reversible. Where scroll timelines are missing (some iOS
+   versions) both simply sit in place: same layout, nothing empty, nothing
+   cut. */
+@supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .projects-reel-stage {
-      timeline-scope: --reel;
-    }
-    .projects-chapter {
-      position: sticky;
-      top: 0;
-      z-index: 0;
-      min-height: 100svh;
-      animation: chapter-recede linear both;
-      animation-timeline: --reel;
-      animation-range: entry 0% entry 85%;
-    }
-    .projects-reel-viewport {
-      position: relative;
-      z-index: 1;
-      view-timeline: --reel block;
       perspective: 1400px;
     }
-    .projects-reel-nav {
-      position: relative;
-      z-index: 1;
+    .projects-chapter .chapter-title {
+      animation: chapter-recede linear both;
+      animation-timeline: view();
+      animation-range: exit 10% exit 100%;
     }
-    .projects-reel-viewport > .projects-reel {
+    .projects-reel-viewport {
       transform-origin: 50% 0%;
       animation: reel-rise linear both;
-      animation-timeline: --reel;
-      animation-range: entry 0% entry 90%;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
     }
   }
 }
 @keyframes chapter-recede {
   to {
-    translate: 0 -16svh;
-    scale: 0.8;
+    translate: 0 -6svh;
+    scale: 0.86;
     opacity: 0;
   }
 }
 @keyframes reel-rise {
   from {
-    translate: 0 8svh;
-    rotate: x 16deg;
-    scale: 0.84;
-    opacity: 0;
+    translate: 0 6svh;
+    rotate: x 14deg;
+    scale: 0.88;
+    opacity: 0.2;
   }
-  45% {
+  55% {
     opacity: 1;
   }
 }

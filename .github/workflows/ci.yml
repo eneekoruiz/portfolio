@@ -35,6 +35,9 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Translations cover every language
+        run: npm run check-i18n
+
       - name: Build
         run: npm run build
 

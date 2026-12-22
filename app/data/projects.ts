@@ -1,5 +1,6 @@
 // app/lib/projects-data.ts
 import type { Lang } from "../types";
+import { PROJECT_TRANSLATIONS } from "./project-translations";
 
 export interface ProjectContent {
   title: string;
@@ -610,6 +611,19 @@ export const PROJECTS_CONTENT: Record<
     },
   },
 };
+
+/**
+ * Every other language comes from ./project-translations: the text is
+ * translated there and the tech badges, which are names, are shared with
+ * the Spanish version.
+ */
+for (const [lang, projects] of Object.entries(PROJECT_TRANSLATIONS)) {
+  for (const [id, text] of Object.entries(projects)) {
+    const base = PROJECTS_CONTENT[id]?.es;
+    if (base)
+      PROJECTS_CONTENT[id][lang as Lang] = { ...text, techBadges: base.techBadges };
+  }
+}
 
 export const CODE_SNIPPETS: Record<string, string> = {
   salon: `// packages/scheduler/src/index.ts — ¿cabe la cita? (extracto)
