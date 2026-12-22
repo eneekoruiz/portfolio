@@ -44,6 +44,7 @@ import {
   animateLiquidCurtainIn,
   animateLiquidCurtainOut,
 } from "../../components/motion/LiquidCurtain";
+import { readableAccent, SURFACES } from "../../lib/contrast";
 
 // ── DYNAMIC IMPORTS: Defer heavy components until after route transition ──
 type DNAHelixProps = { accent: string; secondary: string; darkMode: boolean };
@@ -478,6 +479,12 @@ export default function ProjectPage() {
 
   const titleText = content?.title ?? summary?.name ?? safeId;
 
+  // The project's colour, adjusted only as much as each theme needs to read:
+  // 3:1 for the display headings, 4.5:1 for the code sample.
+  const surface = darkMode ? SURFACES.dark : SURFACES.light;
+  const displayAccent = readableAccent(theme.accent, surface.page, surface.ink, 3);
+  const codeAccent = readableAccent(theme.accent, surface.code, surface.ink, 4.5);
+
   // Detect dark mode
   useEffect(() => {
     const isDark =
@@ -714,6 +721,7 @@ export default function ProjectPage() {
         title={titleText}
         subtitle={content?.subtitle ?? ""}
         accent={theme.accent}
+        titleAccent={displayAccent}
         accentBg={theme.helixA}
         liveUrl={liveUrl ?? undefined}
         githubUrl={githubUrl ?? undefined}
@@ -841,7 +849,7 @@ export default function ProjectPage() {
               <pre tabIndex={0} className="p-5 md:p-8 overflow-x-auto bg-black/[0.02] dark:bg-transparent">
                 <code
                   className="font-mono text-[11px] md:text-[13px] leading-loose"
-                  style={{ color: theme.accent }}
+                  style={{ color: codeAccent }}
                 >
                   {snippet}
                 </code>
@@ -860,7 +868,7 @@ export default function ProjectPage() {
             style={{
               fontSize: "clamp(3rem, 8vw, 6rem)",
               lineHeight: 0.9,
-              color: theme.accent,
+              color: displayAccent,
             }}
           >
             {content?.outcomeH}

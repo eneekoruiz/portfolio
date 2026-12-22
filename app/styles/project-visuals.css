@@ -18,11 +18,14 @@
   letter-spacing: 0.015em;
 }
 .project-plate-index {
-  color: var(--plate-accent);
+  color: var(--plate-accent-text, var(--plate-accent));
   font-weight: 700;
   flex-shrink: 0;
   border-inline-end: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
   padding-inline-end: 10px;
+}
+.dark .project-plate-index {
+  color: var(--plate-accent-text-dark, var(--plate-accent));
 }
 .project-plate-name {
   flex: 1;

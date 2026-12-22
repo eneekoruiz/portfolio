@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useViewportMotion } from "../hooks/useViewportMotion";
 import { useMotionPolicy } from "../hooks/useMotionEnabled";
 import { getMotionSnapshot } from "../lib/motion-store";
+import { readableAccent, SURFACES } from "../lib/contrast";
 
 const getAdaptivePixelRatio = () => Math.min(window.devicePixelRatio || 1, 1.5);
 
@@ -575,20 +576,27 @@ export const FloatingArtifact = ({
 
 export const SandwichDiagram = ({ accent }: { accent: string }) => {
   const { ref, active } = useViewportMotion<HTMLDivElement>();
+  // White labels on a block of the accent, and the accent as text on each
+  // theme's tinted surface, each only as dark or light as it needs to read.
+  const block = readableAccent(accent, "#ffffff", "#000000", 4.5);
+  const tones = {
+    "--acc-light": readableAccent(accent, "#f1f1f0", SURFACES.light.ink),
+    "--acc-dark": readableAccent(accent, "#1b1d20", SURFACES.dark.ink),
+  } as React.CSSProperties;
   return (
-    <div ref={ref} className="w-full space-y-4 font-mono text-[10px]">
+    <div ref={ref} className="w-full space-y-4 font-mono text-[10px]" style={tones}>
       <div className="flex items-stretch gap-2 h-14">
         <div
           className="flex-1 rounded-xl flex items-center justify-center text-white font-bold shadow-lg transition-transform hover:scale-[1.02]"
-          style={{ background: accent }}
+          style={{ background: block }}
         >
           ACTIVE_01
         </div>
         <div
-          className="w-20 rounded-xl border-2 border-dashed flex flex-col items-center justify-center relative overflow-hidden"
-          style={{ borderColor: `${accent}50`, color: accent }}
+          className="w-20 rounded-xl border-2 border-dashed flex flex-col items-center justify-center relative overflow-hidden text-[var(--acc-light)] dark:text-[var(--acc-dark)]"
+          style={{ borderColor: `${accent}50` }}
         >
-          <span className="opacity-50">WAIT</span>
+          <span>WAIT</span>
           <div
             className="absolute bottom-0 left-0 h-1 bg-current animate-pulse"
             style={{
@@ -600,14 +608,13 @@ export const SandwichDiagram = ({ accent }: { accent: string }) => {
         </div>
         <div
           className="flex-1 rounded-xl flex items-center justify-center text-white font-bold shadow-lg transition-transform hover:scale-[1.02]"
-          style={{ background: accent }}
+          style={{ background: block }}
         >
           ACTIVE_02
         </div>
       </div>
       <div
-        className="h-10 rounded-xl flex items-center justify-center font-bold tracking-widest bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10"
-        style={{ color: accent }}
+        className="h-10 rounded-xl flex items-center justify-center font-bold tracking-widest bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[var(--acc-light)] dark:text-[var(--acc-dark)]"
       >
         WAIT → otra clienta
       </div>
@@ -632,10 +639,7 @@ export const MVCTerminal = ({ accent }: { accent: string }) => {
           <span>[players.controller]</span>
           <span>Player.find(filter).populate(…)</span>
         </div>
-        <div
-          className="flex items-center gap-2 font-bold"
-          style={{ color: "#27c93f" }}
-        >
+        <div className="flex items-center gap-2 font-bold text-[#17792a] dark:text-[#27c93f]">
           <span>✔</span>
           <span>200 OK · JSON</span>
         </div>
