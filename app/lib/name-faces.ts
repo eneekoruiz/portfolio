@@ -7,7 +7,7 @@
  * The CSS in materia.css dresses the letters (`.hero-title[data-face]`);
  * these numbers only have to agree with it where they size the name.
  */
-export type FaceId = "eroded" | "serif" | "mono";
+export type FaceId = "serif" | "eroded" | "mono";
 
 export interface NameFace {
   id: FaceId;
@@ -27,6 +27,15 @@ export interface NameFace {
 
 export const FACES: NameFace[] = [
   {
+    id: "serif",
+    family: '"Name Serif"',
+    style: "italic",
+    weight: 400,
+    transform: "none",
+    tracking: -0.01,
+    maxScale: 1,
+  },
+  {
     id: "eroded",
     family: '"Name Eroded"',
     style: "normal",
@@ -34,15 +43,6 @@ export const FACES: NameFace[] = [
     transform: "upper",
     tracking: 0.015,
     maxScale: 1,
-  },
-  {
-    id: "serif",
-    family: '"Name Serif"',
-    style: "italic",
-    weight: 400,
-    transform: "none",
-    tracking: -0.01,
-    maxScale: 1.3,
   },
   {
     id: "mono",

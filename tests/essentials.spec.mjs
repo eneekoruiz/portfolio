@@ -93,7 +93,8 @@ test("every section title rises out of the sand as it scrolls in", async ({ page
       await title.evaluate((el) => el.scrollIntoView({ block: "center" }));
       await expect(title).toHaveAttribute("data-shown", "true", { timeout: 1500 });
     }).toPass({ timeout: 20000 });
-    await expect(title.locator(".chapter-word").first()).toHaveAttribute("data-face", "eroded");
+    // The serif italic leads every title (the face the name rests in).
+    await expect(title.locator(".chapter-word").first()).toHaveAttribute("data-face", "serif");
   }
 });
 
@@ -101,7 +102,8 @@ test("the projects get a chapter title of their own", async ({ page }) => {
   await home(page);
   const title = page.locator("#work .projects-chapter h2");
   await expect(title).toHaveAttribute("aria-label", "Mis proyectos");
-  await expect(title.locator('[data-face="eroded"]')).toHaveText("Mis");
+  await expect(title.locator('.chapter-word[data-face="serif"]').first()).toHaveText("Mis");
+  await expect(title.locator('.chapter-word[data-face="eroded"]')).toHaveCount(0);
 });
 
 test("scrolling the page down never moves the reel sideways", async ({ page }) => {

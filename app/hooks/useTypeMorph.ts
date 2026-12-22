@@ -31,9 +31,9 @@ interface Stage {
  * pours out as code, and a tight ball bursts back into the carving.
  */
 const STAGES: Stage[] = [
-  { face: "eroded", hold: 3400, enter: "vortex" },
-  { face: "serif", hold: 2900, enter: "wind" },
-  { face: "mono", hold: 2600, enter: "pour" },
+  { face: "serif", hold: 6200, enter: "vortex" },
+  { face: "eroded", hold: 2400, enter: "wind" },
+  { face: "mono", hold: 2400, enter: "pour" },
 ];
 
 const FIRST_CHANGE_MS = 2200;

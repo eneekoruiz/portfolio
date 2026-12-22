@@ -916,16 +916,17 @@ body::after {
 }
 
 /* The name's faces (lib/name-faces.ts, useTypeMorph). The resting face is
-   the eroded one, carved in the hero's own sand; the title's font size is
+   the serif italic, the one the name shows most; the carved, eroded stone
+   and the code face are passing moments of the cycle; the title's font size is
    that face's fitted size (useNameFit), and every other face scales from it
    by --face-fit. Line boxes keep the resting face's height in every face, so
    a change of face never moves the text under the name. */
 .hero-title [data-kinetic-char] {
-  font-family: "Name Eroded", "Materia Sans", sans-serif;
-  font-style: normal;
+  font-family: "Name Serif", Georgia, "Times New Roman", serif;
+  font-style: italic;
   font-weight: 400;
   font-variation-settings: normal;
-  letter-spacing: 0.015em;
+  letter-spacing: -0.01em;
   font-size: calc(var(--face-fit, 1) * 1em);
   line-height: calc(0.82 / var(--face-fit, 1));
   /* Top, not baseline: every face's box then fills the line exactly, while
@@ -939,14 +940,14 @@ body::after {
     margin-inline: -12px;
   }
 }
-.hero-title[data-face="serif"] {
-  --face-fit: var(--fit-serif, 1.15);
-  text-transform: none;
+.hero-title[data-face="eroded"] {
+  --face-fit: var(--fit-eroded, 1);
+  text-transform: uppercase;
 }
-.hero-title[data-face="serif"] [data-kinetic-char] {
-  font-family: "Name Serif", Georgia, "Times New Roman", serif;
-  font-style: italic;
-  letter-spacing: -0.01em;
+.hero-title[data-face="eroded"] [data-kinetic-char] {
+  font-family: "Name Eroded", "Materia Sans", sans-serif;
+  font-style: normal;
+  letter-spacing: 0.015em;
 }
 .hero-title[data-face="mono"] {
   --face-fit: var(--fit-mono, 1);
@@ -954,21 +955,22 @@ body::after {
 }
 .hero-title[data-face="mono"] [data-kinetic-char] {
   font-family: "Name Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-style: normal;
   font-weight: 700;
   letter-spacing: -0.04em;
 }
 /* Carved letters never stand quite straight: each leans and sits a little
    off the line, always the same way, so the sand engraving (which reads the
    same transform) matches. */
-.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(1) { --sr: -2.4deg; --sy: 0.02em; }
-.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(2) { --sr: 1.8deg; --sy: -0.025em; }
-.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(3) { --sr: -1.2deg; --sy: 0.012em; }
-.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(4) { --sr: 2.6deg; --sy: -0.018em; }
-.hero-title:not([data-face]) > div:nth-child(1) [data-kinetic-char]:nth-child(5) { --sr: -1.6deg; --sy: 0.028em; }
-.hero-title:not([data-face]) > div:nth-child(2) [data-kinetic-char]:nth-child(1) { --sr: 1.5deg; --sy: -0.02em; }
-.hero-title:not([data-face]) > div:nth-child(2) [data-kinetic-char]:nth-child(2) { --sr: -2.1deg; --sy: 0.024em; }
-.hero-title:not([data-face]) > div:nth-child(2) [data-kinetic-char]:nth-child(3) { --sr: 2.8deg; --sy: -0.03em; }
-.hero-title:not([data-face]) > div:nth-child(2) [data-kinetic-char]:nth-child(4) { --sr: -1.3deg; --sy: 0.015em; }
+.hero-title[data-face="eroded"] > div:nth-child(1) [data-kinetic-char]:nth-child(1) { --sr: -2.4deg; --sy: 0.02em; }
+.hero-title[data-face="eroded"] > div:nth-child(1) [data-kinetic-char]:nth-child(2) { --sr: 1.8deg; --sy: -0.025em; }
+.hero-title[data-face="eroded"] > div:nth-child(1) [data-kinetic-char]:nth-child(3) { --sr: -1.2deg; --sy: 0.012em; }
+.hero-title[data-face="eroded"] > div:nth-child(1) [data-kinetic-char]:nth-child(4) { --sr: 2.6deg; --sy: -0.018em; }
+.hero-title[data-face="eroded"] > div:nth-child(1) [data-kinetic-char]:nth-child(5) { --sr: -1.6deg; --sy: 0.028em; }
+.hero-title[data-face="eroded"] > div:nth-child(2) [data-kinetic-char]:nth-child(1) { --sr: 1.5deg; --sy: -0.02em; }
+.hero-title[data-face="eroded"] > div:nth-child(2) [data-kinetic-char]:nth-child(2) { --sr: -2.1deg; --sy: 0.024em; }
+.hero-title[data-face="eroded"] > div:nth-child(2) [data-kinetic-char]:nth-child(3) { --sr: 2.8deg; --sy: -0.03em; }
+.hero-title[data-face="eroded"] > div:nth-child(2) [data-kinetic-char]:nth-child(4) { --sr: -1.3deg; --sy: 0.015em; }
 
 /* A change of face (useTypeMorph): each letter fades into the grains that
    replace it, and back out of them. Only during a change, so the intro's own

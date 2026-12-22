@@ -105,6 +105,61 @@
 #skills .skill-chips {
   gap: 0.45rem;
 }
+/* The ring: the main stack turning slowly. Height is fixed while it turns so
+   the card never jumps; without motion the same pills wrap flat. */
+#skills .skill-orbit {
+  margin-top: 0.85rem;
+  min-height: 92px;
+  gap: 0.5rem;
+  perspective: 900px;
+  touch-action: pan-y;
+}
+#skills .skill-orbit[data-orbit-active] {
+  height: 172px;
+  cursor: grab;
+  user-select: none;
+}
+#skills .skill-orbit[data-orbit-active]:active {
+  cursor: grabbing;
+}
+#skills .skill-orbit[data-orbit-active] .skill-orbit-pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  box-shadow: 0 8px 22px -14px var(--surface-color);
+}
+#skills .skill-orbit .skill-orbit-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(130deg, #ffffff70, transparent 60%);
+  opacity: calc(var(--pill-light, 0) * 0.6);
+  pointer-events: none;
+}
+#skills .skill-orbit .skill-orbit-pill {
+  position: relative;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.38rem 0.7rem;
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--surface-color) 55%, var(--ink) 10%);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--surface-color) 18%, var(--page)),
+    color-mix(in srgb, var(--surface-color) 6%, var(--page))
+  );
+}
+/* Everything else: still, small, all readable. */
+#skills .skill-rest {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed color-mix(in srgb, var(--surface-color) 30%, transparent);
+}
+#skills .skill-rest-pill {
+  font-size: 0.68rem;
+  padding: 0.22rem 0.5rem;
+}
 #skills .skill-orbit-pill {
   padding: 0.32rem 0.6rem;
   border-radius: 8px;

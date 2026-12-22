@@ -8,6 +8,8 @@ Cada proyecto publicado tiene dos capturas en `public/projects/`: `<id>.jpg` (es
 - **Contras** (`passwordmanager`): el código del repositorio servido en local con Vite, sustituyendo los módulos de Firebase por versiones de prueba en memoria (un usuario ficticio y ninguna escritura en la nube). La bóveda se crea con una contraseña maestra de prueba y se rellena con el importador TSV de la propia app con cuentas inventadas. Los logos que la app pide a Google y DuckDuckGo se sustituyen por los de `simple-icons`, que la app ya usa como respaldo.
 - **Who Are Ya?** (`who-are-ya-backend`): el juego del repositorio servido en local con cuatro intentos hechos. La versión de móvil es un recorte de la zona de juego porque la página no declara viewport de móvil.
 
+- **Alba Rogado** (`nutricion`), **Mugituzfit** (`deportista`), **RAK$ CLUB** (`eventos`) y **Nayla Aguado** (`disenadora`): la portada de cada web publicada (albarogado.vercel.app, mugituzfit.vercel.app, revista-omega.vercel.app, portfolio-nayla-one.vercel.app), tal y como la ve un visitante, sin cuenta ni datos. Hechas el 21 de diciembre de 2026.
+
 Para regenerarlas hacen falta las mismas simulaciones; los datos de las capturas son siempre inventados.
 
 ## Proyectos sin captura

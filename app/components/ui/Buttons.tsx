@@ -466,7 +466,7 @@ export function PortalWarpBtn({ className }: { className?: string }) {
     <button
       onClick={handleClick}
       data-h
-      aria-label="The Lab — Physics Playground"
+      aria-label="LAB · Sand lab"
       className={[
         "relative flex items-center gap-1.5 px-[1.2rem] py-[.65rem] rounded-[12px] overflow-hidden",
         "bg-brand text-white dark:text-[#0b0d10] shadow-lg",

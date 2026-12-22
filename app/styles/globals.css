@@ -1179,7 +1179,7 @@ a[role="button"]:active,
   /* The case study hero while GSAP pins it: ScrollTrigger writes the height
      it measured on load in px (the small viewport), so when Safari's toolbars
      slid away the hero's tinted layer stopped short of the bottom. */
-  .pin-spacer > [data-studio-phase] {
+  :is(.pin-spacer, [data-studio-stage]) > [data-studio-phase] {
     height: 100lvh !important;
     max-height: none !important;
   }

@@ -40,29 +40,28 @@ function titleWords(text: string): string[] {
 }
 
 /**
- * Which face each word takes. The first word is the eroded stone; short
- * words ("he", "del", "que") stay in the serif so a heavy block never lands
- * on a particle; the longer words after the first alternate, starting with
- * the serif: "DÓNDE he trabajado", "MÁS allá del CÓDIGO", "MIS proyectos".
+ * Which face each word takes. The serif italic leads and carries the title;
+ * the eroded stone is a single accent, only in titles of three or more
+ * words, on the last long word: "Dónde he TRABAJADO", "Más allá del
+ * CÓDIGO", "Mis proyectos".
  */
 function facesFor(words: string[], spaceless: boolean): ("eroded" | "serif")[] {
-  if (spaceless) return words.map(() => "serif");
-  let nextLong: "eroded" | "serif" = "serif";
-  return words.map((word, i) => {
-    if (i === 0) return "eroded";
-    if (Array.from(word).length <= 3) return "serif";
-    const face = nextLong;
-    nextLong = nextLong === "serif" ? "eroded" : "serif";
-    return face;
-  });
+  const faces = words.map(() => "serif" as "eroded" | "serif");
+  if (spaceless || words.length < 3) return faces;
+  for (let i = words.length - 1; i > 0; i--) {
+    if (Array.from(words[i]).length > 3) {
+      faces[i] = "eroded";
+      break;
+    }
+  }
+  return faces;
 }
 
 export type ChapterSize = "chapter" | "section" | "small";
 
 /**
- * A title set in the hero's own faces, alternating word by word: the eroded
- * stone for the first word, the serif italic for the next, and so on
- * ("MIS proyectos", "DÓNDE he TRABAJADO").
+ * A title set in the hero's own faces: the serif italic, with the eroded
+ * stone as a single accent word in longer titles ("Dónde he TRABAJADO").
  *
  * It is born the way the name is (lib/sand-rise): the first time it comes
  * into view, the sand under it tilts into view, a gust crosses it and every

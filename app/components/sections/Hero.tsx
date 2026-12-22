@@ -121,7 +121,7 @@ export function Hero({
             }}
             data-sand-name
             dir="ltr"
-            className="hero-title m-0 text-ink text-[clamp(4rem,23vw,8rem)] md:text-[clamp(5.6rem,30vh,22rem)] uppercase leading-[0.82] select-none text-center min-w-0"
+            className="hero-title m-0 text-ink text-[clamp(4rem,23vw,8rem)] md:text-[clamp(5.6rem,30vh,22rem)] leading-[0.82] select-none text-center min-w-0"
           >
             <div className="block">
               <KineticText
