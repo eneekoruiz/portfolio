@@ -58,7 +58,8 @@ const en: Dictionary = {
     ],
     spoken: ["Basque C1", "Native Spanish", "English C1"],
     certificates: "Certificates on request",
-    sand: "The sand and the letters on the cover are a 3D scene I programmed from scratch, with no 3D engine.",
+    sand: "The sand, the letters on the cover and this hourglass are 3D programmed from scratch, with no engine.",
+    turn: "Turn the hourglass over",
     play: "Play with the sand",
   },
   skills: {

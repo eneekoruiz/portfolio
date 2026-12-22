@@ -81,7 +81,14 @@ export function Navbar({ intro, onMenu, onSearch }: NavbarProps) {
         data-bare={past ? undefined : ""}
         data-compact={compact ? "" : undefined}
       >
-        <a href="#hero" className="navbar-brand" aria-label="Eneko Ruiz" data-shown={past} inert={!past}>
+        <a
+          href="#hero"
+          dir="ltr"
+          className="navbar-brand"
+          aria-label="Eneko Ruiz"
+          data-shown={past}
+          inert={!past}
+        >
           {Array.from("Eneko", (letter, i) => (
             <span key={i} aria-hidden="true" style={{ "--i": i } as CSSProperties}>
               {letter}

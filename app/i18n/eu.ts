@@ -59,7 +59,8 @@ const eu: Dictionary = {
     ],
     spoken: ["Euskara C1", "Gaztelania, ama-hizkuntza", "Ingelesa C1"],
     certificates: "Ziurtagiriak, eskatuz gero",
-    sand: "Azaleko harea eta hizkiak hutsetik programatu dudan 3D eszena bat dira, 3D motorrik gabe.",
+    sand: "Harea, azaleko hizkiak eta harea-erloju hau hutsetik programatutako 3Da dira, motorrik gabe.",
+    turn: "Harea-erlojua irauli",
     play: "Jolastu harearekin",
   },
   skills: {

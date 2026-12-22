@@ -58,7 +58,8 @@ const de: Dictionary = {
     ],
     spoken: ["Baskisch C1", "Spanisch, Muttersprache", "Englisch C1"],
     certificates: "Zertifikate auf Anfrage",
-    sand: "Der Sand und die Buchstaben der Startseite sind eine 3D-Szene, die ich von Grund auf programmiert habe, ohne 3D-Engine.",
+    sand: "Der Sand, die Buchstaben der Startseite und diese Sanduhr sind von Grund auf programmiertes 3D, ohne Engine.",
+    turn: "Sanduhr umdrehen",
     play: "Mit dem Sand spielen",
   },
   skills: {

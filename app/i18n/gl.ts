@@ -58,7 +58,8 @@ const gl: Dictionary = {
     ],
     spoken: ["Éuscaro C1", "Castelán nativo", "Inglés C1"],
     certificates: "Certificados baixo petición",
-    sand: "A area e as letras da portada son unha escena 3D que programei desde cero, sen ningún motor 3D.",
+    sand: "A area, as letras da portada e este reloxo son 3D programado desde cero, sen ningún motor.",
+    turn: "Darlle a volta ao reloxo de area",
     play: "Xogar coa area",
   },
   skills: {

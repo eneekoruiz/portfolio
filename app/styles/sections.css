@@ -543,45 +543,142 @@
 }
 
 /* ── Beyond the code ── */
+/* An hourglass, and what there is to say on both sides of it. */
 .about {
+  --tall: clamp(440px, 68svh, 720px);
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(0.75rem, 1.4vw, 1.25rem);
-}
-.about > * {
-  border-radius: 28px;
+  grid-template: "me glass checks" 1fr "hello glass sand" auto / minmax(0, 1fr) calc(var(--tall) * 0.47) minmax(0, 1fr);
+  gap: clamp(2rem, 6svh, 4rem) clamp(2.5rem, 5.5vw, 5.5rem);
 }
 .about-me {
   display: flex;
-  grid-column: span 7;
+  grid-area: me;
   flex-direction: column;
   align-items: start;
-  justify-content: center;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  padding: clamp(1rem, 2vw, 2rem) clamp(1rem, 4vw, 4rem) clamp(1rem, 2vw, 2rem) 0;
+  gap: 1.75rem;
 }
 .about-me p {
-  font-size: clamp(1.45rem, 2.35vw, 2.15rem);
+  font-size: clamp(1.3rem, 1.75vw, 1.6rem);
   font-weight: 500;
-  line-height: 1.34;
+  line-height: 1.42;
   text-wrap: pretty;
+}
+.hourglass {
+  position: relative;
+  z-index: -1;
+  grid-area: glass;
+  align-self: center;
+  height: var(--tall);
+  cursor: grab;
+  /* Up and down is still the page; sideways turns the glass. */
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 0.7s var(--out);
+  -webkit-tap-highlight-color: transparent;
+}
+.hourglass[data-painted] {
+  opacity: 1;
+}
+.hourglass[data-held] {
+  cursor: grabbing;
+}
+.hourglass:disabled {
+  cursor: auto;
+}
+.hourglass:focus-visible {
+  outline-offset: 10px;
+  border-radius: 40px;
+}
+.hourglass canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* ROOM in Hourglass.tsx: what it needs to turn, and its shadow. */
+  width: calc(var(--tall) * 1.36);
+  height: calc(var(--tall) * 1.36);
+  max-width: none;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.about-checks {
+  grid-area: checks;
+}
+.about-checks h3 {
+  max-width: 22ch;
+  font-size: clamp(1.3rem, 1.75vw, 1.6rem);
+  font-weight: 650;
+  line-height: 1.25;
+}
+.about-checks ol {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+.about-checks li {
+  display: grid;
+  grid-template-columns: 1.65rem 1fr;
+  align-items: center;
+  column-gap: 0.85rem;
+  line-height: 1.3;
+}
+.about-checks strong {
+  justify-self: start;
+  font-family: var(--face-mono);
+  font-size: 1.2rem;
+  letter-spacing: -0.04em;
+}
+.about-checks span {
+  grid-column: 2;
+  color: var(--lead);
+  font-size: 1.02rem;
+}
+/* The ring closes as the sand comes down, and then it is a tick. */
+.about-checks svg {
+  overflow: visible;
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.about-checks circle:first-child {
+  stroke: var(--line);
+}
+.about-checks circle + circle {
+  stroke: var(--grain);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--run, 1));
+  transform-origin: center;
+  rotate: -90deg;
+  transition: fill 0.35s;
+}
+.about-checks path {
+  stroke: #1c1206;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.about-checks [data-passed] circle + circle {
+  fill: var(--grain);
+}
+.about-checks [data-passed] path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s 0.1s var(--out);
+}
+/* A round cap of length nothing is still a dot. */
+.about-checks [data-share="0.000"] circle + circle {
+  opacity: 0;
 }
 .about-hello {
   display: flex;
-  grid-column: span 5;
-  grid-row: 1;
+  grid-area: hello;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: clamp(1.6rem, 2.6vw, 2.5rem);
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
-}
-.about-me {
-  grid-row: 1;
+  justify-content: end;
+  gap: 1.4rem;
 }
 .about-hello ul {
   display: grid;
-  gap: clamp(0.9rem, 2svh, 1.4rem);
+  gap: clamp(0.5rem, 1.6svh, 1.1rem);
 }
 .about-hello li {
   display: flex;
@@ -589,125 +686,81 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.25rem 1rem;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 550;
 }
 .about-hello .project-name {
-  --size: clamp(3.2rem, 5.6vw, 5.4rem);
+  --size: clamp(3rem, 5.2vw, 5rem);
 }
 .about-hello > p {
   color: var(--lead);
-  font-size: 1.05rem;
-}
-.about-ci {
-  position: relative;
-  display: grid;
-  grid-column: span 7;
-  align-content: start;
-  gap: clamp(1rem, 2.4svh, 1.6rem);
-  overflow: clip;
-  padding: clamp(1.6rem, 3vw, 2.75rem);
-  padding-bottom: 0;
-}
-.about-ci h3 {
-  max-width: 20ch;
-  font-size: clamp(1.45rem, 2.1vw, 1.95rem);
-  font-weight: 650;
-  line-height: 1.2;
-}
-.about-ci ol {
-  display: grid;
-}
-/* Each line under a check is one of the meshes of the sieve. */
-.about-ci li {
-  display: flex;
-  height: 84px;
-  flex-direction: column;
-  justify-content: end;
-  padding: 0 32% 0.8rem 0;
-  border-bottom: 2px dashed rgb(255 255 255 / 0.55);
-  line-height: 1.3;
-}
-[dir="rtl"] .about-ci li {
-  padding: 0 0 0.8rem 32%;
-}
-.about-ci li strong {
-  font-family: var(--face-mono);
-  font-size: 1.35rem;
-  letter-spacing: -0.04em;
-  text-align: start;
-}
-.about-ci li span {
   font-size: 1.02rem;
 }
-.about-ci ol::after {
-  content: "";
-  height: 42px;
-}
-.sieve {
-  position: absolute;
-  inset-inline-end: 4%;
-  bottom: 0;
-  width: 28%;
-  /* Five rows of 84 and the space under them: the meshes match the lines. */
-  height: 462px;
-  pointer-events: none;
-}
 .about-sand {
-  position: relative;
   display: flex;
-  min-height: 300px;
-  grid-column: span 5;
+  grid-area: sand;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: clamp(1.6rem, 3vw, 2.75rem);
-  font-size: clamp(1.3rem, 1.9vw, 1.7rem);
-  font-weight: 550;
-  line-height: 1.35;
+  align-items: start;
+  justify-content: end;
+  gap: 1rem;
+  color: var(--lead);
+  font-size: 1.1rem;
+  line-height: 1.5;
   text-wrap: pretty;
 }
-.about-sand strong {
+.about-sand a {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  color: var(--ink);
   font-family: var(--face-serif);
-  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-size: clamp(2.2rem, 3.4vw, 3.1rem);
   font-style: italic;
-  font-weight: 400;
-  line-height: 1;
+  line-height: 1.05;
 }
 .about-sand svg {
+  flex: none;
   transition: translate 0.4s var(--out);
 }
 @media (hover: hover) {
-  .about-sand:hover svg {
+  .about-sand a:hover svg {
     translate: 6px 0;
   }
-  [dir="rtl"] .about-sand:hover svg {
+  [dir="rtl"] .about-sand a:hover svg {
     translate: -6px 0;
   }
 }
-@media (max-width: 899px) {
+@media (max-width: 1099px) {
   .about {
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-  }
-  .about > * {
-    border-radius: 24px;
+    --tall: clamp(330px, 50svh, 560px);
+    overflow-x: clip;
+    overflow-y: visible;
+    /* So the glass can turn past the text without being cut at the screen's edge. */
+    margin-inline: calc(-1 * clamp(1.25rem, 3.4vw, 3rem));
+    padding-inline: clamp(1.25rem, 3.4vw, 3rem);
+    grid-template: "me me" "head head" "checks glass" "hello hello" "sand sand" / minmax(0, 1fr) calc(var(--tall) * 0.47);
+    gap: 1.5rem clamp(1rem, 6vw, 4rem);
   }
   .about-me {
-    padding: 0 0 1.5rem;
+    margin-bottom: 2rem;
   }
-  .about-ci li {
-    padding-inline-end: 26%;
+  .about-checks {
+    display: contents;
   }
-  [dir="rtl"] .about-ci li {
-    padding: 0 0 0.8rem 26%;
+  .about-checks h3 {
+    grid-area: head;
+    max-width: none;
   }
-  .sieve {
-    width: 24%;
+  .about-checks ol {
+    grid-area: checks;
+    align-self: center;
+    margin: 0;
+  }
+  .about-hello {
+    margin-top: 2.5rem;
+  }
+  .about-sand {
+    margin-top: 2rem;
   }
 }
 
@@ -1104,6 +1157,10 @@
   margin-inline: auto;
   padding-inline: 1.25rem;
   pointer-events: none;
+  transition: transform 0.5s var(--out);
+}
+.case-bar[data-away]:not(:focus-within) {
+  transform: translateY(-140%);
 }
 .case-bar > * {
   border-radius: 999px;
@@ -1143,18 +1200,21 @@
   text-wrap: pretty;
 }
 .case-how,
-.case-detail {
+.case-detail > div,
+.case-result {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  align-items: center;
   gap: clamp(2rem, 6vw, 6rem);
+}
+.case-how {
+  align-items: center;
 }
 .case main > .case-how {
   padding-top: 0;
 }
 .case-how p,
 .case-detail p,
-.case-result > p:not([class]) {
+.case-result > div:first-child p {
   max-width: 46ch;
   margin-top: 1.25rem;
   font-size: clamp(1.15rem, 1.55vw, 1.4rem);
@@ -1226,8 +1286,12 @@
   border-radius: 32px;
   padding: clamp(2rem, 5vw, 5rem);
 }
+.case-detail > div p {
+  margin-top: 0;
+}
 .case-detail figure {
-  min-width: 0;
+  container-type: inline-size;
+  margin-top: clamp(2rem, 4.5vw, 4rem);
   overflow: hidden;
   border-radius: 18px;
   background: #0e0f13;
@@ -1248,14 +1312,9 @@
 }
 .case-detail .code {
   height: auto;
-  max-height: 560px;
   overflow: auto;
-  overscroll-behavior: contain;
-  padding: 1.4rem;
-  font-size: 0.92rem;
-}
-.case-result dl {
-  margin-top: clamp(2rem, 5svh, 3.25rem);
+  padding: clamp(1.1rem, 2.4cqi, 2rem);
+  font-size: clamp(0.8rem, (100cqi - 4.2rem) / (var(--cols) * 0.605), 1.12rem);
 }
 .case-result dt {
   color: var(--lead);
@@ -1318,15 +1377,16 @@
 }
 @media (max-width: 899px) {
   .case-how,
-  .case-detail {
+  .case-detail > div,
+  .case-result {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .case-detail > div {
+    gap: 1.25rem;
   }
   .case main > .case-detail {
     border-radius: 26px;
     padding: 2.2rem 1.25rem 1.25rem;
-  }
-  .case-detail .code {
-    font-size: 0.8rem;
   }
   .case-next {
     height: 600px;
@@ -1346,6 +1406,15 @@
   }
   .case-next .stage[data-code] {
     width: min(88%, 520px);
+  }
+}
+
+/* Too narrow for whole lines of code: they turn, instead of hiding their end. */
+@media (max-width: 1099px) {
+  .case-detail .code {
+    font-size: 0.84rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
   }
 }
 

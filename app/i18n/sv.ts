@@ -58,7 +58,8 @@ const sv: Dictionary = {
     ],
     spoken: ["Baskiska C1", "Spanska, modersmål", "Engelska C1"],
     certificates: "Certifikat på begäran",
-    sand: "Sanden och bokstäverna på omslaget är en 3D-scen som jag har programmerat från grunden, utan 3D-motor.",
+    sand: "Sanden, bokstäverna på omslaget och det här timglaset är 3D programmerad från grunden, utan motor.",
+    turn: "Vänd på timglaset",
     play: "Lek med sanden",
   },
   skills: {

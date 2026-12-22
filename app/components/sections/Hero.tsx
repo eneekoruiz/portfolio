@@ -65,7 +65,7 @@ export function Hero({ intro }: { intro: boolean }) {
           ))}
         </h1>
         <p data-cine-ui data-sand-calm className="hero-role">
-          {t.role}
+          {t.role.replace(/Full[ -]Stack/, (name) => name.replace(" ", "\u00a0").replace("-", "\u2011"))}
         </p>
       </div>
       <div data-cine-ui className="hero-actions">

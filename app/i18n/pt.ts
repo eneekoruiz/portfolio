@@ -58,7 +58,8 @@ const pt: Dictionary = {
     ],
     spoken: ["Basco C1", "Espanhol nativo", "Inglês C1"],
     certificates: "Certificados a pedido",
-    sand: "A areia e as letras da capa são uma cena 3D que programei de raiz, sem motor 3D.",
+    sand: "A areia, as letras da capa e esta ampulheta são 3D programado de raiz, sem nenhum motor.",
+    turn: "Virar a ampulheta",
     play: "Brincar com a areia",
   },
   skills: {

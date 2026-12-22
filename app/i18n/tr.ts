@@ -58,7 +58,8 @@ const tr: Dictionary = {
     ],
     spoken: ["Baskça C1", "İspanyolca ana dil", "İngilizce C1"],
     certificates: "Sertifikalar istek üzerine",
-    sand: "Kapaktaki kum ve harfler, 3B motoru kullanmadan sıfırdan yazdığım bir 3B sahne.",
+    sand: "Kum, kapaktaki harfler ve bu kum saati, motor kullanmadan sıfırdan yazılmış 3B çizimler.",
+    turn: "Kum saatini çevir",
     play: "Kumla oyna",
   },
   skills: {

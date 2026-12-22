@@ -58,7 +58,8 @@ const nl: Dictionary = {
     ],
     spoken: ["Baskisch C1", "Spaans, moedertaal", "Engels C1"],
     certificates: "Certificaten op aanvraag",
-    sand: "Het zand en de letters op de cover zijn een 3D-scène die ik van nul af heb geprogrammeerd, zonder 3D-engine.",
+    sand: "Het zand, de letters op de cover en deze zandloper zijn 3D, van nul af geprogrammeerd, zonder engine.",
+    turn: "Zandloper omdraaien",
     play: "Speel met het zand",
   },
   skills: {

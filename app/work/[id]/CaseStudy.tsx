@@ -11,6 +11,7 @@ import { useJourney } from "../../components/showcase/JourneyProvider";
 import { ProductStage } from "../../components/showcase/ProductStage";
 import { Stack } from "../../components/showcase/Stack";
 import { ProjectName } from "../../components/showcase/ProjectName";
+import { useAwayOnScroll } from "../../hooks/useAwayOnScroll";
 import { nextProject, PROJECTS, type ProjectId } from "../../data/showcase";
 import { SNIPPETS } from "../../data/snippets";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -52,6 +53,8 @@ function Next({ id }: { id: ProjectId }) {
 export function CaseStudy({ id }: { id: ProjectId }) {
   const { t } = useLocale();
   const journey = useJourney();
+  const barRef = useRef<HTMLElement>(null);
+  useAwayOnScroll(barRef);
   const { flow, file, kind, repo, stack, tone } = PROJECTS[id];
   const { problem, how, detail, result } = t.cases[id];
   const back = (event: MouseEvent) => {
@@ -62,7 +65,7 @@ export function CaseStudy({ id }: { id: ProjectId }) {
 
   return (
     <div className="case" style={{ "--tone": tone } as CSSProperties}>
-      <header className="case-bar">
+      <header ref={barRef} className="case-bar">
         <a href="/" className="tool" onClick={back}>
           <ArrowLeft size={18} aria-hidden="true" className="flip-rtl" />
           <span>{t.ui.back}</span>
@@ -105,22 +108,26 @@ export function CaseStudy({ id }: { id: ProjectId }) {
         </section>
 
         <section className="case-result">
-          <h2>{result.title}</h2>
-          <p>{result.text}</p>
-          <dl>
-            <dt>{t.projects[kind]}</dt>
-            <Stack as="dd" names={stack} />
-          </dl>
-          <p className="case-links">
-            <DemoLink id={id} className="pill pill-ink">
-              {t.projects.demo}
-            </DemoLink>
-            {repo && (
-              <a href={repo} target="_blank" rel="noopener noreferrer" className="pill pill-ghost">
-                {t.projects.code}
-              </a>
-            )}
-          </p>
+          <div>
+            <h2>{result.title}</h2>
+            <p>{result.text}</p>
+          </div>
+          <div>
+            <dl>
+              <dt>{t.projects[kind]}</dt>
+              <Stack as="dd" names={stack} />
+            </dl>
+            <p className="case-links">
+              <DemoLink id={id} className="pill pill-ink">
+                {t.projects.demo}
+              </DemoLink>
+              {repo && (
+                <a href={repo} target="_blank" rel="noopener noreferrer" className="pill pill-ghost">
+                  {t.projects.code}
+                </a>
+              )}
+            </p>
+          </div>
         </section>
       </main>
 

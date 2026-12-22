@@ -58,7 +58,8 @@ const es: Dictionary = {
     ],
     spoken: ["Euskera C1", "Español nativo", "Inglés C1"],
     certificates: "Certificados a petición",
-    sand: "La arena y las letras de la portada son una escena 3D que programé desde cero, sin ningún motor 3D.",
+    sand: "La arena, las letras de la portada y este reloj son 3D programado desde cero, sin ningún motor.",
+    turn: "Dar la vuelta al reloj de arena",
     play: "Jugar con la arena",
   },
   skills: {

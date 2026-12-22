@@ -58,7 +58,8 @@ const fr: Dictionary = {
     ],
     spoken: ["Basque C1", "Espagnol, langue maternelle", "Anglais C1"],
     certificates: "Certificats sur demande",
-    sand: "Le sable et les lettres de l’accueil sont une scène 3D que j’ai programmée de zéro, sans moteur 3D.",
+    sand: "Le sable, les lettres de l’accueil et ce sablier sont de la 3D programmée de zéro, sans aucun moteur.",
+    turn: "Retourner le sablier",
     play: "Jouer avec le sable",
   },
   skills: {

@@ -58,7 +58,8 @@ const vi: Dictionary = {
     ],
     spoken: ["Tiếng Basque C1", "Tiếng Tây Ban Nha bản ngữ", "Tiếng Anh C1"],
     certificates: "Chứng chỉ gửi khi có yêu cầu",
-    sand: "Cát và chữ ở trang bìa là một cảnh 3D tôi tự lập trình từ đầu, không dùng engine 3D nào.",
+    sand: "Cát, chữ ở trang bìa và chiếc đồng hồ cát này là 3D lập trình từ đầu, không dùng engine nào.",
+    turn: "Lật đồng hồ cát",
     play: "Chơi với cát",
   },
   skills: {

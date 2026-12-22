@@ -58,7 +58,8 @@ const ca: Dictionary = {
     ],
     spoken: ["Basc C1", "Castellà natiu", "Anglès C1"],
     certificates: "Certificats a petició",
-    sand: "La sorra i les lletres de la portada són una escena 3D que he programat des de zero, sense cap motor 3D.",
+    sand: "La sorra, les lletres de la portada i aquest rellotge són 3D programat des de zero, sense cap motor.",
+    turn: "Girar el rellotge de sorra",
     play: "Juga amb la sorra",
   },
   skills: {

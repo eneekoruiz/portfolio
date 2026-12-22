@@ -53,7 +53,9 @@ export interface Dictionary {
     /** Basque, Spanish, English. */
     spoken: readonly string[];
     certificates: string;
+    /** About the 3D of the page; `turn` is what tapping the hourglass does. */
     sand: string;
+    turn: string;
     play: string;
   };
   /** Backend, frontend, systems, data, AI. */

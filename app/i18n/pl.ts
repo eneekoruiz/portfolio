@@ -58,7 +58,8 @@ const pl: Dictionary = {
     ],
     spoken: ["Baskijski C1", "Hiszpański, ojczysty", "Angielski C1"],
     certificates: "Certyfikaty na życzenie",
-    sand: "Piasek i litery na okładce to scena 3D, którą zaprogramowałem od zera, bez silnika 3D.",
+    sand: "Piasek, litery na okładce i ta klepsydra to 3D zaprogramowane od zera, bez żadnego silnika.",
+    turn: "Odwróć klepsydrę",
     play: "Pobaw się piaskiem",
   },
   skills: {

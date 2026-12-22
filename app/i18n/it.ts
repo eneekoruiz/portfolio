@@ -58,7 +58,8 @@ const it: Dictionary = {
     ],
     spoken: ["Basco C1", "Spagnolo madrelingua", "Inglese C1"],
     certificates: "Certificati su richiesta",
-    sand: "La sabbia e le lettere della copertina sono una scena 3D che ho programmato da zero, senza motori 3D.",
+    sand: "La sabbia, le lettere della copertina e questa clessidra sono 3D programmato da zero, senza alcun motore.",
+    turn: "Capovolgi la clessidra",
     play: "Gioca con la sabbia",
   },
   skills: {
