@@ -24,7 +24,7 @@
   font-family: "Rubik Dirt";
   src: url("/fonts/rubik-dirt.woff2") format("woff2");
   font-display: swap;
-  unicode-range: U+20, U+27, U+2D, U+41-5A, U+B7, U+C0-C4, U+C7-CF, U+D1-D6,
+  unicode-range: U+20, U+24, U+26-27, U+2D, U+3F, U+41-5A, U+B7, U+C0-C4, U+C7-CF, U+D1-D6,
     U+D9-DC, U+106, U+110, U+11E, U+130, U+141, U+143, U+15A, U+15E, U+17B,
     U+1EC6, U+1EF0, U+2019;
 }
@@ -40,7 +40,7 @@
   src: url("/fonts/space-mono-bold.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
-  unicode-range: U+20, U+27, U+2D, U+45, U+49, U+4B, U+4E-4F, U+52, U+55, U+5A,
+  unicode-range: U+20, U+27, U+2D, U+30-39, U+45, U+49, U+4B, U+4E-4F, U+52, U+55, U+5A,
     U+61-7A, U+E0-E1, U+E3-E4, U+E7-EB, U+ED, U+F1-F4, U+F6, U+F9-FA, U+FC,
     U+2019;
 }

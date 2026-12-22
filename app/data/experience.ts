@@ -47,7 +47,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   es: {
     nav: "Experiencia",
     label: "Experiencia",
-    title: "Dónde he {trabajado}",
+    title: "{Experiencia}",
     internRole: "Desarrollador Full Stack · Prácticas",
     internDesc:
       "Startup de software de gestión para estudios de música. El equipo técnico éramos mi tutor y yo, así que trabajé en todas las capas: frontend en React, backend en Supabase y base de datos PostgreSQL, donde diseñé tablas y consultas para nuevas funcionalidades.",
@@ -63,7 +63,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   en: {
     nav: "Experience",
     label: "Experience",
-    title: "Where I’ve worked.",
+    title: "{Experience}",
     internRole: "Full Stack Developer · Internship",
     internDesc:
       "A startup building management software for music studios. The tech team was my tutor and me, so I worked across every layer: React on the frontend, Supabase on the backend and a PostgreSQL database, where I designed tables and queries for new features.",
@@ -79,7 +79,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   eu: {
     nav: "Esperientzia",
     label: "Esperientzia",
-    title: "Non lan egin dudan.",
+    title: "{Esperientzia}",
     internRole: "Full Stack garatzailea · Praktikak",
     internDesc:
       "Musika-estudioentzako kudeaketa-softwarea egiten duen startup bat. Talde teknikoa nire tutorea eta biok ginen, beraz geruza guztietan lan egin nuen: frontend-a React-en, backend-a Supabase-n eta PostgreSQL datu-basea, non funtzionalitate berrietarako taulak eta kontsultak diseinatu nituen.",
@@ -95,7 +95,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   fr: {
     nav: "Expérience",
     label: "Expérience",
-    title: "Là où j’ai travaillé.",
+    title: "{Expérience}",
     internRole: "Développeur Full Stack · Stage",
     internDesc:
       "Une startup qui développe un logiciel de gestion pour studios de musique. L’équipe technique, c’était mon tuteur et moi : j’ai donc travaillé sur toutes les couches, le frontend en React, le backend sur Supabase et la base PostgreSQL, où j’ai conçu des tables et des requêtes pour de nouvelles fonctionnalités.",
@@ -111,7 +111,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   it: {
     nav: "Esperienza",
     label: "Esperienza",
-    title: "Dove ho lavorato.",
+    title: "{Esperienza}",
     internRole: "Sviluppatore Full Stack · Tirocinio",
     internDesc:
       "Una startup che sviluppa software gestionale per studi musicali. Il team tecnico eravamo il mio tutor e io, quindi ho lavorato su tutti i livelli: frontend in React, backend su Supabase e database PostgreSQL, dove ho progettato tabelle e query per nuove funzionalità.",
@@ -127,7 +127,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   de: {
     nav: "Erfahrung",
     label: "Erfahrung",
-    title: "Wo ich gearbeitet habe.",
+    title: "{Erfahrung}",
     internRole: "Full-Stack-Entwickler · Praktikum",
     internDesc:
       "Ein Startup, das Verwaltungssoftware für Musikstudios entwickelt. Das Tech-Team bestand aus meinem Betreuer und mir, also habe ich auf allen Ebenen gearbeitet: Frontend mit React, Backend mit Supabase und eine PostgreSQL-Datenbank, für die ich Tabellen und Abfragen für neue Funktionen entworfen habe.",
@@ -143,7 +143,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   pt: {
     nav: "Experiência",
     label: "Experiência",
-    title: "Onde trabalhei.",
+    title: "{Experiência}",
     internRole: "Desenvolvedor Full Stack · Estágio",
     internDesc:
       "Uma startup de software de gestão para estúdios de música. A equipa técnica éramos o meu orientador e eu, por isso trabalhei em todas as camadas: frontend em React, backend em Supabase e base de dados PostgreSQL, onde desenhei tabelas e consultas para novas funcionalidades.",
@@ -159,7 +159,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   ca: {
     nav: "Experiència",
     label: "Experiència",
-    title: "On he treballat.",
+    title: "{Experiència}",
     internRole: "Desenvolupador Full Stack · Pràctiques",
     internDesc:
       "Una startup de programari de gestió per a estudis de música. L’equip tècnic érem el meu tutor i jo, així que vaig treballar en totes les capes: frontend en React, backend a Supabase i base de dades PostgreSQL, on vaig dissenyar taules i consultes per a noves funcionalitats.",
@@ -175,7 +175,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   gl: {
     nav: "Experiencia",
     label: "Experiencia",
-    title: "Onde traballei.",
+    title: "{Experiencia}",
     internRole: "Desenvolvedor Full Stack · Prácticas",
     internDesc:
       "Unha startup de software de xestión para estudos de música. O equipo técnico eramos o meu titor e mais eu, así que traballei en todas as capas: frontend en React, backend en Supabase e base de datos PostgreSQL, onde deseñei táboas e consultas para novas funcionalidades.",
@@ -191,7 +191,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   ja: {
     nav: "経験",
     label: "経験",
-    title: "これまでの仕事。",
+    title: "{経験}",
     internRole: "フルスタック開発者 · インターンシップ",
     internDesc:
       "音楽スタジオ向け管理ソフトウェアのスタートアップ。技術チームは指導担当者と私の二人だけだったので、全レイヤーを担当しました。フロントエンドは React、バックエンドは Supabase、データベースは PostgreSQL で、新機能のためのテーブルとクエリを設計しました。",
@@ -207,7 +207,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   zh: {
     nav: "经历",
     label: "经历",
-    title: "我的工作经历。",
+    title: "{工作经历}",
     internRole: "全栈开发者 · 实习",
     internDesc:
       "一家为音乐工作室开发管理软件的初创公司。技术团队只有我的导师和我，所以我参与了每一层：前端用 React，后端用 Supabase，数据库用 PostgreSQL，并为新功能设计了数据表和查询。",
@@ -223,7 +223,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   ar: {
     nav: "الخبرة",
     label: "الخبرة",
-    title: "أين عملت.",
+    title: "{الخبرة}",
     internRole: "مطور ويب متكامل · تدريب",
     internDesc:
       "شركة ناشئة تطوّر برنامج إدارة لاستوديوهات الموسيقى. كان الفريق التقني مكوّنًا من مشرفي وأنا، لذا عملت على كل الطبقات: الواجهة الأمامية بـ React، والخلفية على Supabase، وقاعدة بيانات PostgreSQL حيث صمّمت جداول واستعلامات لميزات جديدة.",
@@ -239,7 +239,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   ru: {
     nav: "Опыт",
     label: "Опыт",
-    title: "Где я работал.",
+    title: "{Опыт}",
     internRole: "Full Stack разработчик · Стажировка",
     internDesc:
       "Стартап, который делает систему управления для музыкальных студий. Технической командой были мой куратор и я, поэтому я работал на всех уровнях: фронтенд на React, бэкенд на Supabase и база данных PostgreSQL, где я проектировал таблицы и запросы для новых функций.",
@@ -255,7 +255,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   ko: {
     nav: "경력",
     label: "경력",
-    title: "일해 온 곳.",
+    title: "{경력}",
     internRole: "풀스택 개발자 · 인턴십",
     internDesc:
       "음악 스튜디오용 관리 소프트웨어를 만드는 스타트업. 기술 팀은 지도 담당자와 저 둘뿐이어서 모든 계층을 맡았습니다. 프런트엔드는 React, 백엔드는 Supabase, 데이터베이스는 PostgreSQL이며 새 기능을 위한 테이블과 쿼리를 설계했습니다.",
@@ -271,7 +271,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   hi: {
     nav: "अनुभव",
     label: "अनुभव",
-    title: "मैंने कहाँ काम किया है।",
+    title: "{अनुभव}",
     internRole: "फुल स्टैक डेवलपर · इंटर्नशिप",
     internDesc:
       "संगीत स्टूडियो के लिए मैनेजमेंट सॉफ़्टवेयर बनाने वाला एक स्टार्टअप। टेक टीम में मेरे मेंटर और मैं ही थे, इसलिए मैंने हर लेयर पर काम किया: फ्रंटएंड React में, बैकएंड Supabase पर और PostgreSQL डेटाबेस, जिसमें मैंने नई सुविधाओं के लिए टेबल और क्वेरी डिज़ाइन कीं।",
@@ -287,7 +287,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   tr: {
     nav: "Deneyim",
     label: "Deneyim",
-    title: "Nerelerde çalıştım.",
+    title: "{Deneyim}",
     internRole: "Full Stack Geliştirici · Staj",
     internDesc:
       "Müzik stüdyoları için yönetim yazılımı geliştiren bir girişim. Teknik ekip danışmanım ve benden oluşuyordu, bu yüzden her katmanda çalıştım: React ile frontend, Supabase ile backend ve yeni özellikler için tablo ve sorgular tasarladığım PostgreSQL veritabanı.",
@@ -303,7 +303,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   nl: {
     nav: "Ervaring",
     label: "Ervaring",
-    title: "Waar ik heb gewerkt.",
+    title: "{Ervaring}",
     internRole: "Full Stack Ontwikkelaar · Stage",
     internDesc:
       "Een startup die beheersoftware voor muziekstudio’s bouwt. Het techteam bestond uit mijn begeleider en mij, dus werkte ik aan elke laag: frontend in React, backend op Supabase en een PostgreSQL-database, waarvoor ik tabellen en queries voor nieuwe functies ontwierp.",
@@ -319,7 +319,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   sv: {
     nav: "Erfarenhet",
     label: "Erfarenhet",
-    title: "Där jag har jobbat.",
+    title: "{Erfarenhet}",
     internRole: "Fullstack-utvecklare · Praktik",
     internDesc:
       "En startup som bygger administrationsprogram för musikstudior. Tekniska teamet var min handledare och jag, så jag jobbade i alla lager: frontend i React, backend på Supabase och en PostgreSQL-databas där jag designade tabeller och frågor för nya funktioner.",
@@ -335,7 +335,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   pl: {
     nav: "Doświadczenie",
     label: "Doświadczenie",
-    title: "Gdzie pracowałem.",
+    title: "{Doświadczenie}",
     internRole: "Full Stack Developer · Staż",
     internDesc:
       "Startup tworzący oprogramowanie do zarządzania studiami muzycznymi. Zespół techniczny to był mój opiekun i ja, więc pracowałem na każdej warstwie: frontend w React, backend w Supabase i baza PostgreSQL, w której projektowałem tabele i zapytania do nowych funkcji.",
@@ -351,7 +351,7 @@ export const EXPERIENCE: Record<Lang, ExperienceCopy> = {
   vi: {
     nav: "Kinh nghiệm",
     label: "Kinh nghiệm",
-    title: "Nơi tôi đã làm việc.",
+    title: "{Kinh nghiệm}",
     internRole: "Lập trình viên Full Stack · Thực tập",
     internDesc:
       "Một startup làm phần mềm quản lý cho phòng thu âm nhạc. Đội kỹ thuật chỉ có người hướng dẫn và tôi, nên tôi làm ở mọi tầng: frontend bằng React, backend trên Supabase và cơ sở dữ liệu PostgreSQL, nơi tôi thiết kế bảng và truy vấn cho tính năng mới.",
