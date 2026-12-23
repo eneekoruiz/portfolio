@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { useMotionPolicy } from "../../hooks/useMotionEnabled";
+import { beforehand } from "../../lib/first-sight";
 import { sandTitle } from "../../lib/sand/title";
 import { plainTitle, stoneWidth, titleWords } from "../../lib/titles";
+import { useIntro } from "../IntroProvider";
 import { titleLetters } from "./SandField";
 import { TitleWords } from "./TitleWords";
 
@@ -30,20 +32,32 @@ export function SandTitle({
     enabledRef.current = enabled;
   }, [enabled]);
 
+  const { playing } = useIntro();
   useEffect(() => {
     const root = rootRef.current;
     const host = hostRef.current;
     const title = titleRef.current;
     if (!root || !host || !title) return;
-    return sandTitle({
-      root,
-      host,
-      title,
-      letters: titleLetters(title),
-      animate: allowed,
-      moving: () => enabledRef.current,
+    // Out of sight until its entrance.
+    title.toggleAttribute("data-waiting", allowed);
+    // The opening covers the page and needs the whole machine for itself.
+    if (playing) return;
+    let leave: (() => void) | undefined;
+    const cancel = beforehand(root, () => {
+      leave = sandTitle({
+        root,
+        host,
+        title,
+        letters: titleLetters(title),
+        animate: allowed,
+        moving: () => enabledRef.current,
+      });
     });
-  }, [allowed, text]);
+    return () => {
+      cancel();
+      leave?.();
+    };
+  }, [allowed, playing, text]);
 
   const words = titleWords(text);
   const big = words.filter(({ accent }) => accent);

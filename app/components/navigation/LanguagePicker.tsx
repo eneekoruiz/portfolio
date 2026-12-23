@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Check, ChevronDown } from "lucide-react";
-import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
+import { useScrollLock } from "../../hooks/useScrollLock";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 import { LANG_LABELS, LANGS } from "../../i18n/config";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -12,7 +12,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 function Panel({ top, edge, onClose }: { top: number; edge: number; onClose: () => void }) {
   const { lang, t, setLang } = useLocale();
   const panel = useFocusTrap(true);
-  useBodyScrollLock(true);
+  useScrollLock(true);
 
   useEffect(() => {
     panel.current?.querySelector<HTMLElement>("[aria-current]")?.focus({ preventScroll: true });

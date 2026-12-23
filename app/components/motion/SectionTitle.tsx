@@ -36,6 +36,9 @@ export function SectionTitle({
     let tl: gsap.core.Timeline | null = null;
     const stop = onFirstSight(title, 0.9, () => {
       title.dataset.seen = "";
+      // Read every letter before writing to any: GSAP reads each one as it
+      // reaches it, and after a write that restyles the title every time.
+      for (const letter of letters) gsap.getProperty(letter, "x");
       tl = gsap.timeline({
         onComplete: () => void gsap.set(letters, { clearProps: "all" }),
       });

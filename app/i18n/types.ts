@@ -44,7 +44,7 @@ export interface Dictionary {
     waking: string;
   };
   repos: { open: string; live: string; empty: string; more: string; error: string };
-  experience: { role: string; text: string; clients: string };
+  experience: { role: string; when: string; text: string; clients: string; clientsWhen: string };
   about: {
     text: string;
     ci: string;

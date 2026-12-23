@@ -43,8 +43,10 @@ const de: Dictionary = {
   },
   experience: {
     role: "Full-Stack-Entwickler · Praktikum",
+    when: "Mai–August 2026",
     text: "Ein Startup, das Verwaltungssoftware für Musikstudios entwickelt. Das Tech-Team bestand aus meinem Betreuer und mir, also habe ich auf allen Ebenen gearbeitet: Frontend mit React, Backend mit Supabase und eine PostgreSQL-Datenbank, für die ich Tabellen und Abfragen für neue Funktionen entworfen habe.",
     clients: "Kundenprojekte",
+    clientsWhen: "April–August 2026",
   },
   about: {
     text: "Im März 2027 schließe ich mein Informatikstudium an der UPV/EHU ab. Bis dahin habe ich in einem Startup gearbeitet, Websites für fünf Kunden gebaut und die App entwickelt, mit der ich meinen Tag organisiere.",

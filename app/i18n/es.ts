@@ -43,8 +43,10 @@ const es: Dictionary = {
   },
   experience: {
     role: "Desarrollador Full Stack · Prácticas",
+    when: "mayo–agosto de 2026",
     text: "Startup de software de gestión para estudios de música. El equipo técnico éramos mi tutor y yo, así que trabajé en todas las capas: frontend en React, backend en Supabase y base de datos PostgreSQL, donde diseñé tablas y consultas para nuevas funcionalidades.",
     clients: "Proyectos para clientes",
+    clientsWhen: "abril–agosto de 2026",
   },
   about: {
     text: "Termino Ingeniería Informática en la UPV/EHU en marzo de 2027. Mientras tanto he pasado por una startup, he hecho webs para cinco clientes y me he construido la app con la que organizo mi día.",

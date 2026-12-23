@@ -15,7 +15,7 @@ import {
 import { usePathname, useRouter } from "next/navigation";
 import { PROJECTS, type ProjectId } from "../../data/showcase";
 import { useMotionEnabled } from "../../hooks/useMotionEnabled";
-import { lockBodyScroll } from "../../lib/body-scroll-lock";
+import { lockScroll } from "../../lib/scroll-lock";
 import { getReturnPoint, setReturnPoint } from "../../lib/return-point";
 import { CaseHero } from "./CaseHero";
 
@@ -210,7 +210,7 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
     let over = false;
     let timers: ReturnType<typeof setTimeout>[] = [];
     let playing: Animation[] = [];
-    const unlock = lockBodyScroll({ pauseMotion: false });
+    const unlock = lockScroll();
     const finish = () => {
       if (over) return;
       over = true;

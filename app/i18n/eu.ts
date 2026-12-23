@@ -44,8 +44,10 @@ const eu: Dictionary = {
   },
   experience: {
     role: "Full Stack garatzailea · Praktikak",
+    when: "2026ko maiatza–abuztua",
     text: "Musika-estudioentzako kudeaketa-softwarea egiten duen startup bat. Talde teknikoa nire tutorea eta biok ginen, beraz geruza guztietan lan egin nuen: frontend-a React-en, backend-a Supabase-n eta PostgreSQL datu-basea, non funtzionalitate berrietarako taulak eta kontsultak diseinatu nituen.",
     clients: "Bezeroentzako proiektuak",
+    clientsWhen: "2026ko apirila–abuztua",
   },
   about: {
     text: "2027ko martxoan amaituko dut Informatika Ingeniaritzako Gradua UPV/EHUn. Bitartean, startup batean aritu naiz, bost bezerorentzako webguneak egin ditut eta nire eguna antolatzeko erabiltzen dudan aplikazioa sortu dut.",

@@ -20,13 +20,12 @@ export function useHeroCamera(heroRef: RefObject<HTMLElement | null>, enabled: b
     if (!enabled || !hero) return;
     const ui = Array.from(hero.querySelectorAll<HTMLElement>("[data-cine-ui]"));
     const away = new SpringValue(0, 90, 19);
-    const height = () => getHeroStage()?.height || window.innerHeight;
-    const target = () => Math.max(0, Math.min(1, window.scrollY / height()));
     let shown = 1;
 
     const drive = (seconds: number) => {
       const stage = getHeroStage();
       if (!stage) return false;
+      away.target = Math.max(0, Math.min(1, window.scrollY / Math.max(1, stage.height)));
       if (seconds > 1) away.snap(away.target);
       else away.step(seconds);
       const p = away.value;
@@ -48,21 +47,16 @@ export function useHeroCamera(heroRef: RefObject<HTMLElement | null>, enabled: b
 
     const attach = () => {
       const stage = getHeroStage();
-      if (stage) stage.drive = drive;
-    };
-    const onScroll = () => {
-      away.target = target();
-      const stage = getHeroStage();
-      if (!stage) return;
-      if (stage.drive !== drive) attach();
+      // Once the hero is far behind there is nothing to do, and just asking
+      // where the page is has a cost in the middle of a scroll.
+      if (!stage?.near) return;
+      stage.drive = drive;
       stage.wake();
     };
-    away.snap(target());
     attach();
-    getHeroStage()?.wake();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", attach, { passive: true });
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", attach);
       const stage = getHeroStage();
       if (stage?.drive === drive) {
         stage.drive = null;

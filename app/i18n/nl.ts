@@ -43,8 +43,10 @@ const nl: Dictionary = {
   },
   experience: {
     role: "Full Stack Ontwikkelaar · Stage",
+    when: "mei–augustus 2026",
     text: "Een startup die beheersoftware voor muziekstudio’s bouwt. Het techteam bestond uit mijn begeleider en mij, dus werkte ik aan elke laag: frontend in React, backend op Supabase en een PostgreSQL-database, waarvoor ik tabellen en queries voor nieuwe functies ontwierp.",
     clients: "Klantprojecten",
+    clientsWhen: "april–augustus 2026",
   },
   about: {
     text: "In maart 2027 rond ik mijn studie Informatica aan de UPV/EHU af. Intussen heb ik bij een startup gewerkt, websites voor vijf klanten gebouwd en de app gemaakt waarmee ik mijn dag plan.",

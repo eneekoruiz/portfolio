@@ -43,8 +43,10 @@ const sv: Dictionary = {
   },
   experience: {
     role: "Fullstack-utvecklare · Praktik",
+    when: "maj–augusti 2026",
     text: "En startup som bygger administrationsprogram för musikstudior. Tekniska teamet var min handledare och jag, så jag jobbade i alla lager: frontend i React, backend på Supabase och en PostgreSQL-databas där jag designade tabeller och frågor för nya funktioner.",
     clients: "Kundprojekt",
+    clientsWhen: "april–augusti 2026",
   },
   about: {
     text: "I mars 2027 avslutar jag min utbildning i datateknik vid UPV/EHU. Under tiden har jag jobbat på en startup, byggt webbplatser åt fem kunder och gjort appen som jag planerar min dag med.",

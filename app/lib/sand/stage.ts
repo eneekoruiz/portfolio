@@ -1,4 +1,4 @@
-import { isOverlayOpen } from "../body-scroll-lock";
+import { isOverlayOpen } from "../scroll-lock";
 import { SpringValue } from "../spring";
 import { buildField, readGlyphs, type LetterField } from "./field";
 import { Painter, borrow, giveBack, type Holder, type Vec3 } from "./painter";

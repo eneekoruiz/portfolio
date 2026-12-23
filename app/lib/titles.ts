@@ -16,9 +16,12 @@ const JOINED = /[\u0590-\u08ff\u0900-\u0dff]/u;
 
 export function letterUnits(word: string): string[] {
   if (JOINED.test(word)) return [word];
-  if (typeof Intl.Segmenter !== "function") return Array.from(word);
+  const whole = word.normalize("NFC");
+  // Only accents that do not fuse with their letter need the segmenter, which
+  // is slow to start.
+  if (!/\p{M}/u.test(whole) || typeof Intl.Segmenter !== "function") return Array.from(whole);
   return Array.from(
-    new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(word),
+    new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(whole),
     (part) => part.segment,
   );
 }

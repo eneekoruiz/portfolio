@@ -118,6 +118,16 @@ body {
   mix-blend-mode: normal;
 }
 
+/* ── Over the page: a finger on these never moves what is behind them ── */
+.cinematic-overture,
+.journey,
+.veil,
+.search,
+.live-modal-bar,
+.live-modal-wait {
+  touch-action: none;
+}
+
 /* ── Without movement ── */
 html[data-motion="off"] :is(*, *::before, *::after) {
   animation: none !important;

@@ -43,8 +43,10 @@ const en: Dictionary = {
   },
   experience: {
     role: "Full Stack Developer · Internship",
+    when: "May–August 2026",
     text: "A startup building management software for music studios. The tech team was my tutor and me, so I worked across every layer: React on the frontend, Supabase on the backend and a PostgreSQL database, where I designed tables and queries for new features.",
     clients: "Client projects",
+    clientsWhen: "April–August 2026",
   },
   about: {
     text: "I finish my Computer Engineering degree at the UPV/EHU in March 2027. Meanwhile I’ve worked at a startup, built websites for five clients and made the app I run my own day with.",

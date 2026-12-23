@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, type CSSProperties } from "react";
 import gsap from "gsap";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { lockBodyScroll } from "../../lib/body-scroll-lock";
+import { lockScroll } from "../../lib/scroll-lock";
 import { playFilm, type Playing } from "../../lib/sand/film";
 import { heroStage, type Letter } from "../../lib/sand/stage";
 import { useMotionPolicy } from "../../hooks/useMotionEnabled";
@@ -84,12 +84,12 @@ export function CinematicOverture({ onComplete }: { onComplete: () => void }) {
       onCompleteRef.current();
       return;
     }
-    // The page behind keeps its motion on: switching it off and on again
-    // restyles the whole page, and that hitch would land mid-shot.
-    const unlock = lockBodyScroll({ pauseMotion: false });
     const restoration = history.scrollRestoration;
     history.scrollRestoration = "manual";
     if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
+    // The page behind keeps its motion on: switching it off and on again
+    // restyles the whole page, and that hitch would land mid-shot.
+    const unlock = lockScroll();
 
     let film: Playing | null = null;
     let over = false;

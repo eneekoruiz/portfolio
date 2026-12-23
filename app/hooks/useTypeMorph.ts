@@ -2,7 +2,7 @@
 
 import { useEffect, type RefObject } from "react";
 import { FACES, loadFace, type FaceId } from "../lib/name-faces";
-import { isOverlayOpen } from "../lib/body-scroll-lock";
+import { isOverlayOpen } from "../lib/scroll-lock";
 import { getHeroStage, type StagedTitle } from "../lib/sand/stage";
 import gsap from "gsap";
 import {

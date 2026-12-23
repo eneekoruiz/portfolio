@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { createPortal } from "react-dom";
 import { ArrowUpRight, X } from "lucide-react";
 import { PROJECTS, wakeGame, type ProjectId } from "../../data/showcase";
-import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
+import { useScrollLock } from "../../hooks/useScrollLock";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 import { useMotionEnabled } from "../../hooks/useMotionEnabled";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -36,7 +36,7 @@ export function LiveModal({
   const [loaded, setLoaded] = useState(false);
   const [slow, setSlow] = useState(false);
   const closing = useRef(false);
-  useBodyScrollLock(true);
+  useScrollLock(true);
 
   /** The dialog squeezed into the screen it came from. */
   const folded = useCallback((): Keyframe => {

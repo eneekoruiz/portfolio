@@ -73,7 +73,6 @@ export function sandTitle(o: SandTitleOptions): () => void {
     addRise(tl, stage, stage.letters, 0.1, undefined, 0.75);
   };
 
-  if (animate) title.dataset.waiting = "";
   void stage.setTitle(title, letters).then(() => {
     if (dead) return;
     if (animate) {

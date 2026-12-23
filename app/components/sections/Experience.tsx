@@ -10,21 +10,6 @@ import { ProjectName } from "../showcase/ProjectName";
 import { ProductStage } from "../showcase/ProductStage";
 import { Section } from "./Section";
 
-/** From one month to another, the way each language says it. */
-function Period({ from, to }: { from: string; to: string }) {
-  const { lang } = useLocale();
-  const text = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric", timeZone: "UTC" }).formatRange(
-    new Date(from),
-    new Date(to),
-  );
-  // The server and the browser may not agree on a space.
-  return (
-    <span className="period" suppressHydrationWarning>
-      {text}
-    </span>
-  );
-}
-
 /**
  * One client. Closed, only the edge with its name shows, like the spine of a
  * book on a shelf; open, it is a card like the ones of my own projects.
@@ -83,14 +68,14 @@ export function Experience() {
         <div>
           <p className="job-role">
             {t.experience.role}
-            <Period from="2026-05-01" to="2026-08-01" />
+            <span className="period">{t.experience.when}</span>
           </p>
           <p className="job-text">{t.experience.text}</p>
         </div>
       </article>
       <header className="deck-head">
         <h3>{t.experience.clients}</h3>
-        <Period from="2026-04-01" to="2026-08-01" />
+        <span className="period">{t.experience.clientsWhen}</span>
       </header>
       <div className="deck" data-first={open === 0 ? "" : undefined} style={{ "--open": open } as CSSProperties}>
         {CLIENTS.map((id, i) => (

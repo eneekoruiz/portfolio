@@ -43,8 +43,10 @@ const vi: Dictionary = {
   },
   experience: {
     role: "Lập trình viên Full Stack · Thực tập",
+    when: "tháng 5 – tháng 8 năm 2026",
     text: "Một startup làm phần mềm quản lý cho phòng thu âm nhạc. Đội kỹ thuật chỉ có người hướng dẫn và tôi, nên tôi làm ở mọi tầng: frontend bằng React, backend trên Supabase và cơ sở dữ liệu PostgreSQL, nơi tôi thiết kế bảng và truy vấn cho tính năng mới.",
     clients: "Dự án cho khách hàng",
+    clientsWhen: "tháng 4 – tháng 8 năm 2026",
   },
   about: {
     text: "Tháng 3/2027 tôi hoàn thành chương trình Kỹ thuật Máy tính tại UPV/EHU. Trong thời gian đó tôi đã làm việc ở một startup, làm website cho năm khách hàng và tự viết ứng dụng để sắp xếp ngày của mình.",

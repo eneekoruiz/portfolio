@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { X } from "lucide-react";
 import { SECTIONS } from "../../data/sections";
-import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
+import { useScrollLock } from "../../hooks/useScrollLock";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { MotionToggle } from "./MotionToggle";
@@ -13,7 +13,7 @@ import { ThemeToggle } from "./ThemeToggle";
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useLocale();
   const sheet = useFocusTrap(open);
-  useBodyScrollLock(open);
+  useScrollLock(open);
 
   useEffect(() => {
     if (!open) return;

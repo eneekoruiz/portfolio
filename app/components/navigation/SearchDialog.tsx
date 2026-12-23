@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { SECTIONS } from "../../data/sections";
 import { CLIENTS, PROJECTS, REEL } from "../../data/showcase";
-import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
+import { useScrollLock } from "../../hooks/useScrollLock";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 import { LANG_LABELS, LANGS } from "../../i18n/config";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -44,7 +44,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
   const input = useRef<HTMLInputElement>(null);
   const options = useRef<HTMLDivElement>(null);
   const dialog = useFocusTrap(true);
-  useBodyScrollLock(true);
+  useScrollLock(true);
   useEffect(() => input.current?.focus({ preventScroll: true }), []);
 
   const groups = useMemo<{ label: string; entries: Entry[] }[]>(

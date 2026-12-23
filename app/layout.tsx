@@ -31,15 +31,18 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = { themeColor: "#f2efe8", colorScheme: "light dark" };
 
-/** Little memory, or ?lite=1: the site loads without its heavy scenes. */
-const LITE = `
+/**
+ * Before the first paint: little memory, or ?lite=1, loads the site without
+ * its heavy scenes, and whoever asked for less movement gets none.
+ */
+const FIRST = `
 (function () {
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   try {
     if (new URLSearchParams(location.search).get("lite") === "1") localStorage.setItem("lite", "1");
-    if (localStorage.getItem("lite") !== "1" && !(navigator.deviceMemory <= 1)) return;
-    window.__LITE = true;
-    document.documentElement.setAttribute("data-lite", "1");
+    if (localStorage.getItem("lite") === "1" || navigator.deviceMemory <= 1) still = window.__LITE = true;
   } catch (e) {}
+  if (still) document.documentElement.setAttribute("data-motion", "off");
 })();`;
 
 /** Without JavaScript nothing waits for an entrance that will never come. */
@@ -52,7 +55,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const { lang, t } = await getLocale();
 
   return (
-    <html lang={lang} dir={dirOf(lang)} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={lang} dir={dirOf(lang)} data-motion="on" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {["roboto-flex-latin", "instrument-serif-italic"].map((font) => (
           <link
@@ -70,7 +73,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(lang, t)) }}
         />
-        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: LITE }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: FIRST }} />
         <noscript>
           <style nonce={nonce} dangerouslySetInnerHTML={{ __html: NO_SCRIPT }} />
         </noscript>

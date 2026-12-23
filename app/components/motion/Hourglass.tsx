@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type MouseEvent } from "react";
 import { useMotionPolicy } from "../../hooks/useMotionEnabled";
-import { isOverlayOpen } from "../../lib/body-scroll-lock";
+import { isOverlayOpen } from "../../lib/scroll-lock";
 import { onFirstSight } from "../../lib/first-sight";
 import { Hourglass as Glass } from "../../lib/sand/hourglass";
 import { HourglassPainter } from "../../lib/sand/hourglass-painter";

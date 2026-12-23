@@ -43,8 +43,10 @@ const tr: Dictionary = {
   },
   experience: {
     role: "Full Stack Geliştirici · Staj",
+    when: "Mayıs–Ağustos 2026",
     text: "Müzik stüdyoları için yönetim yazılımı geliştiren bir girişim. Teknik ekip danışmanım ve benden oluşuyordu, bu yüzden her katmanda çalıştım: React ile frontend, Supabase ile backend ve yeni özellikler için tablo ve sorgular tasarladığım PostgreSQL veritabanı.",
     clients: "Müşteri projeleri",
+    clientsWhen: "Nisan–Ağustos 2026",
   },
   about: {
     text: "UPV/EHU’daki Bilgisayar Mühendisliği eğitimimi Mart 2027’de bitiriyorum. Bu arada bir startup’ta çalıştım, beş müşteri için web sitesi yaptım ve günümü planladığım uygulamayı geliştirdim.",
