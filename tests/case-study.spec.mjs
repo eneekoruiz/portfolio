@@ -12,7 +12,9 @@ test("every project has its case study, and one leads to the next", async ({ pag
       expect(response.status(), id).toBe(200);
       expect(await page.title(), id).toContain(await page.locator("h1").textContent());
       // The problem, how it works, the detail with its code and how it ended.
-      await expect(page.locator("main h2"), id).toHaveCount(4);
+      // Three of them have a piece of their own as well.
+      const own = ["recordatorios", "passwordmanager", "tabs"].includes(id);
+      await expect(page.locator("main h2"), id).toHaveCount(own ? 5 : 4);
       await expect(page.locator(".case-detail code"), id).not.toBeEmpty();
       // Rides24 is a desktop app; the clients' code belongs to them.
       const hero = page.locator(".case-hero-links");

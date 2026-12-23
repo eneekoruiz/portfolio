@@ -61,6 +61,8 @@ float hash(vec3 p) {
 }
 void main() {
   vec3 n = normalize(vNormal);
+  // The inside of the tubes would show where they fade out.
+  if (n.z < -0.15) discard;
   vec3 color = mix(uColor[0], uColor[1], step(0.5, vOther));
   float light = max(dot(n, normalize(vec3(-0.5, -0.62, 0.6))), 0.0);
   float shine = pow(max(dot(n, normalize(vec3(-0.3, -0.42, 0.86))), 0.0), 26.0);

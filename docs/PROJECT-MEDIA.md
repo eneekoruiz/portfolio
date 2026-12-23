@@ -13,6 +13,6 @@ Cada proyecto publicado tiene dos capturas en `public/projects/`: `<id>.jpg` (or
 
 Rides24 es una aplicación de escritorio en Java: en su lugar se enseña un fragmento de su código (`app/data/snippets.ts`).
 
-`node scripts/capture-project-previews.mjs [id…]` vuelve a hacer las de las webs que se ven sin cuenta. Las demás necesitan las simulaciones de la tabla.
+`node scripts/capture-project-previews.mjs [id…]` vuelve a hacer las de las webs que se ven sin cuenta. Las demás necesitan las simulaciones de la tabla. Las de móvil llevan arriba la barra de estado de un teléfono, que añade `scripts/status-bar.mjs`.
 
 `public/og.jpg` (1200 × 630) es un fotograma de la portada con el nombre en una sola línea.
