@@ -1,0 +1,115 @@
+/* ── Titles ─────────────────────────────────────────────────────────────────
+   One voice: the serif italic, with one word in another face (lib/titles).
+   Letters are inline blocks so each can move by itself; the space between
+   them is a margin, not letter-spacing, so it is the same in every browser. */
+.title-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.title-letter {
+  display: inline-block;
+  margin-inline-end: -0.02em;
+}
+.section-title {
+  margin: 0;
+  max-width: 100%;
+  font-family: var(--face-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.7rem, 7.4vw, 6.4rem);
+  line-height: 0.98;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.section-title [data-accent] {
+  font-family: var(--face-stone);
+  font-style: normal;
+  font-size: 0.88em;
+  text-transform: uppercase;
+}
+.section-title [data-accent] .title-letter {
+  margin-inline-end: 0.012em;
+}
+/* Out of sight until its entrance, so it never flashes in whole first. */
+[data-waiting] .title-letter {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-waiting] .title-letter {
+    opacity: 1;
+  }
+}
+
+/* ── Titles on the sand (SandTitle, lib/sand/title) ── */
+.sand-title {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  /* From edge to edge of the window, whatever holds it. */
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  text-align: center;
+}
+.sand-still {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+/* Until the canvas draws (or without a GPU) there is a photo of the bed. */
+.sand-still:not([data-painted]) {
+  background: url("/textures/sand-light.webp") center / cover no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 56% 50% at 50% 50%, #000 30%, transparent 92%);
+  mask-image: radial-gradient(ellipse 56% 50% at 50% 50%, #000 30%, transparent 92%);
+}
+.dark .sand-still:not([data-painted]) {
+  background-image: url("/textures/sand-dark.webp");
+}
+.sand-title-text {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-weight: 400;
+  line-height: 0.82;
+  color: var(--ink);
+  transform-origin: 0 0;
+}
+/* The word fills the width it has: --wide is its length in em. */
+.sand-title {
+  padding-block: clamp(4.5rem, 15svh, 10rem) clamp(4rem, 13svh, 9rem);
+}
+.sand-title .sand-title-text {
+  font-size: min(calc(87cqw / var(--wide)), 40svh);
+}
+.sand-title-big {
+  display: block;
+  white-space: nowrap;
+  font-family: var(--face-stone);
+  text-transform: uppercase;
+}
+.sand-title-big .title-letter {
+  margin-inline-end: 0.015em;
+}
+.sand-title-before,
+.sand-title-after {
+  display: block;
+  font-family: var(--face-serif);
+  font-style: italic;
+  font-size: 0.46em;
+  line-height: 0.9;
+}
+.sand-title-before {
+  padding-inline-start: 0.16em;
+  text-align: start;
+}
+.sand-title-after {
+  padding-inline-end: 0.16em;
+  text-align: end;
+}
+@media (max-width: 767px) {
+  .sand-title-before,
+  .sand-title-after {
+    font-size: 0.62em;
+  }
+}

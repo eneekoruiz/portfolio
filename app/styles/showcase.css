@@ -1,0 +1,770 @@
+/* ── Coloured sand ──────────────────────────────────────────────────────────
+   The relief of a dune (a grey map, mid grey meaning "as it is") pressed into
+   any colour: every project has its own. One small image, no script. */
+.tinted {
+  color: #fff;
+  background: var(--tone) url("/textures/dune.webp") var(--dune, 50% 50%) / cover no-repeat;
+  background-blend-mode: hard-light;
+}
+.pill {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.45rem;
+  background: #fff;
+  color: #14120f;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.pill-ghost {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+/* On coloured sand the blue ring of the rest of the site gets lost. */
+.tinted :focus-visible {
+  outline-color: #fff;
+}
+@media (hover: hover) {
+  .pill:hover {
+    transform: translateY(-2px);
+  }
+}
+[dir="rtl"] .flip-rtl {
+  transform: scaleX(-1);
+}
+
+/* ── Names ── */
+.project-name {
+  margin: 0;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.project-name[data-face="serif"] {
+  font-family: var(--face-serif);
+  font-style: italic;
+  font-size: var(--size);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+}
+.project-name[data-face="stone"] {
+  font-family: var(--face-stone);
+  font-size: calc(var(--size) * 0.72);
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+.project-name[data-face="mono"] {
+  font-family: var(--face-mono);
+  font-weight: 700;
+  font-size: calc(var(--size) * 0.76);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  text-transform: lowercase;
+}
+[data-word] {
+  display: inline-block;
+  transform-origin: 0 0;
+}
+
+/* ── The product, standing in space ─────────────────────────────────────────
+   Sizes are in cqw of the stage, so the whole thing scales as one piece. */
+.stage {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 16 / 10.4;
+  perspective: 1500px;
+  --tx: 0;
+  --ty: 0;
+}
+.stage-scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--ty) * -3deg)) rotateY(calc(var(--tx) * 5deg));
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.stage-window {
+  position: absolute;
+  inset-block-start: 0;
+  left: 9%;
+  width: 91%;
+  aspect-ratio: 16 / 10;
+  overflow: clip;
+  border-radius: 1.5cqw;
+  background: #0e0f13;
+  box-shadow:
+    0 0 0 0.14cqw rgb(255 255 255 / 0.2),
+    0 1cqw 2cqw rgb(0 0 0 / 0.24),
+    0 5cqw 9cqw -1.5cqw rgb(0 0 0 / 0.55);
+}
+/* In its case study it lies down first, and there its edge shows. */
+.window-body {
+  display: none;
+}
+.case-hero-stage .window-body {
+  position: absolute;
+  inset-block-start: 0;
+  left: 9%;
+  display: block;
+  width: 91%;
+  aspect-ratio: 16 / 10;
+  border-radius: 1.5cqw;
+  background: linear-gradient(#e4e0d7, #8b877f);
+  transform: translateZ(-1.5cqw);
+}
+.stage-window img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+/* A phone has a body: behind its face, the outline of its middle and of its
+   back. Seen from the side they add up to the metal of the edge. Its measures
+   are in hundredths of its width (--u). */
+.stage-phone {
+  --u: 0.21cqw;
+  --deep: calc(var(--u) * 15);
+  --round: calc(var(--u) * 16.5);
+  position: absolute;
+  left: 0;
+  bottom: -3%;
+  width: 21%;
+  aspect-ratio: 585 / 1218;
+  transform-style: preserve-3d;
+  transform: translateZ(9cqw) rotateY(-11deg);
+}
+.phone-face,
+.phone-body {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+}
+.phone-body {
+  background: linear-gradient(#a39f96, #6f6b64 30%, #57544e);
+  transform: translateZ(calc(var(--deep) * -1));
+  box-shadow: 0 calc(var(--u) * 15) calc(var(--u) * 24) calc(var(--u) * -3) rgb(0 0 0 / 0.62);
+}
+.phone-body + .phone-body {
+  /* With the thin lines of its aerials. */
+  background:
+    linear-gradient(transparent 9%, #7d7970 9% 9.8%, transparent 9.8% 89%, #7d7970 89% 89.8%, transparent 89.8%),
+    linear-gradient(#f0ece3, #c4bfb5 30%, #a7a298);
+  transform: translateZ(calc(var(--deep) * -0.5));
+  box-shadow: none;
+}
+/* The buttons, halfway through the edge: three on one side, one on the other. */
+.phone-body + .phone-body::before,
+.phone-body + .phone-body::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * -1.1);
+  top: 17%;
+  width: calc(var(--u) * 3);
+  height: 4.4%;
+  border-radius: calc(var(--u) * 1);
+  background: #cfcbc2;
+  box-shadow:
+    0 calc(var(--u) * 17) 0 #cfcbc2,
+    0 calc(var(--u) * 19.5) 0 #cfcbc2,
+    0 calc(var(--u) * 32) 0 #cfcbc2,
+    0 calc(var(--u) * 34.5) 0 #cfcbc2;
+}
+.phone-body + .phone-body::after {
+  left: auto;
+  right: calc(var(--u) * -1.1);
+  top: 27%;
+  height: 11%;
+  box-shadow: none;
+}
+/* Its face: a rim of metal, the black of the glass and the screen. */
+.phone-face {
+  overflow: clip;
+  border: calc(var(--u) * 1.1) solid transparent;
+  padding: calc(var(--u) * 2.4);
+  background:
+    linear-gradient(#060607, #060607) padding-box,
+    linear-gradient(150deg, #fbf8f1, #a39f97 22%, #e4e0d7 48%, #8d8982 74%, #d5d1c8) border-box;
+}
+.phone-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--u) * 13);
+  object-fit: cover;
+  object-position: top;
+}
+.stage[data-code] .stage-window {
+  left: 0;
+  width: 100%;
+}
+@media (max-width: 899px) {
+  .stage {
+    aspect-ratio: 585 / 1218;
+    perspective: 1100px;
+  }
+  .stage-window,
+  .case-hero-stage .window-body {
+    display: none;
+  }
+  .stage-phone {
+    --u: 1cqw;
+    inset: 0;
+    width: 100%;
+    transform: none;
+  }
+  .stage[data-code] {
+    aspect-ratio: 1 / 1.15;
+  }
+  .stage[data-code] .stage-window {
+    display: block;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 5cqw;
+  }
+}
+
+.code {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  padding: 2.4em;
+  color: rgb(255 255 255 / 0.82);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: clamp(0.62rem, 1.55cqw, 1rem);
+  line-height: 1.65;
+  tab-size: 2;
+}
+.code [data-token="comment"] {
+  color: rgb(255 255 255 / 0.52);
+}
+.code [data-token="string"] {
+  color: color-mix(in oklab, var(--tone) 42%, #fff);
+}
+.code [data-token="keyword"] {
+  color: #fff;
+  font-weight: 700;
+}
+@media (max-width: 899px) {
+  .stage .code {
+    padding: 1.6em;
+    font-size: 2.7cqw;
+  }
+}
+
+/* ── Cards of the reel ── */
+.project-card {
+  position: relative;
+  isolation: isolate;
+  height: clamp(500px, 76svh, 740px);
+  overflow: clip;
+  /* What is off to the side costs nothing. */
+  content-visibility: auto;
+  border-radius: 28px;
+  --size: clamp(3.4rem, 6.1vw, 6.2rem);
+}
+.project-card-text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 44%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(2rem, 3.6vw, 3.4rem);
+  padding-inline-end: 0;
+  transition: opacity 0.3s;
+}
+.project-card-line {
+  margin: 1.4rem 0 0;
+  max-width: 24ch;
+  font-size: clamp(1.2rem, 1.75vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+.project-card-stack {
+  margin: 0 0 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.project-card .stage {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  inset-inline-end: -7%;
+  width: 61%;
+  translate: 0 -50%;
+}
+.project-card .stage-scene {
+  --turn: -17deg;
+  transform: rotateX(calc(5deg + var(--ty) * -4deg)) rotateY(calc(var(--turn) + var(--tx) * 7deg));
+}
+
+/* The short version of the story: a sheet of paper that comes up. */
+.project-sheet {
+  position: absolute;
+  z-index: 4;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: min(47%, 620px);
+  border-start-end-radius: 28px;
+  border-end-end-radius: 28px;
+  background: color-mix(in srgb, var(--tone) 74%, #07080b);
+  box-shadow: 0 0 60px rgb(0 0 0 / 0.35);
+  color: #fff;
+  visibility: hidden;
+  /* It slides out from the side of the card it covers. */
+  transform: translateX(calc(var(--from, -1) * 104%));
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1),
+    visibility 0s 0.6s;
+}
+[dir="rtl"] .project-sheet {
+  --from: 1;
+}
+.project-card[data-open] .project-sheet {
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.project-card[data-open] .project-card-text {
+  opacity: 0;
+}
+.project-sheet-body {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+  padding-inline-end: clamp(3.5rem, 5vw, 4.5rem);
+}
+.project-sheet-problem {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.45vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.project-sheet h4 {
+  margin: 1.5rem 0 0.3rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.project-sheet-body > div p {
+  margin: 0;
+  color: rgb(255 255 255 / 0.84);
+  line-height: 1.55;
+}
+.project-sheet-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin: 1.6rem 0 0;
+}
+.project-sheet-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+.project-sheet-close {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 1.1rem;
+  inset-inline-end: 1.1rem;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.17);
+  color: #fff;
+  cursor: pointer;
+}
+
+@media (max-width: 899px) {
+  .project-card {
+    display: flex;
+    height: clamp(540px, 78svh, 700px);
+    flex-direction: column;
+    border-radius: 24px;
+    --size: clamp(2.9rem, 14.4vw, 5.6rem);
+  }
+  .project-card-text {
+    order: -1;
+    width: 100%;
+    height: auto;
+    justify-content: start;
+    gap: 1.15rem;
+    padding: 1.6rem 1.5rem 0;
+  }
+  .project-card-line {
+    margin-top: 0.8rem;
+    max-width: 30ch;
+    font-size: 1.12rem;
+    line-height: 1.35;
+  }
+  .project-card-stack {
+    display: none;
+  }
+  .project-card-actions {
+    gap: 0.5rem;
+  }
+  .project-card-actions .pill {
+    padding-inline: 1.2rem;
+  }
+  .project-card-actions svg {
+    display: none;
+  }
+  /* Under the buttons, however many lines the text takes, and out of the card
+     at the bottom. */
+  .project-card .stage {
+    position: relative;
+    inset: auto;
+    width: min(64%, 300px);
+    flex: none;
+    margin: 1.9rem auto 0;
+    translate: none;
+  }
+  .project-card .stage[data-code] {
+    width: 86%;
+  }
+  .project-card .stage-scene {
+    --turn: -12deg;
+    transform: rotateX(9deg) rotateY(var(--turn));
+  }
+  .project-sheet {
+    inset-block: auto 0;
+    width: 100%;
+    height: 88%;
+    border-radius: 22px 22px 0 0;
+    transform: translateY(104%);
+  }
+  .project-sheet-body {
+    padding: 1.6rem 1.5rem 1.4rem;
+  }
+  .project-sheet-problem {
+    padding-inline-end: 2.6rem;
+  }
+}
+
+/* The product turns as its card goes by. */
+@supports (animation-timeline: view()) {
+  html:not([data-motion="off"]) .project-reel .stage-scene {
+    animation: stage-pass linear both;
+    animation-timeline: view(inline);
+  }
+  @keyframes stage-pass {
+    0% {
+      transform: rotateX(6deg) rotateY(calc(-52deg + var(--tx) * 7deg));
+    }
+    50% {
+      transform: rotateX(calc(5deg + var(--ty) * -4deg)) rotateY(calc(var(--turn) + var(--tx) * 7deg));
+    }
+    100% {
+      transform: rotateX(4deg) rotateY(calc(24deg + var(--tx) * 7deg));
+    }
+  }
+}
+
+/* ── First screen of a case study ── */
+.case-hero {
+  position: relative;
+}
+.case-hero-pin {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2rem, 6svh, 4rem);
+  overflow: clip;
+  padding: clamp(6.5rem, 17svh, 10rem) clamp(1.25rem, 5vw, 5rem) clamp(3rem, 8svh, 6rem);
+  text-align: center;
+  --size: min(13.4vw, 25svh);
+}
+.case-hero-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.case-hero-line {
+  margin: clamp(1rem, 2.4svh, 1.6rem) 0 0;
+  max-width: 34ch;
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.case-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: clamp(1.25rem, 3svh, 2rem);
+}
+.case-hero-stage {
+  position: relative;
+  width: min(86vw, 118svh, 1180px);
+}
+.case-hero-stage .stage {
+  width: 100%;
+}
+.case-hero-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.case-hero-play .pill {
+  padding: 1rem 1.9rem;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.5);
+  font-size: 1.05rem;
+}
+@media (max-width: 899px) {
+  .case-hero-pin {
+    padding-top: clamp(6rem, 15svh, 8rem);
+    --size: clamp(3.2rem, 16.6vw, 7.5rem);
+  }
+  .case-hero-stage {
+    width: min(66vw, 36svh);
+  }
+  .case-hero-stage:has(.stage[data-code]) {
+    width: min(88vw, 60svh);
+  }
+}
+/* With the scroll at hand: the name sinks into the distance while the product
+   comes up from the sand, stands and faces the reader. */
+@supports (animation-timeline: view()) {
+  html:not([data-motion="off"]) .case-hero {
+    height: 240lvh;
+    view-timeline: --case block;
+    /* From the very top: by default it would leave out the scroll padding. */
+    view-timeline-inset: 0px;
+  }
+  html:not([data-motion="off"]) .case-hero-pin {
+    position: sticky;
+    top: 0;
+    height: 100lvh;
+    min-height: 0;
+    perspective: 1500px;
+    perspective-origin: 50% 40svh;
+  }
+  html:not([data-motion="off"]) .case-hero-stage {
+    /* Standing: in the middle of what the browser's bars leave to see. */
+    position: absolute;
+    top: 50svh;
+    left: 50%;
+    translate: -50% -50%;
+    animation: case-rise linear both;
+    animation-timeline: --case;
+    animation-range: contain 0% contain 78%;
+  }
+  html:not([data-motion="off"]) .case-hero-head {
+    animation: case-recede linear both;
+    animation-timeline: --case;
+    animation-range: contain 0% contain 46%;
+  }
+  html:not([data-motion="off"]) .case-hero-play {
+    animation: case-play linear both;
+    animation-timeline: --case;
+    animation-range: contain 66% contain 80%;
+  }
+  /* The copy that flies in has no scroll of its own: it is always at the start. */
+  html:not([data-motion="off"]) .journey .case-hero-stage {
+    animation: none;
+    translate: -50% calc(-50% + 58svh);
+    rotate: x 58deg;
+    scale: 0.92;
+  }
+  html:not([data-motion="off"]) .journey .case-hero-head {
+    animation: none;
+  }
+  @keyframes case-rise {
+    0% {
+      translate: -50% calc(-50% + 58svh);
+      rotate: x 58deg;
+      scale: 0.92;
+      animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+    }
+    100% {
+      translate: -50% -50%;
+      rotate: x 0deg;
+      scale: 1;
+    }
+  }
+  @keyframes case-recede {
+    0% {
+      opacity: 1;
+      transform: none;
+      animation-timing-function: ease-in;
+    }
+    100% {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-9svh) translateZ(-520px) rotateX(24deg);
+    }
+  }
+  @keyframes case-play {
+    0% {
+      visibility: hidden;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    100% {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ── From the card to the page and back ── */
+.journey {
+  position: fixed;
+  z-index: 99990;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh;
+  overflow: hidden;
+}
+.journey-veil {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.journey .case-hero-pin {
+  background: none;
+}
+
+/* ── The live product ── */
+.live-modal {
+  position: fixed;
+  z-index: 99995;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0b0c10;
+  color: #fff;
+}
+.live-modal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: max(0.35rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) 0.35rem
+    max(1.1rem, env(safe-area-inset-left));
+}
+.live-modal-bar p {
+  margin: 0;
+  margin-inline-end: auto;
+  overflow: hidden;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.live-modal-bar a,
+.live-modal-bar button {
+  display: inline-flex;
+  min-width: 48px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 0.9rem;
+  background: none;
+  color: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.live-modal-bar a:focus-visible,
+.live-modal-bar button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .live-modal-bar a:hover,
+  .live-modal-bar button:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+}
+.live-modal-screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.live-modal-screen iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+.live-modal-wait {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  padding: 2rem;
+  text-align: center;
+  transition:
+    opacity 0.5s,
+    visibility 0s 0.5s;
+  --size: clamp(3rem, 9vw, 7rem);
+}
+.live-modal-wait > p:last-child {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.live-modal-wait[data-gone] {
+  visibility: hidden;
+  opacity: 0;
+}
+@media (max-width: 599px) {
+  .live-modal-bar a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

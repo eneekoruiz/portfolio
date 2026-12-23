@@ -5,49 +5,12 @@ import { test, expect } from "@playwright/test";
  * on every pull request as a required check, on desktop and on an iPhone.
  */
 
-// Deployed projects in the reel. The salon (client work) opens from Experience.
-const LIVE = ["recordatorios", "passwordmanager", "regla", "who-are-ya-backend", "tabs"];
+// The cards of the reel, in order. Rides24 is a Java desktop app: no site.
+const REEL = ["recordatorios", "passwordmanager", "regla", "who-are-ya-backend", "tabs", "rides24ofiziala"];
+const LIVE = REEL.slice(0, 5);
 
-async function home(page) {
-  await page.goto("/");
-  // Skip the welcome overture. A key pressed before the page is hydrated is
-  // lost, so keep asking until the overture has gone and the page is free.
-  const overture = page.locator(".cinematic-overture");
-  await expect(async () => {
-    await page.keyboard.press("Escape");
-    await expect(overture).toHaveCount(0, { timeout: 1000 });
-  }).toPass({ timeout: 20000 });
-}
-
-test("the hero shows the name and the role", async ({ page }) => {
-  await home(page);
-  const title = page.locator("#hero .hero-title");
-  await expect(title).toBeVisible();
-  await expect(title).toContainText(/eneko/i);
-  await expect(page.locator("#hero")).toContainText("Desarrollador Full Stack · React, TypeScript, Node.js");
-});
-
-test("experience shows the internship and the five client projects", async ({ page }) => {
-  await home(page);
-  const section = page.locator("#experience");
-  await expect(section).toContainText("SST PRO DYNAMICS SLL");
-  await expect(section).toContainText("05/2026 – 08/2026");
-  await expect(section.locator(".experience-client")).toHaveCount(5);
-  // No client names and no claims of use: the salon is "delivered", not "live".
-  await expect(section).not.toContainText(/AG Beauty|en uso|en producción/i);
-  // Client work opens its own case study from here, not from the reel.
-  const open = section.locator("a.experience-open");
-  await expect(open).toHaveCount(5);
-  await expect(open.first()).toHaveText(/Explorar proyecto/);
-  for (const id of CLIENT_CASES) {
-    await expect(section.locator(`a.experience-open[href="/work/${id}"]`)).toHaveCount(1);
-    await expect(page.locator(`#work [data-project-visual="${id}"]`)).toHaveCount(0);
-  }
-});
-
-const CLIENT_CASES = ["salon", "nutricion", "deportista", "eventos", "disenadora"];
-
-const CLIENT_SITES = {
+// Client work opens from Experience, with its real name and its published site.
+const CLIENTS = {
   salon: ["AGL Beauty Salon", "https://agpeluqueria.vercel.app"],
   nutricion: ["Alba Rogado", "https://albarogado.vercel.app"],
   deportista: ["Mugituzfit", "https://mugituzfit.vercel.app"],
@@ -55,15 +18,74 @@ const CLIENT_SITES = {
   disenadora: ["Nayla Aguado", "https://portfolio-nayla-one.vercel.app"],
 };
 
-for (const id of CLIENT_CASES) {
+async function home(page) {
+  await page.goto("/");
+  // Skip the opening. A key pressed before the page is hydrated is lost, so
+  // keep asking until it has gone and the page is free.
+  const overture = page.locator(".cinematic-overture");
+  await expect(async () => {
+    await page.keyboard.press("Escape");
+    await expect(overture).toHaveCount(0, { timeout: 1000 });
+  }).toPass({ timeout: 20000 });
+}
+
+/** Scrolls until an element is well inside the screen and stays there. */
+async function look(page, selector) {
+  const target = page.locator(selector).first();
+  await expect(async () => {
+    await target.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(target).toBeInViewport({ timeout: 1000 });
+  }).toPass({ timeout: 20000 });
+  return target;
+}
+
+/** The published apps are not there in CI: an empty page takes their place. */
+const emptySites = (page) =>
+  page.route(/^https:\/\/[^/]+\.vercel\.app\//, (route) =>
+    route.fulfill({ contentType: "text/html", body: "<!doctype html><title>demo</title><p>demo</p>" }),
+  );
+
+test("the cover shows the name and the role", async ({ page }) => {
+  await home(page);
+  const title = page.locator("#hero .hero-title");
+  await expect(title).toBeVisible();
+  await expect(title).toContainText(/eneko/i);
+  await expect(page.locator("#hero")).toContainText("Desarrollador Full Stack y DevSecOps");
+});
+
+test("experience shows the internship and the five client projects", async ({ page }) => {
+  await home(page);
+  const section = page.locator("#experience");
+  await expect(section).toContainText("SST Pro Dynamics");
+  await expect(section).toContainText("mayo–agosto de 2026");
+  await expect(section.locator("[data-project-card]")).toHaveCount(5);
+  // The salon is "delivered", not "live".
+  await expect(section).not.toContainText(/en uso|en producción/i);
+  for (const id of Object.keys(CLIENTS)) {
+    const link = section.locator(`[data-project-card="${id}"] a[href="/work/${id}"]`);
+    await expect(link).toHaveText("Explorar proyecto");
+    await expect(page.locator(`#work [data-project-card="${id}"]`)).toHaveCount(0);
+  }
+});
+
+test("a client's name opens its card and its card opens the case study", async ({ page }) => {
+  await home(page);
+  const name = await look(page, '#experience [data-project-card="eventos"] button');
+  await name.click();
+  await expect(name).toHaveAttribute("aria-expanded", "true");
+  await page.locator('#experience [data-project-card="eventos"] .project-card-link').click();
+  await expect(page).toHaveURL(/\/work\/eventos$/);
+  await expect(page.locator("main h1")).toBeInViewport();
+  await expect(page.locator(".journey")).toHaveCount(0);
+});
+
+for (const [id, [name, site]] of Object.entries(CLIENTS)) {
   test(`the ${id} case study shows its real name and its live site`, async ({ page }) => {
-    const [name, site] = CLIENT_SITES[id];
     await page.goto(`/work/${id}`);
-    await expect(page.locator("h1").first()).toContainText(name, { ignoreCase: true });
-    // The real deployment, one click from the header.
-    await expect(page.locator(`header a[href="${site}"]`)).toHaveCount(1);
-    // Client repositories are private: no GitHub link.
-    await expect(page.locator('header a[href*="github.com"]')).toHaveCount(0);
+    await expect(page.locator("main h1")).toContainText(name, { ignoreCase: true });
+    await expect(page.locator(`.case-hero-links a[href="${site}"]`)).toBeVisible();
+    // Client repositories are private: no link to the code.
+    await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
   });
 }
 
@@ -72,109 +94,145 @@ test("the old salon address redirects to the case study", async ({ page }) => {
   await expect(page).toHaveURL(/\/work\/salon$/);
 });
 
-test("about is one section: three values and the CV, no filler", async ({ page }) => {
-  await home(page);
-  const about = page.locator("#about");
-  await expect(about.locator("h2")).toHaveAttribute("aria-label", "Más allá del código");
-  await expect(about.locator("[data-bento-visual]")).toHaveCount(3);
-  await expect(about.locator(".about-claim, .about-copy")).toHaveCount(0);
-  await expect(page.locator("#philosophy")).toHaveCount(1);
-  await expect(page.locator("main > section#values")).toHaveCount(0);
+test("the published product opens inside the portfolio", async ({ page }) => {
+  await emptySites(page);
+  await page.goto("/work/recordatorios");
+  const demo = page.locator(".case-hero-links a").first();
+  const modal = page.locator(".live-modal");
+  // Before the page is hydrated it is a plain link.
+  await page.waitForLoadState("networkidle");
+  await demo.click();
+  await expect(modal.locator("iframe")).toHaveAttribute("src", /^https:\/\/recordatorios-delta\.vercel\.app/);
+  await expect(modal.getByRole("link")).toHaveAttribute("href", /^https:\/\/recordatorios-delta\.vercel\.app/);
+  await page.keyboard.press("Escape");
+  await expect(modal).toHaveCount(0);
+  await expect(demo).toBeFocused();
 });
 
-test("every section title rises out of the sand as it scrolls in", async ({ page }) => {
+test("the degree and the languages are on the page", async ({ page }) => {
   await home(page);
-  for (const id of ["experience", "about", "skills", "contact"]) {
-    const title = page.locator(`#${id} .chapter-title`);
-    // Up into the reading area (titles wait while they are at the very
-    // bottom of the screen). The intro can reset the scroll while it
-    // settles, so scroll again until the title has risen.
-    await expect(async () => {
-      await title.evaluate((el) => el.scrollIntoView({ block: "center" }));
-      await expect(title).toHaveAttribute("data-shown", "true", { timeout: 1500 });
-    }).toPass({ timeout: 20000 });
-    // The serif italic leads every title (the face the name rests in).
-    await expect(title.locator(".chapter-word").first()).toHaveAttribute("data-face", "serif");
+  await expect(page.locator("#experience")).toContainText("Grado en Ingeniería Informática");
+  const contact = page.locator("#contact");
+  for (const text of ["Español nativo", "Euskera C1", "Inglés C1"]) await expect(contact).toContainText(text);
+  await expect(page.locator('.footer a[href="/lab"]')).toBeVisible();
+});
+
+test("the technologies take turns in front, and follow the arrows", async ({ page }) => {
+  await home(page);
+  const ring = await look(page, ".skill-ring");
+  await expect(ring).toHaveAttribute("data-orbit", "");
+  const spin = () => ring.evaluate((el) => parseFloat(el.style.getPropertyValue("--spin")) || 0);
+  await ring.focus();
+  await expect(ring).not.toHaveAttribute("data-turning", "", { timeout: 9000 });
+  const before = await spin();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(spin).toBeCloseTo(before + (Math.PI * 2) / 7, 2);
+  // Whoever stops in front is lit, and it is only one.
+  const lit = await ring.evaluate(
+    (el) => [...el.children].filter((li) => Math.abs(Number(getComputedStyle(li).opacity) - 1) < 0.01).length,
+  );
+  expect(lit).toBe(1);
+});
+
+test("every section title makes its entrance", async ({ page }) => {
+  await home(page);
+  for (const id of ["github", "experience", "skills"]) {
+    const title = await look(page, `#${id} .section-title`);
+    await expect(title).toHaveAttribute("data-seen", "");
+    await expect(title).not.toHaveAttribute("data-waiting", "");
   }
-});
-
-test("the projects get a chapter title of their own", async ({ page }) => {
-  await home(page);
-  const title = page.locator("#work .projects-chapter h2");
-  await expect(title).toHaveAttribute("aria-label", "Mis proyectos");
-  await expect(title.locator('.chapter-word[data-face="serif"]').first()).toHaveText("Mis");
-  await expect(title.locator('.chapter-word[data-face="eroded"]')).toHaveCount(0);
+  for (const [id, text] of [["work", "Mis proyectos"], ["contact", "Hablemos"]]) {
+    const title = await look(page, `#${id} .sand-title-text`);
+    await expect(title).toHaveAttribute("aria-label", text);
+    await expect(title).not.toHaveAttribute("data-waiting", "");
+    await expect(title.locator(".title-letter").first()).toBeVisible();
+  }
 });
 
 test("scrolling the page down never moves the reel sideways", async ({ page }) => {
   await home(page);
-  await expect(page.locator("#work")).toHaveAttribute("data-reel", "snap");
-  await page.evaluate(() => document.getElementById("work").scrollIntoView({ block: "start" }));
-  await page.waitForTimeout(500);
-  const counter = page.locator(".projects-reel-count");
-  await expect(counter).toHaveText(/^01 \//);
+  await look(page, "#work .project-reel");
+  const reel = page.locator(".project-reel");
+  await page.mouse.move(300, 400);
   await page.mouse.wheel(0, 900);
   await page.waitForTimeout(700);
-  await expect(counter).toHaveText(/^01 \//);
-  expect(await page.locator(".projects-reel").evaluate((el) => el.scrollLeft)).toBe(0);
+  expect(await reel.evaluate((el) => el.scrollLeft)).toBe(0);
 });
 
-test("project previews are real captures that fit their frame", async ({ page }) => {
+test("the cards are the real projects, with their real screens", async ({ page }) => {
   await home(page);
-  for (const id of LIVE) {
-    const visual = page.locator(`#work [data-project-visual="${id}"]`).first();
-    await expect(visual, id).toHaveAttribute("data-preview-kind", "capture");
-    // The cards' frames are wide on every screen: a portrait phone capture
-    // there showed only an empty strip of header.
-    await expect(visual.locator('source[media="(max-width: 767px)"]'), id).toHaveCount(0);
+  const cards = page.locator("#work [data-project-card]");
+  expect(await cards.evaluateAll((all) => all.map((el) => el.dataset.projectCard))).toEqual(REEL);
+  for (const id of REEL) {
+    const card = page.locator(`#work [data-project-card="${id}"]`);
+    await expect(card.locator(`a[href="/work/${id}"]`).first()).toHaveText("Explorar proyecto");
+    // Captures, or its code when there is nothing to photograph.
+    await expect(card.locator('.stage img[src*="projects"]'), id).not.toHaveCount(LIVE.includes(id) ? 0 : 1);
   }
-  // The capture actually loads (no broken image) once it is on screen.
-  await page.locator("#work").scrollIntoViewIfNeeded();
-  const first = page.locator('#work [data-project-visual="recordatorios"] img').first();
+  await look(page, "#work .project-reel");
   await expect
-    .poll(() => first.evaluate((img) => img.complete && img.naturalWidth > 0), { timeout: 20000 })
+    .poll(
+      () =>
+        page
+          .locator('#work [data-project-card="recordatorios"] .stage img')
+          .evaluateAll((all) => all.some((img) => img.checkVisibility() && img.complete && img.naturalWidth > 0)),
+      { timeout: 20000 },
+    )
     .toBe(true);
 });
 
-test("cards carry their own tag and mark the deployed ones", async ({ page }) => {
+test("the reel goes from project to project", async ({ page }) => {
   await home(page);
-  const work = page.locator("#work");
-  // Tags were once assigned by position: Recordatorios read "API de juego".
-  await expect(work.locator(".projects-reel-item", { hasText: "Recordatorios" }).first()).not.toContainText(
-    "API de juego",
-  );
-  await expect(work.locator(".work-live")).toHaveCount(LIVE.length);
+  await look(page, "#work .project-reel");
+  const now = page.locator('.project-pager [aria-current="true"]');
+  const next = page.getByRole("button", { name: "Proyecto siguiente" });
+  const back = page.getByRole("button", { name: "Proyecto anterior" });
+  await expect(back).toBeDisabled();
+  await expect(now).toHaveAccessibleName("Recordatorios Élite");
+  await next.click();
+  await expect(now).toHaveAccessibleName("Contras");
+  await back.click();
+  await expect(now).toHaveAccessibleName("Recordatorios Élite");
 });
 
 test("arrow keys move the projects reel", async ({ page, isMobile }) => {
-  test.skip(isMobile, "keyboard navigation is a desktop interaction");
+  test.skip(isMobile, "there is no keyboard");
   await home(page);
-  // The keys only drive the reel once it is set up and the section fills
-  // most of the screen. The intro can reset the scroll while it settles, so
-  // scroll again until the section stays in place.
-  await page.waitForFunction(() => {
-    const section = document.getElementById("work");
-    if (!section || section.dataset.reelAt === undefined) return false;
-    const r = section.getBoundingClientRect();
-    if (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) >= innerHeight * 0.7) return true;
-    section.scrollIntoView({ block: "start" });
-    return false;
-  }, null, { polling: 250 });
-  const counter = page.locator(".projects-reel-count");
-  await expect(counter).toHaveText(/^01 \//);
+  await look(page, "#work .project-reel");
+  const now = page.locator('.project-pager [aria-current="true"]');
   await page.keyboard.press("ArrowRight");
-  await expect(counter).toHaveText(/^02 \//);
+  await expect(now).toHaveAccessibleName("Contras");
   await page.keyboard.press("ArrowLeft");
-  await expect(counter).toHaveText(/^01 \//);
+  await expect(now).toHaveAccessibleName("Recordatorios Élite");
 });
 
-test("the reel arrows move between projects", async ({ page }) => {
+test("from the card to the case study and back to the same place", async ({ page }) => {
   await home(page);
-  await page.evaluate(() => document.getElementById("work").scrollIntoView({ block: "start" }));
-  await page.waitForTimeout(800);
-  const counter = page.locator(".projects-reel-count");
-  await page.locator(".projects-reel-arrow").last().click();
-  await expect(counter).toHaveText(/^02 \//);
+  await look(page, "#work .project-reel");
+  const before = await page.evaluate(() => scrollY);
+  await page.locator('#work [data-project-card="recordatorios"] .project-card-link').click();
+  await expect(page).toHaveURL(/\/work\/recordatorios$/);
+  await expect(page.locator(".journey")).toHaveCount(0);
+  await expect(page.locator("main h1")).toBeInViewport();
+  await page.locator(".case-bar a").click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator(".journey")).toHaveCount(0);
+  // No opening again, and the reader is where they were.
+  await expect(page.locator(".cinematic-overture")).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 120);
+  expect(await page.evaluate(() => scrollY)).toBeLessThan(before + 120);
+});
+
+test("the contact channels lead where they say", async ({ page }) => {
+  await home(page);
+  const contact = page.locator("#contact");
+  for (const href of [
+    "mailto:eneekoruiz@gmail.com",
+    "https://linkedin.com/in/eneekoruiz",
+    "https://github.com/eneekoruiz",
+    "/curriculum",
+  ])
+    await expect(contact.locator(`.channel a[href^="${href}"]`).first()).toBeVisible();
 });
 
 test("the share image and the CV are served", async ({ request }) => {
@@ -185,10 +243,13 @@ test("the share image and the CV are served", async ({ request }) => {
   expect(cv.status()).toBe(200);
 });
 
-test("the page does not overflow sideways", async ({ page }) => {
-  await home(page);
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(1);
-});
+for (const path of ["/", "/work/recordatorios", "/work/salon"]) {
+  test(`${path} does not overflow sideways`, async ({ page }) => {
+    if (path === "/") await home(page);
+    else await page.goto(path);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+}

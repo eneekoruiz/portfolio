@@ -1,5 +1,3 @@
-import { isMotionLocked } from "./body-scroll-lock";
-
 /** A single subscription shared by every visual component. */
 type Connection = EventTarget & { saveData?: boolean };
 type MotionSnapshot = {
@@ -61,8 +59,12 @@ export function subscribeMotion(listener: () => void) {
       const allowed =
         !reducedMotion &&
         (preference ?? (window.__LITE !== true && !nav.connection?.saveData));
-      const enabled = visible && allowed && !isMotionLocked();
-      document.documentElement.dataset.motion = enabled ? "on" : "off";
+      const enabled = visible && allowed;
+      // The page arrives with it already set (layout.tsx): writing it again,
+      // or following every change of tab, would restyle the whole page.
+      const { dataset } = document.documentElement;
+      const motion = allowed ? "on" : "off";
+      if (dataset.motion !== motion) dataset.motion = motion;
       if (
         snapshot.allowed === allowed &&
         snapshot.enabled === enabled &&
@@ -104,7 +106,6 @@ export function subscribeMotion(listener: () => void) {
     touch.addEventListener("change", update);
     nav.connection?.addEventListener("change", update);
     document.addEventListener("visibilitychange", update);
-    window.addEventListener("portfolio-overlay-changed", update);
     window.addEventListener("portfolio-motion-changed", change);
     window.addEventListener("storage", change);
     dispose = () => {
@@ -112,7 +113,6 @@ export function subscribeMotion(listener: () => void) {
       touch.removeEventListener("change", update);
       nav.connection?.removeEventListener("change", update);
       document.removeEventListener("visibilitychange", update);
-      window.removeEventListener("portfolio-overlay-changed", update);
       window.removeEventListener("portfolio-motion-changed", change);
       window.removeEventListener("storage", change);
       dispose = undefined;

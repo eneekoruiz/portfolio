@@ -1,0 +1,19 @@
+The faces of the name and the section titles. Each file only holds the
+letters those titles use (the text next to it), without hinting:
+
+  instrument-serif-italic.woff2  Instrument Serif Italic  Latin with its accents
+                                 Copyright 2022 The Instrument Serif Project Authors
+                                 (https://github.com/Instrument/instrument-serif)
+  rubik-dirt.woff2               Rubik Dirt               Latin capitals with their accents
+  rubik-dirt-cyrillic.woff2      Rubik Dirt               Cyrillic capitals
+                                 Copyright 2020 The Rubik Filtered Project Authors
+                                 (https://github.com/NaN-xyz/Rubik-Filtered)
+                                 Modified: specks too small to see were removed, and
+                                 U+1EC6 and U+1EF0 were put together from its own parts.
+  space-mono-bold.woff2          Space Mono Bold          Latin small letters
+                                 Copyright 2016 The Space Mono Project Authors
+                                 (https://github.com/googlefonts/spacemono)
+
+All three are licensed under the SIL Open Font License, Version 1.1:
+https://openfontlicense.org/open-font-license-official-text/
+The full license text is the same as in OFL-RobotoFlex.txt in this folder.

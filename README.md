@@ -1,44 +1,50 @@
-# Portfolio Personal · Eneko Ruiz
+# Portfolio de Eneko Ruiz
 
-Sitio web personal y portfolio de ingeniería de software desarrollado con Next.js (App Router), TypeScript, animaciones GSAP, renderizado 3D con Three.js y desplazamiento inercial.
+La web donde enseño lo que hago: **[eneko-ruiz.vercel.app](https://eneko-ruiz.vercel.app)**
 
-- **Demo en vivo:** [eneekoruiz.dev](https://eneekoruiz.dev)
-- **Documentación de arquitectura:** [DeepWiki - portfolio](https://deepwiki.com/eneekoruiz/portfolio)
+Las letras de la portada, la arena y el reloj son 3D en tiempo real programado desde cero en WebGL, sin ningún motor. Cada proyecto tiene su caso de estudio, con código real y la aplicación publicada funcionando dentro de la página.
 
-## Arquitectura y Decisiones de Diseño
+## Cómo está hecha
 
-- **Server Components & Client Boundaries:** Arquitectura de Next.js App Router donde el contenido estructural y metadatos SEO se renderizan en servidor, limitando los componentes cliente a interactividad gestual y animaciones.
-- **Micro-interacciones y Scroll Cinemático:** Integración de Lenis para scroll inercial sincronizado con timelines de GSAP ScrollTrigger y shaders de Three.js.
-- **Soporte de Tema y Accesibilidad:** Modo oscuro nativo implementado con `next-themes`, variables CSS semánticas y contrastes verificados mediante tests automáticos con Playwright.
-- **Internacionalización y Rutas Dinámicas:** Páginas de detalle de proyecto (`/work/[id]`) con renderizado estático incremental y validación de enlaces externos.
+- **Next.js 16, React 19 y TypeScript.** El contenido sale del servidor en el idioma del visitante; en el navegador solo se ejecuta lo que se mueve o se toca.
+- **La arena** (`app/lib/sand`). Un shader dibuja el suelo y las letras macizas trazando rayos contra su contorno. Se dibuja solo cuando algo cambia, baja la resolución si el equipo no llega y, sin GPU, deja paso a una versión en CSS.
+- **El reloj de arena** (`hourglass.ts`). La física va en la CPU: cuánta arena hay en cada lado, dónde queda su superficie según la inclinación y con qué ángulo se amontona. El shader solo pinta ese estado.
+- **El resto del movimiento** es CSS ligado al scroll, con GSAP para las secuencias. Respeta la preferencia de movimiento reducido y se puede pausar desde el menú.
+- **20 idiomas** (`app/i18n`). Cada visita descarga solo el suyo. Un script comprueba que no falte ningún texto.
+- **Seguridad.** Política de contenido con un nonce por petición (`proxy.ts`) y cabeceras estrictas. La actividad de GitHub pasa por una ruta propia, con caché y límite de tiempo.
 
-## Stack Técnico
+## Qué comprueba cada cambio
 
-- **Core:** Next.js 15+, React 19, TypeScript, Tailwind CSS
-- **Animaciones & Gráficos:** GSAP, `@gsap/react`, Lenis, Three.js, `@react-three/fiber`, `@react-three/drei`, Framer Motion
-- **Iconos & Temas:** Lucide Icons, `next-themes`
-- **Testing:** Playwright (pruebas E2E, smoke tests y regresión visual)
+| Paso | Qué mira |
+| --- | --- |
+| Tipos, lint y compilación | Que el código está bien |
+| `npm test` | La ruta de GitHub con respuestas raras y la física de los muelles |
+| `npm run check-i18n` | Que los 20 idiomas están completos |
+| `npm run test:e2e` | El recorrido de un visitante en ordenador y en móvil, con teclado, sin movimiento y sin JavaScript, y que no vuelvan los tirones ya corregidos |
+| Lighthouse | Accesibilidad, SEO y buenas prácticas |
 
-## Puesta en Marcha Local
+Nada entra en `main` si falla alguno.
 
-### Prerrequisitos
+## En local
 
-- Node.js 22+
-
-### Instalación y Ejecución
+Hace falta Node.js 22 o posterior.
 
 ```bash
 git clone https://github.com/eneekoruiz/portfolio.git
 cd portfolio
 npm install
-
-# Servidor de desarrollo (puerto 3000)
 npm run dev
+```
 
-# Verificación de tipos y linter
-npm run typecheck
-npm run lint
+Las pruebas de navegador necesitan `npm run build` antes y Chromium instalado (`npx playwright install chromium`). `GITHUB_TOKEN` es opcional: sube el límite de peticiones a la API de GitHub.
 
-# Pruebas End-to-End
-npm run test:e2e
+## Dónde está cada cosa
+
+```
+app/components   secciones, casos de estudio, navegación y movimiento
+app/data         proyectos, tecnologías y enlaces
+app/i18n         los textos, un fichero por idioma
+app/lib/sand     la arena, las letras y el reloj
+app/styles       una hoja por zona
+tests            pruebas del servidor y del navegador
 ```

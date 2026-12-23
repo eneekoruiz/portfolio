@@ -1,52 +1,60 @@
-/* ── Cinematic Overture ("Bienvenido") ─────────────────────────────────────
-   Only transform, opacity and clip-path animate. The bloom is blurred once,
-   statically, and only scales; the filament grows with scaleX, not width. */
-
+/* ── The opening ("Bienvenido") ─────────────────────────────────────────────
+   Everything that moves is drawn by the hero's own sand (lib/sand/film).
+   This layer lends it the words, which are real text, and covers the first
+   moments while the sand gets ready. */
 .cinematic-overture {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  overflow: hidden;
   contain: strict;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
 }
-
-/* The curtain. Its left third fades from clear to the page colour, so when
-   the wind slides it off to the right the hero is uncovered behind a soft
-   front, not a hard edge. Wider than the screen and only translated. */
 .overture-sheet {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -50vw;
-  width: 150vw;
-  background: linear-gradient(90deg, transparent 0, var(--page) 33.4%);
-  will-change: transform;
+  inset: 0;
+  background: var(--page);
 }
-
-/* The welcome word, set like the chapter titles but a little smaller. */
-.overture-stage {
-  padding: 4vh 6vw;
-}
+/* Measured from the hero, which is as tall as the small viewport. Centred
+   with its box, not with a transform: the camera owns that (lib/sand). */
 .overture-word {
-  font-size: clamp(3.2rem, 13vw, 10rem);
+  position: absolute;
+  top: calc(54svh - 0.5em);
+  inset-inline: 0;
+  margin-inline: auto;
+  width: max-content;
+  max-width: 92vw;
+  transform-origin: 0 0;
+  text-align: center;
+  font-family: var(--face-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: min(calc(150vw / var(--units, 10)), 32svh, 17.5rem);
+  line-height: 1;
+  color: var(--ink);
 }
-/* Lying in the sand until the script lifts it (no flash of the whole word
-   before the first frame). */
-.cinematic-overture .chapter-char {
+/* Under the sand until the film raises it: the word never flashes in whole
+   before its first frame. */
+.overture-word .sand-letter {
   opacity: 0;
 }
 
+/* Out of sight unless reached with the keyboard. */
 .overture-skip {
   position: absolute;
   bottom: 28px;
   left: 50%;
+  z-index: 1;
   transform: translateX(-50%);
-  font-family: ui-monospace, monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: color-mix(in srgb, var(--ink) 55%, transparent);
-  z-index: 20;
-  cursor: pointer;
-  transition: color 0.2s ease;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  background: var(--page);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
-/* Out of sight unless reached with the keyboard. */
 .overture-skip:not(:focus-visible) {
   opacity: 0;
   pointer-events: none;
@@ -55,36 +63,20 @@
   outline: 2px solid var(--brand);
   outline-offset: 4px;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .cinematic-overture {
-    display: none;
-  }
-}
-
-/* The welcome sits on a wide, clearly visible patch of the same sand as the
-   hero: the word is pressed out of it, then sinks back in. */
-.cinematic-overture .chapter-sand {
-  inset: -30% -20%;
-  -webkit-mask-image: radial-gradient(ellipse 60% 52% at 50% 52%, #000 34%, transparent 80%);
-  mask-image: radial-gradient(ellipse 60% 52% at 50% 52%, #000 34%, transparent 80%);
-}
-.cinematic-overture .chapter-ground {
-  opacity: 1;
-}
-.cinematic-overture .chapter-ground::after {
-  background: color-mix(in srgb, var(--page) 18%, transparent);
+/* Not this time (layout.tsx, IntroProvider): not even its first sheet. */
+[data-opening="off"] .cinematic-overture {
+  display: none;
 }
 
 /* Rings inside the letters: the ripple the letter leaves in the sand runs
    up through its own stroke. A copy of the glyph (attr), clipped to its
-   shape, carries three concentric rings centred at the letter's foot;
-   the script grows --ring (0 → 1) and fades --ring-o. Without
-   background-clip: text the copy simply stays invisible. */
-.cinematic-overture .chapter-char[data-ch] {
+   shape, carries three concentric rings centred at the letter's foot; the
+   script grows --ring (0 → 1) and fades --ring-o. Without background-clip:
+   text the copy simply stays invisible. */
+.sand-letter[data-ch] {
   position: relative;
 }
-.cinematic-overture .chapter-char[data-ch]::after {
+.sand-letter[data-ch]::after {
   content: attr(data-ch);
   position: absolute;
   inset: 0;

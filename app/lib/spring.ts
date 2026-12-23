@@ -3,14 +3,13 @@ export class SpringValue {
   value: number;
   target: number;
   velocity = 0;
+  stiffness: number;
+  damping: number;
 
-  constructor(
-    value = 0,
-    public stiffness = 220,
-    public damping = 26,
-  ) {
-    this.value = value;
-    this.target = value;
+  constructor(value = 0, stiffness = 220, damping = 26) {
+    this.value = this.target = value;
+    this.stiffness = stiffness;
+    this.damping = damping;
   }
 
   step(seconds: number) {

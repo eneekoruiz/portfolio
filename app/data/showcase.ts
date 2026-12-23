@@ -1,0 +1,211 @@
+/**
+ * The projects, one record each: everything that is the same in every
+ * language. What they say lives in i18n/<lang>.ts, under `cases`.
+ */
+export const REEL = [
+  "recordatorios",
+  "passwordmanager",
+  "regla",
+  "who-are-ya-backend",
+  "tabs",
+  "rides24ofiziala",
+] as const;
+
+/** Client work: it opens from Experience, not from the reel. */
+export const CLIENTS = ["salon", "nutricion", "deportista", "eventos", "disenadora"] as const;
+
+export type ProjectId = (typeof REEL)[number] | (typeof CLIENTS)[number];
+
+export interface Project {
+  /** The name of the product, as its own site writes it. */
+  name: string;
+  /** Which of the cover's faces it is set in. */
+  face: "serif" | "stone" | "mono";
+  kind: "personal" | "university" | "client";
+  /** The colour of its sand. White text on it passes 4.5:1. */
+  tone: string;
+  stack: readonly string[];
+  /** Null when the code belongs to a client. */
+  repo: string | null;
+  /** Where it is published. Null: a Java desktop app has nowhere to be. */
+  site: string | null;
+  /** Its captures (public/projects), or none. */
+  media: boolean;
+  /** The path something takes through the code, step by step. */
+  flow: readonly string[];
+  /** Where the sample in data/snippets comes from. */
+  file: string;
+}
+
+const GITHUB = "https://github.com/eneekoruiz";
+
+export const PROJECTS: Record<ProjectId, Project> = {
+  recordatorios: {
+    name: "Recordatorios Élite",
+    face: "serif",
+    kind: "personal",
+    tone: "#2859c6",
+    stack: ["React", "TypeScript", "PWA", "IndexedDB", "Zustand", "Node.js", "Express", "Prisma", "PostgreSQL", "Server-Sent Events", "JWT", "MCP", "Gemini"],
+    repo: `${GITHUB}/recordatorios`,
+    site: "https://recordatorios-delta.vercel.app",
+    media: true,
+    flow: ["IndexedDB", "/api/sync/push", "Express · Prisma", "PostgreSQL", "Server-Sent Events"],
+    file: "src/sync/syncManager.ts",
+  },
+  passwordmanager: {
+    name: "Contras",
+    face: "mono",
+    kind: "personal",
+    tone: "#0e6448",
+    stack: ["React", "TypeScript", "Web Crypto", "AES-256-GCM", "PBKDF2", "WebAuthn PRF", "IndexedDB", "Firebase", "Vitest", "Playwright"],
+    repo: `${GITHUB}/passwordmanager`,
+    site: "https://passwordmanager-alpha.vercel.app",
+    media: true,
+    flow: ["master password | passkey", "PBKDF2 · 600 000", "AES-256-GCM", "IndexedDB", "Firebase"],
+    file: "src/crypto/CryptoVault.ts",
+  },
+  regla: {
+    name: "Ayudándonos",
+    face: "serif",
+    kind: "personal",
+    tone: "#ad384a",
+    stack: ["React", "TypeScript", "Tailwind CSS", "Capacitor", "Node.js", "Express", "PostgreSQL", "JWT"],
+    repo: `${GITHUB}/regla`,
+    site: "https://ayudandonos.vercel.app",
+    media: true,
+    flow: ["localStorage", "median ± 7", "EWMA 1.35ⁿ", "PDF"],
+    file: "src/services/predictiveEngine.ts",
+  },
+  "who-are-ya-backend": {
+    name: "Who Are Ya?",
+    face: "stone",
+    kind: "university",
+    tone: "#52238f",
+    stack: ["Node.js", "Express", "MongoDB", "Mongoose", "EJS", "GitHub Actions"],
+    repo: `${GITHUB}/who-are-ya-backend`,
+    site: "https://who-are-ya-backend.onrender.com",
+    media: true,
+    flow: ["GET /api/players", "Mongoose", "populate(team, league)", "JSON"],
+    file: "src/controllers/players.controller.js",
+  },
+  tabs: {
+    name: "Tabs & Chords",
+    face: "serif",
+    kind: "personal",
+    tone: "#b0381c",
+    stack: ["JavaScript", "Web Audio API", "AlphaTab", "PWA", "Service Worker", "Tauri", "Playwright", "axe-core"],
+    repo: `${GITHUB}/tabs`,
+    site: "https://tabsandchords.vercel.app",
+    media: true,
+    flow: ["PlayAlongModel", "PlayAlongEngine", "currentTime + 0.14 s", "Web Audio"],
+    file: "src/playalong/PlayAlongEngine.js",
+  },
+  rides24ofiziala: {
+    name: "Rides24",
+    face: "mono",
+    kind: "university",
+    tone: "#835409",
+    stack: ["Java", "Swing", "JAX-WS", "JPA", "ObjectDB", "JUnit", "Mockito"],
+    repo: `${GITHUB}/Rides24ofiziala`,
+    site: null,
+    media: false,
+    flow: ["Swing", "JAX-WS · SOAP", "BLFacade", "JPA · rollback", "ObjectDB"],
+    file: "src/main/java/dataAccess/DataAccess.java",
+  },
+  salon: {
+    name: "AGL Beauty Salon",
+    face: "serif",
+    kind: "client",
+    tone: "#8c3a52",
+    stack: ["Next.js", "React", "TypeScript", "Firebase", "Google Calendar API", "Resend"],
+    repo: null,
+    site: "https://agpeluqueria.vercel.app",
+    media: true,
+    flow: ["p1 · p2 · p3", "isSlotAvailable()", "Firestore transaction", "Google Calendar ⇄", "Resend"],
+    file: "packages/scheduler/src/index.ts",
+  },
+  nutricion: {
+    name: "Alba Rogado",
+    face: "serif",
+    kind: "client",
+    tone: "#5f1e3f",
+    stack: ["Next.js", "TypeScript", "Firebase", "Stripe", "Zod", "Tailwind CSS"],
+    repo: null,
+    site: "https://albarogado.vercel.app",
+    media: true,
+    flow: ["/api/checkout", "Stripe Checkout (test)", "webhook · constructEvent()", "Firestore"],
+    file: "app/api/webhooks/stripe/route.ts",
+  },
+  deportista: {
+    name: "Mugituzfit",
+    face: "stone",
+    kind: "client",
+    tone: "#5a0f6b",
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "Framer Motion"],
+    repo: null,
+    site: "https://mugituzfit.vercel.app",
+    media: true,
+    flow: ["EditableField", "onBlur", "Supabase upsert", "site_content"],
+    file: "src/components/admin/EditableField.tsx",
+  },
+  eventos: {
+    name: "RAK$ CLUB",
+    face: "stone",
+    kind: "client",
+    tone: "#a8150e",
+    stack: ["Next.js", "TypeScript", "Sanity", "Three.js", "React Three Fiber", "GSAP"],
+    repo: null,
+    site: "https://revista-omega.vercel.app",
+    media: true,
+    flow: ["Sanity Studio", "draft · in_review · published", "Next.js", "React Three Fiber"],
+    file: "src/components/AirplaneExperience.tsx",
+  },
+  disenadora: {
+    name: "Nayla Aguado",
+    face: "serif",
+    kind: "client",
+    tone: "#1d1d21",
+    stack: ["React", "TypeScript", "Vite", "Framer Motion", "Lenis", "CSS Modules"],
+    repo: null,
+    site: "https://portfolio-nayla-one.vercel.app",
+    media: true,
+    flow: ["mousemove", "useMotionValue", "useSpring", "rotateX · rotateY"],
+    file: "src/components/TiltCard.tsx",
+  },
+};
+
+export const isProjectId = (value: unknown): value is ProjectId =>
+  typeof value === "string" && Object.hasOwn(PROJECTS, value);
+
+/** The case study that follows this one, within its own group. */
+export function nextProject(id: ProjectId): ProjectId {
+  const group: readonly ProjectId[] = (REEL as readonly ProjectId[]).includes(id) ? REEL : CLIENTS;
+  return group[(group.indexOf(id) + 1) % group.length];
+}
+
+/** A homepage worth linking: an absolute https URL, nothing else. */
+export function safeHomepage(value: unknown): string | null {
+  if (typeof value !== "string" || value.length > 300) return null;
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The game's server sleeps on Render's free plan and takes about a minute to
+ * start. Knock once per visit, early, so it is awake by the time someone
+ * opens it. The answer is opaque and ignored; failures don't matter.
+ */
+let knocked = false;
+export function wakeGame() {
+  if (knocked || typeof window === "undefined") return;
+  knocked = true;
+  fetch(`${PROJECTS["who-are-ya-backend"].site}/health`, {
+    mode: "no-cors",
+    cache: "no-store",
+    keepalive: true,
+  }).catch(() => {});
+}

@@ -1,20 +1,6 @@
-import type Lenis from "lenis";
-
 declare module "*.css";
-declare module "*.scss";
-declare module "*.sass";
-declare module "*.less";
-declare module "*.svg";
-declare module "*.png";
-declare module "*.jpg";
-declare module "*.jpeg";
 
-declare global {
-  interface Window {
-    __NEXT_DATA__?: Record<string, unknown>;
-    __LITE?: boolean;
-    __lenis?: Lenis | null;
-    __hasSeenIntro?: boolean;
-    webkitAudioContext?: typeof AudioContext;
-  }
+interface Window {
+  /** Set before anything paints on devices with very little memory. */
+  __LITE?: boolean;
 }

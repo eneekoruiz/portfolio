@@ -2,6 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests",
+  // They look for parts of the previous site that are no longer there.
+  testIgnore: "old-site/**",
   timeout: 90000,
   expect: { timeout: 20000 },
   fullyParallel: false,
@@ -10,6 +12,8 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: "http://localhost:3100",
+    // The site answers in the language of the browser: the tests read Spanish.
+    locale: "es-ES",
     headless: true,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
