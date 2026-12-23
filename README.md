@@ -18,10 +18,12 @@ Las letras de la portada, la arena y el reloj son 3D en tiempo real programado d
 | Paso | Qué mira |
 | --- | --- |
 | Tipos, lint y compilación | Que el código está bien |
+| `npm test` | La ruta de GitHub con respuestas raras y la física de los muelles |
 | `npm run check-i18n` | Que los 20 idiomas están completos |
-| Playwright | El recorrido de un visitante, en ordenador y en móvil |
-| Pruebas de rendimiento | Que no vuelvan los tirones ya corregidos |
+| `npm run test:e2e` | El recorrido de un visitante en ordenador y en móvil, con teclado, sin movimiento y sin JavaScript, y que no vuelvan los tirones ya corregidos |
 | Lighthouse | Accesibilidad, SEO y buenas prácticas |
+
+Nada entra en `main` si falla alguno.
 
 ## En local
 
@@ -34,7 +36,7 @@ npm install
 npm run dev
 ```
 
-`npm run typecheck`, `npm run lint` y `npm run test:e2e` hacen las comprobaciones. `GITHUB_TOKEN` es opcional: sube el límite de peticiones a la API de GitHub.
+Las pruebas de navegador necesitan `npm run build` antes y Chromium instalado (`npx playwright install chromium`). `GITHUB_TOKEN` es opcional: sube el límite de peticiones a la API de GitHub.
 
 ## Dónde está cada cosa
 
@@ -44,5 +46,5 @@ app/data         proyectos, tecnologías y enlaces
 app/i18n         los textos, un fichero por idioma
 app/lib/sand     la arena, las letras y el reloj
 app/styles       una hoja por zona
-tests            pruebas de navegador
+tests            pruebas del servidor y del navegador
 ```

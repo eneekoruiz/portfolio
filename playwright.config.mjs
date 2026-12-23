@@ -2,6 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests",
+  // They look for parts of the previous site that are no longer there.
+  testIgnore: "old-site/**",
   timeout: 90000,
   expect: { timeout: 20000 },
   fullyParallel: false,

@@ -33,7 +33,8 @@ export const viewport: Viewport = { themeColor: "#f2efe8", colorScheme: "light d
 
 /**
  * Before the first paint: little memory, or ?lite=1, loads the site without
- * its heavy scenes, and whoever asked for less movement gets none.
+ * its heavy scenes, and whoever asked for less movement gets none. A link to
+ * a section skips the opening and is there at once, without the ride down.
  */
 const FIRST = `
 (function () {
@@ -42,7 +43,19 @@ const FIRST = `
     if (new URLSearchParams(location.search).get("lite") === "1") localStorage.setItem("lite", "1");
     if (localStorage.getItem("lite") === "1" || navigator.deviceMemory <= 1) still = window.__LITE = true;
   } catch (e) {}
-  if (still) document.documentElement.setAttribute("data-motion", "off");
+  var root = document.documentElement;
+  if (still) root.setAttribute("data-motion", "off");
+  try {
+    if (sessionStorage.getItem("portfolio-motion-enabled") === "false") still = true;
+  } catch (e) {}
+  var section = location.hash && location.hash !== "#hero";
+  if (still || section || location.pathname !== "/") root.setAttribute("data-opening", "off");
+  if (section) {
+    root.style.scrollBehavior = "auto";
+    addEventListener("load", function () {
+      requestAnimationFrame(function () { root.style.scrollBehavior = ""; });
+    });
+  }
 })();`;
 
 /** Without JavaScript nothing waits for an entrance that will never come. */

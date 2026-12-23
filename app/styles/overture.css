@@ -63,10 +63,9 @@
   outline: 2px solid var(--brand);
   outline-offset: 4px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .cinematic-overture {
-    display: none;
-  }
+/* Not this time (layout.tsx, IntroProvider): not even its first sheet. */
+[data-opening="off"] .cinematic-overture {
+  display: none;
 }
 
 /* Rings inside the letters: the ripple the letter leaves in the sand runs

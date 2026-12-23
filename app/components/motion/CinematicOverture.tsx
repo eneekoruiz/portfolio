@@ -8,6 +8,7 @@ import { playFilm, type Playing } from "../../lib/sand/film";
 import { heroStage, type Letter } from "../../lib/sand/stage";
 import { useMotionPolicy } from "../../hooks/useMotionEnabled";
 import { letterUnits } from "../../lib/titles";
+import { introWanted } from "../IntroProvider";
 import { titleLetters } from "./SandField";
 
 /** Roughly how long the word is, for its size: a CJK letter takes two. */
@@ -80,7 +81,9 @@ export function CinematicOverture({ onComplete }: { onComplete: () => void }) {
       container?.querySelectorAll<HTMLElement>(".overture-word") ?? [],
     );
     const sheet = container?.querySelector<HTMLElement>(".overture-sheet");
-    if (!motionAllowed || !container || !hero || !title || !first || !second || !sheet) {
+    // Asked here too: this runs before the provider has had time to say no,
+    // and it is about to take the page to the top.
+    if (!introWanted() || !motionAllowed || !container || !hero || !title || !first || !second || !sheet) {
       onCompleteRef.current();
       return;
     }

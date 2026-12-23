@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useId, useRef, type CSSProperties, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { PROJECTS, type ProjectId } from "../../data/showcase";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -47,7 +48,8 @@ export const ProjectCard = memo(function ProjectCard({ id, open, onToggle, soon 
     if (!(event.target as Element).closest("a, button, .project-sheet")) explore(event);
   };
   const close = () => {
-    onToggle(id);
+    // At once: until then the card under the sheet is inert and can't have the focus.
+    flushSync(() => onToggle(id));
     details.current?.focus({ preventScroll: true });
   };
 

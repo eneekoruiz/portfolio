@@ -14,8 +14,21 @@ env:
   GIT_LFS_SKIP_SMUDGE: '1'
 
 jobs:
-  build:
+  # The branch protection waits for this name, so it speaks for all of them:
+  # nothing gets into main with a test in red.
+  gate:
     name: Build & Typecheck (Node 22)
+    if: ${{ always() }}
+    needs: [checks, e2e, lighthouse]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job has to have passed
+        env:
+          JOBS: ${{ toJSON(needs) }}
+        run: jq -e 'map_values(.result) | debug | all(. == "success")' <<< "$JOBS"
+
+  checks:
+    name: Types, unit tests, build and lint
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -35,18 +48,25 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Unit tests
+        run: npm test
+
       - name: Translations cover every language
         run: npm run check-i18n
 
       - name: Build
         run: npm run build
 
-      - name: Lint (if configured)
-        run: npm run lint --if-present
+      - name: Lint
+        run: npm run lint
 
-  essentials:
-    name: Essential e2e (Playwright)
+  e2e:
+    name: Browser tests (${{ matrix.device }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop, mobile]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -68,14 +88,14 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Essential e2e (desktop + iPhone)
-        run: npx playwright test tests/essentials.spec.mjs tests/perf-guards.spec.mjs --trace off
+      - name: Browser tests
+        run: npm run test:e2e -- --project ${{ matrix.device }} --trace off
 
       - name: Upload report on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.device }}
           path: playwright-report
           retention-days: 7
 

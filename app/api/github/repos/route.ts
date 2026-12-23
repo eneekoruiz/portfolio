@@ -197,7 +197,6 @@ export async function GET(request: NextRequest) {
   const validated = parseRequestParams(request.url);
   if (!validated) return errorResponse(ERRORS.INVALID_PARAMS, 400);
   const { sort, direction, perPage } = validated;
-  const summary = request.nextUrl.searchParams.get("summary") === "1";
   const parameters = new URLSearchParams({
     sort,
     direction,
@@ -257,22 +256,7 @@ export async function GET(request: NextRequest) {
       });
     if (data.length > 0 && repos.length === 0)
       return errorResponse(ERRORS.FETCH_FAILED, 502);
-    const finalData = summary
-      ? repos.map((repo) => ({
-          id: repo.id,
-          name: repo.name,
-          description: repo.description,
-          html_url: repo.html_url,
-          language: repo.language,
-          pushed_at: repo.pushed_at,
-          fork: repo.fork,
-          size: repo.size,
-          stargazers_count: repo.stargazers_count,
-          languages_url: repo.languages_url,
-          homepage: repo.homepage,
-        }))
-      : await enrichRepositories(repos, headers, budget);
-    return NextResponse.json(finalData, {
+    return NextResponse.json(await enrichRepositories(repos, headers, budget), {
       status: 200,
       headers: {
         // Served from the CDN for an hour, then stale for up to a day while

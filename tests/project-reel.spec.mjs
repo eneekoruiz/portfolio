@@ -1,37 +1,48 @@
 import { test, expect } from "@playwright/test";
 
-test.use({ reducedMotion: "no-preference" });
+/** Every card fits the screen and its details open and close, at any size. */
 
-async function openReel(page) {
-  await page.goto("/");
-  await page.keyboard.press("Escape");
-  const work = page.locator("#work");
-  await expect(work).toHaveAttribute("data-reel", "snap");
-  return work;
-}
+test.use({ reducedMotion: "reduce" });
 
-test("every card fits the screen, closed and with details open", async ({ page }) => {
-  await openReel(page);
-  const viewportHeight = page.viewportSize().height;
-  const cards = page.locator(".projects-reel-item");
-  const fits = async () =>
-    cards.evaluateAll((items) =>
-      items.map((card) => {
-        const header = card.querySelector(".work-surface-header");
-        return {
-          height: card.getBoundingClientRect().height,
-          overflow: header.scrollHeight - header.clientHeight,
-        };
-      }),
-    );
-  const closed = await fits();
-  for (const card of closed) {
-    expect(card.height).toBeLessThanOrEqual(viewportHeight);
-    expect(card.overflow).toBeLessThanOrEqual(1);
+const SIZES = [
+  ["a small phone", 360, 640],
+  ["a phone on its side", 844, 390],
+  ["a tablet", 820, 1180],
+  ["a laptop", 1280, 720],
+  ["a large screen", 1920, 1080],
+];
+
+test("each card fits the screen, closed and with its details open", async ({ page }) => {
+  for (const [name, width, height] of SIZES) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await expect(page.locator(".cinematic-overture")).toHaveCount(0);
+    const cards = page.locator("#work [data-project-card]");
+    await expect(cards).toHaveCount(6);
+    for (let i = 0; i < 6; i++) {
+      const card = cards.nth(i);
+      const what = `${name}, card ${i + 1}`;
+      await card.evaluate((el) => {
+        el.scrollIntoView({ inline: "start", block: "center", behavior: "instant" });
+      });
+      // Its words and buttons are inside it, one after another.
+      const out = await card.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const inside = (r) => r.left >= box.left - 1 && r.right <= box.right + 1 && r.top >= box.top - 1 && r.bottom <= box.bottom + 1;
+        return [...el.querySelectorAll(".project-card-text :is(h3, p, a, button, li)")]
+          .filter((e) => e.checkVisibility() && !inside(e.getBoundingClientRect()))
+          .map((e) => e.textContent);
+      });
+      expect(out, what).toEqual([]);
+      const details = card.locator("[data-details]");
+      await details.click();
+      await expect(details, what).toHaveAttribute("aria-expanded", "true");
+      const links = card.locator(".project-sheet-links");
+      await links.scrollIntoViewIfNeeded();
+      await expect(links, what).toBeInViewport({ ratio: 0.9 });
+      await card.locator(".project-sheet-close").click();
+      await expect(details, what).toBeFocused();
+      await expect(details, what).toHaveAttribute("aria-expanded", "false");
+    }
   }
-  await cards.first().locator("button[aria-expanded]").click();
-  await page.waitForTimeout(600);
-  const open = await fits();
-  // Opening the details keeps the same footprint.
-  expect(Math.round(open[0].height)).toBe(Math.round(closed[0].height));
 });

@@ -12,7 +12,7 @@
     "start": "next start",
     "lint": "eslint app",
     "typecheck": "tsc --noEmit",
-    "test:motion": "node scripts/check-materia.mjs",
+    "test": "node --test \"tests/*.node.mjs\"",
     "test:e2e": "playwright test",
     "test:changed": "playwright test --only-changed=origin/main",
     "check-i18n": "npx tsx scripts/check-i18n.mts",
