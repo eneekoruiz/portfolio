@@ -101,7 +101,9 @@ export function useOrbit(ringRef: RefObject<HTMLElement | null>, on: boolean, ru
       ring.style.removeProperty("--open");
     };
     const stopSight = onFirstSight(ring, 0.72, () => {
-      if (!live.current) return opened();
+      // One turn at a time: the ring may have been taken, or be about to turn, before this.
+      if (!live.current || focused || following) return opened();
+      auto?.kill();
       pose.open = 0;
       pose.spin = last = slice * Math.ceil(2.6 / slice);
       ring.toggleAttribute("data-turning", true);
