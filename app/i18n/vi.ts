@@ -65,7 +65,7 @@ const vi: Dictionary = {
     play: "Chơi với cát",
   },
   skills: {
-    areas: ["Backend", "Frontend", "DevSecOps & hệ thống", "Dữ liệu & Công cụ", "AI & LLM Agent"],
+    areas: ["Backend", "Frontend", "DevSecOps & hệ thống", "AI & LLM Agent"],
     hint: "Kéo để khám phá · con lăn hoặc phím mũi tên ← →",
   },
   contact: {
@@ -149,44 +149,44 @@ const vi: Dictionary = {
     "who-are-ya-backend": {
       line: "Backend của trò chơi đoán cầu thủ bóng đá",
       problem:
-        "Backend cho trò chơi đoán cầu thủ mỗi ngày: API mà frontend gọi tới, cùng một bảng quản trị để cập nhật cầu thủ, câu lạc bộ và giải đấu.",
+        "Đằng sau trò chơi cần hai thứ: một API có dữ liệu của từng cầu thủ và một cách thuận tiện để cập nhật chúng mỗi khi có chuyển nhượng.",
       how: {
-        title: "Bảng quản trị được bảo vệ",
-        text: "Bảng quản trị render phía máy chủ bằng EJS để sửa chuyển nhượng, giải nghệ và quản lý quản trị viên. Truy cập dựa trên phiên (express-session) và mật khẩu được lưu bằng bcrypt. Một script seed nạp dữ liệu cầu thủ từ JSON.",
+        title: "Trang quản trị chỉ dành cho quản trị viên",
+        text: "Từ trang quản trị có thể thêm, sửa và xóa cầu thủ mà không cần đụng đến cơ sở dữ liệu. Muốn vào phải đăng nhập bằng tài khoản quản trị viên, và mật khẩu được lưu bằng bcrypt.",
       },
       detail: {
-        title: "Mô hình dữ liệu và bộ lọc",
-        text: "Cầu thủ, câu lạc bộ và giải đấu là các collection MongoDB liên kết, mô hình hóa bằng Mongoose. API lọc theo tên, câu lạc bộ, vị trí, số áo hoặc quốc tịch và trả về mỗi cầu thủ kèm câu lạc bộ và giải đấu đã được populate.",
+        title: "Mỗi cầu thủ đi kèm đội bóng và giải đấu",
+        text: "Cầu thủ, đội bóng và giải đấu là các collection MongoDB được liên kết bằng Mongoose. API tìm theo tên, đội bóng, vị trí, số áo hoặc quốc tịch, và mỗi cầu thủ được trả về cùng đội và giải đấu trong một phản hồi.",
       },
       result: {
         title: "Triển khai trên Render",
-        text: "API Express 5 triển khai trên Render, có kiểm thử bằng trình chạy test tích hợp của Node và CI trên GitHub Actions cho mỗi lần push.",
+        text: "API được viết bằng Express 5. Các bài kiểm thử dùng trình chạy có sẵn của Node và GitHub Actions chạy chúng sau mỗi thay đổi.",
       },
     },
     tabs: {
       line: "Chơi cùng ban nhạc, hát và lên dây, kể cả khi ngoại tuyến",
       problem:
-        "Tôi muốn có một công cụ tập luyện cho guitar, bass và giọng hát, không quảng cáo và không phụ thuộc vào mạng: mở một bài hát, chơi cùng một ban nhạc đi theo hợp âm, hát theo hướng dẫn cao độ và lên dây nhạc cụ, tất cả ngay trong trình duyệt, kể cả trong phòng tập không có sóng.",
+        "Tôi muốn tập guitar, bass và hát mà không có quảng cáo và không phụ thuộc vào mạng: mở một bài hát, chơi cùng ban nhạc đi theo hợp âm rồi lên dây, kể cả trong phòng tập không có sóng.",
       how: {
-        title: "Ban nhạc không lệch nhịp",
-        text: "Chế độ Play Along lên lịch trước từng cú quạt đàn trên đồng hồ của Web Audio. Khi trình duyệt làm chậm bộ hẹn giờ, nó bỏ qua những cú quạt đến muộn thay vì chơi dồn tất cả một lúc; khi iOS ngắt âm thanh, nó tạm dừng; và nó bù độ trễ của tai nghe Bluetooth. Bộ luyện tốc độ tăng tốc độ thêm 5% sau mỗi vòng lặp.",
+        title: "Một ban nhạc không bao giờ lỡ nhịp",
+        text: "Mỗi nốt được lên lịch trước theo đồng hồ của Web Audio. Nếu trình duyệt bị khựng, những nốt đến muộn sẽ được bỏ qua thay vì vang lên cùng lúc, và độ trễ của tai nghe Bluetooth được bù lại.",
       },
       detail: {
-        title: "Bộ lên dây, hướng dẫn hát và hợp âm đã kiểm chứng",
-        text: "Bộ lên dây tìm tần số từ micro bằng phương pháp tự tương quan, còn phần hướng dẫn hát dùng phương pháp McLeod (Pitchy). AlphaTab phát các tệp Guitar Pro và MusicXML. Mỗi bài trong thư viện đều qua bước kiểm tra hòa âm để ước lượng tông của bài, và bảng hợp âm có thể nhập và xuất ở định dạng ChordPro.",
+        title: "Lắng nghe bạn qua micrô",
+        text: "Bộ lên dây tìm ra nốt bằng tự tương quan, còn phần hướng dẫn hát cho biết bạn có hát đúng cao độ không. Ứng dụng cũng mở được tệp Guitar Pro và MusicXML, và hợp âm của mỗi bài trong danh mục đều được kiểm tra.",
       },
       result: {
         title: "Đã phát hành và có kiểm thử",
-        text: "Một PWA trên Vercel chạy được khi ngoại tuyến nhờ Service Worker, cùng ứng dụng máy tính làm bằng Tauri. Có hơn 60 bài kiểm thử đơn vị và hơn 400 bài kiểm thử Playwright, kèm kiểm tra khả năng tiếp cận bằng axe-core.",
+        text: "Cài đặt ngay từ trình duyệt và chạy không cần mạng; còn có bản cho máy tính làm bằng Tauri. Có gần một trăm kiểm thử đơn vị và hơn 400 kiểm thử trên trình duyệt.",
       },
     },
     rides24ofiziala: {
       line: "Đi chung xe bằng Java",
       problem:
-        "Ứng dụng máy tính nơi tài xế đăng chuyến và hành khách đặt chỗ, với logic nghiệp vụ tách khỏi giao diện.",
+        "Tài xế đăng chuyến đi và hành khách đặt chỗ. Thử thách là tách phần logic khỏi giao diện để có thể thay đổi một bên mà không đụng đến bên kia.",
       how: {
         title: "Một facade, hai chế độ",
-        text: "Giao diện Swing chỉ giao tiếp với facade nghiệp vụ (BLFacade). Cùng một ứng dụng chạy cục bộ với ObjectDB hoặc theo mô hình client–server, với facade được công bố thành dịch vụ web SOAP qua JAX-WS.",
+        text: "Giao diện Swing chỉ nói chuyện với một lớp facade nghiệp vụ. Nhờ vậy cùng một ứng dụng chạy được tại máy với ObjectDB hoặc theo mô hình máy khách – máy chủ, với facade được công bố dưới dạng dịch vụ web SOAP (JAX-WS).",
       },
       detail: {
         title: "Giao dịch có rollback",
@@ -207,7 +207,7 @@ const vi: Dictionary = {
       },
       detail: {
         title: "Không trùng lịch, kể cả khi hai người đặt cùng lúc",
-        text: "Mỗi lượt đặt chạy trong một giao dịch Firestore: khóa ngày, đọc lại các lịch đã xác nhận và kiểm tra khung giờ. Nếu hai người đặt cùng một lúc, chỉ một người được nhận. Lịch hẹn đồng bộ hai chiều với Google Calendar và khách nhận email xác nhận (Resend).",
+        text: "Mỗi lượt đặt chạy trong một giao dịch Firestore: khóa ngày, đọc lại các lịch đã xác nhận và kiểm tra khung giờ. Nếu hai người đặt cùng một lúc, chỉ một người được nhận. Lịch hẹn đồng bộ hai chiều với Google Calendar và người đặt nhận email xác nhận (Resend).",
       },
       result: {
         title: "Đã bàn giao",
@@ -220,7 +220,7 @@ const vi: Dictionary = {
         "Một chuyên gia dinh dưỡng muốn website mang khách đến, bán các gói của cô trực tuyến và cho cô tự sửa nội dung, dịch vụ và đánh giá mà không phải nhờ ai.",
       how: {
         title: "Bảng quản trị",
-        text: "Một bảng quản trị được bảo vệ để sửa nội dung, dịch vụ, đánh giá và xử lý các yêu cầu gửi từ biểu mẫu. Next.js với route phía máy chủ, Firebase và kiểm tra dữ liệu bằng Zod.",
+        text: "Từ một trang quản trị được bảo vệ, cô chỉnh sửa nội dung, dịch vụ và lời chứng thực, đồng thời quản lý các liên hệ gửi đến qua biểu mẫu. Trang được làm bằng Next.js và Firebase, dữ liệu được kiểm tra bằng Zod.",
       },
       detail: {
         title: "Thanh toán với Stripe",
@@ -254,7 +254,7 @@ const vi: Dictionary = {
         "Một thương hiệu sự kiện muốn có tạp chí số riêng: đăng bài viết, số báo và thư viện ảnh mà không phải nhờ triển khai mỗi lần, cùng một trang chủ dễ nhớ.",
       how: {
         title: "Bảng biên tập trong Sanity",
-        text: "Bài viết, số báo, sự kiện và thư viện ảnh là các schema Sanity với trạng thái nháp, đang duyệt và đã xuất bản. Studio được tích hợp ngay trong website. Độc giả có thể gửi bài cộng tác, bài sẽ vào Sanity chờ duyệt.",
+        text: "Nhóm viết và đăng bài báo, số tạp chí, sự kiện và thư viện ảnh ngay trên trang web, với các trạng thái bản nháp, đang duyệt và đã đăng. Độc giả cũng có thể gửi bài, và bài sẽ chờ duyệt.",
       },
       detail: {
         title: "Cảnh 3D điều khiển bằng thao tác cuộn",

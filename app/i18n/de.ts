@@ -65,7 +65,7 @@ const de: Dictionary = {
     play: "Mit dem Sand spielen",
   },
   skills: {
-    areas: ["Backend", "Frontend", "DevSecOps & Systeme", "Daten & Tools", "KI & LLM Agenten"],
+    areas: ["Backend", "Frontend", "DevSecOps & Systeme", "KI & LLM Agenten"],
     hint: "Zum Erkunden ziehen · Mausrad oder Pfeiltasten ← →",
   },
   contact: {
@@ -157,44 +157,44 @@ const de: Dictionary = {
     "who-are-ya-backend": {
       line: "Das Backend eines Fußballer-Ratespiels",
       problem:
-        "Backend für ein tägliches Ratespiel um Fußballspieler: die API, die das Frontend aufruft, plus ein Bereich, um Spieler, Vereine und Ligen aktuell zu halten.",
+        "Hinter dem Spiel braucht es zweierlei: eine API mit den Daten jedes Fußballspielers und einen bequemen Weg, sie bei Transfers aktuell zu halten.",
       how: {
-        title: "Ein geschützter Admin-Bereich",
-        text: "Serverseitig gerenderter EJS-Bereich, um Transfers und Karriereenden zu korrigieren und Admins zu verwalten. Der Zugang läuft über Sessions (express-session), Passwörter werden mit bcrypt gespeichert. Ein Seed-Skript lädt den Spielerdatensatz aus JSON.",
+        title: "Ein Bereich nur für Admins",
+        text: "Dort lassen sich Spieler hinzufügen, korrigieren und löschen, ohne die Datenbank anzufassen. Hinein kommt nur, wer sich als Admin anmeldet, und Passwörter werden mit bcrypt gespeichert.",
       },
       detail: {
-        title: "Datenmodell und Filter",
-        text: "Spieler, Vereine und Ligen sind verknüpfte MongoDB-Collections, modelliert mit Mongoose. Die API filtert nach Name, Verein, Position, Trikotnummer oder Nationalität und liefert jeden Spieler mit bereits per populate aufgelöstem Verein und Liga.",
+        title: "Jeder Spieler mit Verein und Liga",
+        text: "Spieler, Vereine und Ligen sind MongoDB-Collections, verknüpft mit Mongoose. Die API sucht nach Name, Verein, Position, Trikotnummer oder Nationalität, und jeder Spieler kommt mit Verein und Liga in derselben Antwort.",
       },
       result: {
         title: "Auf Render veröffentlicht",
-        text: "Express-5-API auf Render, mit Tests auf dem integrierten Test-Runner von Node und CI über GitHub Actions bei jedem Push.",
+        text: "Die API ist mit Express 5 gebaut. Ihre Tests laufen mit dem eingebauten Test-Runner von Node, und GitHub Actions führt sie bei jeder Änderung aus.",
       },
     },
     tabs: {
       line: "Mit Band spielen, singen und stimmen, auch offline",
       problem:
-        "Ich wollte ein Übungswerkzeug für Gitarre, Bass und Gesang, ohne Werbung und ohne Abhängigkeit vom Netz: einen Song öffnen, ihn mit einer Band spielen, die den Akkorden folgt, ihn mit einer Intonationshilfe singen und das Instrument stimmen, alles im Browser, auch in einem Proberaum ohne Empfang.",
+        "Ich wollte Gitarre, Bass und Gesang üben, ohne Werbung und ohne Netz: einen Song öffnen, ihn mit einer Band spielen, die den Akkorden folgt, und stimmen, auch im Proberaum ohne Empfang.",
       how: {
-        title: "Eine Band, die im Takt bleibt",
-        text: "Der Play-Along-Modus plant jeden Anschlag im Voraus auf der Uhr von Web Audio. Bremst der Browser die Timer aus, überspringt er verspätete Anschläge, statt sie alle auf einmal zu spielen; unterbricht iOS das Audio, pausiert er; und er gleicht die Latenz von Bluetooth-Kopfhörern aus. Ein Tempotrainer erhöht die Geschwindigkeit bei jedem Schleifendurchlauf um 5 %.",
+        title: "Eine Band, die nie aus dem Takt kommt",
+        text: "Jede Note wird im Voraus auf der Uhr von Web Audio eingeplant. Hakt der Browser, werden verspätete Noten übersprungen, statt alle auf einmal zu erklingen, und die Verzögerung von Bluetooth-Kopfhörern wird ausgeglichen.",
       },
       detail: {
-        title: "Stimmgerät, Gesangshilfe und geprüfte Akkorde",
-        text: "Das Stimmgerät bestimmt die Frequenz des Mikrofons per Autokorrelation, die Gesangshilfe nutzt die McLeod-Methode (Pitchy). AlphaTab spielt Guitar-Pro- und MusicXML-Dateien ab. Jeder Song im Katalog besteht eine Harmonieprüfung, die seine Tonart schätzt, und Akkordblätter lassen sich als ChordPro importieren und exportieren.",
+        title: "Sie hört über das Mikrofon zu",
+        text: "Das Stimmgerät findet den Ton per Autokorrelation, und die Gesangshilfe zeigt, ob man ihn trifft. Auch Guitar-Pro- und MusicXML-Dateien lassen sich öffnen, und die Akkorde jedes Songs im Katalog werden geprüft.",
       },
       result: {
         title: "Veröffentlicht und getestet",
-        text: "Eine PWA auf Vercel, die dank eines Service Workers offline funktioniert, dazu eine Desktop-App mit Tauri. Über 60 Unit-Tests und mehr als 400 Playwright-Tests, mit Barrierefreiheitsprüfungen über axe-core.",
+        text: "Sie lässt sich aus dem Browser installieren und läuft offline; dazu gibt es eine Desktop-Version mit Tauri. Dahinter stehen fast hundert Unit-Tests und mehr als 400 Tests im Browser.",
       },
     },
     rides24ofiziala: {
       line: "Mitfahrgelegenheiten in Java",
       problem:
-        "Desktop-App, in der Fahrer Fahrten anbieten und Mitfahrer Plätze buchen, mit der Geschäftslogik getrennt von der Oberfläche.",
+        "Fahrer veröffentlichen eine Fahrt, Mitfahrer buchen einen Platz. Die Herausforderung war, die Logik von der Oberfläche zu trennen, damit sich das eine ändern lässt, ohne das andere anzufassen.",
       how: {
         title: "Eine Fassade, zwei Modi",
-        text: "Die Swing-Oberfläche spricht nur mit der Geschäftsfassade (BLFacade). Dieselbe App läuft lokal mit ObjectDB oder als Client–Server, wobei die Fassade über JAX-WS als SOAP-Webservice veröffentlicht wird.",
+        text: "Die Swing-Oberfläche spricht nur mit einer Business-Fassade. So läuft dieselbe App lokal mit ObjectDB oder als Client und Server, mit der Fassade als SOAP-Webservice (JAX-WS).",
       },
       detail: {
         title: "Transaktionen mit Rollback",
@@ -215,7 +215,7 @@ const de: Dictionary = {
       },
       detail: {
         title: "Keine Doppelbuchungen, auch wenn zwei gleichzeitig buchen",
-        text: "Jede Buchung läuft in einer Firestore-Transaktion, die den Tag sperrt, die bestätigten Termine neu liest und den Slot prüft. Buchen zwei Personen im selben Moment, kommt nur eine durch. Termine werden in beide Richtungen mit Google Kalender synchronisiert, und die Kundin bekommt eine Bestätigung per E-Mail (Resend).",
+        text: "Jede Buchung läuft in einer Firestore-Transaktion, die den Tag sperrt, die bestätigten Termine neu liest und den Slot prüft. Buchen zwei Personen im selben Moment, kommt nur eine durch. Termine werden in beide Richtungen mit Google Kalender synchronisiert, und wer bucht, bekommt eine Bestätigung per E-Mail (Resend).",
       },
       result: {
         title: "Ausgeliefert",
@@ -228,7 +228,7 @@ const de: Dictionary = {
         "Eine Ernährungsberaterin wollte, dass ihre Website Kundschaft bringt, ihre Pläne online verkauft und sie Texte, Leistungen und Kundenstimmen ändern kann, ohne jemanden zu fragen.",
       how: {
         title: "Admin-Bereich",
-        text: "Ein geschützter Bereich, um Inhalte, Leistungen und Kundenstimmen zu bearbeiten und die Anfragen aus den Formularen zu bearbeiten. Next.js mit Server-Routen, Firebase und Zod-Validierung.",
+        text: "In einem geschützten Bereich bearbeitet sie Inhalte, Leistungen und Erfahrungsberichte und verwaltet die Kontakte aus den Formularen. Gebaut mit Next.js und Firebase, die Daten werden mit Zod validiert.",
       },
       detail: {
         title: "Zahlungen mit Stripe",
@@ -262,7 +262,7 @@ const de: Dictionary = {
         "Eine Eventmarke wollte ihr eigenes digitales Magazin: Artikel, Ausgaben und Galerien veröffentlichen, ohne jedes Mal ein Deployment anzufragen, und eine Startseite, die im Gedächtnis bleibt.",
       how: {
         title: "Redaktionsbereich in Sanity",
-        text: "Artikel, Ausgaben, Events und Galerien sind Sanity-Schemas mit den Zuständen Entwurf, in Prüfung und veröffentlicht. Das Studio ist in die Website integriert. Leser können Beiträge einreichen, die zur Prüfung in Sanity landen.",
+        text: "Das Team schreibt und veröffentlicht Artikel, Ausgaben, Events und Galerien direkt auf der Website, mit den Status Entwurf, in Prüfung und veröffentlicht. Auch Leser können Beiträge einreichen, die dann auf eine Prüfung warten.",
       },
       detail: {
         title: "Eine 3D-Szene, gesteuert vom Scrollen",

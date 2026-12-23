@@ -65,7 +65,7 @@ const tr: Dictionary = {
     play: "Kumla oyna",
   },
   skills: {
-    areas: ["Backend", "Frontend", "DevSecOps ve sistemler", "Veri ve Araçlar", "Yapay Zeka ve LLM Ajanları"],
+    areas: ["Backend", "Frontend", "DevSecOps ve sistemler", "Yapay Zeka ve LLM Ajanları"],
     hint: "Keşfetmek için sürükleyin · tekerlek veya ok tuşları ← →",
   },
   contact: {
@@ -157,44 +157,44 @@ const tr: Dictionary = {
     "who-are-ya-backend": {
       line: "Futbolcu tahmin oyununun backend’i",
       problem:
-        "Her gün bir futbolcunun tahmin edildiği bir oyunun backend’i: frontend’in çağırdığı API ve oyuncuları, takımları ve ligleri güncel tutmak için bir panel.",
+        "Oyunun arkasında iki şey gerekiyor: her futbolcunun bilgilerini içeren bir API ve transferlerde bu bilgileri kolayca güncellemenin bir yolu.",
       how: {
-        title: "Korumalı bir yönetim paneli",
-        text: "Transferleri ve emeklilikleri düzeltmek ve yöneticileri yönetmek için sunucu tarafında render edilen bir EJS paneli. Erişim oturuma dayalıdır (express-session) ve parolalar bcrypt ile saklanır. Bir seed betiği oyuncu verisini JSON’dan yükler.",
+        title: "Yalnızca yöneticilere açık panel",
+        text: "Panelden, veritabanına dokunmadan oyuncu ekleniyor, düzeltiliyor ve siliniyor. Girmek için yönetici olarak oturum açmak gerekiyor; parolalar bcrypt ile saklanıyor.",
       },
       detail: {
-        title: "Veri modeli ve filtreler",
-        text: "Oyuncular, takımlar ve ligler, Mongoose ile modellenmiş ilişkili MongoDB koleksiyonlarıdır. API; ada, takıma, mevkiye, forma numarasına veya uyruğa göre filtreler ve her oyuncuyu populate ile çözülmüş takımı ve ligiyle döndürür.",
+        title: "Her oyuncu, takımı ve ligiyle birlikte",
+        text: "Oyuncular, takımlar ve ligler Mongoose ile bağlanan MongoDB koleksiyonları. API ada, takıma, mevkiye, forma numarasına veya uyruğa göre arıyor; her oyuncu takımı ve ligiyle aynı yanıtta geliyor.",
       },
       result: {
         title: "Render’da yayında",
-        text: "Render’da yayınlanan Express 5 API’si; Node’un yerleşik test çalıştırıcısında testler ve her push’ta GitHub Actions CI.",
+        text: "API, Express 5 ile yazıldı. Testleri Node’un kendi test çalıştırıcısını kullanıyor ve GitHub Actions bunları her değişiklikte çalıştırıyor.",
       },
     },
     tabs: {
       line: "Grupla çal, şarkı söyle ve akort et, çevrimdışı da",
       problem:
-        "Gitar, bas ve vokal için reklamsız ve ağa bağımlı olmayan bir prova aracı istiyordum: bir şarkıyı açmak, akorları takip eden bir grupla çalmak, bir entonasyon rehberiyle söylemek ve enstrümanı akort etmek; hepsi tarayıcıda, çekmeyen bir prova odasında bile.",
+        "Gitarı, bası ve vokali reklamsız ve internete bağlı kalmadan çalışmak istedim: bir şarkı açmak, akorları izleyen bir grupla çalmak ve akort yapmak; çekmeyen bir prova odasında bile.",
       how: {
-        title: "Tempodan kaymayan bir grup",
-        text: "Play Along modu her vuruşu Web Audio saatinde önceden planlar. Tarayıcı zamanlayıcıları yavaşlatırsa geç kalan vuruşları hepsini birden çalmak yerine atlar; iOS sesi keserse duraklar; Bluetooth kulaklıkların gecikmesini de telafi eder. Tempo antrenörü döngünün her turunda hızı %5 artırır.",
+        title: "Ritmi hiç kaçırmayan bir grup",
+        text: "Her nota, Web Audio’nun saatine önceden yerleştiriliyor. Tarayıcı takılırsa geç kalan notalar hep birden çalmak yerine atlanıyor, Bluetooth kulaklıkların gecikmesi de telafi ediliyor.",
       },
       detail: {
-        title: "Akort aleti, şarkı rehberi ve doğrulanmış akorlar",
-        text: "Akort aleti mikrofonun frekansını otokorelasyonla bulur, şarkı rehberi McLeod yöntemini (Pitchy) kullanır. AlphaTab, Guitar Pro ve MusicXML dosyalarını çalar. Katalogdaki her şarkı tonunu tahmin eden bir armoni kontrolünden geçer; akor sayfaları ChordPro biçiminde içe ve dışa aktarılır.",
+        title: "Sizi mikrofondan dinliyor",
+        text: "Akort aleti notayı otokorelasyonla buluyor, şan rehberi de doğru sesi verip vermediğinizi söylüyor. Guitar Pro ve MusicXML dosyalarını da açıyor; katalogdaki her şarkının akorları denetimden geçiyor.",
       },
       result: {
         title: "Yayında ve test edilmiş",
-        text: "Bir Service Worker sayesinde çevrimdışı çalışan, Vercel'de yayınlanmış bir PWA ve Tauri ile hazırlanmış bir masaüstü uygulaması. 60'tan fazla birim testi ve 400'den fazla Playwright testi var; erişilebilirlik denetimleri axe-core ile yapılıyor.",
+        text: "Tarayıcıdan kuruluyor ve çevrimdışı çalışıyor; Tauri ile yapılmış bir masaüstü sürümü de var. Yüze yakın birim testi ve tarayıcıda 400’den fazla testi var.",
       },
     },
     rides24ofiziala: {
       line: "Java ile yolculuk paylaşımı",
       problem:
-        "Sürücülerin yolculuk yayınladığı, yolcuların koltuk ayırttığı bir masaüstü uygulaması; iş mantığı arayüzden ayrı tutulur.",
+        "Sürücü yolculuğunu yayımlıyor, yolcular yer ayırtıyor. Zor olan, birini değiştirirken diğerine dokunmamak için mantığı arayüzden ayırmaktı.",
       how: {
         title: "Tek cephe, iki mod",
-        text: "Swing arayüzü yalnızca iş cephesiyle (BLFacade) konuşur. Aynı uygulama yerelde ObjectDB ile ya da istemci–sunucu olarak çalışır; cephe JAX-WS ile SOAP web servisi olarak yayınlanır.",
+        text: "Swing arayüzü yalnızca bir iş cephesiyle konuşuyor. Böylece aynı uygulama ObjectDB ile yerel olarak da, cephenin SOAP web servisi (JAX-WS) olarak yayımlandığı istemci-sunucu düzeninde de çalışıyor.",
       },
       detail: {
         title: "Geri almalı işlemler",
@@ -215,7 +215,7 @@ const tr: Dictionary = {
       },
       detail: {
         title: "Aynı anda gelseler bile çift rezervasyon yok",
-        text: "Her rezervasyon, günü kilitleyen, onaylanmış randevuları yeniden okuyan ve saati kontrol eden bir Firestore işleminde çalışır. İki kişi aynı anda rezervasyon yaparsa yalnızca biri girer. Randevular Google Takvim ile iki yönlü senkronize olur ve müşteri e-postayla onay alır (Resend).",
+        text: "Her rezervasyon, günü kilitleyen, onaylanmış randevuları yeniden okuyan ve saati kontrol eden bir Firestore işleminde çalışır. İki kişi aynı anda rezervasyon yaparsa yalnızca biri girer. Randevular Google Takvim ile iki yönlü senkronize olur ve randevuyu alan kişi e-postayla onay alır (Resend).",
       },
       result: {
         title: "Teslim edildi",
@@ -228,7 +228,7 @@ const tr: Dictionary = {
         "Bir diyetisyen, sitesinin ona danışan getirmesini, planlarını online satmasını ve kimseye sormadan metinleri, hizmetleri ve yorumları değiştirebilmesini istiyordu.",
       how: {
         title: "Yönetim paneli",
-        text: "İçerikleri, hizmetleri ve yorumları düzenlemek ve formlardan gelen talepleri yönetmek için korumalı bir panel. Sunucu rotalarıyla Next.js, Firebase ve Zod doğrulaması.",
+        text: "Korumalı bir panelden içerikleri, hizmetleri ve yorumları düzenliyor, formlardan gelen iletişim isteklerini yönetiyor. Next.js ve Firebase ile yapıldı; veriler Zod ile doğrulanıyor.",
       },
       detail: {
         title: "Stripe ile ödemeler",
@@ -262,7 +262,7 @@ const tr: Dictionary = {
         "Bir etkinlik markası kendi dijital dergisini istiyordu: her seferinde dağıtım istemeden makale, sayı ve galeri yayınlamak ve akılda kalan bir ana sayfa.",
       how: {
         title: "Sanity’de yayın paneli",
-        text: "Makaleler, sayılar, etkinlikler ve galeriler; taslak, incelemede ve yayında durumları olan Sanity şemalarıdır. Studio siteye gömülüdür. Okurlar katkı gönderebilir; bunlar incelenmek üzere Sanity’ye düşer.",
+        text: "Ekip yazıları, sayıları, etkinlikleri ve galerileri doğrudan siteden yazıp yayımlıyor; taslak, incelemede ve yayında durumları var. Okurlar da yazı gönderebiliyor, bunlar inceleme bekliyor.",
       },
       detail: {
         title: "Kaydırmayla yönlendirilen bir 3D sahne",

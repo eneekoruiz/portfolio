@@ -65,7 +65,7 @@ const sv: Dictionary = {
     play: "Lek med sanden",
   },
   skills: {
-    areas: ["Backend", "Frontend", "DevSecOps & system", "Data & Verktyg", "AI & LLM-agenter"],
+    areas: ["Backend", "Frontend", "DevSecOps & system", "AI & LLM-agenter"],
     hint: "Dra för att utforska · mushjul eller piltangenter ← →",
   },
   contact: {
@@ -157,44 +157,44 @@ const sv: Dictionary = {
     "who-are-ya-backend": {
       line: "Backend till ett spel där man gissar fotbollsspelare",
       problem:
-        "Backend för ett dagligt spel där man gissar fotbollsspelaren: API:t som frontenden anropar, plus en panel för att hålla spelare, lag och ligor uppdaterade.",
+        "Bakom spelet behövs två saker: ett API med uppgifter om varje fotbollsspelare och ett smidigt sätt att hålla dem aktuella när spelare byter klubb.",
       how: {
-        title: "En skyddad adminpanel",
-        text: "Serverrenderad EJS-panel för att rätta övergångar och avslutade karriärer och hantera administratörer. Åtkomsten bygger på sessioner (express-session) och lösenord sparas med bcrypt. Ett seed-skript laddar spelardatan från JSON.",
+        title: "En panel bara för administratörer",
+        text: "I panelen lägger man till, rättar och tar bort spelare utan att röra databasen. För att komma in måste man logga in som administratör, och lösenorden sparas med bcrypt.",
       },
       detail: {
-        title: "Datamodell och filter",
-        text: "Spelare, lag och ligor är relaterade MongoDB-samlingar modellerade med Mongoose. API:t filtrerar på namn, lag, position, tröjnummer eller nationalitet och returnerar varje spelare med lag och liga redan hämtade via populate.",
+        title: "Varje spelare, med lag och liga",
+        text: "Spelare, lag och ligor är MongoDB-samlingar som kopplas ihop med Mongoose. API:et söker på namn, lag, position, tröjnummer eller nationalitet, och varje spelare kommer med sitt lag och sin liga i samma svar.",
       },
       result: {
         title: "Driftsatt på Render",
-        text: "Express 5-API på Render, med tester på Nodes inbyggda testkörare och CI i GitHub Actions vid varje push.",
+        text: "API:et är byggt med Express 5. Testerna använder Nodes inbyggda testkörare, och GitHub Actions kör dem vid varje ändring.",
       },
     },
     tabs: {
       line: "Spela med ett band, sjung och stäm, även offline",
       problem:
-        "Jag ville ha ett övningsverktyg för gitarr, bas och sång utan annonser och utan beroende av nätet: öppna en låt, spela den med ett band som följer ackorden, sjunga den med en tonhöjdsguide och stämma instrumentet, allt i webbläsaren, även i en replokal utan täckning.",
+        "Jag ville öva gitarr, bas och sång utan reklam och utan att vara beroende av nätet: öppna en låt, spela den med ett band som följer ackorden och stämma, även i en replokal utan täckning.",
       how: {
-        title: "Ett band som håller takten",
-        text: "Play Along-läget schemalägger varje anslag i förväg på Web Audios klocka. Om webbläsaren stryper timrarna hoppar det över anslag som kommer för sent i stället för att spela alla på en gång; om iOS avbryter ljudet pausar det; och det kompenserar fördröjningen i Bluetooth-hörlurar. En tempotränare höjer hastigheten med 5 % för varje varv i loopen.",
+        title: "Ett band som aldrig tappar takten",
+        text: "Varje ton schemaläggs i förväg på Web Audios klocka. Om webbläsaren hackar hoppas sena toner över i stället för att alla låter på en gång, och fördröjningen i Bluetooth-hörlurar kompenseras.",
       },
       detail: {
-        title: "Stämapparat, sångguide och kontrollerade ackord",
-        text: "Stämapparaten tar fram mikrofonens frekvens med autokorrelation och sångguiden använder McLeod-metoden (Pitchy). AlphaTab spelar upp Guitar Pro- och MusicXML-filer. Varje låt i katalogen klarar en harmonikontroll som uppskattar tonarten, och ackordblad kan importeras och exporteras som ChordPro.",
+        title: "Den lyssnar via mikrofonen",
+        text: "Stämapparaten hittar tonen med autokorrelation, och sångguiden visar om du sjunger rent. Den öppnar också Guitar Pro- och MusicXML-filer, och ackorden i varje låt i katalogen kontrolleras.",
       },
       result: {
         title: "Publicerad och testad",
-        text: "En PWA på Vercel som fungerar offline tack vare en Service Worker, plus en skrivbordsapp med Tauri. Över 60 enhetstester och mer än 400 Playwright-tester, med tillgänglighetsgranskning via axe-core.",
+        text: "Den installeras från webbläsaren och fungerar offline; det finns också en skrivbordsversion, gjord med Tauri. Den har nästan hundra enhetstester och fler än 400 i webbläsaren.",
       },
     },
     rides24ofiziala: {
       line: "Samåkning i Java",
       problem:
-        "Skrivbordsapp där förare lägger upp resor och passagerare bokar platser, med affärslogiken skild från gränssnittet.",
+        "En förare lägger ut sin resa och passagerarna bokar plats. Utmaningen var att skilja logiken från gränssnittet, så att det ena kan ändras utan att det andra rörs.",
       how: {
         title: "En fasad, två lägen",
-        text: "Swing-gränssnittet pratar bara med affärsfasaden (BLFacade). Samma app körs lokalt mot ObjectDB eller som klient–server, med fasaden publicerad som SOAP-webbtjänst via JAX-WS.",
+        text: "Swing-gränssnittet pratar bara med en affärsfasad. Därför kan samma app köras lokalt mot ObjectDB eller som klient och server, med fasaden publicerad som en SOAP-webbtjänst (JAX-WS).",
       },
       detail: {
         title: "Transaktioner med rollback",
@@ -215,7 +215,7 @@ const sv: Dictionary = {
       },
       detail: {
         title: "Inga dubbelbokningar, inte ens när två bokar samtidigt",
-        text: "Varje bokning körs i en Firestore-transaktion som låser dagen, läser om de bekräftade tiderna och kontrollerar luckan. Bokar två personer i samma ögonblick kommer bara en in. Tiderna synkas åt båda hållen med Google Kalender och kunden får en bekräftelse via e-post (Resend).",
+        text: "Varje bokning körs i en Firestore-transaktion som låser dagen, läser om de bekräftade tiderna och kontrollerar luckan. Bokar två personer i samma ögonblick kommer bara en in. Tiderna synkas åt båda hållen med Google Kalender och den som bokar får en bekräftelse via e-post (Resend).",
       },
       result: {
         title: "Levererad",
@@ -228,7 +228,7 @@ const sv: Dictionary = {
         "En dietist ville att webbplatsen skulle ge henne kunder, sälja hennes upplägg online och låta henne ändra texter, tjänster och omdömen utan att fråga någon.",
       how: {
         title: "Adminpanel",
-        text: "En skyddad panel för att redigera innehåll, tjänster och omdömen och hantera förfrågningarna från formulären. Next.js med serverrutter, Firebase och validering med Zod.",
+        text: "Från en skyddad panel redigerar hon innehåll, tjänster och omdömen och hanterar kontakterna som kommer in via formulären. Byggd med Next.js och Firebase, och data valideras med Zod.",
       },
       detail: {
         title: "Betalningar med Stripe",
@@ -262,7 +262,7 @@ const sv: Dictionary = {
         "Ett eventvarumärke ville ha ett eget digitalt magasin: publicera artiklar, nummer och gallerier utan att be om en driftsättning varje gång, och en förstasida som fastnar.",
       how: {
         title: "Redaktionspanel i Sanity",
-        text: "Artiklar, nummer, evenemang och gallerier är Sanity-scheman med statusarna utkast, under granskning och publicerad. Studion är inbyggd i webbplatsen. Läsare kan skicka in bidrag, som hamnar i Sanity i väntan på granskning.",
+        text: "Teamet skriver och publicerar artiklar, nummer, evenemang och gallerier direkt på webbplatsen, med lägena utkast, under granskning och publicerat. Läsare kan också skicka in bidrag, som väntar på granskning.",
       },
       detail: {
         title: "En 3D-scen som styrs av scrollningen",

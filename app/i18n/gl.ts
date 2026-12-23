@@ -65,7 +65,7 @@ const gl: Dictionary = {
     play: "Xogar coa area",
   },
   skills: {
-    areas: ["Backend", "Frontend", "DevSecOps e sistemas", "Bases de datos", "IA e modelos de linguaxe"],
+    areas: ["Backend", "Frontend", "DevSecOps e sistemas", "IA e modelos de linguaxe"],
     hint: "Arrastra para explorar · roda ou frechas ← →",
   },
   contact: {
@@ -157,44 +157,44 @@ const gl: Dictionary = {
     "who-are-ya-backend": {
       line: "O backend dun xogo para adiviñar futbolistas",
       problem:
-        "Backend dun xogo diario de adiviñar o futbolista: a API á que chama o frontend, máis un panel para manter ao día xogadores, equipos e ligas.",
+        "Detrás do xogo fan falta dúas cousas: unha API cos datos de cada futbolista e unha forma cómoda de telos ao día cando hai fichaxes.",
       how: {
-        title: "Un panel de administración protexido",
-        text: "Panel renderizado no servidor con EJS para corrixir traspasos e retiradas e xestionar administradores. O acceso é por sesión (express-session) e os contrasinais gárdanse con bcrypt. Un script de seed carga o conxunto de xogadores desde un JSON.",
+        title: "Un panel só para administradores",
+        text: "Desde o panel engádense, corríxense e bórranse xogadores sen tocar a base de datos. Para entrar hai que iniciar sesión como administrador, e os contrasinais gárdanse con bcrypt.",
       },
       detail: {
-        title: "Modelo de datos e filtros",
-        text: "Xogadores, equipos e ligas son coleccións de MongoDB relacionadas, modeladas con Mongoose. A API filtra por nome, equipo, posición, dorsal ou nacionalidade e devolve cada xogador co equipo e a liga xa resoltos mediante populate.",
+        title: "Cada xogador, co seu equipo e a súa liga",
+        text: "Xogadores, equipos e ligas son coleccións de MongoDB enlazadas con Mongoose. A API busca por nome, equipo, posición, dorsal ou nacionalidade, e cada xogador chega co seu equipo e a súa liga na mesma resposta.",
       },
       result: {
         title: "Despregado en Render",
-        text: "API en Express 5 despregada en Render, con tests no runner integrado de Node e CI en GitHub Actions en cada push.",
+        text: "A API está feita con Express 5. Os seus tests usan o executor nativo de Node e GitHub Actions pásaos en cada cambio.",
       },
     },
     tabs: {
       line: "Tocar con banda, cantar e afinar, tamén sen conexión",
       problem:
-        "Quería unha ferramenta de ensaio para guitarra, baixo e voz, sen anuncios nin dependencia da rede: abrir unha canción, tocala cunha banda que segue os acordes, cantala cunha guía de entoación e afinar o instrumento, todo no navegador e tamén nun local sen cobertura.",
+        "Quería ensaiar guitarra, baixo e voz sen anuncios e sen depender da rede: abrir unha canción, tocala cunha banda que segue os acordes e afinar, tamén nun local sen cobertura.",
       how: {
-        title: "Unha banda que non se desincroniza",
-        text: "O modo Play Along programa cada golpe por adiantado sobre o reloxo de Web Audio. Se o navegador frea os temporizadores, salta os golpes que chegan tarde en vez de tocalos todos á vez; se iOS interrompe o audio, ponse en pausa; e compensa a latencia dos auriculares Bluetooth. Un adestrador de tempo sobe a velocidade un 5 % en cada volta do bucle.",
+        title: "Unha banda que non perde o compás",
+        text: "Cada nota prográmase por adiantado no reloxo de Web Audio. Se o navegador se atasca, as que chegan tarde sáltanse en vez de soar todas á vez, e o atraso dos auriculares Bluetooth compénsase.",
       },
       detail: {
-        title: "Afinador, guía de canto e acordes verificados",
-        text: "O afinador saca a frecuencia do micrófono por autocorrelación e a guía de canto usa o método McLeod (Pitchy). AlphaTab reproduce ficheiros Guitar Pro e MusicXML. Cada canción do catálogo pasa unha comprobación de harmonía que estima a súa tonalidade, e as follas de acordes impórtanse e expórtanse en ChordPro.",
+        title: "Escóitate polo micrófono",
+        text: "O afinador saca a nota por autocorrelación e a guía de canto vaiche dicindo se entoas ben. Tamén abre ficheiros de Guitar Pro e MusicXML, e os acordes de cada canción do catálogo pasan unha comprobación.",
       },
       result: {
         title: "Publicado e con tests",
-        text: "PWA en Vercel que funciona sen conexión grazas a un Service Worker, e app de escritorio con Tauri. Ten máis de 60 probas unitarias e máis de 400 de Playwright, con auditorías de accesibilidade con axe-core.",
+        text: "Instálase desde o navegador e funciona sen conexión; tamén hai versión de escritorio, feita con Tauri. Ten case cen probas unitarias e máis de 400 no navegador.",
       },
     },
     rides24ofiziala: {
       line: "Viaxes compartidas en Java",
       problem:
-        "App de escritorio onde os condutores publican viaxes e os pasaxeiros reservan prazas, coa lóxica de negocio separada da interface.",
+        "Un condutor publica a súa viaxe e os pasaxeiros reservan praza. O reto estaba en separar a lóxica da interface, para poder cambiar unha sen tocar a outra.",
       how: {
         title: "Unha fachada, dous modos",
-        text: "A interface Swing só fala coa fachada de negocio (BLFacade). A mesma app funciona en local con ObjectDB ou en cliente–servidor, coa fachada publicada como servizo web SOAP mediante JAX-WS.",
+        text: "A interface Swing só fala cunha fachada de negocio. Grazas a iso, a mesma aplicación funciona en local, con ObjectDB, ou en cliente-servidor, coa fachada publicada como servizo web SOAP (JAX-WS).",
       },
       detail: {
         title: "Transaccións con rollback",
@@ -215,7 +215,7 @@ const gl: Dictionary = {
       },
       detail: {
         title: "Sen reservas dobres, aínda que cheguen á vez",
-        text: "Cada reserva gárdase nunha transacción de Firestore que bloquea o día, volve ler as citas confirmadas e comproba o oco. Se dúas persoas reservan á vez, só entra unha. As citas sincronízanse nos dous sentidos con Google Calendar e a clienta recibe a confirmación por correo (Resend).",
+        text: "Cada reserva gárdase nunha transacción de Firestore que bloquea o día, volve ler as citas confirmadas e comproba o oco. Se dúas persoas reservan á vez, só entra unha. As citas sincronízanse nos dous sentidos con Google Calendar e quen reserva recibe a confirmación por correo (Resend).",
       },
       result: {
         title: "Entregado",
@@ -228,7 +228,7 @@ const gl: Dictionary = {
         "Unha nutricionista quería que a súa web lle trouxese clientes, vendese os seus plans en liña e lle permitise cambiar textos, servizos e testemuños sen pedirllo a ninguén.",
       how: {
         title: "Panel de administración",
-        text: "Un panel protexido para editar contidos, servizos e testemuños e xestionar os contactos que chegan polos formularios. Next.js con rutas de servidor, Firebase e validación con Zod.",
+        text: "Desde un panel protexido edita contidos, servizos e testemuños, e xestiona os contactos que chegan polos formularios. Está feito con Next.js e Firebase, e os datos valídanse con Zod.",
       },
       detail: {
         title: "Pagamentos con Stripe",
@@ -262,7 +262,7 @@ const gl: Dictionary = {
         "Unha marca de eventos quería a súa propia revista dixital: publicar artigos, números e galerías sen pedir un despregamento cada vez, e unha portada que se lembre.",
       how: {
         title: "Panel editorial en Sanity",
-        text: "Artigos, números, eventos e galerías son esquemas de Sanity cos estados borrador, en revisión e publicado. O estudio está integrado na web. Os lectores poden enviar colaboracións, que chegan a Sanity á espera de revisión.",
+        text: "O equipo escribe e publica artigos, edicións, eventos e galerías desde a propia web, con estados de borrador, revisión e publicado. Os lectores tamén poden enviar colaboracións, que quedan pendentes de revisión.",
       },
       detail: {
         title: "Unha escena 3D guiada polo scroll",

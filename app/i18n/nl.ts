@@ -65,7 +65,7 @@ const nl: Dictionary = {
     play: "Speel met het zand",
   },
   skills: {
-    areas: ["Backend", "Frontend", "DevSecOps & systemen", "Data & Tools", "AI & LLM Agenten"],
+    areas: ["Backend", "Frontend", "DevSecOps & systemen", "AI & LLM Agenten"],
     hint: "Sleep om te verkennen · muiswiel of pijltjestoetsen ← →",
   },
   contact: {
@@ -157,44 +157,44 @@ const nl: Dictionary = {
     "who-are-ya-backend": {
       line: "De backend van een spel om voetballers te raden",
       problem:
-        "Backend voor een dagelijks spel waarin je een voetballer raadt: de API die de frontend aanroept, plus een paneel om spelers, clubs en competities actueel te houden.",
+        "Achter het spel zijn twee dingen nodig: een API met de gegevens van elke voetballer en een handige manier om die bij transfers bij te werken.",
       how: {
-        title: "Een beveiligd beheerpaneel",
-        text: "Server-side gerenderd EJS-paneel om transfers en afscheid te corrigeren en beheerders te beheren. Toegang loopt via sessies (express-session) en wachtwoorden worden opgeslagen met bcrypt. Een seed-script laadt de spelersdataset uit JSON.",
+        title: "Een paneel alleen voor beheerders",
+        text: "In het paneel voeg je spelers toe, verbeter je ze en verwijder je ze zonder de database aan te raken. Je komt er alleen in als beheerder, en wachtwoorden worden met bcrypt opgeslagen.",
       },
       detail: {
-        title: "Datamodel en filters",
-        text: "Spelers, clubs en competities zijn gekoppelde MongoDB-collecties, gemodelleerd met Mongoose. De API filtert op naam, club, positie, rugnummer of nationaliteit en geeft elke speler terug met club en competitie al opgehaald via populate.",
+        title: "Elke speler, met club en competitie",
+        text: "Spelers, clubs en competities zijn MongoDB-collecties die met Mongoose gekoppeld zijn. De API zoekt op naam, club, positie, rugnummer of nationaliteit, en elke speler komt met club en competitie in hetzelfde antwoord.",
       },
       result: {
         title: "Online op Render",
-        text: "Express 5-API op Render, met tests op de ingebouwde testrunner van Node en CI op GitHub Actions bij elke push.",
+        text: "De API is gebouwd met Express 5. De tests gebruiken de ingebouwde testrunner van Node, en GitHub Actions draait ze bij elke wijziging.",
       },
     },
     tabs: {
       line: "Spelen met een band, zingen en stemmen, ook offline",
       problem:
-        "Ik wilde een oefentool voor gitaar, bas en zang zonder advertenties en zonder afhankelijk te zijn van het netwerk: een nummer openen, het spelen met een band die de akkoorden volgt, het zingen met een toonhoogtegids en het instrument stemmen, alles in de browser, ook in een oefenruimte zonder bereik.",
+        "Ik wilde gitaar, bas en zang oefenen zonder reclame en zonder netwerk: een nummer openen, het spelen met een band die de akkoorden volgt en stemmen, ook in een oefenruimte zonder bereik.",
       how: {
-        title: "Een band die in de maat blijft",
-        text: "De Play Along-modus plant elke aanslag vooruit op de klok van Web Audio. Als de browser timers afremt, slaat hij aanslagen die te laat komen over in plaats van ze allemaal tegelijk te spelen; als iOS het geluid onderbreekt, pauzeert hij; en hij compenseert de vertraging van bluetooth-oordopjes. Een tempotrainer verhoogt de snelheid met 5% bij elke ronde van de lus.",
+        title: "Een band die nooit uit de maat raakt",
+        text: "Elke noot wordt vooraf ingepland op de klok van Web Audio. Hapert de browser, dan worden late noten overgeslagen in plaats van allemaal tegelijk te klinken, en de vertraging van bluetoothoortjes wordt gecompenseerd.",
       },
       detail: {
-        title: "Stemapparaat, zanggids en gecontroleerde akkoorden",
-        text: "Het stemapparaat bepaalt de frequentie van de microfoon met autocorrelatie en de zanggids gebruikt de McLeod-methode (Pitchy). AlphaTab speelt Guitar Pro- en MusicXML-bestanden af. Elk nummer in de catalogus doorstaat een harmoniecontrole die de toonsoort schat, en akkoordenbladen zijn te importeren en exporteren als ChordPro.",
+        title: "Hij luistert via de microfoon",
+        text: "De stemmer vindt de noot met autocorrelatie en de zanghulp laat zien of je zuiver zingt. Ook Guitar Pro- en MusicXML-bestanden gaan open, en de akkoorden van elk nummer in de catalogus worden gecontroleerd.",
       },
       result: {
         title: "Gepubliceerd en getest",
-        text: "Een PWA op Vercel die dankzij een Service Worker offline werkt, plus een desktop-app met Tauri. Meer dan 60 unittests en meer dan 400 Playwright-tests, met toegankelijkheidsaudits via axe-core.",
+        text: "Je installeert hem vanuit de browser en hij werkt offline; er is ook een desktopversie, gemaakt met Tauri. Er zijn bijna honderd unittests en meer dan 400 tests in de browser.",
       },
     },
     rides24ofiziala: {
       line: "Ritten delen in Java",
       problem:
-        "Desktopapp waarin chauffeurs ritten plaatsen en passagiers stoelen boeken, met de bedrijfslogica los van de interface.",
+        "Een bestuurder plaatst een rit en passagiers reserveren een plek. De uitdaging was de logica los te houden van de interface, zodat je het ene kunt wijzigen zonder het andere aan te raken.",
       how: {
         title: "Eén façade, twee modi",
-        text: "De Swing-interface praat alleen met de bedrijfsfaçade (BLFacade). Dezelfde app draait lokaal met ObjectDB of als client–server, met de façade gepubliceerd als SOAP-webservice via JAX-WS.",
+        text: "De Swing-interface praat alleen met een business-façade. Zo draait dezelfde app lokaal met ObjectDB of als client en server, met de façade als SOAP-webservice (JAX-WS).",
       },
       detail: {
         title: "Transacties met rollback",
@@ -215,7 +215,7 @@ const nl: Dictionary = {
       },
       detail: {
         title: "Geen dubbele boekingen, ook niet als ze tegelijk binnenkomen",
-        text: "Elke boeking loopt in een Firestore-transactie die de dag vergrendelt, de bevestigde afspraken opnieuw leest en het tijdslot controleert. Boeken twee mensen op hetzelfde moment, dan komt er maar één door. Afspraken synchroniseren in beide richtingen met Google Agenda en de klant krijgt een bevestiging per e-mail (Resend).",
+        text: "Elke boeking loopt in een Firestore-transactie die de dag vergrendelt, de bevestigde afspraken opnieuw leest en het tijdslot controleert. Boeken twee mensen op hetzelfde moment, dan komt er maar één door. Afspraken synchroniseren in beide richtingen met Google Agenda en wie boekt krijgt een bevestiging per e-mail (Resend).",
       },
       result: {
         title: "Opgeleverd",
@@ -228,7 +228,7 @@ const nl: Dictionary = {
         "Een diëtist wilde dat haar website klanten opleverde, haar plannen online verkocht en dat ze teksten, diensten en reviews kon aanpassen zonder iemand te vragen.",
       how: {
         title: "Beheerpaneel",
-        text: "Een beveiligd paneel om inhoud, diensten en reviews te bewerken en de aanvragen uit de formulieren af te handelen. Next.js met serverroutes, Firebase en validatie met Zod.",
+        text: "Vanuit een beveiligd paneel past ze teksten, diensten en ervaringen aan en beheert ze de contacten die via de formulieren binnenkomen. Gemaakt met Next.js en Firebase; de gegevens worden met Zod gevalideerd.",
       },
       detail: {
         title: "Betalingen met Stripe",
@@ -262,7 +262,7 @@ const nl: Dictionary = {
         "Een evenementenmerk wilde een eigen digitaal magazine: artikelen, edities en galerijen publiceren zonder telkens om een deploy te vragen, en een voorpagina die bijblijft.",
       how: {
         title: "Redactiepaneel in Sanity",
-        text: "Artikelen, edities, evenementen en galerijen zijn Sanity-schema’s met de statussen concept, in review en gepubliceerd. De studio zit in de site zelf. Lezers kunnen bijdragen insturen, die in Sanity op review wachten.",
+        text: "Het team schrijft en publiceert artikelen, edities, evenementen en galerijen vanaf de site zelf, met de statussen concept, in review en gepubliceerd. Ook lezers kunnen bijdragen insturen; die wachten op beoordeling.",
       },
       detail: {
         title: "Een 3D-scène die meebeweegt met het scrollen",

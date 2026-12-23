@@ -66,7 +66,7 @@ const eu: Dictionary = {
     play: "Jolastu harearekin",
   },
   skills: {
-    areas: ["Backend", "Frontend", "DevSecOps eta sistemak", "Datuak eta Tresnak", "AI eta Agente LLM"],
+    areas: ["Backend", "Frontend", "DevSecOps eta sistemak", "AI eta Agente LLM"],
     hint: "Arrastatu arakatzeko · gurpila edo geziak ← →",
   },
   contact: {
@@ -158,44 +158,44 @@ const eu: Dictionary = {
     "who-are-ya-backend": {
       line: "Futbolariak asmatzeko joko baten backenda",
       problem:
-        "Futbolariak asmatzeko eguneroko jokoaren backenda: frontendak kontsultatzen duen APIa eta jokalariak, taldeak eta ligak eguneratuta edukitzeko panela.",
+        "Jokoaren atzean bi gauza behar dira: futbolari bakoitzaren datuak dituen API bat eta, fitxaketak daudenean, datuak erraz eguneratzeko modu bat.",
       how: {
-        title: "Administrazio-panel babestua",
-        text: "Zerbitzarian EJSrekin errendatutako panela, fitxaketak eta erretiroak zuzentzeko eta administratzaileak kudeatzeko. Sarbidea saio bidezkoa da (express-session) eta pasahitzak bcryptekin gordetzen dira. Seed script batek jokalarien datu-multzoa JSONetik kargatzen du.",
+        title: "Administratzaileentzat bakarrik den panela",
+        text: "Paneletik jokalariak gehitu, zuzendu eta ezabatzen dira, datu-basea ukitu gabe. Sartzeko administratzaile gisa hasi behar da saioa, eta pasahitzak bcryptekin gordetzen dira.",
       },
       detail: {
-        title: "Datu-eredua eta iragazkiak",
-        text: "Jokalariak, taldeak eta ligak Mongoosekin erlazionatutako MongoDB bildumak dira. APIak izen, talde, posizio, dortsal edo nazionalitatearen arabera iragazten du, eta jokalari bakoitza bere talde eta ligarekin itzultzen du, populate bidez ebatzita.",
+        title: "Jokalari bakoitza, bere talde eta ligarekin",
+        text: "Jokalariak, taldeak eta ligak Mongoosekin lotutako MongoDB bildumak dira. APIak izen, talde, posizio, dortsal edo nazionalitatearen arabera bilatzen du, eta jokalari bakoitza bere talde eta ligarekin iristen da erantzun berean.",
       },
       result: {
         title: "Renderren zabalduta",
-        text: "Express 5eko APIa Renderren zabalduta, Noderen test-exekutatzaile natiboarekin egindako testekin eta push bakoitzean GitHub Actionseko CIarekin.",
+        text: "APIa Express 5ekin egina dago. Testek Noderen exekutatzaile natiboa erabiltzen dute, eta GitHub Actionsek aldaketa bakoitzean pasatzen ditu.",
       },
     },
     tabs: {
       line: "Taldearekin jo, abestu eta afinatu, baita konexiorik gabe ere",
       problem:
-        "Gitarra, baxu eta ahotserako entsegu-tresna bat nahi nuen, iragarkirik gabe eta sarearen menpe egon gabe: abesti bat ireki, akordeei jarraitzen dien talde batekin jo, afinazio-gida batekin abestu eta instrumentua afinatu, dena nabigatzailean, baita estaldurarik gabeko lokal batean ere.",
+        "Gitarra, baxua eta ahotsa iragarkirik gabe eta sarearen mende egon gabe entseatu nahi nituen: abesti bat ireki, akordeei jarraitzen dien talde batekin jo eta afinatu, baita estaldurarik gabeko lokal batean ere.",
       how: {
-        title: "Desinkronizatzen ez den taldea",
-        text: "Play Along moduak kolpe bakoitza aldez aurretik programatzen du Web Audioren erlojuaren gainean. Nabigatzaileak tenporizadoreak moteltzen dituenean, berandu iristen diren kolpeak saltatzen ditu guztiak batera jo beharrean; iOSek audioa eteten duenean, pausatu egiten da; eta Bluetooth entzungailuen latentzia konpentsatzen du. Tempo-entrenatzaile batek abiadura % 5 igotzen du begiztaren itzuli bakoitzean.",
+        title: "Erritmoa galtzen ez duen taldea",
+        text: "Nota bakoitza aldez aurretik programatzen da Web Audioren erlojuan. Nabigatzailea trabatzen bada, berandu iristen direnak saltatu egiten dira, guztiak batera jo beharrean, eta Bluetooth entzungailuen atzerapena konpentsatu egiten da.",
       },
       detail: {
-        title: "Afinagailua, kantu-gida eta egiaztatutako akordeak",
-        text: "Afinagailuak mikrofonoaren maiztasuna autokorrelazioz ateratzen du eta kantu-gidak McLeod metodoa (Pitchy) erabiltzen du. AlphaTab-ek Guitar Pro eta MusicXML fitxategiak jotzen ditu. Katalogoko abesti bakoitzak harmonia-egiaztapen bat gainditzen du tonalitatea kalkulatuz, eta orriak ChordPro formatuan inportatu eta esportatzen dira.",
+        title: "Mikrofonotik entzuten zaitu",
+        text: "Afinagailuak autokorrelazioz ateratzen du nota, eta kantu-gidak afinatuta zauden esaten dizu. Guitar Pro eta MusicXML fitxategiak ere irekitzen ditu, eta katalogoko abesti bakoitzaren akordeak egiaztatu egiten dira.",
       },
       result: {
         title: "Argitaratuta eta testekin",
-        text: "Vercelen argitaratutako PWA, Service Worker bati esker konexiorik gabe dabilena, eta Tauri-rekin egindako mahaigaineko aplikazioa. 60 unitate-test baino gehiago eta Playwright-en 400 baino gehiago ditu, axe-core bidezko irisgarritasun-auditoriekin.",
+        text: "Nabigatzailetik instalatzen da eta konexiorik gabe dabil; mahaigaineko bertsioa ere badu, Taurirekin egina. Ia ehun proba unitario eta nabigatzailean 400 baino gehiago ditu.",
       },
     },
     rides24ofiziala: {
       line: "Bidaia partekatuak Javan",
       problem:
-        "Mahaigaineko aplikazioa, gidariek bidaiak argitaratu eta bidaiariek eserlekuak erreserbatzeko, negozio-logika interfazetik bereizita.",
+        "Gidari batek bidaia argitaratzen du eta bidaiariek plaza erreserbatzen dute. Erronka logika interfazetik bereiztea zen, bata aldatu ahal izateko bestea ukitu gabe.",
       how: {
         title: "Fatxada bat, bi modu",
-        text: "Swing interfazeak negozio-fatxadarekin (BLFacade) bakarrik hitz egiten du. Aplikazio berak lokalean funtziona dezake ObjectDBren aurka, edo bezero-zerbitzari moduan, fatxada JAX-WSrekin SOAP web-zerbitzu gisa argitaratuta.",
+        text: "Swing interfazeak negozio-fatxada batekin bakarrik hitz egiten du. Horri esker, aplikazio berak lokalean funtzionatzen du, ObjectDBrekin, edo bezero-zerbitzari moduan, fatxada SOAP web zerbitzu gisa argitaratuta (JAX-WS).",
       },
       detail: {
         title: "Rollbackdun transakzioak",
@@ -216,7 +216,7 @@ const eu: Dictionary = {
       },
       detail: {
         title: "Erreserba bikoitzik ez, aldi berean iritsi arren",
-        text: "Erreserba bakoitza Firestoreko transakzio batean gordetzen da: eguna blokeatu, hitzordu baieztatuak berriro irakurri eta tartea egiaztatzen du. Bi lagunek aldi berean erreserbatzen badute, bakarra sartzen da. Hitzorduak bi noranzkoetan sinkronizatzen dira Google Calendarrekin, eta bezeroak baieztapena jasotzen du emailez (Resend).",
+        text: "Erreserba bakoitza Firestoreko transakzio batean gordetzen da: eguna blokeatu, hitzordu baieztatuak berriro irakurri eta tartea egiaztatzen du. Bi lagunek aldi berean erreserbatzen badute, bakarra sartzen da. Hitzorduak bi noranzkoetan sinkronizatzen dira Google Calendarrekin, eta erreserbatzen duenak baieztapena jasotzen du emailez (Resend).",
       },
       result: {
         title: "Entregatuta",
@@ -229,7 +229,7 @@ const eu: Dictionary = {
         "Nutrizionista batek bere webgunetik bezeroak erakarri, bere planak online saldu eta testuak, zerbitzuak eta testigantzak inori eskatu gabe aldatu nahi zituen.",
       how: {
         title: "Administrazio-panela",
-        text: "Panel babestua edukiak, zerbitzuak eta testigantzak editatzeko eta formularioetatik iristen diren kontaktuak kudeatzeko. Next.js zerbitzari-bideekin, Firebase eta Zod bidezko balidazioa.",
+        text: "Panel babestu batetik edukiak, zerbitzuak eta testigantzak editatzen ditu, eta formularioetatik iristen diren kontaktuak kudeatzen ditu. Next.js eta Firebaserekin egina dago, eta datuak Zodekin balioztatzen dira.",
       },
       detail: {
         title: "Ordainketak Stripekin",
@@ -263,7 +263,7 @@ const eu: Dictionary = {
         "Ekitaldi-marka batek bere aldizkari digitala nahi zuen: artikuluak, aleak eta galeriak argitaratu, aldi bakoitzean zabaltzerik eskatu gabe, eta gogoratzeko moduko azala.",
       how: {
         title: "Argitalpen-panela Sanityn",
-        text: "Artikuluak, aleak, ekitaldiak eta galeriak Sanityko eskemak dira, zirriborro, berrikuspen eta argitaratuta egoerekin. Estudioa webgunean bertan integratuta dago. Irakurleek kolaborazioak bidal ditzakete, eta berrikusteko zain sartzen dira Sanityn.",
+        text: "Taldeak webetik bertatik idatzi eta argitaratzen ditu artikuluak, edizioak, ekitaldiak eta galeriak, zirriborro, berrikuspen eta argitaratuta egoerekin. Irakurleek ere bidal ditzakete kolaborazioak, eta berrikusteko zain geratzen dira.",
       },
       detail: {
         title: "Scrollari lotutako 3D eszena",

@@ -65,7 +65,7 @@ const en: Dictionary = {
     play: "Play with the sand",
   },
   skills: {
-    areas: ["Backend", "Frontend", "DevSecOps & systems", "Data & Tools", "AI & LLM Agents"],
+    areas: ["Backend", "Frontend", "DevSecOps & systems", "AI & LLM Agents"],
     hint: "Drag to explore · wheel or arrow keys ← →",
   },
   contact: {
@@ -157,44 +157,44 @@ const en: Dictionary = {
     "who-are-ya-backend": {
       line: "The backend of a guess-the-footballer game",
       problem:
-        "Backend for a daily guess-the-footballer game: the API the frontend calls, plus a panel to keep players, teams and leagues up to date.",
+        "Behind the game there are two needs: an API with every footballer’s details, and an easy way to keep them up to date when players change clubs.",
       how: {
-        title: "A protected admin panel",
-        text: "Server-rendered EJS panel to fix transfers and retirements and to manage admins. Access is session-based (express-session) and passwords are stored with bcrypt. A seed script loads the player dataset from JSON.",
+        title: "A panel for admins only",
+        text: "Admins add, fix and remove players from the panel without touching the database. You have to log in as an admin to get in, and passwords are stored with bcrypt.",
       },
       detail: {
-        title: "Data model and filters",
-        text: "Players, teams and leagues are related MongoDB collections modelled with Mongoose. The API filters by name, team, position, shirt number or nationality and returns each player with their team and league already resolved through populate.",
+        title: "Every player, with their team and league",
+        text: "Players, teams and leagues are MongoDB collections linked with Mongoose. The API searches by name, team, position, shirt number or nationality, and each player comes with their team and league in the same response.",
       },
       result: {
         title: "Deployed on Render",
-        text: "Express 5 API deployed on Render, with tests on Node’s built-in runner and CI on GitHub Actions for every push.",
+        text: "The API is built with Express 5. Its tests use Node’s built-in runner, and GitHub Actions runs them on every change.",
       },
     },
     tabs: {
       line: "Play with a band, sing and tune up, even offline",
       problem:
-        "I wanted a practice tool for guitar, bass and voice with no ads and no reliance on the network: open a song, play it with a band that follows the chords, sing it with a pitch guide and tune the instrument, all in the browser and even in a rehearsal room with no signal.",
+        "I wanted to practise guitar, bass and voice with no ads and no need for a connection: open a song, play it with a band that follows the chords and tune up, even in a rehearsal room with no signal.",
       how: {
-        title: "A band that stays in time",
-        text: "Play Along schedules every strum ahead of time on the Web Audio clock. When the browser throttles timers it skips the strums that arrive late instead of firing them all at once; when iOS interrupts the audio it pauses; and it compensates for the latency of Bluetooth headphones. A tempo trainer raises the speed by 5% on every pass of the loop.",
+        title: "A band that never loses the beat",
+        text: "Every note is scheduled ahead of time on the Web Audio clock. If the browser stalls, the late ones are skipped instead of all sounding at once, and the delay of Bluetooth headphones is made up for.",
       },
       detail: {
-        title: "Tuner, singing guide and verified chords",
-        text: "The tuner finds the microphone's frequency by autocorrelation and the singing guide uses the McLeod method (Pitchy). AlphaTab plays Guitar Pro and MusicXML files. Every song in the catalogue passes a harmony check that estimates its key, and sheets can be imported and exported as ChordPro.",
+        title: "It listens through the microphone",
+        text: "The tuner finds the note by autocorrelation, and the singing guide tells you whether you are in tune. It also opens Guitar Pro and MusicXML files, and the chords of every song in the catalogue are checked.",
       },
       result: {
         title: "Published and tested",
-        text: "A PWA on Vercel that works offline thanks to a Service Worker, plus a desktop app built with Tauri. It has more than 60 unit tests and more than 400 Playwright tests, with accessibility audits using axe-core.",
+        text: "It installs from the browser and works offline; there is also a desktop version, built with Tauri. It has almost a hundred unit tests and more than 400 in the browser.",
       },
     },
     rides24ofiziala: {
       line: "Ride sharing in Java",
       problem:
-        "Desktop app where drivers publish rides and passengers book seats, with the business logic kept apart from the interface.",
+        "A driver publishes a ride and passengers book a seat. The challenge was keeping the logic apart from the interface, so that one can change without touching the other.",
       how: {
         title: "One facade, two modes",
-        text: "The Swing interface only talks to the business facade (BLFacade). The same app runs locally against ObjectDB or as client–server, with the facade published as a SOAP web service through JAX-WS.",
+        text: "The Swing interface only talks to a business facade. That lets the same app run locally with ObjectDB or as client and server, with the facade published as a SOAP web service (JAX-WS).",
       },
       detail: {
         title: "Transactions with rollback",
@@ -215,7 +215,7 @@ const en: Dictionary = {
       },
       detail: {
         title: "No double bookings, even when two arrive at once",
-        text: "Each booking runs in a Firestore transaction that locks the day, re-reads the confirmed appointments and checks the slot. If two people book at the same moment, only one gets in. Appointments sync both ways with Google Calendar and the client gets an email confirmation (Resend).",
+        text: "Each booking runs in a Firestore transaction that locks the day, re-reads the confirmed appointments and checks the slot. If two people book at the same moment, only one gets in. Appointments sync both ways with Google Calendar and whoever booked gets an email confirmation (Resend).",
       },
       result: {
         title: "Delivered",
@@ -228,7 +228,7 @@ const en: Dictionary = {
         "A nutritionist wanted her website to bring in clients, sell her plans online and let her change copy, services and testimonials without asking anyone.",
       how: {
         title: "Admin panel",
-        text: "A protected panel to edit content, services and testimonials and to handle the leads coming from the forms. Next.js with server routes, Firebase and Zod validation.",
+        text: "From a protected panel she edits content, services and testimonials, and handles the contacts that come in through the forms. It is built with Next.js and Firebase, and the data is validated with Zod.",
       },
       detail: {
         title: "Payments with Stripe",
@@ -262,7 +262,7 @@ const en: Dictionary = {
         "An events brand wanted its own digital magazine: publish articles, issues and galleries without asking for a deploy each time, and a front page people remember.",
       how: {
         title: "Editorial panel in Sanity",
-        text: "Articles, issues, events and galleries are Sanity schemas with draft, in-review and published states. The studio is built into the site. Readers can submit contributions, which land in Sanity awaiting review.",
+        text: "The team writes and publishes articles, issues, events and galleries from the site itself, with draft, in-review and published states. Readers can send in contributions too, which wait for review.",
       },
       detail: {
         title: "A 3D scene driven by scroll",

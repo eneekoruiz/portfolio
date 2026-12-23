@@ -65,7 +65,7 @@ const pl: Dictionary = {
     play: "Pobaw się piaskiem",
   },
   skills: {
-    areas: ["Backend", "Frontend", "DevSecOps i systemy", "Dane i Narzędzia", "AI i Agenci LLM"],
+    areas: ["Backend", "Frontend", "DevSecOps i systemy", "AI i Agenci LLM"],
     hint: "Przeciągnij, aby przeglądać · kółko lub strzałki ← →",
   },
   contact: {
@@ -157,44 +157,44 @@ const pl: Dictionary = {
     "who-are-ya-backend": {
       line: "Backend gry w zgadywanie piłkarzy",
       problem:
-        "Backend codziennej gry w zgadywanie piłkarza: API, z którego korzysta frontend, oraz panel do aktualizowania zawodników, klubów i lig.",
+        "Za grą stoją dwie potrzeby: API z danymi każdego piłkarza i wygodny sposób, by je aktualizować po transferach.",
       how: {
-        title: "Chroniony panel administracyjny",
-        text: "Panel renderowany po stronie serwera w EJS do poprawiania transferów i zakończeń kariery oraz zarządzania administratorami. Dostęp opiera się na sesjach (express-session), a hasła są zapisywane z bcrypt. Skrypt seed wczytuje zbiór zawodników z JSON.",
+        title: "Panel tylko dla administratorów",
+        text: "W panelu dodaje się, poprawia i usuwa zawodników bez dotykania bazy danych. Żeby wejść, trzeba zalogować się jako administrator, a hasła są zapisywane z użyciem bcrypt.",
       },
       detail: {
-        title: "Model danych i filtry",
-        text: "Zawodnicy, kluby i ligi to powiązane kolekcje MongoDB zamodelowane w Mongoose. API filtruje po nazwisku, klubie, pozycji, numerze na koszulce lub narodowości i zwraca każdego zawodnika z klubem i ligą już rozwiązanymi przez populate.",
+        title: "Każdy zawodnik z drużyną i ligą",
+        text: "Zawodnicy, drużyny i ligi to kolekcje MongoDB połączone przez Mongoose. API wyszukuje po nazwisku, drużynie, pozycji, numerze lub narodowości, a każdy zawodnik przychodzi z drużyną i ligą w tej samej odpowiedzi.",
       },
       result: {
         title: "Wdrożone na Render",
-        text: "API w Express 5 wdrożone na Render, z testami na wbudowanym runnerze Node i CI w GitHub Actions przy każdym pushu.",
+        text: "API powstało w Express 5. Testy korzystają z wbudowanego w Node narzędzia, a GitHub Actions uruchamia je przy każdej zmianie.",
       },
     },
     tabs: {
       line: "Graj z zespołem, śpiewaj i strój, także offline",
       problem:
-        "Chciałem narzędzia do ćwiczeń na gitarze, basie i wokalu bez reklam i bez zależności od sieci: otworzyć piosenkę, zagrać ją z zespołem, który podąża za akordami, zaśpiewać z podpowiedzią intonacji i nastroić instrument — wszystko w przeglądarce, nawet w sali prób bez zasięgu.",
+        "Chciałem ćwiczyć gitarę, bas i śpiew bez reklam i bez zależności od sieci: otworzyć piosenkę, zagrać ją z zespołem, który podąża za akordami, i nastroić instrument, także w salce bez zasięgu.",
       how: {
         title: "Zespół, który nie gubi rytmu",
-        text: "Tryb Play Along planuje każde uderzenie z wyprzedzeniem na zegarze Web Audio. Gdy przeglądarka spowalnia timery, pomija spóźnione uderzenia zamiast grać je wszystkie naraz; gdy iOS przerywa dźwięk, wstrzymuje odtwarzanie; kompensuje też opóźnienie słuchawek Bluetooth. Trener tempa podnosi prędkość o 5% przy każdym przejściu pętli.",
+        text: "Każda nuta jest zaplanowana z wyprzedzeniem na zegarze Web Audio. Gdy przeglądarka się przytnie, spóźnione nuty są pomijane, zamiast zabrzmieć wszystkie naraz, a opóźnienie słuchawek Bluetooth jest wyrównywane.",
       },
       detail: {
-        title: "Stroik, przewodnik śpiewu i sprawdzone akordy",
-        text: "Stroik wyznacza częstotliwość z mikrofonu metodą autokorelacji, a przewodnik śpiewu korzysta z metody McLeoda (Pitchy). AlphaTab odtwarza pliki Guitar Pro i MusicXML. Każda piosenka w katalogu przechodzi kontrolę harmonii, która szacuje jej tonację, a arkusze akordów można importować i eksportować w formacie ChordPro.",
+        title: "Słucha przez mikrofon",
+        text: "Stroik znajduje dźwięk przez autokorelację, a przewodnik śpiewu podpowiada, czy trafiasz w nuty. Otwiera też pliki Guitar Pro i MusicXML, a akordy każdej piosenki w katalogu przechodzą kontrolę.",
       },
       result: {
         title: "Opublikowany i przetestowany",
-        text: "PWA na Vercelu, która działa offline dzięki Service Workerowi, oraz aplikacja desktopowa w Tauri. Ponad 60 testów jednostkowych i ponad 400 testów Playwright, z audytami dostępności w axe-core.",
+        text: "Instaluje się z przeglądarki i działa offline; jest też wersja na komputer, zrobiona w Tauri. Ma prawie sto testów jednostkowych i ponad 400 w przeglądarce.",
       },
     },
     rides24ofiziala: {
       line: "Wspólne przejazdy w Javie",
       problem:
-        "Aplikacja desktopowa, w której kierowcy publikują przejazdy, a pasażerowie rezerwują miejsca, z logiką biznesową oddzieloną od interfejsu.",
+        "Kierowca publikuje przejazd, a pasażerowie rezerwują miejsca. Wyzwaniem było oddzielenie logiki od interfejsu, tak by jedno dało się zmienić bez ruszania drugiego.",
       how: {
         title: "Jedna fasada, dwa tryby",
-        text: "Interfejs Swing rozmawia tylko z fasadą biznesową (BLFacade). Ta sama aplikacja działa lokalnie z ObjectDB albo w trybie klient–serwer, z fasadą opublikowaną jako usługa sieciowa SOAP przez JAX-WS.",
+        text: "Interfejs Swing rozmawia tylko z fasadą biznesową. Dzięki temu ta sama aplikacja działa lokalnie, z ObjectDB, albo jako klient i serwer, z fasadą udostępnioną jako usługa sieciowa SOAP (JAX-WS).",
       },
       detail: {
         title: "Transakcje z rollbackiem",
@@ -215,7 +215,7 @@ const pl: Dictionary = {
       },
       detail: {
         title: "Żadnych podwójnych rezerwacji, nawet jednoczesnych",
-        text: "Każda rezerwacja przechodzi przez transakcję Firestore, która blokuje dzień, ponownie odczytuje potwierdzone wizyty i sprawdza termin. Jeśli dwie osoby rezerwują w tej samej chwili, wchodzi tylko jedna. Wizyty synchronizują się w obie strony z Kalendarzem Google, a klientka dostaje potwierdzenie e-mailem (Resend).",
+        text: "Każda rezerwacja przechodzi przez transakcję Firestore, która blokuje dzień, ponownie odczytuje potwierdzone wizyty i sprawdza termin. Jeśli dwie osoby rezerwują w tej samej chwili, wchodzi tylko jedna. Wizyty synchronizują się w obie strony z Kalendarzem Google, a osoba rezerwująca dostaje potwierdzenie e-mailem (Resend).",
       },
       result: {
         title: "Dostarczone",
@@ -228,7 +228,7 @@ const pl: Dictionary = {
         "Dietetyczka chciała, żeby strona przyprowadzała jej klientów, sprzedawała jej plany online i pozwalała zmieniać teksty, usługi i opinie bez proszenia kogokolwiek.",
       how: {
         title: "Panel administracyjny",
-        text: "Chroniony panel do edycji treści, usług i opinii oraz obsługi zgłoszeń z formularzy. Next.js z trasami serwerowymi, Firebase i walidacją Zod.",
+        text: "W chronionym panelu edytuje treści, usługi i opinie oraz zarządza kontaktami z formularzy. Strona powstała w Next.js i Firebase, a dane sprawdza Zod.",
       },
       detail: {
         title: "Płatności przez Stripe",
@@ -262,7 +262,7 @@ const pl: Dictionary = {
         "Marka eventowa chciała własny cyfrowy magazyn: publikować artykuły, numery i galerie bez proszenia za każdym razem o wdrożenie, i stronę główną, którą się zapamiętuje.",
       how: {
         title: "Panel redakcyjny w Sanity",
-        text: "Artykuły, numery, wydarzenia i galerie to schematy Sanity ze stanami szkic, w recenzji i opublikowany. Studio jest wbudowane w stronę. Czytelnicy mogą przesyłać materiały, które trafiają do Sanity i czekają na recenzję.",
+        text: "Zespół pisze i publikuje artykuły, wydania, wydarzenia i galerie prosto ze strony, ze statusami: szkic, w recenzji i opublikowane. Czytelnicy też mogą przysyłać materiały, które czekają na sprawdzenie.",
       },
       detail: {
         title: "Scena 3D sterowana przewijaniem",

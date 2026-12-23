@@ -65,7 +65,7 @@ const it: Dictionary = {
     play: "Gioca con la sabbia",
   },
   skills: {
-    areas: ["Backend", "Frontend", "DevSecOps e sistemi", "Dati e Strumenti", "IA e Agenti LLM"],
+    areas: ["Backend", "Frontend", "DevSecOps e sistemi", "IA e Agenti LLM"],
     hint: "Trascina per esplorare · rotellina o frecce ← →",
   },
   contact: {
@@ -157,44 +157,44 @@ const it: Dictionary = {
     "who-are-ya-backend": {
       line: "Il backend di un gioco per indovinare i calciatori",
       problem:
-        "Il backend di un gioco quotidiano in cui si indovina un calciatore: l’API che chiama il frontend, più un pannello per tenere aggiornati giocatori, squadre e campionati.",
+        "Dietro al gioco servono due cose: un’API con i dati di ogni calciatore e un modo comodo di tenerli aggiornati quando c’è il calciomercato.",
       how: {
-        title: "Un pannello di amministrazione protetto",
-        text: "Pannello renderizzato lato server con EJS per correggere trasferimenti e ritiri e gestire gli amministratori. L’accesso è basato su sessioni (express-session) e le password sono salvate con bcrypt. Uno script di seed carica il dataset dei giocatori da JSON.",
+        title: "Un pannello solo per gli amministratori",
+        text: "Dal pannello si aggiungono, si correggono e si eliminano giocatori senza toccare il database. Per entrare bisogna accedere come amministratore, e le password sono salvate con bcrypt.",
       },
       detail: {
-        title: "Modello dati e filtri",
-        text: "Giocatori, squadre e campionati sono collezioni MongoDB collegate, modellate con Mongoose. L’API filtra per nome, squadra, ruolo, numero di maglia o nazionalità e restituisce ogni giocatore con squadra e campionato già risolti tramite populate.",
+        title: "Ogni giocatore, con la sua squadra e il suo campionato",
+        text: "Giocatori, squadre e campionati sono collezioni MongoDB collegate con Mongoose. L’API cerca per nome, squadra, ruolo, numero di maglia o nazionalità, e ogni giocatore arriva con squadra e campionato nella stessa risposta.",
       },
       result: {
         title: "Pubblicato su Render",
-        text: "API Express 5 pubblicata su Render, con test sul runner integrato di Node e CI su GitHub Actions a ogni push.",
+        text: "L’API è fatta con Express 5. I test usano il runner nativo di Node e GitHub Actions li esegue a ogni modifica.",
       },
     },
     tabs: {
       line: "Suonare con una band, cantare e accordare, anche offline",
       problem:
-        "Volevo uno strumento per le prove di chitarra, basso e voce, senza pubblicità e senza dipendere dalla rete: aprire una canzone, suonarla con una band che segue gli accordi, cantarla con una guida all'intonazione e accordare lo strumento, tutto nel browser, anche in una sala prove senza campo.",
+        "Volevo provare chitarra, basso e voce senza pubblicità e senza dipendere dalla rete: aprire una canzone, suonarla con una band che segue gli accordi e accordare lo strumento, anche in una sala prove senza campo.",
       how: {
-        title: "Una band che non va fuori tempo",
-        text: "La modalità Play Along programma ogni colpo in anticipo sull'orologio di Web Audio. Se il browser rallenta i timer, salta i colpi arrivati in ritardo invece di suonarli tutti insieme; se iOS interrompe l'audio, va in pausa; e compensa la latenza delle cuffie Bluetooth. Un allenatore di tempo aumenta la velocità del 5% a ogni giro del loop.",
+        title: "Una band che non perde mai il tempo",
+        text: "Ogni nota è programmata in anticipo sull’orologio di Web Audio. Se il browser si inceppa, quelle in ritardo vengono saltate invece di suonare tutte insieme, e il ritardo delle cuffie Bluetooth viene compensato.",
       },
       detail: {
-        title: "Accordatore, guida al canto e accordi verificati",
-        text: "L'accordatore ricava la frequenza del microfono per autocorrelazione e la guida al canto usa il metodo McLeod (Pitchy). AlphaTab riproduce file Guitar Pro e MusicXML. Ogni canzone del catalogo supera un controllo armonico che ne stima la tonalità, e gli spartiti con accordi si importano ed esportano in formato ChordPro.",
+        title: "Ti ascolta dal microfono",
+        text: "L’accordatore trova la nota per autocorrelazione e la guida al canto ti dice se sei intonato. Apre anche file Guitar Pro e MusicXML, e gli accordi di ogni canzone del catalogo vengono controllati.",
       },
       result: {
         title: "Pubblicato e testato",
-        text: "Una PWA su Vercel che funziona offline grazie a un Service Worker, più un'app desktop con Tauri. Oltre 60 test unitari e più di 400 test Playwright, con verifiche di accessibilità tramite axe-core.",
+        text: "Si installa dal browser e funziona offline; c’è anche una versione desktop, fatta con Tauri. Ha quasi cento test unitari e più di 400 nel browser.",
       },
     },
     rides24ofiziala: {
       line: "Car pooling in Java",
       problem:
-        "App desktop in cui i conducenti pubblicano viaggi e i passeggeri prenotano posti, con la logica di business separata dall’interfaccia.",
+        "Un conducente pubblica il viaggio e i passeggeri prenotano un posto. La sfida era separare la logica dall’interfaccia, per poter cambiare l’una senza toccare l’altra.",
       how: {
         title: "Una facciata, due modalità",
-        text: "L’interfaccia Swing parla solo con la facciata di business (BLFacade). La stessa app gira in locale con ObjectDB o in modalità client–server, con la facciata pubblicata come servizio web SOAP tramite JAX-WS.",
+        text: "L’interfaccia Swing parla solo con una facciata di business. Così la stessa applicazione funziona in locale, con ObjectDB, o in client-server, con la facciata pubblicata come servizio web SOAP (JAX-WS).",
       },
       detail: {
         title: "Transazioni con rollback",
@@ -215,7 +215,7 @@ const it: Dictionary = {
       },
       detail: {
         title: "Nessuna doppia prenotazione, anche se arrivano insieme",
-        text: "Ogni prenotazione passa da una transazione Firestore che blocca la giornata, rilegge gli appuntamenti confermati e verifica lo slot. Se due persone prenotano nello stesso istante, ne entra una sola. Gli appuntamenti si sincronizzano nei due sensi con Google Calendar e la cliente riceve la conferma via email (Resend).",
+        text: "Ogni prenotazione passa da una transazione Firestore che blocca la giornata, rilegge gli appuntamenti confermati e verifica lo slot. Se due persone prenotano nello stesso istante, ne entra una sola. Gli appuntamenti si sincronizzano nei due sensi con Google Calendar e chi prenota riceve la conferma via email (Resend).",
       },
       result: {
         title: "Consegnato",
@@ -228,7 +228,7 @@ const it: Dictionary = {
         "Una nutrizionista voleva che il suo sito le portasse clienti, vendesse i suoi piani online e le permettesse di cambiare testi, servizi e testimonianze senza chiedere a nessuno.",
       how: {
         title: "Pannello di amministrazione",
-        text: "Un pannello protetto per modificare contenuti, servizi e testimonianze e gestire i contatti che arrivano dai moduli. Next.js con route lato server, Firebase e validazione Zod.",
+        text: "Da un pannello protetto modifica contenuti, servizi e testimonianze, e gestisce i contatti che arrivano dai moduli. È fatto con Next.js e Firebase, e i dati sono validati con Zod.",
       },
       detail: {
         title: "Pagamenti con Stripe",
@@ -262,7 +262,7 @@ const it: Dictionary = {
         "Un brand di eventi voleva una propria rivista digitale: pubblicare articoli, numeri e gallerie senza chiedere un deploy ogni volta, e una home che resti in mente.",
       how: {
         title: "Pannello editoriale in Sanity",
-        text: "Articoli, numeri, eventi e gallerie sono schemi Sanity con gli stati bozza, in revisione e pubblicato. Lo studio è integrato nel sito. I lettori possono inviare contributi, che arrivano in Sanity in attesa di revisione.",
+        text: "Il team scrive e pubblica articoli, numeri, eventi e gallerie direttamente dal sito, con gli stati bozza, in revisione e pubblicato. Anche i lettori possono inviare contributi, che restano in attesa di revisione.",
       },
       detail: {
         title: "Una scena 3D guidata dallo scroll",

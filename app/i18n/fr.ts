@@ -65,7 +65,7 @@ const fr: Dictionary = {
     play: "Jouer avec le sable",
   },
   skills: {
-    areas: ["Backend", "Frontend", "DevSecOps et systèmes", "Données & Outils", "IA & Agents LLM"],
+    areas: ["Backend", "Frontend", "DevSecOps et systèmes", "IA & Agents LLM"],
     hint: "Faites glisser pour explorer · molette ou flèches ← →",
   },
   contact: {
@@ -157,44 +157,44 @@ const fr: Dictionary = {
     "who-are-ya-backend": {
       line: "Le backend d’un jeu pour deviner des footballeurs",
       problem:
-        "Le backend d’un jeu quotidien où l’on devine un footballeur : l’API qu’appelle le frontend, plus un panneau pour tenir à jour joueurs, équipes et championnats.",
+        "Derrière le jeu, il faut deux choses : une API avec les données de chaque footballeur et un moyen simple de les tenir à jour à chaque transfert.",
       how: {
-        title: "Un panneau d’administration protégé",
-        text: "Panneau rendu côté serveur en EJS pour corriger transferts et retraites et gérer les administrateurs. L’accès repose sur des sessions (express-session) et les mots de passe sont stockés avec bcrypt. Un script de seed charge le jeu de données des joueurs depuis un JSON.",
+        title: "Un panneau réservé aux administrateurs",
+        text: "Depuis le panneau, on ajoute, corrige et supprime des joueurs sans toucher à la base de données. Il faut se connecter en tant qu’administrateur pour y entrer, et les mots de passe sont stockés avec bcrypt.",
       },
       detail: {
-        title: "Modèle de données et filtres",
-        text: "Joueurs, équipes et championnats sont des collections MongoDB liées, modélisées avec Mongoose. L’API filtre par nom, équipe, poste, numéro de maillot ou nationalité et renvoie chaque joueur avec son équipe et son championnat déjà résolus via populate.",
+        title: "Chaque joueur, avec son club et son championnat",
+        text: "Joueurs, clubs et championnats sont des collections MongoDB reliées avec Mongoose. L’API cherche par nom, club, poste, numéro ou nationalité, et chaque joueur arrive avec son club et son championnat dans la même réponse.",
       },
       result: {
         title: "Déployé sur Render",
-        text: "API Express 5 déployée sur Render, avec des tests sur le runner intégré de Node et une CI GitHub Actions à chaque push.",
+        text: "L’API est écrite avec Express 5. Ses tests utilisent l’exécuteur natif de Node, et GitHub Actions les lance à chaque changement.",
       },
     },
     tabs: {
       line: "Jouer avec un groupe, chanter et s'accorder, même hors ligne",
       problem:
-        "Je voulais un outil de répétition pour la guitare, la basse et la voix, sans publicité et sans dépendre du réseau : ouvrir une chanson, la jouer avec un groupe qui suit les accords, la chanter avec un guide de justesse et accorder l'instrument, le tout dans le navigateur, même dans un local de répétition sans couverture.",
+        "Je voulais travailler la guitare, la basse et la voix sans publicité et sans dépendre du réseau : ouvrir un morceau, le jouer avec un groupe qui suit les accords et m’accorder, même dans un local sans couverture.",
       how: {
-        title: "Un groupe qui ne se désynchronise pas",
-        text: "Le mode Play Along programme chaque coup à l'avance sur l'horloge de Web Audio. Quand le navigateur ralentit les minuteurs, il saute les coups arrivés en retard au lieu de les jouer tous à la fois ; quand iOS interrompt l'audio, il se met en pause ; et il compense la latence des écouteurs Bluetooth. Un entraîneur de tempo augmente la vitesse de 5 % à chaque passage de la boucle.",
+        title: "Un groupe qui ne perd jamais le tempo",
+        text: "Chaque note est programmée à l’avance sur l’horloge de Web Audio. Si le navigateur se bloque, celles qui arrivent en retard sont sautées au lieu de sonner toutes en même temps, et le retard des écouteurs Bluetooth est compensé.",
       },
       detail: {
-        title: "Accordeur, guide de chant et accords vérifiés",
-        text: "L'accordeur trouve la fréquence du micro par autocorrélation et le guide de chant utilise la méthode McLeod (Pitchy). AlphaTab lit les fichiers Guitar Pro et MusicXML. Chaque chanson du catalogue passe une vérification harmonique qui estime sa tonalité, et les grilles d'accords s'importent et s'exportent au format ChordPro.",
+        title: "Elle vous écoute au micro",
+        text: "L’accordeur trouve la note par autocorrélation et le guide de chant vous dit si vous chantez juste. Elle ouvre aussi les fichiers Guitar Pro et MusicXML, et les accords de chaque chanson du catalogue sont vérifiés.",
       },
       result: {
         title: "Publié et testé",
-        text: "Une PWA sur Vercel qui fonctionne hors ligne grâce à un Service Worker, et une application de bureau avec Tauri. Plus de 60 tests unitaires et plus de 400 tests Playwright, avec des audits d'accessibilité via axe-core.",
+        text: "Elle s’installe depuis le navigateur et fonctionne hors ligne ; il existe aussi une version de bureau, faite avec Tauri. Elle compte près de cent tests unitaires et plus de 400 dans le navigateur.",
       },
     },
     rides24ofiziala: {
       line: "Covoiturage en Java",
       problem:
-        "Application de bureau où les conducteurs publient des trajets et les passagers réservent des places, avec la logique métier séparée de l’interface.",
+        "Un conducteur publie son trajet et les passagers réservent une place. Le défi était de séparer la logique de l’interface, pour pouvoir changer l’une sans toucher à l’autre.",
       how: {
         title: "Une façade, deux modes",
-        text: "L’interface Swing ne parle qu’à la façade métier (BLFacade). La même application tourne en local avec ObjectDB ou en client–serveur, la façade étant publiée comme service web SOAP via JAX-WS.",
+        text: "L’interface Swing ne parle qu’à une façade métier. Ainsi, la même application fonctionne en local, avec ObjectDB, ou en client-serveur, avec la façade publiée comme service web SOAP (JAX-WS).",
       },
       detail: {
         title: "Transactions avec rollback",
@@ -215,7 +215,7 @@ const fr: Dictionary = {
       },
       detail: {
         title: "Aucune double réservation, même simultanée",
-        text: "Chaque réservation passe par une transaction Firestore qui verrouille la journée, relit les rendez-vous confirmés et vérifie le créneau. Si deux personnes réservent au même instant, une seule passe. Les rendez-vous se synchronisent dans les deux sens avec Google Agenda et la cliente reçoit une confirmation par e-mail (Resend).",
+        text: "Chaque réservation passe par une transaction Firestore qui verrouille la journée, relit les rendez-vous confirmés et vérifie le créneau. Si deux personnes réservent au même instant, une seule passe. Les rendez-vous se synchronisent dans les deux sens avec Google Agenda et la personne qui réserve reçoit une confirmation par e-mail (Resend).",
       },
       result: {
         title: "Livré",
@@ -228,7 +228,7 @@ const fr: Dictionary = {
         "Une nutritionniste voulait que son site lui amène des clients, vende ses programmes en ligne et lui permette de modifier textes, services et témoignages sans rien demander à personne.",
       how: {
         title: "Panneau d’administration",
-        text: "Un panneau protégé pour modifier contenus, services et témoignages et traiter les demandes reçues par les formulaires. Next.js avec routes serveur, Firebase et validation Zod.",
+        text: "Depuis un panneau protégé, elle modifie contenus, services et témoignages, et gère les contacts reçus par les formulaires. Le site est fait avec Next.js et Firebase, et les données sont validées avec Zod.",
       },
       detail: {
         title: "Paiements avec Stripe",
@@ -262,7 +262,7 @@ const fr: Dictionary = {
         "Une marque d’événements voulait son propre magazine numérique : publier articles, numéros et galeries sans demander un déploiement à chaque fois, et une page d’accueil dont on se souvient.",
       how: {
         title: "Panneau éditorial dans Sanity",
-        text: "Articles, numéros, événements et galeries sont des schémas Sanity avec les états brouillon, en relecture et publié. Le studio est intégré au site. Les lecteurs peuvent envoyer des contributions, qui arrivent dans Sanity en attente de relecture.",
+        text: "L’équipe écrit et publie articles, numéros, événements et galeries depuis le site lui-même, avec des états brouillon, en relecture et publié. Les lecteurs peuvent aussi envoyer des contributions, qui attendent d’être relues.",
       },
       detail: {
         title: "Une scène 3D pilotée par le défilement",

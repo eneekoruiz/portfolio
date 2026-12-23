@@ -36,7 +36,7 @@ export const SKILLS: readonly SkillArea[] = [
     more: ["Git", "Linux", "Bash", "SSH", "Make"],
   },
   {
-    label: 4,
+    label: 3,
     icon: Zap,
     tone: "#d1505c",
     main: ["PyTorch", "Embeddings", "RAG", "Hugging Face", "Vector DBs", "LangChain"],

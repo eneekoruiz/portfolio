@@ -65,7 +65,7 @@ const ca: Dictionary = {
     play: "Juga amb la sorra",
   },
   skills: {
-    areas: ["Backend", "Frontend", "DevSecOps i sistemes", "Bases de dades", "IA i models de llenguatge"],
+    areas: ["Backend", "Frontend", "DevSecOps i sistemes", "IA i models de llenguatge"],
     hint: "Arrossega per explorar · roda o fletxes ← →",
   },
   contact: {
@@ -157,44 +157,44 @@ const ca: Dictionary = {
     "who-are-ya-backend": {
       line: "El backend d’un joc per endevinar futbolistes",
       problem:
-        "Backend d’un joc diari d’endevinar el futbolista: l’API que crida el frontend, més un tauler per mantenir al dia jugadors, equips i lligues.",
+        "Darrere del joc calen dues coses: una API amb les dades de cada futbolista i una manera còmoda de mantenir-les al dia quan hi ha fitxatges.",
       how: {
-        title: "Un tauler d’administració protegit",
-        text: "Tauler renderitzat al servidor amb EJS per corregir traspassos i retirades i gestionar administradors. L’accés és per sessió (express-session) i les contrasenyes es desen amb bcrypt. Un script de seed carrega el conjunt de jugadors des d’un JSON.",
+        title: "Un tauler només per a administradors",
+        text: "Des del tauler s’afegeixen, es corregeixen i s’esborren jugadors sense tocar la base de dades. Per entrar-hi cal iniciar sessió com a administrador, i les contrasenyes es desen amb bcrypt.",
       },
       detail: {
-        title: "Model de dades i filtres",
-        text: "Jugadors, equips i lligues són col·leccions MongoDB relacionades, modelades amb Mongoose. L’API filtra per nom, equip, posició, dorsal o nacionalitat i retorna cada jugador amb l’equip i la lliga ja resolts amb populate.",
+        title: "Cada jugador, amb el seu equip i la seva lliga",
+        text: "Jugadors, equips i lligues són col·leccions de MongoDB enllaçades amb Mongoose. L’API cerca per nom, equip, posició, dorsal o nacionalitat, i cada jugador arriba amb el seu equip i la seva lliga en la mateixa resposta.",
       },
       result: {
         title: "Desplegat a Render",
-        text: "API en Express 5 desplegada a Render, amb tests sobre el runner integrat de Node i CI a GitHub Actions a cada push.",
+        text: "L’API està feta amb Express 5. Els tests fan servir l’executor natiu de Node i GitHub Actions els passa a cada canvi.",
       },
     },
     tabs: {
       line: "Tocar amb banda, cantar i afinar, també sense connexió",
       problem:
-        "Volia una eina d'assaig per a guitarra, baix i veu, sense anuncis ni dependència de la xarxa: obrir una cançó, tocar-la amb una banda que segueix els acords, cantar-la amb una guia d'entonació i afinar l'instrument, tot al navegador i també en un local sense cobertura.",
+        "Volia assajar guitarra, baix i veu sense anuncis i sense dependre de la xarxa: obrir una cançó, tocar-la amb una banda que segueix els acords i afinar, també en un local sense cobertura.",
       how: {
-        title: "Una banda que no es desincronitza",
-        text: "El mode Play Along programa cada cop per endavant sobre el rellotge de Web Audio. Si el navegador frena els temporitzadors, salta els cops que arriben tard en lloc de tocar-los tots alhora; si iOS interromp l'àudio, es posa en pausa; i compensa la latència dels auriculars Bluetooth. Un entrenador de tempo apuja la velocitat un 5 % a cada volta del bucle.",
+        title: "Una banda que no perd el compàs",
+        text: "Cada nota es programa per endavant al rellotge de Web Audio. Si el navegador s’encalla, les que arriben tard se salten en comptes de sonar totes alhora, i el retard dels auriculars Bluetooth es compensa.",
       },
       detail: {
-        title: "Afinador, guia de cant i acords verificats",
-        text: "L'afinador treu la freqüència del micròfon per autocorrelació i la guia de cant fa servir el mètode McLeod (Pitchy). AlphaTab reprodueix fitxers Guitar Pro i MusicXML. Cada cançó del catàleg passa una comprovació d'harmonia que n'estima la tonalitat, i els fulls d'acords s'importen i s'exporten en ChordPro.",
+        title: "T’escolta pel micròfon",
+        text: "L’afinador treu la nota per autocorrelació i la guia de cant et va dient si afines. També obre fitxers de Guitar Pro i MusicXML, i els acords de cada cançó del catàleg passen una comprovació.",
       },
       result: {
         title: "Publicat i amb tests",
-        text: "PWA a Vercel que funciona sense connexió gràcies a un Service Worker, i app d'escriptori amb Tauri. Té més de 60 proves unitàries i més de 400 de Playwright, amb auditories d'accessibilitat amb axe-core.",
+        text: "S’instal·la des del navegador i funciona sense connexió; també hi ha una versió d’escriptori, feta amb Tauri. Té gairebé cent proves unitàries i més de 400 al navegador.",
       },
     },
     rides24ofiziala: {
       line: "Viatges compartits en Java",
       problem:
-        "App d’escriptori on els conductors publiquen viatges i els passatgers reserven places, amb la lògica de negoci separada de la interfície.",
+        "Un conductor publica el viatge i els passatgers reserven plaça. El repte era separar la lògica de la interfície, per poder canviar l’una sense tocar l’altra.",
       how: {
         title: "Una façana, dos modes",
-        text: "La interfície Swing només parla amb la façana de negoci (BLFacade). La mateixa app funciona en local amb ObjectDB o en client–servidor, amb la façana publicada com a servei web SOAP mitjançant JAX-WS.",
+        text: "La interfície Swing només parla amb una façana de negoci. Gràcies a això, la mateixa aplicació funciona en local, amb ObjectDB, o en client-servidor, amb la façana publicada com a servei web SOAP (JAX-WS).",
       },
       detail: {
         title: "Transaccions amb rollback",
@@ -215,7 +215,7 @@ const ca: Dictionary = {
       },
       detail: {
         title: "Sense reserves dobles, encara que arribin alhora",
-        text: "Cada reserva es desa en una transacció de Firestore que bloqueja el dia, torna a llegir les cites confirmades i comprova la franja. Si dues persones reserven alhora, només n’entra una. Les cites se sincronitzen en els dos sentits amb Google Calendar i la clienta rep la confirmació per correu (Resend).",
+        text: "Cada reserva es desa en una transacció de Firestore que bloqueja el dia, torna a llegir les cites confirmades i comprova la franja. Si dues persones reserven alhora, només n’entra una. Les cites se sincronitzen en els dos sentits amb Google Calendar i qui reserva rep la confirmació per correu (Resend).",
       },
       result: {
         title: "Lliurat",
@@ -228,7 +228,7 @@ const ca: Dictionary = {
         "Una nutricionista volia que el seu web li portés clients, vengués els seus plans en línia i li permetés canviar textos, serveis i testimonis sense demanar-ho a ningú.",
       how: {
         title: "Tauler d’administració",
-        text: "Un tauler protegit per editar continguts, serveis i testimonis i gestionar els contactes que arriben pels formularis. Next.js amb rutes de servidor, Firebase i validació amb Zod.",
+        text: "Des d’un tauler protegit edita continguts, serveis i testimonis, i gestiona els contactes que arriben pels formularis. Està fet amb Next.js i Firebase, i les dades es validen amb Zod.",
       },
       detail: {
         title: "Pagaments amb Stripe",
@@ -262,7 +262,7 @@ const ca: Dictionary = {
         "Una marca d’esdeveniments volia la seva pròpia revista digital: publicar articles, números i galeries sense demanar un desplegament cada vegada, i una portada que es recordi.",
       how: {
         title: "Tauler editorial a Sanity",
-        text: "Articles, números, esdeveniments i galeries són esquemes de Sanity amb els estats esborrany, en revisió i publicat. L’estudi està integrat al web. Els lectors poden enviar col·laboracions, que arriben a Sanity pendents de revisió.",
+        text: "L’equip escriu i publica articles, edicions, esdeveniments i galeries des del mateix web, amb estats d’esborrany, revisió i publicat. Els lectors també poden enviar col·laboracions, que queden pendents de revisió.",
       },
       detail: {
         title: "Una escena 3D que segueix l’scroll",
