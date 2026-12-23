@@ -105,6 +105,21 @@
     0 1cqw 2cqw rgb(0 0 0 / 0.24),
     0 5cqw 9cqw -1.5cqw rgb(0 0 0 / 0.55);
 }
+/* In its case study it lies down first, and there its edge shows. */
+.window-body {
+  display: none;
+}
+.case-hero-stage .window-body {
+  position: absolute;
+  inset-block-start: 0;
+  left: 9%;
+  display: block;
+  width: 91%;
+  aspect-ratio: 16 / 10;
+  border-radius: 1.5cqw;
+  background: linear-gradient(#e4e0d7, #8b877f);
+  transform: translateZ(-1.5cqw);
+}
 .stage-window img {
   display: block;
   width: 100%;
@@ -112,26 +127,78 @@
   object-fit: cover;
   object-position: top;
 }
+/* A phone has a body: behind its face, the outline of its middle and of its
+   back. Seen from the side they add up to the metal of the edge. Its measures
+   are in hundredths of its width (--u). */
 .stage-phone {
+  --u: 0.21cqw;
+  --deep: calc(var(--u) * 15);
+  --round: calc(var(--u) * 16.5);
   position: absolute;
   left: 0;
   bottom: -3%;
   width: 21%;
-  aspect-ratio: 585 / 1230;
-  overflow: clip;
-  border: 0.75cqw solid #08090c;
-  border-radius: 3.6cqw;
-  background: #08090c;
-  transform: translateZ(9cqw);
-  box-shadow:
-    0 0 0 0.12cqw rgb(255 255 255 / 0.28),
-    0 3cqw 5cqw -0.5cqw rgb(0 0 0 / 0.6);
+  aspect-ratio: 585 / 1218;
+  transform-style: preserve-3d;
+  transform: translateZ(9cqw) rotateY(-11deg);
 }
-.stage-phone img {
+.phone-face,
+.phone-body {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+}
+.phone-body {
+  background: linear-gradient(#a39f96, #6f6b64 30%, #57544e);
+  transform: translateZ(calc(var(--deep) * -1));
+  box-shadow: 0 calc(var(--u) * 15) calc(var(--u) * 24) calc(var(--u) * -3) rgb(0 0 0 / 0.62);
+}
+.phone-body + .phone-body {
+  /* With the thin lines of its aerials. */
+  background:
+    linear-gradient(transparent 9%, #7d7970 9% 9.8%, transparent 9.8% 89%, #7d7970 89% 89.8%, transparent 89.8%),
+    linear-gradient(#f0ece3, #c4bfb5 30%, #a7a298);
+  transform: translateZ(calc(var(--deep) * -0.5));
+  box-shadow: none;
+}
+/* The buttons, halfway through the edge: three on one side, one on the other. */
+.phone-body + .phone-body::before,
+.phone-body + .phone-body::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * -1.1);
+  top: 17%;
+  width: calc(var(--u) * 3);
+  height: 4.4%;
+  border-radius: calc(var(--u) * 1);
+  background: #cfcbc2;
+  box-shadow:
+    0 calc(var(--u) * 17) 0 #cfcbc2,
+    0 calc(var(--u) * 19.5) 0 #cfcbc2,
+    0 calc(var(--u) * 32) 0 #cfcbc2,
+    0 calc(var(--u) * 34.5) 0 #cfcbc2;
+}
+.phone-body + .phone-body::after {
+  left: auto;
+  right: calc(var(--u) * -1.1);
+  top: 27%;
+  height: 11%;
+  box-shadow: none;
+}
+/* Its face: a rim of metal, the black of the glass and the screen. */
+.phone-face {
+  overflow: clip;
+  border: calc(var(--u) * 1.1) solid transparent;
+  padding: calc(var(--u) * 2.4);
+  background:
+    linear-gradient(#060607, #060607) padding-box,
+    linear-gradient(150deg, #fbf8f1, #a39f97 22%, #e4e0d7 48%, #8d8982 74%, #d5d1c8) border-box;
+}
+.phone-face img {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 2.7cqw;
+  border-radius: calc(var(--u) * 13);
   object-fit: cover;
   object-position: top;
 }
@@ -141,24 +208,18 @@
 }
 @media (max-width: 899px) {
   .stage {
-    aspect-ratio: 585 / 1230;
+    aspect-ratio: 585 / 1218;
     perspective: 1100px;
   }
-  .stage-window {
+  .stage-window,
+  .case-hero-stage .window-body {
     display: none;
   }
   .stage-phone {
+    --u: 1cqw;
     inset: 0;
     width: 100%;
-    border-width: 2.6cqw;
-    border-radius: 14cqw;
     transform: none;
-    box-shadow:
-      0 0 0 0.5cqw rgb(255 255 255 / 0.28),
-      0 9cqw 16cqw -2cqw rgb(0 0 0 / 0.55);
-  }
-  .stage-phone img {
-    border-radius: 11.4cqw;
   }
   .stage[data-code] {
     aspect-ratio: 1 / 1.15;
@@ -205,6 +266,8 @@
   isolation: isolate;
   height: clamp(500px, 76svh, 740px);
   overflow: clip;
+  /* What is off to the side costs nothing. */
+  content-visibility: auto;
   border-radius: 28px;
   --size: clamp(3.4rem, 6.1vw, 6.2rem);
 }

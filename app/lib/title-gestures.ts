@@ -9,7 +9,7 @@ import gsap from "gsap";
  * All of them are one short pass over the letters, with transforms and
  * opacity only, and leave nothing running.
  */
-export type Gesture = "wind" | "stamp" | "type" | "flip";
+export type Gesture = "wind" | "stamp" | "flip";
 
 type Play = (letters: HTMLElement[], tl: gsap.core.Timeline) => void;
 
@@ -41,15 +41,6 @@ export const GESTURES: Record<Gesture, Play> = {
         { scale: 0.95, rotation: 0, opacity: 1, duration: 0.2, ease: "power3.in" },
         at,
       ).to(letter, { scale: 1, duration: 0.28, ease: "back.out(3)" }, at + 0.2);
-    });
-  },
-
-  /** Typed, as on a keyboard: no fade, no slide, an uneven hand. */
-  type(letters, tl) {
-    let at = 0;
-    letters.forEach((letter, i) => {
-      tl.fromTo(letter, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none" }, at);
-      at += 0.038 + ((i * 7) % 5) * 0.011;
     });
   },
 

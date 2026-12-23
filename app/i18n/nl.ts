@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const nl: Dictionary = {
   role: "Full-stack- en DevSecOps-developer",
+  bio: "In maart 2027 rond ik mijn studie Informatica aan de UPV/EHU af. Intussen heb ik bij een startup gewerkt, websites voor vijf klanten gebouwd en de app gemaakt waarmee ik mijn dag plan.",
   welcome: ["Welkom", "ik ben"],
   nav: {
     hero: "Home",
     work: "Projecten",
     experience: "Ervaring",
-    about: "Over mij",
     skills: "Stack",
     contact: "Contact",
   },
@@ -15,7 +15,6 @@ const nl: Dictionary = {
     work: "mijn {projecten}",
     github: "Recente activiteit",
     experience: "{Ervaring}",
-    about: "Meer dan {code}",
     skills: "{Technologieën} die ik beheers",
     contact: "Laten we praten",
   },
@@ -45,12 +44,25 @@ const nl: Dictionary = {
     role: "Full Stack Ontwikkelaar · Stage",
     when: "mei–augustus 2026",
     text: "Een startup die beheersoftware voor muziekstudio’s bouwt. Het techteam bestond uit mijn begeleider en mij, dus werkte ik aan elke laag: frontend in React, backend op Supabase en een PostgreSQL-database, waarvoor ik tabellen en queries voor nieuwe functies ontwierp.",
+    degree: {
+      title: "Bachelor Informatica",
+      when: "tot maart 2027",
+      text: "Universiteit van Baskenland. Specialisatie Software Engineering.",
+    },
     clients: "Klantprojecten",
     clientsWhen: "april–augustus 2026",
   },
-  about: {
-    text: "In maart 2027 rond ik mijn studie Informatica aan de UPV/EHU af. Intussen heb ik bij een startup gewerkt, websites voor vijf klanten gebouwd en de app gemaakt waarmee ik mijn dag plan.",
-    ci: "Elke wijziging in Recordatorios gaat hierlangs",
+  strings: {
+    title: "Speel maar",
+    text: "Ga met je vinger of muis over de snaren, of kies een akkoord. Je hoort het echt.",
+  },
+  cipher: {
+    title: "Versleutel iets",
+    text: "Typ wat je wilt. Het wordt hier in je browser versleuteld en verlaat deze pagina niet.",
+    label: "Je geheim",
+  },
+  checks: {
+    title: "Elke wijziging gaat hierlangs",
     steps: [
       "Tests van de logica",
       "Tests in een echte browser",
@@ -58,18 +70,15 @@ const nl: Dictionary = {
       "Zoeken naar gelekte sleutels",
       "Afhankelijkheden met bekende lekken",
     ],
-    spoken: ["Baskisch C1", "Spaans, moedertaal", "Engels C1"],
-    certificates: "Certificaten op aanvraag",
-    sand: "Het zand, de letters op de cover en deze zandloper zijn 3D, van nul af geprogrammeerd, zonder engine.",
     turn: "Zandloper omdraaien",
-    play: "Speel met het zand",
   },
   skills: {
     areas: ["Backend", "Frontend", "DevSecOps & systemen", "AI & LLM Agenten"],
-    hint: "Sleep om te verkennen · muiswiel of pijltjestoetsen ← →",
+    hint: "Sleep om te verkennen · ← →",
   },
   contact: {
     line: "Beschikbaar voor een juniorfunctie vanaf maart 2027 · Donostia of op afstand",
+    spoken: ["Spaans, moedertaal", "Baskisch C1", "Engels C1"],
     write: "Mail mij",
     copy: "E-mailadres kopiëren",
     copied: "E-mailadres gekopieerd.",
@@ -92,6 +101,7 @@ const nl: Dictionary = {
     motionResume: "Animaties inschakelen",
   },
   lab: {
+    title: "Speel met het zand",
     word: "Schrijf in het zand",
     write: "Schrijven",
     wind: "Wind",
@@ -117,7 +127,7 @@ const nl: Dictionary = {
       },
       result: {
         title: "Ik gebruik hem zelf",
-        text: "Je installeert hem als elke andere app. Elke wijziging gaat door de tests, browsertests en een beveiligingsscan met CodeQL en Gitleaks.",
+        text: "Hier houd ik alles van de dag bij. Je installeert hem op telefoon en computer als elke andere app.",
       },
     },
     passwordmanager: {

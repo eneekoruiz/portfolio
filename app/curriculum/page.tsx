@@ -4,7 +4,7 @@ import { CvFrame } from "./CvFrame";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getLocale();
-  return { title: "CV", description: t.about.text, alternates: { canonical: "/curriculum" } };
+  return { title: "CV", description: t.bio, alternates: { canonical: "/curriculum" } };
 }
 
 export default function CurriculumPage() {

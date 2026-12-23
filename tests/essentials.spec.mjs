@@ -109,21 +109,34 @@ test("the published product opens inside the portfolio", async ({ page }) => {
   await expect(demo).toBeFocused();
 });
 
-test("beyond the code: the checks, the languages and an hourglass that turns", async ({ page }) => {
+test("the degree and the languages are on the page", async ({ page }) => {
   await home(page);
-  const about = page.locator("#about");
-  await expect(about.locator("h2")).toHaveAttribute("aria-label", "Más allá del código");
-  await expect(about.locator(".about-checks li")).toHaveCount(5);
-  await expect(about).toContainText("Euskera C1");
-  await expect(about).toContainText("Inglés C1");
-  const glass = await look(page, "#about .hourglass");
-  await expect(glass).toHaveAccessibleName("Dar la vuelta al reloj de arena");
-  await expect(glass).toBeEnabled();
+  await expect(page.locator("#experience")).toContainText("Grado en Ingeniería Informática");
+  const contact = page.locator("#contact");
+  for (const text of ["Español nativo", "Euskera C1", "Inglés C1"]) await expect(contact).toContainText(text);
+  await expect(page.locator('.footer a[href="/lab"]')).toBeVisible();
+});
+
+test("the technologies take turns in front, and follow the arrows", async ({ page }) => {
+  await home(page);
+  const ring = await look(page, ".skill-ring");
+  await expect(ring).toHaveAttribute("data-orbit", "");
+  const spin = () => ring.evaluate((el) => parseFloat(el.style.getPropertyValue("--spin")) || 0);
+  await ring.focus();
+  await expect(ring).not.toHaveAttribute("data-turning", "", { timeout: 9000 });
+  const before = await spin();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(spin).toBeCloseTo(before + (Math.PI * 2) / 7, 2);
+  // Whoever stops in front is lit, and it is only one.
+  const lit = await ring.evaluate(
+    (el) => [...el.children].filter((li) => Math.abs(Number(getComputedStyle(li).opacity) - 1) < 0.01).length,
+  );
+  expect(lit).toBe(1);
 });
 
 test("every section title makes its entrance", async ({ page }) => {
   await home(page);
-  for (const id of ["github", "experience", "about", "skills"]) {
+  for (const id of ["github", "experience", "skills"]) {
     const title = await look(page, `#${id} .section-title`);
     await expect(title).toHaveAttribute("data-seen", "");
     await expect(title).not.toHaveAttribute("data-waiting", "");

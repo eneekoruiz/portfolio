@@ -1,7 +1,9 @@
 // Takes again the captures of the sites anybody can see without an account:
 //   node scripts/capture-project-previews.mjs [id…]
 import { chromium } from "@playwright/test";
+import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { addStatusBar, BAR } from "./status-bar.mjs";
 
 const SITES = {
   salon: "https://agpeluqueria.vercel.app",
@@ -12,7 +14,7 @@ const SITES = {
 };
 const SCREENS = [
   { suffix: "", viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
-  { suffix: "-mobile", viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true },
+  { suffix: "-mobile", viewport: { width: 390, height: 844 - BAR }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true },
 ];
 
 const wanted = process.argv.slice(2);
@@ -32,7 +34,8 @@ try {
       if (await necessary.isVisible().catch(() => false)) await necessary.click();
       await page.waitForTimeout(4000);
       const path = fileURLToPath(new URL(`../public/projects/${id}${suffix}.jpg`, import.meta.url));
-      await page.screenshot({ path, type: "jpeg", quality: 86 });
+      if (screen.isMobile) await writeFile(path, await addStatusBar(browser, await page.screenshot()));
+      else await page.screenshot({ path, type: "jpeg", quality: 86 });
       console.log(path);
       await context.close();
     }

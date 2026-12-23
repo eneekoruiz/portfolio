@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const de: Dictionary = {
   role: "Full-Stack- und DevSecOps-Entwickler",
+  bio: "Im März 2027 schließe ich mein Informatikstudium an der UPV/EHU ab. Bis dahin habe ich in einem Startup gearbeitet, Websites für fünf Kunden gebaut und die App entwickelt, mit der ich meinen Tag organisiere.",
   welcome: ["Willkommen", "ich bin"],
   nav: {
     hero: "Start",
     work: "Projekte",
     experience: "Erfahrung",
-    about: "Über mich",
     skills: "Stack",
     contact: "Kontakt",
   },
@@ -15,7 +15,6 @@ const de: Dictionary = {
     work: "meine {Projekte}",
     github: "Neueste Aktivität",
     experience: "{Erfahrung}",
-    about: "Mehr als {Code}",
     skills: "{Technologien}, die ich beherrsche",
     contact: "Reden wir",
   },
@@ -45,12 +44,25 @@ const de: Dictionary = {
     role: "Full-Stack-Entwickler · Praktikum",
     when: "Mai–August 2026",
     text: "Ein Startup, das Verwaltungssoftware für Musikstudios entwickelt. Das Tech-Team bestand aus meinem Betreuer und mir, also habe ich auf allen Ebenen gearbeitet: Frontend mit React, Backend mit Supabase und eine PostgreSQL-Datenbank, für die ich Tabellen und Abfragen für neue Funktionen entworfen habe.",
+    degree: {
+      title: "Informatikstudium",
+      when: "bis März 2027",
+      text: "Universität des Baskenlandes. Schwerpunkt Softwaretechnik.",
+    },
     clients: "Kundenprojekte",
     clientsWhen: "April–August 2026",
   },
-  about: {
-    text: "Im März 2027 schließe ich mein Informatikstudium an der UPV/EHU ab. Bis dahin habe ich in einem Startup gearbeitet, Websites für fünf Kunden gebaut und die App entwickelt, mit der ich meinen Tag organisiere.",
-    ci: "Jede Änderung an Recordatorios läuft hier durch",
+  strings: {
+    title: "Spiel mal",
+    text: "Streich mit dem Finger oder der Maus über die Saiten oder wähle einen Akkord. Man hört es.",
+  },
+  cipher: {
+    title: "Verschlüssle etwas",
+    text: "Schreib, was du willst. Es wird hier in deinem Browser verschlüsselt und verlässt diese Seite nicht.",
+    label: "Dein Geheimnis",
+  },
+  checks: {
+    title: "Jede Änderung läuft hier durch",
     steps: [
       "Tests der Logik",
       "Tests im echten Browser",
@@ -58,18 +70,15 @@ const de: Dictionary = {
       "Suche nach geleakten Schlüsseln",
       "Abhängigkeiten mit bekannten Lücken",
     ],
-    spoken: ["Baskisch C1", "Spanisch, Muttersprache", "Englisch C1"],
-    certificates: "Zertifikate auf Anfrage",
-    sand: "Der Sand, die Buchstaben der Startseite und diese Sanduhr sind von Grund auf programmiertes 3D, ohne Engine.",
     turn: "Sanduhr umdrehen",
-    play: "Mit dem Sand spielen",
   },
   skills: {
     areas: ["Backend", "Frontend", "DevSecOps & Systeme", "KI & LLM Agenten"],
-    hint: "Zum Erkunden ziehen · Mausrad oder Pfeiltasten ← →",
+    hint: "Zum Erkunden ziehen · ← →",
   },
   contact: {
     line: "Ab März 2027 für eine Junior-Stelle verfügbar · Donostia oder remote",
+    spoken: ["Spanisch, Muttersprache", "Baskisch C1", "Englisch C1"],
     write: "E-Mail schreiben",
     copy: "E-Mail-Adresse kopieren",
     copied: "E-Mail-Adresse kopiert.",
@@ -92,6 +101,7 @@ const de: Dictionary = {
     motionResume: "Animationen aktivieren",
   },
   lab: {
+    title: "Mit dem Sand spielen",
     word: "In den Sand schreiben",
     write: "Schreiben",
     wind: "Wind",
@@ -117,7 +127,7 @@ const de: Dictionary = {
       },
       result: {
         title: "Ich nutze sie selbst",
-        text: "Sie lässt sich wie jede andere App installieren. Jede Änderung läuft durch die Tests, die Browsertests und einen Sicherheitsscan mit CodeQL und Gitleaks.",
+        text: "Hier halte ich alles fest, was im Alltag anfällt. Sie lässt sich auf Handy und Computer wie jede andere App installieren.",
       },
     },
     passwordmanager: {

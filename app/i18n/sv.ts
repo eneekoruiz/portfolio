@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const sv: Dictionary = {
   role: "Fullstack- och DevSecOps-utvecklare",
+  bio: "I mars 2027 avslutar jag min utbildning i datateknik vid UPV/EHU. Under tiden har jag jobbat på en startup, byggt webbplatser åt fem kunder och gjort appen som jag planerar min dag med.",
   welcome: ["Välkommen", "jag är"],
   nav: {
     hero: "Hem",
     work: "Projekt",
     experience: "Erfarenhet",
-    about: "Om mig",
     skills: "Stack",
     contact: "Kontakt",
   },
@@ -15,7 +15,6 @@ const sv: Dictionary = {
     work: "mina {projekt}",
     github: "Senaste aktivitet",
     experience: "{Erfarenhet}",
-    about: "Bortom {koden}",
     skills: "{Tekniker} jag behärskar",
     contact: "Låt oss prata",
   },
@@ -45,12 +44,25 @@ const sv: Dictionary = {
     role: "Fullstack-utvecklare · Praktik",
     when: "maj–augusti 2026",
     text: "En startup som bygger administrationsprogram för musikstudior. Tekniska teamet var min handledare och jag, så jag jobbade i alla lager: frontend i React, backend på Supabase och en PostgreSQL-databas där jag designade tabeller och frågor för nya funktioner.",
+    degree: {
+      title: "Examen i datateknik",
+      when: "till mars 2027",
+      text: "Universitetet i Baskien. Inriktning mot programvaruteknik.",
+    },
     clients: "Kundprojekt",
     clientsWhen: "april–augusti 2026",
   },
-  about: {
-    text: "I mars 2027 avslutar jag min utbildning i datateknik vid UPV/EHU. Under tiden har jag jobbat på en startup, byggt webbplatser åt fem kunder och gjort appen som jag planerar min dag med.",
-    ci: "Varje ändring i Recordatorios går igenom det här",
+  strings: {
+    title: "Prova att spela",
+    text: "Dra fingret eller musen över strängarna, eller välj ett ackord. Det låter.",
+  },
+  cipher: {
+    title: "Kryptera något",
+    text: "Skriv vad du vill. Det krypteras här i din webbläsare och lämnar aldrig sidan.",
+    label: "Din hemlighet",
+  },
+  checks: {
+    title: "Varje ändring går igenom det här",
     steps: [
       "Tester av logiken",
       "Tester i en riktig webbläsare",
@@ -58,18 +70,15 @@ const sv: Dictionary = {
       "Sökning efter läckta nycklar",
       "Beroenden med kända brister",
     ],
-    spoken: ["Baskiska C1", "Spanska, modersmål", "Engelska C1"],
-    certificates: "Certifikat på begäran",
-    sand: "Sanden, bokstäverna på omslaget och det här timglaset är 3D programmerad från grunden, utan motor.",
     turn: "Vänd på timglaset",
-    play: "Lek med sanden",
   },
   skills: {
     areas: ["Backend", "Frontend", "DevSecOps & system", "AI & LLM-agenter"],
-    hint: "Dra för att utforska · mushjul eller piltangenter ← →",
+    hint: "Dra för att utforska · ← →",
   },
   contact: {
     line: "Tillgänglig för en juniortjänst från mars 2027 · Donostia eller på distans",
+    spoken: ["Spanska, modersmål", "Baskiska C1", "Engelska C1"],
     write: "Mejla mig",
     copy: "Kopiera e-postadress",
     copied: "E-postadressen har kopierats.",
@@ -92,6 +101,7 @@ const sv: Dictionary = {
     motionResume: "Aktivera animationer",
   },
   lab: {
+    title: "Lek med sanden",
     word: "Skriv i sanden",
     write: "Skriv",
     wind: "Vind",
@@ -117,7 +127,7 @@ const sv: Dictionary = {
       },
       result: {
         title: "Jag använder den själv",
-        text: "Den installeras som vilken app som helst. Varje ändring går igenom testerna, webbläsartester och en säkerhetsskanning med CodeQL och Gitleaks.",
+        text: "Här skriver jag upp allt i vardagen. Den installeras på mobilen och datorn som vilken app som helst.",
       },
     },
     passwordmanager: {

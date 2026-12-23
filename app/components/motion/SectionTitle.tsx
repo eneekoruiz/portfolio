@@ -15,14 +15,11 @@ export function SectionTitle({
   id,
   text,
   gesture,
-  accent = "stone",
   motion,
 }: {
   id: string;
   text: string;
   gesture: Gesture;
-  /** The face of the word that carries the weight. */
-  accent?: "stone" | "mono";
   motion: boolean;
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -53,7 +50,7 @@ export function SectionTitle({
   }, [motion, gesture, text]);
 
   return (
-    <h2 ref={ref} id={id} className="section-title" data-accent-face={accent} aria-label={plainTitle(text)}>
+    <h2 ref={ref} id={id} className="section-title" aria-label={plainTitle(text)}>
       <span aria-hidden="true">
         <TitleWords text={text} />
       </span>

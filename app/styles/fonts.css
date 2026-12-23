@@ -54,6 +54,6 @@
 :lang(vi) {
   --face-serif: "Times New Roman", Georgia, serif;
 }
-:lang(vi) :is(.sand-letter, .navbar-brand, .project-name, .panel-spine *, .about-hello *, .footer span) {
+:lang(vi) :is(.sand-letter, .navbar-brand, .project-name, .panel-spine *, .contact-hello *, .footer span) {
   --face-serif: "Instrument Serif", Georgia, serif;
 }

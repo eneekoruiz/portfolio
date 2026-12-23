@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const eu: Dictionary = {
   role: "Full Stack eta DevSecOps garatzailea",
+  bio: "2027ko martxoan amaituko dut Informatika Ingeniaritzako Gradua UPV/EHUn. Bitartean, startup batean aritu naiz, bost bezerorentzako webguneak egin ditut eta nire eguna antolatzeko erabiltzen dudan aplikazioa sortu dut.",
   welcome: ["Ongi etorri", "ni"],
   nav: {
     hero: "Hasiera",
     work: "Proiektuak",
     experience: "Esperientzia",
-    about: "Niri buruz",
     skills: "Stack",
     contact: "Kontaktua",
   },
@@ -15,7 +15,6 @@ const eu: Dictionary = {
     work: "nire {proiektuak}",
     github: "Azken jarduera",
     experience: "{Esperientzia}",
-    about: "{Kodetik} harago",
     skills: "Menperatzen ditudan {teknologiak}",
     contact: "Hitz egin dezagun",
   },
@@ -46,12 +45,25 @@ const eu: Dictionary = {
     role: "Full Stack garatzailea · Praktikak",
     when: "2026ko maiatza–abuztua",
     text: "Musika-estudioentzako kudeaketa-softwarea egiten duen startup bat. Talde teknikoa nire tutorea eta biok ginen, beraz geruza guztietan lan egin nuen: frontend-a React-en, backend-a Supabase-n eta PostgreSQL datu-basea, non funtzionalitate berrietarako taulak eta kontsultak diseinatu nituen.",
+    degree: {
+      title: "Informatika Ingeniaritzako Gradua",
+      when: "2027ko martxora arte",
+      text: "Euskal Herriko Unibertsitatea. Software Ingeniaritzako aipamena.",
+    },
     clients: "Bezeroentzako proiektuak",
     clientsWhen: "2026ko apirila–abuztua",
   },
-  about: {
-    text: "2027ko martxoan amaituko dut Informatika Ingeniaritzako Gradua UPV/EHUn. Bitartean, startup batean aritu naiz, bost bezerorentzako webguneak egin ditut eta nire eguna antolatzeko erabiltzen dudan aplikazioa sortu dut.",
-    ci: "Recordatorios-en aldaketa bakoitza hemendik igarotzen da",
+  strings: {
+    title: "Jo ezazu",
+    text: "Pasatu hatza edo sagua sokei, edo aukeratu akorde bat. Soinua du.",
+  },
+  cipher: {
+    title: "Zifratu zerbait",
+    text: "Idatzi nahi duzuna. Hemen zifratzen da, zure nabigatzailean, eta ez da orri honetatik ateratzen.",
+    label: "Zure sekretua",
+  },
+  checks: {
+    title: "Aldaketa bakoitza hemendik igarotzen da",
     steps: [
       "Logikaren probak",
       "Probak benetako nabigatzaile batean",
@@ -59,18 +71,15 @@ const eu: Dictionary = {
       "Iragazitako gakoen bilaketa",
       "Akats ezagunak dituzten dependentziak",
     ],
-    spoken: ["Euskara C1", "Gaztelania, ama-hizkuntza", "Ingelesa C1"],
-    certificates: "Ziurtagiriak, eskatuz gero",
-    sand: "Harea, azaleko hizkiak eta harea-erloju hau hutsetik programatutako 3Da dira, motorrik gabe.",
     turn: "Harea-erlojua irauli",
-    play: "Jolastu harearekin",
   },
   skills: {
     areas: ["Backend", "Frontend", "DevSecOps eta sistemak", "AI eta Agente LLM"],
-    hint: "Arrastatu arakatzeko · gurpila edo geziak ← →",
+    hint: "Arrastatu arakatzeko · ← →",
   },
   contact: {
     line: "Junior lanpostu baterako prest 2027ko martxotik aurrera · Donostia edo urrutitik",
+    spoken: ["Gaztelania, ama-hizkuntza", "Euskara C1", "Ingelesa C1"],
     write: "Idatzi niri",
     copy: "Kopiatu helbide elektronikoa",
     copied: "Helbide elektronikoa kopiatuta.",
@@ -93,6 +102,7 @@ const eu: Dictionary = {
     motionResume: "Aktibatu animazioak",
   },
   lab: {
+    title: "Jolastu harearekin",
     word: "Idatzi hondarrean",
     write: "Idatzi",
     wind: "Haizea",
@@ -118,7 +128,7 @@ const eu: Dictionary = {
       },
       result: {
         title: "Nik neuk erabiltzen dut",
-        text: "Beste edozein aplikazio bezala instalatzen da. Aldaketa bakoitza testetatik, nabigatzaileko probetatik eta CodeQL eta Gitleaks bidezko segurtasun-azterketatik igarotzen da.",
+        text: "Hor apuntatzen ditut eguneroko gauza guztiak. Mugikorrean eta ordenagailuan instalatzen da, beste edozein aplikazio bezala.",
       },
     },
     passwordmanager: {

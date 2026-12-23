@@ -30,6 +30,7 @@ export function ProductStage({
   return (
     <div className="stage" data-code={media ? undefined : ""}>
       <div className="stage-scene">
+        {media && <div className="window-body" />}
         <div className="stage-window">
           {media ? (
             <Image
@@ -47,15 +48,19 @@ export function ProductStage({
         </div>
         {media && (
           <div className="stage-phone">
-            <Image
-              src={`/projects/${id}-mobile.jpg`}
-              alt=""
-              width={585}
-              height={1266}
-              sizes={small ? "(max-width: 899px) 40vw, 160px" : "(max-width: 899px) 70vw, 260px"}
-              draggable={false}
-              {...LOADING[load]}
-            />
+            <div className="phone-body" />
+            <div className="phone-body" />
+            <div className="phone-face">
+              <Image
+                src={`/projects/${id}-mobile.jpg`}
+                alt=""
+                width={585}
+                height={1266}
+                sizes={small ? "(max-width: 899px) 40vw, 160px" : "(max-width: 899px) 70vw, 260px"}
+                draggable={false}
+                {...LOADING[load]}
+              />
+            </div>
           </div>
         )}
       </div>

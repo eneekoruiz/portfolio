@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const es: Dictionary = {
   role: "Desarrollador Full Stack y DevSecOps",
+  bio: "Termino Ingeniería Informática en la UPV/EHU en marzo de 2027. Mientras tanto he pasado por una startup, he hecho webs para cinco clientes y me he construido la app con la que organizo mi día.",
   welcome: ["Bienvenido", "soy"],
   nav: {
     hero: "Inicio",
     work: "Proyectos",
     experience: "Experiencia",
-    about: "Sobre mí",
     skills: "Stack",
     contact: "Contacto",
   },
@@ -15,7 +15,6 @@ const es: Dictionary = {
     work: "mis {proyectos}",
     github: "Actividad reciente",
     experience: "{Experiencia}",
-    about: "Más allá del {código}",
     skills: "{Tecnologías} que domino",
     contact: "Hablemos",
   },
@@ -45,12 +44,25 @@ const es: Dictionary = {
     role: "Desarrollador Full Stack · Prácticas",
     when: "mayo–agosto de 2026",
     text: "Startup de software de gestión para estudios de música. El equipo técnico éramos mi tutor y yo, así que trabajé en todas las capas: frontend en React, backend en Supabase y base de datos PostgreSQL, donde diseñé tablas y consultas para nuevas funcionalidades.",
+    degree: {
+      title: "Grado en Ingeniería Informática",
+      when: "hasta marzo de 2027",
+      text: "Universidad del País Vasco. Mención en Ingeniería del Software.",
+    },
     clients: "Proyectos para clientes",
     clientsWhen: "abril–agosto de 2026",
   },
-  about: {
-    text: "Termino Ingeniería Informática en la UPV/EHU en marzo de 2027. Mientras tanto he pasado por una startup, he hecho webs para cinco clientes y me he construido la app con la que organizo mi día.",
-    ci: "Cada cambio en Recordatorios pasa por aquí",
+  strings: {
+    title: "Prueba a tocar",
+    text: "Pasa el dedo o el ratón por las cuerdas, o elige un acorde. Suena.",
+  },
+  cipher: {
+    title: "Cifra algo",
+    text: "Escribe lo que quieras. Se cifra aquí, en tu navegador, y no sale de esta página.",
+    label: "Tu secreto",
+  },
+  checks: {
+    title: "Cada cambio pasa por aquí",
     steps: [
       "Pruebas de la lógica",
       "Pruebas en un navegador real",
@@ -58,18 +70,15 @@ const es: Dictionary = {
       "Búsqueda de claves filtradas",
       "Dependencias con fallos conocidos",
     ],
-    spoken: ["Euskera C1", "Español nativo", "Inglés C1"],
-    certificates: "Certificados a petición",
-    sand: "La arena, las letras de la portada y este reloj son 3D programado desde cero, sin ningún motor.",
     turn: "Dar la vuelta al reloj de arena",
-    play: "Jugar con la arena",
   },
   skills: {
     areas: ["Backend", "Frontend", "DevSecOps y sistemas", "IA y Agentes LLM"],
-    hint: "Arrastra para explorar · rueda o flechas ← →",
+    hint: "Arrastra para explorar · ← →",
   },
   contact: {
     line: "Disponible para un puesto junior desde marzo de 2027 · Donostia o remoto",
+    spoken: ["Español nativo", "Euskera C1", "Inglés C1"],
     write: "Escríbeme",
     copy: "Copiar correo",
     copied: "Correo copiado.",
@@ -92,6 +101,7 @@ const es: Dictionary = {
     motionResume: "Activar animaciones",
   },
   lab: {
+    title: "Jugar con la arena",
     word: "Escribe en la arena",
     write: "Escribir",
     wind: "Viento",
@@ -117,7 +127,7 @@ const es: Dictionary = {
       },
       result: {
         title: "La uso yo",
-        text: "Se instala como una app más. Cada cambio pasa por los tests, las pruebas en navegador y un escaneo de seguridad con CodeQL y Gitleaks.",
+        text: "Es donde apunto todo lo del día a día. Se instala en el móvil y en el ordenador como una app más.",
       },
     },
     passwordmanager: {

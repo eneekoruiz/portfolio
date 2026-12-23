@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const zh: Dictionary = {
   role: "全栈与 DevSecOps 开发者",
+  bio: "我将于 2027 年 3 月在 UPV/EHU（巴斯克大学）完成计算机工程学业。在此期间，我在一家初创公司工作过，为五位客户做了网站，还做了一个用来安排自己日常的应用。",
   welcome: ["欢迎", "我是"],
   nav: {
     hero: "首页",
     work: "项目作品",
     experience: "经历",
-    about: "关于我",
     skills: "技术栈",
     contact: "联系我",
   },
@@ -15,7 +15,6 @@ const zh: Dictionary = {
     work: "我的{项目}",
     github: "近期动态",
     experience: "{工作经历}",
-    about: "{代码}之外",
     skills: "我擅长的{技术}",
     contact: "聊聊吧",
   },
@@ -45,25 +44,41 @@ const zh: Dictionary = {
     role: "全栈开发者 · 实习",
     when: "2026年5月–8月",
     text: "一家为音乐工作室开发管理软件的初创公司。技术团队只有我的导师和我，所以我参与了每一层：前端用 React，后端用 Supabase，数据库用 PostgreSQL，并为新功能设计了数据表和查询。",
+    degree: {
+      title: "计算机工程学士学位",
+      when: "至 2027 年 3 月",
+      text: "巴斯克大学，软件工程方向。",
+    },
     clients: "客户项目",
     clientsWhen: "2026年4月–8月",
   },
-  about: {
-    text: "我将于 2027 年 3 月在 UPV/EHU（巴斯克大学）完成计算机工程学业。在此期间，我在一家初创公司工作过，为五位客户做了网站，还做了一个用来安排自己日常的应用。",
-    ci: "Recordatorios 的每次改动都要过这几关",
-    steps: ["逻辑测试", "真实浏览器测试", "代码安全分析", "泄露密钥扫描", "已知漏洞的依赖检查"],
-    spoken: ["巴斯克语 C1", "西班牙语 母语", "英语 C1"],
-    certificates: "可应要求提供证书",
-    sand: "沙子、封面的字母和这个沙漏都是从零编写的 3D，没有使用任何引擎。",
+  strings: {
+    title: "弹一下试试",
+    text: "用手指或鼠标划过琴弦，或选一个和弦。会发出声音。",
+  },
+  cipher: {
+    title: "加密点什么",
+    text: "随便输入什么。内容就在你的浏览器里加密，不会离开此页面。",
+    label: "你的秘密",
+  },
+  checks: {
+    title: "每次改动都要过这几关",
+    steps: [
+      "逻辑测试",
+      "真实浏览器测试",
+      "代码安全分析",
+      "泄露密钥扫描",
+      "已知漏洞的依赖检查",
+    ],
     turn: "把沙漏倒过来",
-    play: "玩一玩沙子",
   },
   skills: {
     areas: ["后端开发", "前端开发", "DevSecOps 与系统", "人工智能与LLM代理"],
-    hint: "拖动探索 · 滚轮或方向键 ← →",
+    hint: "拖动探索 · ← →",
   },
   contact: {
     line: "2027年3月起可入职初级岗位 · 多诺斯蒂亚或远程",
+    spoken: ["西班牙语 母语", "巴斯克语 C1", "英语 C1"],
     write: "给我发邮件",
     copy: "复制邮箱地址",
     copied: "邮箱地址已复制。",
@@ -85,7 +100,8 @@ const zh: Dictionary = {
     motionPause: "暂停动画",
     motionResume: "启用动画",
   },
-  lab: { word: "在沙上写字", write: "书写", wind: "起风", hint: "拖动划出沟痕，轻点泛起涟漪" },
+  lab: {
+    title: "玩一玩沙子", word: "在沙上写字", write: "书写", wind: "起风", hint: "拖动划出沟痕，轻点泛起涟漪" },
   cv: { unavailable: "无法显示简历", fallback: "请使用上方按钮在新标签页中打开简历。" },
   lost: { title: "这个页面迷路了。", home: "返回首页" },
   cases: {
@@ -102,7 +118,7 @@ const zh: Dictionary = {
       },
       result: {
         title: "我自己在用",
-        text: "像普通应用一样安装。每次改动都要通过测试、浏览器测试，以及 CodeQL 和 Gitleaks 的安全扫描。",
+        text: "日常的一切我都记在这里。手机和电脑都能像普通应用一样安装。",
       },
     },
     passwordmanager: {

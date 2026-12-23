@@ -54,7 +54,7 @@ function Panel({ id, i, open, onOpen }: { id: ProjectId; i: number; open: boolea
   );
 }
 
-/** Where I have worked, and who for. */
+/** Where I have worked and studied, and who for. */
 export function Experience() {
   const { t } = useLocale();
   // Back from a client's case study: its panel is the open one.
@@ -71,6 +71,16 @@ export function Experience() {
             <span className="period">{t.experience.when}</span>
           </p>
           <p className="job-text">{t.experience.text}</p>
+        </div>
+      </article>
+      <article className="job">
+        <h3 dir="ltr">UPV/EHU</h3>
+        <div>
+          <p className="job-role">
+            {t.experience.degree.title}
+            <span className="period">{t.experience.degree.when}</span>
+          </p>
+          <p className="job-text">{t.experience.degree.text}</p>
         </div>
       </article>
       <header className="deck-head">

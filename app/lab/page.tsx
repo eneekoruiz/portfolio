@@ -4,7 +4,7 @@ import { SandLab } from "./SandLab";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getLocale();
-  return { title: t.about.play, description: t.lab.hint, alternates: { canonical: "/lab" } };
+  return { title: t.lab.title, description: t.lab.hint, alternates: { canonical: "/lab" } };
 }
 
 export default function LabPage() {

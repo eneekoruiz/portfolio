@@ -14,7 +14,7 @@ const speak = (context, baseURL, lang) =>
 const sticksOut = () => {
   const width = document.documentElement.clientWidth;
   const wide = document.documentElement.scrollWidth > width + 1 ? ["page"] : [];
-  const cut = [...document.querySelectorAll("h1, h2, h3, .hero-role, .pill, .contact-status, .experience p, .about-checks li")]
+  const cut = [...document.querySelectorAll("h1, h2, h3, .hero-role, .pill, .contact-status, .experience p, .contact-hello li, .case-checks li, .helix li")]
     // The reel and the folded panels run past their edge on purpose.
     .filter((el) => el.checkVisibility() && !el.closest(".project-reel, .deck"))
     .filter((el) => {

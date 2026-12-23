@@ -1,21 +1,29 @@
 "use client";
 
-import { useRef, type CSSProperties, type MouseEvent } from "react";
+import { useRef, type ComponentType, type CSSProperties, type MouseEvent } from "react";
+import dynamic from "next/dynamic";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { LanguagePicker } from "../../components/navigation/LanguagePicker";
 import { ThemeToggle } from "../../components/navigation/ThemeToggle";
 import { CaseHero } from "../../components/showcase/CaseHero";
 import { Code } from "../../components/showcase/Code";
 import { DemoLink } from "../../components/showcase/Demo";
+import { Helix } from "../../components/showcase/Helix";
 import { useJourney } from "../../components/showcase/JourneyProvider";
 import { ProductStage } from "../../components/showcase/ProductStage";
-import { Stack } from "../../components/showcase/Stack";
 import { ProjectName } from "../../components/showcase/ProjectName";
 import { useAwayOnScroll } from "../../hooks/useAwayOnScroll";
 import { nextProject, PROJECTS, type ProjectId } from "../../data/showcase";
 import { SNIPPETS } from "../../data/snippets";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { plainClick } from "../../lib/plain-click";
+
+/** What only one project has to show. Its code comes with its page alone. */
+const OWN: Partial<Record<ProjectId, ComponentType>> = {
+  recordatorios: dynamic(() => import("../../components/showcase/Checks").then((own) => own.Checks)),
+  passwordmanager: dynamic(() => import("../../components/showcase/Cipher").then((own) => own.Cipher)),
+  tabs: dynamic(() => import("../../components/showcase/Strings").then((own) => own.Strings)),
+};
 
 /** The way on: the next case study, waiting on its own sand. */
 function Next({ id }: { id: ProjectId }) {
@@ -57,6 +65,7 @@ export function CaseStudy({ id }: { id: ProjectId }) {
   useAwayOnScroll(barRef);
   const { flow, file, kind, repo, stack, tone } = PROJECTS[id];
   const { problem, how, detail, result } = t.cases[id];
+  const Own = OWN[id];
   const back = (event: MouseEvent) => {
     if (!plainClick(event)) return;
     event.preventDefault();
@@ -107,16 +116,12 @@ export function CaseStudy({ id }: { id: ProjectId }) {
           </figure>
         </section>
 
+        {Own && <Own />}
+
         <section className="case-result">
           <div>
             <h2>{result.title}</h2>
             <p>{result.text}</p>
-          </div>
-          <div>
-            <dl>
-              <dt>{t.projects[kind]}</dt>
-              <Stack as="dd" names={stack} />
-            </dl>
             <p className="case-links">
               <DemoLink id={id} className="pill pill-ink">
                 {t.projects.demo}
@@ -127,7 +132,9 @@ export function CaseStudy({ id }: { id: ProjectId }) {
                 </a>
               )}
             </p>
+            <p className="case-kind">{t.projects[kind]}</p>
           </div>
+          <Helix names={stack} tone={tone} />
         </section>
       </main>
 

@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const en: Dictionary = {
   role: "Full Stack & DevSecOps Developer",
+  bio: "I finish my Computer Engineering degree at the UPV/EHU in March 2027. Meanwhile I’ve worked at a startup, built websites for five clients and made the app I run my own day with.",
   welcome: ["Welcome", "I’m"],
   nav: {
     hero: "Home",
     work: "Projects",
     experience: "Experience",
-    about: "About",
     skills: "Stack",
     contact: "Contact",
   },
@@ -15,7 +15,6 @@ const en: Dictionary = {
     work: "my {projects}",
     github: "Recent activity",
     experience: "{Experience}",
-    about: "Beyond the {code}",
     skills: "{Technologies} I know well",
     contact: "Let’s talk",
   },
@@ -45,12 +44,25 @@ const en: Dictionary = {
     role: "Full Stack Developer · Internship",
     when: "May–August 2026",
     text: "A startup building management software for music studios. The tech team was my tutor and me, so I worked across every layer: React on the frontend, Supabase on the backend and a PostgreSQL database, where I designed tables and queries for new features.",
+    degree: {
+      title: "Degree in Computer Engineering",
+      when: "until March 2027",
+      text: "University of the Basque Country. Specialised in Software Engineering.",
+    },
     clients: "Client projects",
     clientsWhen: "April–August 2026",
   },
-  about: {
-    text: "I finish my Computer Engineering degree at the UPV/EHU in March 2027. Meanwhile I’ve worked at a startup, built websites for five clients and made the app I run my own day with.",
-    ci: "Every change to Recordatorios goes through this",
+  strings: {
+    title: "Go on, play",
+    text: "Run your finger or the mouse across the strings, or pick a chord. It makes sound.",
+  },
+  cipher: {
+    title: "Encrypt something",
+    text: "Type anything. It is encrypted right here in your browser and never leaves this page.",
+    label: "Your secret",
+  },
+  checks: {
+    title: "Every change goes through this",
     steps: [
       "Logic tests",
       "Tests in a real browser",
@@ -58,18 +70,15 @@ const en: Dictionary = {
       "Search for leaked keys",
       "Dependencies with known flaws",
     ],
-    spoken: ["Basque C1", "Native Spanish", "English C1"],
-    certificates: "Certificates on request",
-    sand: "The sand, the letters on the cover and this hourglass are 3D programmed from scratch, with no engine.",
     turn: "Turn the hourglass over",
-    play: "Play with the sand",
   },
   skills: {
     areas: ["Backend", "Frontend", "DevSecOps & systems", "AI & LLM Agents"],
-    hint: "Drag to explore · wheel or arrow keys ← →",
+    hint: "Drag to explore · ← →",
   },
   contact: {
     line: "Available for a junior role from March 2027 · Donostia or remote",
+    spoken: ["Native Spanish", "Basque C1", "English C1"],
     write: "Email me",
     copy: "Copy email",
     copied: "Email copied.",
@@ -92,6 +101,7 @@ const en: Dictionary = {
     motionResume: "Enable animations",
   },
   lab: {
+    title: "Play with the sand",
     word: "Write in the sand",
     write: "Write",
     wind: "Wind",
@@ -117,7 +127,7 @@ const en: Dictionary = {
       },
       result: {
         title: "I use it myself",
-        text: "It installs like any other app. Every change goes through the tests, browser tests and a security scan with CodeQL and Gitleaks.",
+        text: "It’s where I keep everything day to day. It installs on the phone and the computer like any other app.",
       },
     },
     passwordmanager: {

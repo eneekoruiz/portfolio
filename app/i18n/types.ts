@@ -23,11 +23,13 @@ export interface CaseText {
  */
 export interface Dictionary {
   role: string;
+  /** Who I am in two sentences, for search engines and shared links. */
+  bio: string;
   /** What the opening says before the name: "Bienvenido", "soy". */
   welcome: readonly [string, string];
-  nav: Record<"hero" | "work" | "experience" | "about" | "skills" | "contact", string>;
+  nav: Record<"hero" | "work" | "experience" | "skills" | "contact", string>;
   /** The word in braces is set in the heavy face (lib/titles). */
-  titles: Record<"work" | "github" | "experience" | "about" | "skills" | "contact", string>;
+  titles: Record<"work" | "github" | "experience" | "skills" | "contact", string>;
   cta: { work: string; contact: string; cv: string };
   projects: {
     explore: string;
@@ -44,23 +46,35 @@ export interface Dictionary {
     waking: string;
   };
   repos: { open: string; live: string; empty: string; more: string; error: string };
-  experience: { role: string; when: string; text: string; clients: string; clientsWhen: string };
-  about: {
+  experience: {
+    role: string;
+    when: string;
     text: string;
-    ci: string;
+    degree: Passage & { when: string };
+    clients: string;
+    clientsWhen: string;
+  };
+  /** What every change to Recordatorios goes through, in its case study. */
+  strings: { title: string; text: string };
+  cipher: { title: string; text: string; label: string };
+  checks: {
+    title: string;
     /** Vitest, Playwright, CodeQL, Gitleaks, npm audit. */
     steps: readonly string[];
-    /** Basque, Spanish, English. */
-    spoken: readonly string[];
-    certificates: string;
-    /** About the 3D of the page; `turn` is what tapping the hourglass does. */
-    sand: string;
+    /** What tapping the hourglass does. */
     turn: string;
-    play: string;
   };
-  /** Backend, frontend, systems, data, AI. */
+  /** Backend, frontend, systems, AI. */
   skills: { areas: readonly string[]; hint: string };
-  contact: { line: string; write: string; copy: string; copied: string; copyFailed: string };
+  contact: {
+    line: string;
+    /** Spanish, Basque, English. */
+    spoken: readonly string[];
+    write: string;
+    copy: string;
+    copied: string;
+    copyFailed: string;
+  };
   ui: {
     skip: string;
     skipIntro: string;
@@ -78,7 +92,7 @@ export interface Dictionary {
     motionResume: string;
   };
   /** The sand to play with (/lab). */
-  lab: { word: string; write: string; wind: string; hint: string };
+  lab: { title: string; word: string; write: string; wind: string; hint: string };
   cv: { unavailable: string; fallback: string };
   lost: { title: string; home: string };
   cases: Record<ProjectId, CaseText>;

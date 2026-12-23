@@ -51,3 +51,50 @@ test("the next case study arrives with its own colour and from its top", async (
   await expect(page.locator("h1")).toBeInViewport();
   expect(await page.evaluate(() => scrollY)).toBeLessThan(5);
 });
+
+test("each case study shows what it is made of, and its own piece", async ({ page }) => {
+  await page.goto("/work/recordatorios");
+  const helix = page.locator(".helix");
+  await helix.scrollIntoViewIfNeeded();
+  await expect(helix.locator("li")).toHaveCount(13);
+  await expect(helix.locator("canvas")).toBeVisible();
+  await expect(page.locator(".case-checks li")).toHaveCount(5);
+  const glass = page.locator(".hourglass");
+  await glass.scrollIntoViewIfNeeded();
+  await expect(glass).toHaveAccessibleName("Dar la vuelta al reloj de arena");
+  await expect(glass).toBeEnabled();
+});
+
+test("Contras encrypts what one types, each time differently", async ({ page }) => {
+  await page.goto("/work/passwordmanager");
+  const out = page.locator(".cipher-out");
+  const input = page.getByLabel("Tu secreto");
+  await input.scrollIntoViewIfNeeded();
+  // 12 bytes of vector, the text and 16 of tag, in base 64.
+  await input.fill("hola");
+  await expect(out).toHaveText(/^[A-Za-z0-9+/]{43}=$/, { timeout: 15000 });
+  await page.waitForTimeout(900);
+  const first = await out.textContent();
+  await input.fill("hol");
+  await input.fill("hola");
+  await expect(out).toHaveText(/^[A-Za-z0-9+/]{43}=$/);
+  await page.waitForTimeout(900);
+  expect(await out.textContent()).not.toBe(first);
+});
+
+test("the strings sound with a chord", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__notes = 0;
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      window.__notes++;
+      return start.apply(this, args);
+    };
+  });
+  await page.goto("/work/tabs");
+  await page.waitForLoadState("networkidle");
+  const d = page.getByRole("button", { name: "D", exact: true });
+  await d.click();
+  await expect(d).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(() => window.__notes)).toBe(4);
+});

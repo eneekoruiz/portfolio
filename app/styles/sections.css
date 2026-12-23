@@ -330,6 +330,9 @@
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: clamp(1.25rem, 4vw, 4.5rem);
 }
+.job + .job {
+  margin-top: clamp(3rem, 9svh, 6rem);
+}
 .job h3,
 .deck-head h3 {
   font-family: var(--face-serif);
@@ -370,6 +373,7 @@
   position: relative;
   height: clamp(440px, 64svh, 620px);
   overflow: clip;
+  content-visibility: auto;
   border-radius: var(--radius);
 }
 [dir="rtl"] .deck {
@@ -542,228 +546,6 @@
   }
 }
 
-/* ── Beyond the code ── */
-/* An hourglass, and what there is to say on both sides of it. */
-.about {
-  --tall: clamp(440px, 68svh, 720px);
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template: "me glass checks" 1fr "hello glass sand" auto / minmax(0, 1fr) calc(var(--tall) * 0.47) minmax(0, 1fr);
-  gap: clamp(2rem, 6svh, 4rem) clamp(2.5rem, 5.5vw, 5.5rem);
-}
-.about-me {
-  display: flex;
-  grid-area: me;
-  flex-direction: column;
-  align-items: start;
-  gap: 1.75rem;
-}
-.about-me p {
-  font-size: clamp(1.3rem, 1.75vw, 1.6rem);
-  font-weight: 500;
-  line-height: 1.42;
-  text-wrap: pretty;
-}
-.hourglass {
-  position: relative;
-  z-index: -1;
-  grid-area: glass;
-  align-self: center;
-  height: var(--tall);
-  cursor: grab;
-  /* Up and down is still the page; sideways turns the glass. */
-  touch-action: pan-y;
-  opacity: 0;
-  transition: opacity 0.7s var(--out);
-  -webkit-tap-highlight-color: transparent;
-}
-.hourglass[data-painted] {
-  opacity: 1;
-}
-.hourglass[data-held] {
-  cursor: grabbing;
-}
-.hourglass:disabled {
-  cursor: auto;
-}
-.hourglass:focus-visible {
-  outline-offset: 10px;
-  border-radius: 40px;
-}
-.hourglass canvas {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  /* ROOM in Hourglass.tsx: what it needs to turn, and its shadow. */
-  width: calc(var(--tall) * 1.36);
-  height: calc(var(--tall) * 1.36);
-  max-width: none;
-  translate: -50% -50%;
-  pointer-events: none;
-}
-.about-checks {
-  grid-area: checks;
-}
-.about-checks h3 {
-  max-width: 22ch;
-  font-size: clamp(1.3rem, 1.75vw, 1.6rem);
-  font-weight: 650;
-  line-height: 1.25;
-}
-.about-checks ol {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1.6rem;
-}
-.about-checks li {
-  display: grid;
-  grid-template-columns: 1.65rem 1fr;
-  align-items: center;
-  column-gap: 0.85rem;
-  line-height: 1.3;
-}
-.about-checks strong {
-  justify-self: start;
-  font-family: var(--face-mono);
-  font-size: 1.2rem;
-  letter-spacing: -0.04em;
-}
-.about-checks span {
-  grid-column: 2;
-  color: var(--lead);
-  font-size: 1.02rem;
-}
-/* The ring closes as the sand comes down, and then it is a tick. */
-.about-checks svg {
-  overflow: visible;
-  fill: none;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.about-checks circle:first-child {
-  stroke: var(--line);
-}
-.about-checks circle + circle {
-  stroke: var(--grain);
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--run, 1));
-  transform-origin: center;
-  rotate: -90deg;
-  transition: fill 0.35s;
-}
-.about-checks path {
-  stroke: #1c1206;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-.about-checks [data-passed] circle + circle {
-  fill: var(--grain);
-}
-.about-checks [data-passed] path {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.35s 0.1s var(--out);
-}
-/* A round cap of length nothing is still a dot. */
-.about-checks [data-share="0.000"] circle + circle {
-  opacity: 0;
-}
-.about-hello {
-  display: flex;
-  grid-area: hello;
-  flex-direction: column;
-  justify-content: end;
-  gap: 1.4rem;
-}
-.about-hello ul {
-  display: grid;
-  gap: clamp(0.5rem, 1.6svh, 1.1rem);
-}
-.about-hello li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-  font-size: 1.1rem;
-  font-weight: 550;
-}
-.about-hello .project-name {
-  --size: clamp(3rem, 5.2vw, 5rem);
-}
-.about-hello > p {
-  color: var(--lead);
-  font-size: 1.02rem;
-}
-.about-sand {
-  display: flex;
-  grid-area: sand;
-  flex-direction: column;
-  align-items: start;
-  justify-content: end;
-  gap: 1rem;
-  color: var(--lead);
-  font-size: 1.1rem;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-.about-sand a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--ink);
-  font-family: var(--face-serif);
-  font-size: clamp(2.2rem, 3.4vw, 3.1rem);
-  font-style: italic;
-  line-height: 1.05;
-}
-.about-sand svg {
-  flex: none;
-  transition: translate 0.4s var(--out);
-}
-@media (hover: hover) {
-  .about-sand a:hover svg {
-    translate: 6px 0;
-  }
-  [dir="rtl"] .about-sand a:hover svg {
-    translate: -6px 0;
-  }
-}
-@media (max-width: 1099px) {
-  .about {
-    --tall: clamp(330px, 50svh, 560px);
-    overflow-x: clip;
-    overflow-y: visible;
-    /* So the glass can turn past the text without being cut at the screen's edge. */
-    margin-inline: calc(-1 * clamp(1.25rem, 3.4vw, 3rem));
-    padding-inline: clamp(1.25rem, 3.4vw, 3rem);
-    grid-template: "me me" "head head" "checks glass" "hello hello" "sand sand" / minmax(0, 1fr) calc(var(--tall) * 0.47);
-    gap: 1.5rem clamp(1rem, 6vw, 4rem);
-  }
-  .about-me {
-    margin-bottom: 2rem;
-  }
-  .about-checks {
-    display: contents;
-  }
-  .about-checks h3 {
-    grid-area: head;
-    max-width: none;
-  }
-  .about-checks ol {
-    grid-area: checks;
-    align-self: center;
-    margin: 0;
-  }
-  .about-hello {
-    margin-top: 2.5rem;
-  }
-  .about-sand {
-    margin-top: 2rem;
-  }
-}
-
 /* ── Technologies ── */
 .skills {
   display: grid;
@@ -774,6 +556,7 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
+  overflow: clip;
   border-radius: 28px;
   padding: clamp(1.4rem, 2.4vw, 2.25rem);
   background: color-mix(in srgb, var(--tone) 15%, var(--page)) url("/textures/dune.webp") center / cover;
@@ -801,13 +584,13 @@
   color: #fff;
 }
 .skill-ring {
-  --lie: 74px;
-  --far: 0.72;
-  --closer: 0.4;
+  --lie: 82px;
+  --far: 0.68;
+  --closer: 0.56;
   container-type: inline-size;
   position: relative;
   display: flex;
-  min-height: 232px;
+  min-height: 262px;
   flex-wrap: wrap;
   align-content: center;
   justify-content: center;
@@ -835,7 +618,9 @@
 }
 /* A ring seen from a little above. Each name has its own angle, --a, and all
    of them turn with --spin (useOrbit): the one in front is large and low, the
-   ones behind small and faint. */
+   ones behind small and faint. The one that stops right in front lights up.
+   --open is the camera: at 0 it is in the middle of the ring, and it pulls
+   back until the whole ring is in the picture. --bank leans it as it turns. */
 .skill-ring[data-orbit] li {
   --turn: calc(var(--a) + var(--spin, 0rad));
   --near: calc((cos(var(--turn)) + 1) / 2);
@@ -843,10 +628,21 @@
   top: 50%;
   left: 50%;
   z-index: calc(var(--near) * 10);
-  opacity: calc(0.45 + var(--near) * 0.55);
+  --lit: clamp(0%, (var(--near) - 0.94) * 1700%, 100%);
+  --close: calc(1 - var(--open, 1));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tone) var(--lit), var(--page));
+  box-shadow:
+    0 4px 0 color-mix(in srgb, var(--tone) 55%, #000),
+    0 16px 22px -8px rgb(0 0 0 / 0.42);
+  color: color-mix(in srgb, #fff var(--lit), var(--ink));
+  opacity: calc((0.5 + var(--near) * 0.5) * (1 - var(--close) * 1.15));
   transform: translate(-50%, -50%)
-    translate(calc(sin(var(--turn)) * (50cqw - 50% - 2px)), calc(cos(var(--turn)) * var(--lie)))
-    scale(calc(var(--far) + var(--near) * var(--closer)));
+    translate(
+      calc(sin(var(--turn)) * (50cqw - 50% - 2px) * (1 + var(--close) * 1.5)),
+      calc((cos(var(--turn)) * (1 + var(--close) * 1.7) + sin(var(--turn)) * var(--bank, 0)) * var(--lie))
+    )
+    scale(calc((var(--far) + var(--near) * var(--closer)) * (1 + var(--close) * 1.6)));
 }
 .skill-ring[data-turning] li {
   will-change: transform;
@@ -870,10 +666,10 @@
   }
   /* From edge to edge of the card: that is what keeps the names apart. */
   .skill-ring {
-    --lie: 92px;
-    --far: 0.8;
-    --closer: 0.22;
-    min-height: 232px;
+    --lie: 100px;
+    --far: 0.74;
+    --closer: 0.4;
+    min-height: 272px;
     margin-inline: calc(-1 * clamp(1.4rem, 2.4vw, 2.25rem));
   }
   .skill-ring li {
@@ -899,11 +695,18 @@
 .contact-body {
   padding-inline: var(--edge);
 }
+.contact-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.6rem 3rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
 .contact-line {
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
-  margin-bottom: clamp(2rem, 5vw, 4rem);
   font-size: clamp(1.2rem, 2vw, 1.7rem);
   font-weight: 500;
   line-height: 1.35;
@@ -917,6 +720,25 @@
   border-radius: 50%;
   background: #10b981;
   translate: 0 -0.12em;
+}
+/* Hello in each language I speak, on one line, over how well I speak it. */
+.contact-hello {
+  display: flex;
+  gap: clamp(1.1rem, 2.4vw, 2.4rem);
+}
+.contact-hello li {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 0.35rem;
+  color: var(--lead);
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.contact-hello .project-name {
+  --size: clamp(2rem, 3.1vw, 2.75rem);
+  color: var(--ink);
 }
 /* Every line has the same size: the largest at which the address, the longest
    of them, still fits next to its logo and its buttons. */
@@ -1316,16 +1138,277 @@
   padding: clamp(1.1rem, 2.4cqi, 2rem);
   font-size: clamp(0.8rem, (100cqi - 4.2rem) / (var(--cols) * 0.605), 1.12rem);
 }
-.case-result dt {
+/* What a change goes through: an hourglass, and the checks it times. */
+.case main > .case-checks {
+  --tall: clamp(420px, 64svh, 660px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: ". glass" 1fr "title glass" auto "list glass" auto ". glass" 1fr / minmax(0, 1fr) minmax(0, 1.1fr);
+  column-gap: clamp(2rem, 6vw, 6rem);
+  overflow-x: clip;
+  overflow-y: visible;
+}
+.case-checks h2 {
+  grid-area: title;
+}
+.case-checks ol {
+  display: grid;
+  grid-area: list;
+  gap: 1.15rem;
+  margin-top: 2.2rem;
+}
+.case-checks li {
+  display: grid;
+  grid-template-columns: 1.9rem 1fr;
+  align-items: center;
+  column-gap: 1rem;
+  line-height: 1.3;
+}
+.case-checks strong {
+  justify-self: start;
+  font-family: var(--face-mono);
+  font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+  letter-spacing: -0.04em;
+}
+.case-checks span {
+  grid-column: 2;
   color: var(--lead);
   font-size: 1.1rem;
 }
-.case-result dd {
-  max-width: 46ch;
-  margin-top: 0.4rem;
-  font-size: clamp(1.25rem, 2.1vw, 1.85rem);
+/* The ring closes as the sand comes down, and then it is a tick. */
+.case-checks svg {
+  overflow: visible;
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.case-checks circle:first-child {
+  stroke: var(--line);
+}
+.case-checks circle + circle {
+  stroke: var(--grain);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--run, 1));
+  transform-origin: center;
+  rotate: -90deg;
+  transition: fill 0.35s;
+}
+.case-checks path {
+  stroke: #1c1206;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.case-checks [data-passed] circle + circle {
+  fill: var(--grain);
+}
+.case-checks [data-passed] path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s 0.1s var(--out);
+}
+/* A round cap of length nothing is still a dot. */
+.case-checks [data-share="0.000"] circle + circle {
+  opacity: 0;
+}
+.hourglass {
+  position: relative;
+  z-index: -1;
+  grid-area: glass;
+  place-self: center;
+  width: calc(var(--tall) * 0.47);
+  height: var(--tall);
+  cursor: grab;
+  /* Up and down is still the page; sideways turns the glass. */
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 0.7s var(--out);
+  -webkit-tap-highlight-color: transparent;
+}
+.hourglass[data-painted] {
+  opacity: 1;
+}
+.hourglass[data-held] {
+  cursor: grabbing;
+}
+.hourglass:disabled {
+  cursor: auto;
+}
+.hourglass:focus-visible {
+  outline-offset: 10px;
+  border-radius: 40px;
+}
+.hourglass canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* ROOM in Hourglass.tsx: what it needs to turn, and its shadow. */
+  width: calc(var(--tall) * 1.36);
+  height: calc(var(--tall) * 1.36);
+  max-width: none;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+@media (max-width: 899px) {
+  .case main > .case-checks {
+    --tall: clamp(330px, 50svh, 560px);
+    grid-template: "title title" auto "list glass" auto / minmax(0, 1fr) calc(var(--tall) * 0.47);
+    gap: 2rem clamp(1rem, 5vw, 4rem);
+  }
+  .case-checks ol {
+    align-self: center;
+    margin: 0;
+  }
+}
+.case-result {
+  align-items: center;
+}
+.case-result > div:first-child .case-kind {
+  margin-top: 1.4rem;
+  color: var(--lead);
+  font-size: 1.1rem;
+}
+/* What it is made of: a rung of the helix next to each name. */
+.helix {
+  --row: 46px;
+  display: grid;
+  grid-template-columns: clamp(170px, 19vw, 270px) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  /* Room for the strands to come and go (BLEED in Helix.tsx). */
+  padding-block: 56px;
+}
+.helix-glass {
+  position: relative;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.helix-glass:active {
+  cursor: grabbing;
+}
+.helix-glass canvas {
+  position: absolute;
+  top: -56px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 112px);
+  opacity: 0;
+  transition: opacity 0.8s var(--out);
+}
+.helix[data-painted] canvas {
+  opacity: 1;
+}
+.helix li {
+  display: flex;
+  height: var(--row);
+  align-items: center;
+  font-size: clamp(1.2rem, 1.9vw, 1.65rem);
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.1;
+  transform-origin: 0 50%;
+  transition:
+    color 0.35s,
+    transform 0.5s var(--out);
+}
+.helix li[data-lit] {
+  color: color-mix(in oklab, var(--tone) 88%, #000);
+  transform: translateX(10px);
+}
+.dark .helix li[data-lit] {
+  color: color-mix(in oklab, var(--tone) 38%, #fff);
+}
+
+/* Contras: what one types, and what gets saved. */
+.case-cipher {
+  display: grid;
+  gap: 1.1rem;
+}
+.case-cipher > p:not(.cipher-out),
+.case-strings > div p {
+  max-width: 46ch;
+  font-size: clamp(1.15rem, 1.55vw, 1.4rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.case-cipher label {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.2rem;
+}
+.case-cipher label span {
+  color: var(--lead);
+  font-size: 1.1rem;
+}
+.case-cipher input {
+  width: 100%;
+  border: 0;
+  border-bottom: 3px solid var(--tone);
+  border-radius: 0;
+  padding: 0.3rem 0;
+  background: none;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 4.4vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  outline: 0;
+}
+.dark .case-cipher input {
+  border-color: color-mix(in oklab, var(--tone) 60%, #fff);
+}
+.case-cipher input:focus-visible {
+  border-bottom-width: 5px;
+  margin-bottom: -2px;
+}
+.cipher-out {
+  /* Four lines at most, whatever is typed: the page doesn't jump. */
+  min-height: calc(4 * 1.12em);
+  margin-top: 1rem;
+  color: color-mix(in oklab, var(--tone) 90%, #000);
+  font-family: var(--face-mono);
+  font-size: clamp(1.45rem, 5.1vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.dark .cipher-out {
+  color: color-mix(in oklab, var(--tone) 48%, #fff);
+}
+
+/* Tabs & Chords: six strings, from edge to edge. */
+.case-strings > div p {
+  margin-top: 1.1rem;
+}
+.case-strings canvas {
+  display: block;
+  width: 100vw;
+  height: clamp(230px, 38svh, 360px);
+  margin: clamp(1.4rem, 4svh, 2.6rem) calc(50% - 50vw);
+  accent-color: color-mix(in oklab, var(--tone) 88%, #fff);
+  color: color-mix(in srgb, var(--ink) 62%, var(--grain));
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.case-strings .chords {
+  display: flex;
+  gap: 0.7rem;
+}
+.chords button {
+  min-width: 68px;
+  min-height: 60px;
+  border-radius: 16px;
+  padding-inline: 1.1rem;
+  background: color-mix(in srgb, var(--tone) 14%, var(--page));
+  font-family: var(--face-mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  transition: transform 0.15s;
+}
+.chords button[aria-pressed="true"] {
+  background: var(--tone);
+  color: #fff;
+}
+.chords button:active {
+  transform: scale(0.94);
 }
 .case-links {
   display: flex;

@@ -30,15 +30,6 @@
 .section-title [data-accent] .title-letter {
   margin-inline-end: 0.012em;
 }
-.section-title[data-accent-face="mono"] [data-accent] {
-  font-family: var(--face-mono);
-  font-weight: 700;
-  font-size: 0.84em;
-  text-transform: lowercase;
-}
-.section-title[data-accent-face="mono"] [data-accent] .title-letter {
-  margin-inline-end: -0.055em;
-}
 /* Out of sight until its entrance, so it never flashes in whole first. */
 [data-waiting] .title-letter {
   opacity: 0;

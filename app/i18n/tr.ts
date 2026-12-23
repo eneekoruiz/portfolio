@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const tr: Dictionary = {
   role: "Full Stack ve DevSecOps Geliştirici",
+  bio: "UPV/EHU’daki Bilgisayar Mühendisliği eğitimimi Mart 2027’de bitiriyorum. Bu arada bir startup’ta çalıştım, beş müşteri için web sitesi yaptım ve günümü planladığım uygulamayı geliştirdim.",
   welcome: ["Hoş geldiniz", "ben"],
   nav: {
     hero: "Anasayfa",
     work: "Projeler",
     experience: "Deneyim",
-    about: "Hakkımda",
     skills: "Yetenekler",
     contact: "İletişim",
   },
@@ -15,7 +15,6 @@ const tr: Dictionary = {
     work: "{projelerim}",
     github: "Son etkinlik",
     experience: "{Deneyim}",
-    about: "{Kodun} ötesinde",
     skills: "Hâkim olduğum {teknolojiler}",
     contact: "Konuşalım",
   },
@@ -45,12 +44,25 @@ const tr: Dictionary = {
     role: "Full Stack Geliştirici · Staj",
     when: "Mayıs–Ağustos 2026",
     text: "Müzik stüdyoları için yönetim yazılımı geliştiren bir girişim. Teknik ekip danışmanım ve benden oluşuyordu, bu yüzden her katmanda çalıştım: React ile frontend, Supabase ile backend ve yeni özellikler için tablo ve sorgular tasarladığım PostgreSQL veritabanı.",
+    degree: {
+      title: "Bilgisayar Mühendisliği lisansı",
+      when: "Mart 2027’ye kadar",
+      text: "Bask Ülkesi Üniversitesi. Yazılım Mühendisliği alanında uzmanlaşma.",
+    },
     clients: "Müşteri projeleri",
     clientsWhen: "Nisan–Ağustos 2026",
   },
-  about: {
-    text: "UPV/EHU’daki Bilgisayar Mühendisliği eğitimimi Mart 2027’de bitiriyorum. Bu arada bir startup’ta çalıştım, beş müşteri için web sitesi yaptım ve günümü planladığım uygulamayı geliştirdim.",
-    ci: "Recordatorios’taki her değişiklik buradan geçer",
+  strings: {
+    title: "Çalmayı deneyin",
+    text: "Parmağınızı ya da fareyi tellerin üzerinde gezdirin veya bir akor seçin. Ses çıkar.",
+  },
+  cipher: {
+    title: "Bir şey şifreleyin",
+    text: "İstediğinizi yazın. Burada, tarayıcınızda şifrelenir ve bu sayfadan çıkmaz.",
+    label: "Sırrınız",
+  },
+  checks: {
+    title: "Her değişiklik buradan geçer",
     steps: [
       "Mantık testleri",
       "Gerçek tarayıcıda testler",
@@ -58,18 +70,15 @@ const tr: Dictionary = {
       "Sızan anahtar taraması",
       "Bilinen açıkları olan bağımlılıklar",
     ],
-    spoken: ["Baskça C1", "İspanyolca ana dil", "İngilizce C1"],
-    certificates: "Sertifikalar istek üzerine",
-    sand: "Kum, kapaktaki harfler ve bu kum saati, motor kullanmadan sıfırdan yazılmış 3B çizimler.",
     turn: "Kum saatini çevir",
-    play: "Kumla oyna",
   },
   skills: {
     areas: ["Backend", "Frontend", "DevSecOps ve sistemler", "Yapay Zeka ve LLM Ajanları"],
-    hint: "Keşfetmek için sürükleyin · tekerlek veya ok tuşları ← →",
+    hint: "Keşfetmek için sürükleyin · ← →",
   },
   contact: {
     line: "Mart 2027'den itibaren junior pozisyona hazır · Donostia veya uzaktan",
+    spoken: ["İspanyolca ana dil", "Baskça C1", "İngilizce C1"],
     write: "Bana e-posta gönderin",
     copy: "E-posta adresini kopyala",
     copied: "E-posta adresi kopyalandı.",
@@ -92,6 +101,7 @@ const tr: Dictionary = {
     motionResume: "Animasyonları etkinleştir",
   },
   lab: {
+    title: "Kumla oyna",
     word: "Kuma yaz",
     write: "Yaz",
     wind: "Rüzgâr",
@@ -117,7 +127,7 @@ const tr: Dictionary = {
       },
       result: {
         title: "Kendim kullanıyorum",
-        text: "Diğer uygulamalar gibi yüklenir. Her değişiklik testlerden, tarayıcı testlerinden ve CodeQL ile Gitleaks güvenlik taramasından geçer.",
+        text: "Günlük her şeyi buraya yazıyorum. Telefona ve bilgisayara diğer uygulamalar gibi yüklenir.",
       },
     },
     passwordmanager: {

@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const ko: Dictionary = {
   role: "풀스택·DevSecOps 개발자",
+  bio: "2027년 3월에 UPV/EHU(바스크 대학교) 컴퓨터공학 과정을 마칩니다. 그동안 스타트업에서 일했고, 고객 다섯 곳의 웹사이트를 만들었으며, 제 하루를 정리하는 앱도 직접 만들었습니다.",
   welcome: ["환영합니다", "저는"],
   nav: {
     hero: "홈",
     work: "프로젝트",
     experience: "경력",
-    about: "소개",
     skills: "기술 스택",
     contact: "연락처",
   },
@@ -15,7 +15,6 @@ const ko: Dictionary = {
     work: "내 {프로젝트}",
     github: "최근 활동",
     experience: "{경력}",
-    about: "{코드} 그 너머",
     skills: "잘 다루는 {기술}",
     contact: "이야기 나눠요",
   },
@@ -45,12 +44,25 @@ const ko: Dictionary = {
     role: "풀스택 개발자 · 인턴십",
     when: "2026년 5월~8월",
     text: "음악 스튜디오용 관리 소프트웨어를 만드는 스타트업. 기술 팀은 지도 담당자와 저 둘뿐이어서 모든 계층을 맡았습니다. 프런트엔드는 React, 백엔드는 Supabase, 데이터베이스는 PostgreSQL이며 새 기능을 위한 테이블과 쿼리를 설계했습니다.",
+    degree: {
+      title: "컴퓨터공학 학사 과정",
+      when: "2027년 3월까지",
+      text: "바스크 대학교, 소프트웨어 공학 전공.",
+    },
     clients: "클라이언트 프로젝트",
     clientsWhen: "2026년 4월~8월",
   },
-  about: {
-    text: "2027년 3월에 UPV/EHU(바스크 대학교) 컴퓨터공학 과정을 마칩니다. 그동안 스타트업에서 일했고, 고객 다섯 곳의 웹사이트를 만들었으며, 제 하루를 정리하는 앱도 직접 만들었습니다.",
-    ci: "Recordatorios의 모든 변경은 이 단계를 거칩니다",
+  strings: {
+    title: "연주해 보세요",
+    text: "손가락이나 마우스로 줄을 쓸거나 코드를 고르세요. 소리가 납니다.",
+  },
+  cipher: {
+    title: "무엇이든 암호화해 보세요",
+    text: "아무 말이나 입력하세요. 이 브라우저 안에서 암호화되고 페이지 밖으로 나가지 않습니다.",
+    label: "나만의 비밀",
+  },
+  checks: {
+    title: "모든 변경은 이 단계를 거칩니다",
     steps: [
       "로직 테스트",
       "실제 브라우저 테스트",
@@ -58,18 +70,15 @@ const ko: Dictionary = {
       "유출된 키 검사",
       "알려진 취약점이 있는 의존성",
     ],
-    spoken: ["바스크어 C1", "스페인어 모국어", "영어 C1"],
-    certificates: "요청 시 증명서 제공",
-    sand: "모래와 표지의 글자, 그리고 이 모래시계는 엔진 없이 처음부터 직접 만든 3D입니다.",
     turn: "모래시계 뒤집기",
-    play: "모래로 놀아 보기",
   },
   skills: {
     areas: ["백엔드", "프론트엔드", "DevSecOps·시스템", "AI 및 LLM 에이전트"],
-    hint: "드래그로 탐색 · 휠 또는 방향키 ← →",
+    hint: "드래그로 탐색 · ← →",
   },
   contact: {
     line: "2027년 3월부터 주니어 포지션 가능 · 도노스티아 또는 원격",
+    spoken: ["스페인어 모국어", "바스크어 C1", "영어 C1"],
     write: "메일 보내기",
     copy: "이메일 주소 복사",
     copied: "이메일 주소를 복사했습니다.",
@@ -92,6 +101,7 @@ const ko: Dictionary = {
     motionResume: "애니메이션 활성화",
   },
   lab: {
+    title: "모래로 놀아 보기",
     word: "모래에 써 보세요",
     write: "쓰기",
     wind: "바람",
@@ -117,7 +127,7 @@ const ko: Dictionary = {
       },
       result: {
         title: "제가 직접 씁니다",
-        text: "다른 앱처럼 설치됩니다. 모든 변경은 테스트, 브라우저 테스트, CodeQL과 Gitleaks 보안 검사를 거칩니다.",
+        text: "매일의 일을 모두 여기에 적습니다. 휴대폰과 컴퓨터에 다른 앱처럼 설치됩니다.",
       },
     },
     passwordmanager: {

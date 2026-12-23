@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const ca: Dictionary = {
   role: "Desenvolupador Full Stack i DevSecOps",
+  bio: "Acabo Enginyeria Informàtica a la UPV/EHU el març de 2027. Mentrestant he passat per una startup, he fet webs per a cinc clients i m’he construït l’app amb què organitzo el dia.",
   welcome: ["Benvingut", "soc"],
   nav: {
     hero: "Inici",
     work: "Projectes",
     experience: "Experiència",
-    about: "Sobre mi",
     skills: "Stack",
     contact: "Contacte",
   },
@@ -15,7 +15,6 @@ const ca: Dictionary = {
     work: "els meus {projectes}",
     github: "Activitat recent",
     experience: "{Experiència}",
-    about: "Més enllà del {codi}",
     skills: "{Tecnologies} que domino",
     contact: "Parlem-ne",
   },
@@ -45,12 +44,25 @@ const ca: Dictionary = {
     role: "Desenvolupador Full Stack · Pràctiques",
     when: "maig–agost del 2026",
     text: "Una startup de programari de gestió per a estudis de música. L’equip tècnic érem el meu tutor i jo, així que vaig treballar en totes les capes: frontend en React, backend a Supabase i base de dades PostgreSQL, on vaig dissenyar taules i consultes per a noves funcionalitats.",
+    degree: {
+      title: "Grau en Enginyeria Informàtica",
+      when: "fins al març de 2027",
+      text: "Universitat del País Basc. Menció en Enginyeria del Programari.",
+    },
     clients: "Projectes per a clients",
     clientsWhen: "abril–agost del 2026",
   },
-  about: {
-    text: "Acabo Enginyeria Informàtica a la UPV/EHU el març de 2027. Mentrestant he passat per una startup, he fet webs per a cinc clients i m’he construït l’app amb què organitzo el dia.",
-    ci: "Cada canvi a Recordatorios passa per aquí",
+  strings: {
+    title: "Prova de tocar",
+    text: "Passa el dit o el ratolí per les cordes, o tria un acord. Sona.",
+  },
+  cipher: {
+    title: "Xifra alguna cosa",
+    text: "Escriu el que vulguis. Es xifra aquí, al teu navegador, i no surt d’aquesta pàgina.",
+    label: "El teu secret",
+  },
+  checks: {
+    title: "Cada canvi passa per aquí",
     steps: [
       "Proves de la lògica",
       "Proves en un navegador real",
@@ -58,18 +70,15 @@ const ca: Dictionary = {
       "Cerca de claus filtrades",
       "Dependències amb errors coneguts",
     ],
-    spoken: ["Basc C1", "Castellà natiu", "Anglès C1"],
-    certificates: "Certificats a petició",
-    sand: "La sorra, les lletres de la portada i aquest rellotge són 3D programat des de zero, sense cap motor.",
     turn: "Girar el rellotge de sorra",
-    play: "Juga amb la sorra",
   },
   skills: {
     areas: ["Backend", "Frontend", "DevSecOps i sistemes", "IA i models de llenguatge"],
-    hint: "Arrossega per explorar · roda o fletxes ← →",
+    hint: "Arrossega per explorar · ← →",
   },
   contact: {
     line: "Disponible per a una posició júnior des de març de 2027 · Donostia o en remot",
+    spoken: ["Castellà natiu", "Basc C1", "Anglès C1"],
     write: "Escriu-me",
     copy: "Copia el correu",
     copied: "Correu copiat.",
@@ -92,6 +101,7 @@ const ca: Dictionary = {
     motionResume: "Activa les animacions",
   },
   lab: {
+    title: "Juga amb la sorra",
     word: "Escriu a la sorra",
     write: "Escriure",
     wind: "Vent",
@@ -117,7 +127,7 @@ const ca: Dictionary = {
       },
       result: {
         title: "La faig servir jo",
-        text: "S’instal·la com qualsevol altra app. Cada canvi passa pels tests, per les proves al navegador i per una anàlisi de seguretat amb CodeQL i Gitleaks.",
+        text: "És on apunto tot el del dia a dia. S’instal·la al mòbil i a l’ordinador com qualsevol altra app.",
       },
     },
     passwordmanager: {

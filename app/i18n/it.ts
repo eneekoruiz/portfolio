@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const it: Dictionary = {
   role: "Sviluppatore Full Stack e DevSecOps",
+  bio: "Finisco Ingegneria Informatica alla UPV/EHU a marzo 2027. Nel frattempo ho lavorato in una startup, ho realizzato siti per cinque clienti e mi sono costruito l’app con cui organizzo le mie giornate.",
   welcome: ["Benvenuto", "sono"],
   nav: {
     hero: "Inizio",
     work: "Progetti",
     experience: "Esperienza",
-    about: "Chi sono",
     skills: "Stack",
     contact: "Contatto",
   },
@@ -15,7 +15,6 @@ const it: Dictionary = {
     work: "i miei {progetti}",
     github: "Attività recente",
     experience: "{Esperienza}",
-    about: "Oltre il {codice}",
     skills: "{Tecnologie} che padroneggio",
     contact: "Parliamone",
   },
@@ -45,12 +44,25 @@ const it: Dictionary = {
     role: "Sviluppatore Full Stack · Tirocinio",
     when: "maggio–agosto 2026",
     text: "Una startup che sviluppa software gestionale per studi musicali. Il team tecnico eravamo il mio tutor e io, quindi ho lavorato su tutti i livelli: frontend in React, backend su Supabase e database PostgreSQL, dove ho progettato tabelle e query per nuove funzionalità.",
+    degree: {
+      title: "Laurea in Ingegneria Informatica",
+      when: "fino a marzo 2027",
+      text: "Università dei Paesi Baschi. Indirizzo in Ingegneria del Software.",
+    },
     clients: "Progetti per clienti",
     clientsWhen: "aprile–agosto 2026",
   },
-  about: {
-    text: "Finisco Ingegneria Informatica alla UPV/EHU a marzo 2027. Nel frattempo ho lavorato in una startup, ho realizzato siti per cinque clienti e mi sono costruito l’app con cui organizzo le mie giornate.",
-    ci: "Ogni modifica a Recordatorios passa da qui",
+  strings: {
+    title: "Prova a suonare",
+    text: "Passa il dito o il mouse sulle corde, oppure scegli un accordo. Suona davvero.",
+  },
+  cipher: {
+    title: "Cifra qualcosa",
+    text: "Scrivi quello che vuoi. Viene cifrato qui, nel tuo browser, e non esce da questa pagina.",
+    label: "Il tuo segreto",
+  },
+  checks: {
+    title: "Ogni modifica passa da qui",
     steps: [
       "Test della logica",
       "Test in un browser reale",
@@ -58,18 +70,15 @@ const it: Dictionary = {
       "Ricerca di chiavi esposte",
       "Dipendenze con falle note",
     ],
-    spoken: ["Basco C1", "Spagnolo madrelingua", "Inglese C1"],
-    certificates: "Certificati su richiesta",
-    sand: "La sabbia, le lettere della copertina e questa clessidra sono 3D programmato da zero, senza alcun motore.",
     turn: "Capovolgi la clessidra",
-    play: "Gioca con la sabbia",
   },
   skills: {
     areas: ["Backend", "Frontend", "DevSecOps e sistemi", "IA e Agenti LLM"],
-    hint: "Trascina per esplorare · rotellina o frecce ← →",
+    hint: "Trascina per esplorare · ← →",
   },
   contact: {
     line: "Disponibile per una posizione junior da marzo 2027 · Donostia o da remoto",
+    spoken: ["Spagnolo madrelingua", "Basco C1", "Inglese C1"],
     write: "Scrivimi",
     copy: "Copia l’indirizzo e-mail",
     copied: "Indirizzo e-mail copiato.",
@@ -92,6 +101,7 @@ const it: Dictionary = {
     motionResume: "Attiva le animazioni",
   },
   lab: {
+    title: "Gioca con la sabbia",
     word: "Scrivi nella sabbia",
     write: "Scrivi",
     wind: "Vento",
@@ -117,7 +127,7 @@ const it: Dictionary = {
       },
       result: {
         title: "La uso io",
-        text: "Si installa come qualsiasi altra app. Ogni modifica passa dai test, dalle prove nel browser e da un’analisi di sicurezza con CodeQL e Gitleaks.",
+        text: "È dove segno tutto, ogni giorno. Si installa sul telefono e sul computer come qualsiasi altra app.",
       },
     },
     passwordmanager: {

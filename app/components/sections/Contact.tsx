@@ -75,13 +75,32 @@ function CopyEmail() {
   );
 }
 
+/** Hello in the three languages I speak, each in one of the faces of the cover. */
+const HELLO = [
+  { word: "Hola", lang: "es", face: "serif" },
+  { word: "Kaixo", lang: "eu", face: "stone" },
+  { word: "Hello", lang: "en", face: "mono" },
+] as const;
+
 export function Contact() {
   const { t } = useLocale();
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <SandTitle id="contact-title" text={t.titles.contact} />
       <div className="contact-body">
-        <p className="contact-line">{t.contact.line}</p>
+        <div className="contact-head">
+          <p className="contact-line">{t.contact.line}</p>
+          <ul className="contact-hello">
+            {HELLO.map(({ word, lang, face }, i) => (
+              <li key={lang}>
+                <span lang={lang} dir="ltr" className="project-name" data-face={face}>
+                  {word}
+                </span>
+                {t.contact.spoken[i]}
+              </li>
+            ))}
+          </ul>
+        </div>
         <ul className="channels">
           <Channel
             name="Email"
@@ -100,6 +119,7 @@ export function Contact() {
       </div>
       <footer className="footer">
         <span>Eneko Ruiz</span>
+        <Link href="/lab">{t.lab.title}</Link>
         <a href={SOURCE} target="_blank" rel="noopener noreferrer">
           {t.ui.siteCode}
         </a>

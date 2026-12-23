@@ -5,7 +5,7 @@ import type { Dictionary } from "../i18n/types";
 
 export function siteMetadata(lang: Lang, t: Dictionary): Metadata {
   const title = `Eneko Ruiz · ${t.role}`;
-  const description = t.about.text;
+  const description = t.bio;
   const images = [{ url: "/og.jpg", width: 1200, height: 630, alt: title }];
   return {
     metadataBase: new URL(DOMAIN),
@@ -40,7 +40,7 @@ export const jsonLd = (lang: Lang, t: Dictionary) => ({
       url: DOMAIN,
       email: EMAIL,
       jobTitle: t.role,
-      description: t.about.text,
+      description: t.bio,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Donostia-San Sebastián",

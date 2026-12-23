@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const gl: Dictionary = {
   role: "Desenvolvedor Full Stack e DevSecOps",
+  bio: "Remato Enxeñaría Informática na UPV/EHU en marzo de 2027. Mentres tanto pasei por unha startup, fixen webs para cinco clientes e construín a app coa que organizo o meu día.",
   welcome: ["Benvido", "son"],
   nav: {
     hero: "Inicio",
     work: "Proxectos",
     experience: "Experiencia",
-    about: "Sobre min",
     skills: "Stack",
     contact: "Contacto",
   },
@@ -15,7 +15,6 @@ const gl: Dictionary = {
     work: "os meus {proxectos}",
     github: "Actividade recente",
     experience: "{Experiencia}",
-    about: "Máis alá do {código}",
     skills: "{Tecnoloxías} que domino",
     contact: "Falemos",
   },
@@ -45,12 +44,25 @@ const gl: Dictionary = {
     role: "Desenvolvedor Full Stack · Prácticas",
     when: "maio–agosto de 2026",
     text: "Unha startup de software de xestión para estudos de música. O equipo técnico eramos o meu titor e mais eu, así que traballei en todas as capas: frontend en React, backend en Supabase e base de datos PostgreSQL, onde deseñei táboas e consultas para novas funcionalidades.",
+    degree: {
+      title: "Grao en Enxeñaría Informática",
+      when: "ata marzo de 2027",
+      text: "Universidade do País Vasco. Mención en Enxeñaría do Software.",
+    },
     clients: "Proxectos para clientes",
     clientsWhen: "abril–agosto de 2026",
   },
-  about: {
-    text: "Remato Enxeñaría Informática na UPV/EHU en marzo de 2027. Mentres tanto pasei por unha startup, fixen webs para cinco clientes e construín a app coa que organizo o meu día.",
-    ci: "Cada cambio en Recordatorios pasa por aquí",
+  strings: {
+    title: "Proba a tocar",
+    text: "Pasa o dedo ou o rato polas cordas, ou escolle un acorde. Soa.",
+  },
+  cipher: {
+    title: "Cifra algo",
+    text: "Escribe o que queiras. Cífrase aquí, no teu navegador, e non sae desta páxina.",
+    label: "O teu segredo",
+  },
+  checks: {
+    title: "Cada cambio pasa por aquí",
     steps: [
       "Probas da lóxica",
       "Probas nun navegador real",
@@ -58,18 +70,15 @@ const gl: Dictionary = {
       "Busca de claves filtradas",
       "Dependencias con fallos coñecidos",
     ],
-    spoken: ["Éuscaro C1", "Castelán nativo", "Inglés C1"],
-    certificates: "Certificados baixo petición",
-    sand: "A area, as letras da portada e este reloxo son 3D programado desde cero, sen ningún motor.",
     turn: "Darlle a volta ao reloxo de area",
-    play: "Xogar coa area",
   },
   skills: {
     areas: ["Backend", "Frontend", "DevSecOps e sistemas", "IA e modelos de linguaxe"],
-    hint: "Arrastra para explorar · roda ou frechas ← →",
+    hint: "Arrastra para explorar · ← →",
   },
   contact: {
     line: "Dispoñible para unha posición junior desde marzo de 2027 · Donostia ou en remoto",
+    spoken: ["Castelán nativo", "Éuscaro C1", "Inglés C1"],
     write: "Escríbeme",
     copy: "Copiar correo",
     copied: "Correo copiado.",
@@ -92,6 +101,7 @@ const gl: Dictionary = {
     motionResume: "Activar animacións",
   },
   lab: {
+    title: "Xogar coa area",
     word: "Escribe na area",
     write: "Escribir",
     wind: "Vento",
@@ -117,7 +127,7 @@ const gl: Dictionary = {
       },
       result: {
         title: "Úsoa eu",
-        text: "Instálase coma calquera outra app. Cada cambio pasa polas probas, polas probas no navegador e por unha análise de seguridade con CodeQL e Gitleaks.",
+        text: "É onde apunto todo o do día a día. Instálase no móbil e no ordenador coma calquera outra app.",
       },
     },
     passwordmanager: {

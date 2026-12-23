@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const fr: Dictionary = {
   role: "Développeur Full Stack et DevSecOps",
+  bio: "Je termine mes études d’ingénierie informatique à l’UPV/EHU en mars 2027. Entre-temps, je suis passé par une startup, j’ai créé des sites pour cinq clients et construit l’appli avec laquelle j’organise mes journées.",
   welcome: ["Bienvenue", "je suis"],
   nav: {
     hero: "Accueil",
     work: "Projets",
     experience: "Expérience",
-    about: "À propos",
     skills: "Stack",
     contact: "Contact",
   },
@@ -15,7 +15,6 @@ const fr: Dictionary = {
     work: "mes {projets}",
     github: "Activité récente",
     experience: "{Expérience}",
-    about: "Au-delà du {code}",
     skills: "{Technologies} que je maîtrise",
     contact: "Parlons-en",
   },
@@ -45,12 +44,25 @@ const fr: Dictionary = {
     role: "Développeur Full Stack · Stage",
     when: "mai – août 2026",
     text: "Une startup qui développe un logiciel de gestion pour studios de musique. L’équipe technique, c’était mon tuteur et moi : j’ai donc travaillé sur toutes les couches, le frontend en React, le backend sur Supabase et la base PostgreSQL, où j’ai conçu des tables et des requêtes pour de nouvelles fonctionnalités.",
+    degree: {
+      title: "Études d’ingénierie informatique",
+      when: "jusqu’en mars 2027",
+      text: "Université du Pays basque. Mention génie logiciel.",
+    },
     clients: "Projets pour des clients",
     clientsWhen: "avril – août 2026",
   },
-  about: {
-    text: "Je termine mes études d’ingénierie informatique à l’UPV/EHU en mars 2027. Entre-temps, je suis passé par une startup, j’ai créé des sites pour cinq clients et construit l’appli avec laquelle j’organise mes journées.",
-    ci: "Chaque changement dans Recordatorios passe par là",
+  strings: {
+    title: "Essayez d’en jouer",
+    text: "Passez le doigt ou la souris sur les cordes, ou choisissez un accord. Le son est réel.",
+  },
+  cipher: {
+    title: "Chiffrez quelque chose",
+    text: "Écrivez ce que vous voulez. Tout est chiffré ici, dans votre navigateur, et ne quitte pas cette page.",
+    label: "Votre secret",
+  },
+  checks: {
+    title: "Chaque changement passe par là",
     steps: [
       "Tests de la logique",
       "Tests dans un vrai navigateur",
@@ -58,18 +70,15 @@ const fr: Dictionary = {
       "Recherche de clés divulguées",
       "Dépendances aux failles connues",
     ],
-    spoken: ["Basque C1", "Espagnol, langue maternelle", "Anglais C1"],
-    certificates: "Certificats sur demande",
-    sand: "Le sable, les lettres de l’accueil et ce sablier sont de la 3D programmée de zéro, sans aucun moteur.",
     turn: "Retourner le sablier",
-    play: "Jouer avec le sable",
   },
   skills: {
     areas: ["Backend", "Frontend", "DevSecOps et systèmes", "IA & Agents LLM"],
-    hint: "Faites glisser pour explorer · molette ou flèches ← →",
+    hint: "Faites glisser pour explorer · ← →",
   },
   contact: {
     line: "Disponible pour un poste junior à partir de mars 2027 · Donostia ou à distance",
+    spoken: ["Espagnol, langue maternelle", "Basque C1", "Anglais C1"],
     write: "M’écrire",
     copy: "Copier l’adresse e-mail",
     copied: "Adresse e-mail copiée.",
@@ -92,6 +101,7 @@ const fr: Dictionary = {
     motionResume: "Activer les animations",
   },
   lab: {
+    title: "Jouer avec le sable",
     word: "Écrivez dans le sable",
     write: "Écrire",
     wind: "Vent",
@@ -117,7 +127,7 @@ const fr: Dictionary = {
       },
       result: {
         title: "Je m’en sers",
-        text: "Elle s’installe comme n’importe quelle appli. Chaque changement passe par les tests, les tests en navigateur et une analyse de sécurité avec CodeQL et Gitleaks.",
+        text: "C’est là que je note tout au quotidien. Elle s’installe sur le téléphone et l’ordinateur comme n’importe quelle appli.",
       },
     },
     passwordmanager: {

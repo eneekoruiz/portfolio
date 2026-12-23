@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const vi: Dictionary = {
   role: "Lập trình viên Full Stack và DevSecOps",
+  bio: "Tháng 3/2027 tôi hoàn thành chương trình Kỹ thuật Máy tính tại UPV/EHU. Trong thời gian đó tôi đã làm việc ở một startup, làm website cho năm khách hàng và tự viết ứng dụng để sắp xếp ngày của mình.",
   welcome: ["Chào mừng", "tôi là"],
   nav: {
     hero: "Trang chủ",
     work: "Dự án",
     experience: "Kinh nghiệm",
-    about: "Giới thiệu",
     skills: "Công nghệ",
     contact: "Liên hệ",
   },
@@ -15,7 +15,6 @@ const vi: Dictionary = {
     work: "{dự án} của tôi",
     github: "Hoạt động gần đây",
     experience: "{Kinh nghiệm}",
-    about: "Hơn cả những dòng {code}",
     skills: "{Công nghệ} tôi thành thạo",
     contact: "Trò chuyện nhé",
   },
@@ -45,12 +44,25 @@ const vi: Dictionary = {
     role: "Lập trình viên Full Stack · Thực tập",
     when: "tháng 5 – tháng 8 năm 2026",
     text: "Một startup làm phần mềm quản lý cho phòng thu âm nhạc. Đội kỹ thuật chỉ có người hướng dẫn và tôi, nên tôi làm ở mọi tầng: frontend bằng React, backend trên Supabase và cơ sở dữ liệu PostgreSQL, nơi tôi thiết kế bảng và truy vấn cho tính năng mới.",
+    degree: {
+      title: "Cử nhân Kỹ thuật Máy tính",
+      when: "đến tháng 3/2027",
+      text: "Đại học Xứ Basque. Chuyên ngành Kỹ thuật phần mềm.",
+    },
     clients: "Dự án cho khách hàng",
     clientsWhen: "tháng 4 – tháng 8 năm 2026",
   },
-  about: {
-    text: "Tháng 3/2027 tôi hoàn thành chương trình Kỹ thuật Máy tính tại UPV/EHU. Trong thời gian đó tôi đã làm việc ở một startup, làm website cho năm khách hàng và tự viết ứng dụng để sắp xếp ngày của mình.",
-    ci: "Mọi thay đổi trong Recordatorios đều đi qua đây",
+  strings: {
+    title: "Thử gảy đàn",
+    text: "Lướt ngón tay hoặc chuột qua dây đàn, hoặc chọn một hợp âm. Có âm thanh thật.",
+  },
+  cipher: {
+    title: "Mã hóa thử gì đó",
+    text: "Viết bất cứ điều gì. Nội dung được mã hóa ngay trong trình duyệt và không rời khỏi trang này.",
+    label: "Bí mật của bạn",
+  },
+  checks: {
+    title: "Mọi thay đổi đều đi qua đây",
     steps: [
       "Kiểm thử logic",
       "Kiểm thử trên trình duyệt thật",
@@ -58,18 +70,15 @@ const vi: Dictionary = {
       "Tìm khóa bị lộ",
       "Thư viện có lỗ hổng đã biết",
     ],
-    spoken: ["Tiếng Basque C1", "Tiếng Tây Ban Nha bản ngữ", "Tiếng Anh C1"],
-    certificates: "Chứng chỉ gửi khi có yêu cầu",
-    sand: "Cát, chữ ở trang bìa và chiếc đồng hồ cát này là 3D lập trình từ đầu, không dùng engine nào.",
     turn: "Lật đồng hồ cát",
-    play: "Chơi với cát",
   },
   skills: {
     areas: ["Backend", "Frontend", "DevSecOps & hệ thống", "AI & LLM Agent"],
-    hint: "Kéo để khám phá · con lăn hoặc phím mũi tên ← →",
+    hint: "Kéo để khám phá · ← →",
   },
   contact: {
     line: "Sẵn sàng cho vị trí junior từ tháng 3/2027 · Donostia hoặc từ xa",
+    spoken: ["Tiếng Tây Ban Nha bản ngữ", "Tiếng Basque C1", "Tiếng Anh C1"],
     write: "Gửi email cho tôi",
     copy: "Sao chép địa chỉ email",
     copied: "Đã sao chép địa chỉ email.",
@@ -91,7 +100,8 @@ const vi: Dictionary = {
     motionPause: "Tạm dừng hiệu ứng",
     motionResume: "Bật hiệu ứng",
   },
-  lab: { word: "Viết lên cát", write: "Viết", wind: "Gió", hint: "Kéo để rạch rãnh, chạm để tạo gợn sóng" },
+  lab: {
+    title: "Chơi với cát", word: "Viết lên cát", write: "Viết", wind: "Gió", hint: "Kéo để rạch rãnh, chạm để tạo gợn sóng" },
   cv: { unavailable: "Không thể hiển thị CV", fallback: "Dùng nút phía trên để mở CV trong thẻ mới." },
   lost: { title: "Không tìm thấy trang này.", home: "Về trang chủ" },
   cases: {
@@ -109,7 +119,7 @@ const vi: Dictionary = {
       },
       result: {
         title: "Chính tôi đang dùng",
-        text: "Cài đặt như mọi ứng dụng khác. Mỗi thay đổi đều qua kiểm thử, kiểm thử trên trình duyệt và quét bảo mật bằng CodeQL và Gitleaks.",
+        text: "Đây là nơi tôi ghi lại mọi việc hằng ngày. Cài được trên điện thoại và máy tính như mọi ứng dụng khác.",
       },
     },
     passwordmanager: {

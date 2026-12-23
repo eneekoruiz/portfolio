@@ -23,7 +23,7 @@ test.describe("with less movement", () => {
     await page.goto("/");
     await expect(page.locator(".cinematic-overture")).toHaveCount(0);
     await expect(page.locator("#hero .hero-title")).toBeVisible();
-    for (const id of ["work", "github", "experience", "about", "skills", "contact"]) {
+    for (const id of ["work", "github", "experience", "skills", "contact"]) {
       await page.locator(`#${id}`).scrollIntoViewIfNeeded();
       const title = page.locator(`#${id} h2`).first();
       await expect(title).toBeVisible();

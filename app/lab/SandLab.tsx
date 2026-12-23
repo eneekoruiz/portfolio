@@ -30,13 +30,13 @@ export function SandLab() {
 
   return (
     <main id="main-content" className="lab">
-      <canvas ref={canvas} role="img" aria-label={t.about.play} />
+      <canvas ref={canvas} role="img" aria-label={t.lab.title} />
       <header>
         <Link href="/" className="tool">
           <ArrowLeft size={18} aria-hidden="true" className="flip-rtl" />
           <span>{t.ui.back}</span>
         </Link>
-        <h1>{t.about.play}</h1>
+        <h1>{t.lab.title}</h1>
         <p>{t.lab.hint}</p>
       </header>
       <form onSubmit={write}>

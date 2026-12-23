@@ -6,7 +6,6 @@ import { useIntro } from "./components/IntroProvider";
 import { CinematicOverture } from "./components/motion/CinematicOverture";
 import { MobileMenu } from "./components/navigation/MobileMenu";
 import { Navbar } from "./components/navigation/Navbar";
-import { About } from "./components/sections/About";
 import { Contact } from "./components/sections/Contact";
 import { Experience } from "./components/sections/Experience";
 import { GitHubActivity } from "./components/sections/GitHubActivity";
@@ -28,7 +27,6 @@ const Page = memo(function Page({ intro }: { intro: boolean }) {
       <Projects />
       <GitHubActivity />
       <Experience />
-      <About />
       <Skills />
       <Contact />
     </main>

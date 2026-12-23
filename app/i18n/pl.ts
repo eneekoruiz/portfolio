@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const pl: Dictionary = {
   role: "Full Stack i DevSecOps Developer",
+  bio: "W marcu 2027 kończę informatykę na UPV/EHU. W międzyczasie pracowałem w startupie, zrobiłem strony dla pięciu klientów i zbudowałem aplikację, którą organizuję swój dzień.",
   welcome: ["Witaj", "jestem"],
   nav: {
     hero: "Główna",
     work: "Projekty",
     experience: "Doświadczenie",
-    about: "O mnie",
     skills: "Technologie",
     contact: "Kontakt",
   },
@@ -15,7 +15,6 @@ const pl: Dictionary = {
     work: "moje {projekty}",
     github: "Ostatnia aktywność",
     experience: "{Doświadczenie}",
-    about: "Więcej niż {kod}",
     skills: "{Technologie}, które znam najlepiej",
     contact: "Porozmawiajmy",
   },
@@ -45,12 +44,25 @@ const pl: Dictionary = {
     role: "Full Stack Developer · Staż",
     when: "maj–sierpień 2026",
     text: "Startup tworzący oprogramowanie do zarządzania studiami muzycznymi. Zespół techniczny to był mój opiekun i ja, więc pracowałem na każdej warstwie: frontend w React, backend w Supabase i baza PostgreSQL, w której projektowałem tabele i zapytania do nowych funkcji.",
+    degree: {
+      title: "Studia inżynierskie z informatyki",
+      when: "do marca 2027",
+      text: "Uniwersytet Kraju Basków. Specjalność: inżynieria oprogramowania.",
+    },
     clients: "Projekty dla klientów",
     clientsWhen: "kwiecień–sierpień 2026",
   },
-  about: {
-    text: "W marcu 2027 kończę informatykę na UPV/EHU. W międzyczasie pracowałem w startupie, zrobiłem strony dla pięciu klientów i zbudowałem aplikację, którą organizuję swój dzień.",
-    ci: "Każda zmiana w Recordatorios przechodzi przez to",
+  strings: {
+    title: "Zagraj",
+    text: "Przesuń palcem lub myszą po strunach albo wybierz akord. Naprawdę gra.",
+  },
+  cipher: {
+    title: "Zaszyfruj coś",
+    text: "Napisz, co chcesz. Tekst jest szyfrowany tutaj, w przeglądarce, i nie opuszcza tej strony.",
+    label: "Twój sekret",
+  },
+  checks: {
+    title: "Każda zmiana przechodzi przez to",
     steps: [
       "Testy logiki",
       "Testy w prawdziwej przeglądarce",
@@ -58,18 +70,15 @@ const pl: Dictionary = {
       "Szukanie wyciekłych kluczy",
       "Zależności ze znanymi lukami",
     ],
-    spoken: ["Baskijski C1", "Hiszpański, ojczysty", "Angielski C1"],
-    certificates: "Certyfikaty na życzenie",
-    sand: "Piasek, litery na okładce i ta klepsydra to 3D zaprogramowane od zera, bez żadnego silnika.",
     turn: "Odwróć klepsydrę",
-    play: "Pobaw się piaskiem",
   },
   skills: {
     areas: ["Backend", "Frontend", "DevSecOps i systemy", "AI i Agenci LLM"],
-    hint: "Przeciągnij, aby przeglądać · kółko lub strzałki ← →",
+    hint: "Przeciągnij, aby przeglądać · ← →",
   },
   contact: {
     line: "Dostępny na stanowisko junior od marca 2027 · Donostia lub zdalnie",
+    spoken: ["Hiszpański, ojczysty", "Baskijski C1", "Angielski C1"],
     write: "Napisz do mnie",
     copy: "Kopiuj adres e-mail",
     copied: "Adres e-mail został skopiowany.",
@@ -92,6 +101,7 @@ const pl: Dictionary = {
     motionResume: "Włącz animacje",
   },
   lab: {
+    title: "Pobaw się piaskiem",
     word: "Napisz na piasku",
     write: "Napisz",
     wind: "Wiatr",
@@ -117,7 +127,7 @@ const pl: Dictionary = {
       },
       result: {
         title: "Sam jej używam",
-        text: "Instaluje się jak każda inna aplikacja. Każda zmiana przechodzi przez testy, testy w przeglądarce oraz skan bezpieczeństwa z CodeQL i Gitleaks.",
+        text: "Zapisuję tu wszystko, co mam na co dzień. Instaluje się na telefonie i komputerze jak każda inna aplikacja.",
       },
     },
     passwordmanager: {

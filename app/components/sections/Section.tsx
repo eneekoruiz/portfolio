@@ -10,19 +10,17 @@ import { SectionTitle } from "../motion/SectionTitle";
 export function Section({
   id,
   gesture,
-  accent,
   children,
 }: {
-  id: "github" | "experience" | "about" | "skills";
+  id: "github" | "experience" | "skills";
   gesture: Gesture;
-  accent?: "stone" | "mono";
   children: ReactNode;
 }) {
   const { t } = useLocale();
   const motion = useMotionEnabled();
   return (
     <section id={id} className="section" aria-labelledby={`${id}-title`}>
-      <SectionTitle id={`${id}-title`} text={t.titles[id]} gesture={gesture} accent={accent} motion={motion} />
+      <SectionTitle id={`${id}-title`} text={t.titles[id]} gesture={gesture} motion={motion} />
       {children}
     </section>
   );

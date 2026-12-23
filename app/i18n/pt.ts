@@ -2,12 +2,12 @@ import type { Dictionary } from "./types";
 
 const pt: Dictionary = {
   role: "Programador Full Stack e DevSecOps",
+  bio: "Termino Engenharia Informática na UPV/EHU em março de 2027. Entretanto passei por uma startup, fiz sites para cinco clientes e construí a app com que organizo o meu dia.",
   welcome: ["Bem-vindo", "sou o"],
   nav: {
     hero: "Início",
     work: "Projetos",
     experience: "Experiência",
-    about: "Sobre mim",
     skills: "Stack",
     contact: "Contato",
   },
@@ -15,7 +15,6 @@ const pt: Dictionary = {
     work: "os meus {projetos}",
     github: "Atividade recente",
     experience: "{Experiência}",
-    about: "Para lá do {código}",
     skills: "{Tecnologias} que domino",
     contact: "Vamos falar",
   },
@@ -45,12 +44,25 @@ const pt: Dictionary = {
     role: "Desenvolvedor Full Stack · Estágio",
     when: "maio–agosto de 2026",
     text: "Uma startup de software de gestão para estúdios de música. A equipa técnica éramos o meu orientador e eu, por isso trabalhei em todas as camadas: frontend em React, backend em Supabase e base de dados PostgreSQL, onde desenhei tabelas e consultas para novas funcionalidades.",
+    degree: {
+      title: "Licenciatura em Engenharia Informática",
+      when: "até março de 2027",
+      text: "Universidade do País Basco. Especialização em Engenharia de Software.",
+    },
     clients: "Projetos para clientes",
     clientsWhen: "abril–agosto de 2026",
   },
-  about: {
-    text: "Termino Engenharia Informática na UPV/EHU em março de 2027. Entretanto passei por uma startup, fiz sites para cinco clientes e construí a app com que organizo o meu dia.",
-    ci: "Cada alteração em Recordatorios passa por aqui",
+  strings: {
+    title: "Experimente tocar",
+    text: "Passe o dedo ou o rato pelas cordas, ou escolha um acorde. Tem som.",
+  },
+  cipher: {
+    title: "Cifre alguma coisa",
+    text: "Escreva o que quiser. É cifrado aqui, no seu navegador, e não sai desta página.",
+    label: "O seu segredo",
+  },
+  checks: {
+    title: "Cada alteração passa por aqui",
     steps: [
       "Testes da lógica",
       "Testes num navegador real",
@@ -58,18 +70,15 @@ const pt: Dictionary = {
       "Procura de chaves expostas",
       "Dependências com falhas conhecidas",
     ],
-    spoken: ["Basco C1", "Espanhol nativo", "Inglês C1"],
-    certificates: "Certificados a pedido",
-    sand: "A areia, as letras da capa e esta ampulheta são 3D programado de raiz, sem nenhum motor.",
     turn: "Virar a ampulheta",
-    play: "Brincar com a areia",
   },
   skills: {
     areas: ["Backend", "Frontend", "DevSecOps e sistemas", "IA e Agentes LLM"],
-    hint: "Arraste para explorar · roda ou setas ← →",
+    hint: "Arraste para explorar · ← →",
   },
   contact: {
     line: "Disponível para uma posição júnior a partir de março de 2027 · Donostia ou remoto",
+    spoken: ["Espanhol nativo", "Basco C1", "Inglês C1"],
     write: "Escreva-me",
     copy: "Copiar endereço de e-mail",
     copied: "Endereço de e-mail copiado.",
@@ -92,6 +101,7 @@ const pt: Dictionary = {
     motionResume: "Ativar animações",
   },
   lab: {
+    title: "Brincar com a areia",
     word: "Escreva na areia",
     write: "Escrever",
     wind: "Vento",
@@ -117,7 +127,7 @@ const pt: Dictionary = {
       },
       result: {
         title: "Uso-a eu",
-        text: "Instala-se como qualquer outra app. Cada alteração passa pelos testes, pelos testes no navegador e por uma análise de segurança com CodeQL e Gitleaks.",
+        text: "É onde aponto tudo no dia a dia. Instala-se no telemóvel e no computador como qualquer outra app.",
       },
     },
     passwordmanager: {
