@@ -110,7 +110,7 @@ export function LiveModal({
         <iframe
           src={site}
           title={name}
-          allow="fullscreen; clipboard-write; autoplay"
+          allow="fullscreen; clipboard-write; autoplay; microphone; screen-wake-lock; midi"
           onLoad={() => setLoaded(true)}
         />
         <div className="live-modal-wait tinted" data-gone={loaded ? "" : undefined} role="status">
