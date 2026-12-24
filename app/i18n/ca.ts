@@ -147,6 +147,23 @@ const ca: Dictionary = {
         text: "La part criptogràfica té els seus propis tests amb Vitest, i els fluxos principals es proven de cap a cap amb Playwright.",
       },
     },
+    helen: {
+      line: "La meva assistent personal: l’hi dic i ho fa",
+      problem:
+        "Demanar cita, apuntar una despesa, contestar un correu o encarregar una feina a una IA són quatre aplicacions diferents. Volia dir-ho en una frase, des del mòbil o des d’un altaveu, i que quedés fet.",
+      how: {
+        title: "Res no surt sense el meu permís",
+        text: "Un model de llenguatge entén la frase i tria les eines; el servidor comprova el que demana i les executa. Si alguna cosa ha de sortir cap a una altra persona, es queda en una proposta signada fins que dic que sí a aquell text exacte.",
+      },
+      detail: {
+        title: "No diu «fet» si no ho està",
+        text: "Els models de vegades asseguren haver fet una cosa que no han fet. Abans d’ensenyar la resposta, el servidor mira si presumeix d’una acció que cap eina no ha completat. Si és així, la frase no surt i el model ho ha de fer de debò.",
+      },
+      result: {
+        title: "En producció, amb el codi a la vista",
+        text: "A dins hi ha les meves coses, així que no hi ha cap demo oberta; el codi sí que és públic. Té més de 400 proves automàtiques i un avatar en 3D fet amb WebGL, sense biblioteques.",
+      },
+    },
     regla: {
       line: "Seguiment del cicle menstrual, privat per defecte",
       problem:

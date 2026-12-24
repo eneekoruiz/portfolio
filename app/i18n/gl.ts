@@ -147,6 +147,23 @@ const gl: Dictionary = {
         text: "A parte criptográfica ten as súas propias probas con Vitest, e os fluxos principais próbanse de punta a punta con Playwright.",
       },
     },
+    helen: {
+      line: "A miña asistente persoal: dígollo e faino",
+      problem:
+        "Pedir unha cita, apuntar un gasto, contestar un correo ou mandarlle un encargo a unha IA son catro aplicacións distintas. Quería dicilo nunha frase, dende o móbil ou dende un altofalante, e que quedase feito.",
+      how: {
+        title: "Nada sae sen o meu permiso",
+        text: "Un modelo de linguaxe entende a frase e escolle as ferramentas; o servidor comproba o que pide e execútaas. Se algo vai saír cara a outra persoa, queda nunha proposta asinada ata que digo que si a ese texto exacto.",
+      },
+      detail: {
+        title: "Non di «feito» se non o está",
+        text: "Os modelos ás veces aseguran ter feito algo que non fixeron. Antes de ensinar a resposta, o servidor mira se presume dunha acción que ningunha ferramenta completou. Se é así, a frase non sae e o modelo ten que facelo de verdade.",
+      },
+      result: {
+        title: "En produción, co código á vista",
+        text: "Dentro están as miñas cousas, así que non hai demo aberta; o código si que é público. Ten máis de 400 probas automáticas e un avatar en 3D feito con WebGL, sen bibliotecas.",
+      },
+    },
     regla: {
       line: "Seguimento do ciclo menstrual, privado por defecto",
       problem:

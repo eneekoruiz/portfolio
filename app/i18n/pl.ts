@@ -147,6 +147,23 @@ const pl: Dictionary = {
         text: "Część kryptograficzna ma własne testy w Vitest, a główne ścieżki są sprawdzane od początku do końca w Playwright.",
       },
     },
+    helen: {
+      line: "Moja osobista asystentka: mówię, a ona robi",
+      problem:
+        "Umówienie wizyty, zapisanie wydatku, odpowiedź na maila czy zlecenie czegoś AI to cztery różne aplikacje. Chciałem powiedzieć to jednym zdaniem, do telefonu albo głośnika, i mieć to zrobione.",
+      how: {
+        title: "Nic nie wychodzi bez mojej zgody",
+        text: "Model językowy rozumie zdanie i wybiera narzędzia; serwer sprawdza, o co prosi, i je uruchamia. Jeśli coś ma trafić do innej osoby, czeka jako podpisana propozycja, aż zgodzę się na dokładnie ten tekst.",
+      },
+      detail: {
+        title: "Nie mówi „zrobione”, dopóki nie jest",
+        text: "Modele czasem zapewniają, że zrobiły coś, czego nie zrobiły. Zanim odpowiedź się pojawi, serwer sprawdza, czy nie chwali się ona działaniem, którego żadne narzędzie nie ukończyło. Wtedy zdanie nie wychodzi, a model musi zrobić to naprawdę.",
+      },
+      result: {
+        title: "Działa na co dzień, a kod jest jawny",
+        text: "W środku jest moje życie, więc nie ma otwartego dema, ale kod jest publiczny. Ma ponad 400 testów automatycznych i awatar 3D zrobiony w WebGL, bez bibliotek.",
+      },
+    },
     regla: {
       line: "Śledzenie cyklu menstruacyjnego, prywatne z założenia",
       problem:

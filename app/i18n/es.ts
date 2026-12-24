@@ -147,6 +147,23 @@ const es: Dictionary = {
         text: "La parte criptográfica tiene sus propios tests con Vitest, y los flujos principales se prueban de punta a punta con Playwright.",
       },
     },
+    helen: {
+      line: "Mi asistente personal: se lo digo y lo hace",
+      problem:
+        "Pedir una cita, apuntar un gasto, contestar un correo o mandar un encargo a una IA son cuatro aplicaciones distintas. Quería decirlo en una frase, desde el móvil o desde un altavoz, y que quedara hecho.",
+      how: {
+        title: "Nada sale sin mi permiso",
+        text: "Un modelo de lenguaje entiende la frase y elige las herramientas; el servidor comprueba lo que pide y las ejecuta. Si algo va a salir hacia otra persona, se queda en una propuesta firmada hasta que digo que sí a ese texto exacto.",
+      },
+      detail: {
+        title: "No dice «hecho» si no lo está",
+        text: "Los modelos a veces aseguran haber hecho algo que no han hecho. Antes de enseñar la respuesta, el servidor mira si presume de una acción que ninguna herramienta ha completado. Si es así, la frase no sale y el modelo tiene que hacerlo de verdad.",
+      },
+      result: {
+        title: "En producción, con el código a la vista",
+        text: "Dentro están mis cosas, así que no hay demo abierta; el código sí es público. Tiene más de 400 pruebas automáticas y un avatar en 3D hecho con WebGL, sin librerías.",
+      },
+    },
     regla: {
       line: "Seguimiento del ciclo menstrual, privado por defecto",
       problem:

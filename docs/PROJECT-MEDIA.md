@@ -6,6 +6,7 @@ Cada proyecto publicado tiene dos capturas en `public/projects/`: `<id>.jpg` (or
 | --- | --- |
 | Recordatorios (`recordatorios`) | La web publicada, con la API simulada en el navegador de pruebas y tareas de ejemplo. No se crea ninguna cuenta. |
 | Contras (`passwordmanager`) | El repositorio en local, con Firebase sustituido por una versión en memoria y cuentas inventadas. |
+| Helen (`helen`) | El repositorio en local (`npm run start` en `web/`), con su modo de prueba de datos inventados y la respuesta del modelo simulada en el navegador de pruebas. |
 | Ayudándonos (`regla`) | La web publicada, con la cuenta simulada de sus propias pruebas (`tests/e2e/helpers.ts`). |
 | Who Are Ya? (`who-are-ya-backend`) | La web publicada, con cuatro intentos hechos. |
 | Tabs & Chords (`tabs`) | La web publicada. |

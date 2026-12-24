@@ -147,6 +147,23 @@ const nl: Dictionary = {
         text: "Het cryptografische deel heeft eigen tests met Vitest, en de belangrijkste stappen worden van begin tot eind getest met Playwright.",
       },
     },
+    helen: {
+      line: "Mijn persoonlijke assistente: ik zeg het, zij doet het",
+      problem:
+        "Een afspraak maken, een uitgave noteren, een mail beantwoorden of een AI aan het werk zetten: dat zijn vier verschillende apps. Ik wilde het in één zin zeggen, tegen mijn telefoon of een speaker, en dan is het gebeurd.",
+      how: {
+        title: "Niets gaat weg zonder mijn toestemming",
+        text: "Een taalmodel begrijpt de zin en kiest de tools; de server controleert wat het vraagt en voert ze uit. Moet er iets naar iemand anders, dan wacht het als ondertekend voorstel tot ik ja zeg tegen precies die tekst.",
+      },
+      detail: {
+        title: "Ze zegt pas “klaar” als het klaar is",
+        text: "Modellen beweren soms dat ze iets gedaan hebben terwijl dat niet zo is. Voordat het antwoord verschijnt, kijkt de server of het pronkt met een actie die geen enkele tool heeft afgerond. Dan blijft de zin achter en moet het model het echt doen.",
+      },
+      result: {
+        title: "In productie, met de code open",
+        text: "Mijn eigen leven zit erin, dus er is geen open demo; de code is wel openbaar. Ze heeft meer dan 400 automatische tests en een 3D-avatar in WebGL, zonder bibliotheken.",
+      },
+    },
     regla: {
       line: "Je menstruatiecyclus bijhouden, standaard privé",
       problem:

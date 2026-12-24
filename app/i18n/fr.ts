@@ -147,6 +147,23 @@ const fr: Dictionary = {
         text: "La partie cryptographique a ses propres tests avec Vitest, et les parcours principaux sont testés de bout en bout avec Playwright.",
       },
     },
+    helen: {
+      line: "Mon assistante personnelle : je le dis, elle le fait",
+      problem:
+        "Prendre un rendez-vous, noter une dépense, répondre à un e-mail ou confier une tâche à une IA, ce sont quatre applis différentes. Je voulais le dire en une phrase, depuis le téléphone ou une enceinte, et que ce soit fait.",
+      how: {
+        title: "Rien ne part sans mon accord",
+        text: "Un modèle de langage comprend la phrase et choisit les outils ; le serveur vérifie ce qu’il demande et les exécute. Si quelque chose doit partir vers une autre personne, cela reste une proposition signée jusqu’à ce que je dise oui à ce texte précis.",
+      },
+      detail: {
+        title: "Elle ne dit « c’est fait » que si ça l’est",
+        text: "Les modèles affirment parfois avoir fait ce qu’ils n’ont pas fait. Avant d’afficher la réponse, le serveur regarde si elle se vante d’une action qu’aucun outil n’a terminée. Dans ce cas, la phrase ne sort pas et le modèle doit le faire pour de bon.",
+      },
+      result: {
+        title: "En production, avec le code ouvert à tous",
+        text: "Elle contient ma vie de tous les jours, donc pas de démo ouverte ; le code, lui, est public. Elle a plus de 400 tests automatiques et un avatar 3D fait en WebGL, sans bibliothèque.",
+      },
+    },
     regla: {
       line: "Suivi du cycle menstruel, privé par défaut",
       problem:
