@@ -31,7 +31,8 @@ export function SectionTitle({
     // Hidden from here until its entrance (CSS). Without a script it shows.
     title.dataset.waiting = "";
     let tl: gsap.core.Timeline | null = null;
-    const stop = onFirstSight(title, 0.9, () => {
+    // Not a moment later than it shows: whoever scrolls fast finds it coming in.
+    const stop = onFirstSight(title, 1, () => {
       title.dataset.seen = "";
       // Read every letter before writing to any: GSAP reads each one as it
       // reaches it, and after a write that restyles the title every time.
