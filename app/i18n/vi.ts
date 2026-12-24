@@ -139,6 +139,23 @@ const vi: Dictionary = {
         text: "Phần mật mã có bộ kiểm thử riêng bằng Vitest, còn các luồng chính được kiểm thử từ đầu đến cuối bằng Playwright.",
       },
     },
+    helen: {
+      line: "Trợ lý cá nhân của tôi: tôi nói, cô ấy làm",
+      problem:
+        "Đặt lịch hẹn, ghi một khoản chi, trả lời email hay giao việc cho AI là bốn ứng dụng khác nhau. Tôi muốn chỉ cần nói một câu với điện thoại hay loa là việc được làm xong.",
+      how: {
+        title: "Không có gì được gửi đi khi tôi chưa đồng ý",
+        text: "Mô hình ngôn ngữ hiểu câu nói và chọn công cụ; máy chủ kiểm tra yêu cầu rồi chạy chúng. Nếu có gì sắp gửi cho người khác, nó nằm chờ dưới dạng một đề xuất đã ký cho đến khi tôi đồng ý với đúng nội dung đó.",
+      },
+      detail: {
+        title: "Chưa xong thì không nói “xong”",
+        text: "Đôi khi mô hình khẳng định đã làm một việc mà nó chưa làm. Trước khi hiện câu trả lời, máy chủ xem nó có khoe một việc mà chưa công cụ nào hoàn thành hay không. Nếu có, câu đó bị giữ lại và mô hình phải làm thật.",
+      },
+      result: {
+        title: "Đang chạy thật, mã nguồn ai cũng xem được",
+        text: "Bên trong là cuộc sống của tôi nên không có bản demo mở, nhưng mã nguồn thì công khai. Có hơn 400 bài kiểm thử tự động và một avatar 3D làm bằng WebGL, không dùng thư viện.",
+      },
+    },
     regla: {
       line: "Theo dõi chu kỳ kinh nguyệt, riêng tư ngay từ đầu",
       problem:

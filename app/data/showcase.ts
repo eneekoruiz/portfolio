@@ -5,6 +5,7 @@
 export const REEL = [
   "recordatorios",
   "passwordmanager",
+  "helen",
   "regla",
   "who-are-ya-backend",
   "tabs",
@@ -27,7 +28,7 @@ export interface Project {
   stack: readonly string[];
   /** Null when the code belongs to a client. */
   repo: string | null;
-  /** Where it is published. Null: a Java desktop app has nowhere to be. */
+  /** Where anybody can try it. Null: a Java desktop app has nowhere to be, and Helen only opens for me. */
   site: string | null;
   /** Its captures (public/projects), or none. */
   media: boolean;
@@ -63,6 +64,18 @@ export const PROJECTS: Record<ProjectId, Project> = {
     media: true,
     flow: ["master password | passkey", "PBKDF2 · 600 000", "AES-256-GCM", "IndexedDB", "Firebase"],
     file: "src/crypto/CryptoVault.ts",
+  },
+  helen: {
+    name: "Helen",
+    face: "stone",
+    kind: "personal",
+    tone: "#2340c7",
+    stack: ["Next.js", "React", "TypeScript", "Gemini", "WebGL", "Zod", "PWA", "Server-Sent Events", "Node.js", "Vitest", "Playwright"],
+    repo: `${GITHUB}/helen`,
+    site: null,
+    media: true,
+    flow: ["POST /api/chat", "Gemini", "tool · Zod", "proposal · HMAC", "WhatsApp · Gmail · PC"],
+    file: "web/src/server/think.ts",
   },
   regla: {
     name: "Ayudándonos",

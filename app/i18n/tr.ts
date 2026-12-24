@@ -147,6 +147,23 @@ const tr: Dictionary = {
         text: "Kriptografi kısmının Vitest ile kendi testleri var; ana akışlar da Playwright ile baştan sona test ediliyor.",
       },
     },
+    helen: {
+      line: "Kişisel asistanım: ben söylerim, o yapar",
+      problem:
+        "Randevu almak, bir harcamayı not etmek, bir e-postayı yanıtlamak ya da bir yapay zekâya iş vermek dört ayrı uygulama demek. Bunu telefona ya da bir hoparlöre tek cümleyle söyleyeyim, iş bitsin istedim.",
+      how: {
+        title: "İznim olmadan hiçbir şey gitmez",
+        text: "Bir dil modeli cümleyi anlar ve araçları seçer; sunucu ne istediğini denetler ve onları çalıştırır. Bir şey başka birine gidecekse, tam o metne evet diyene kadar imzalı bir öneri olarak bekler.",
+      },
+      detail: {
+        title: "Bitmeden “tamam” demez",
+        text: "Modeller bazen yapmadıkları bir şeyi yaptıklarını öne sürer. Yanıt gösterilmeden önce sunucu, hiçbir aracın tamamlamadığı bir işle övünüp övünmediğine bakar. Öyleyse cümle çıkmaz ve modelin onu gerçekten yapması gerekir.",
+      },
+      result: {
+        title: "Yayında, kodu da ortada",
+        text: "İçinde kendi hayatım var, bu yüzden açık bir demo yok; ama kodu herkese açık. 400’den fazla otomatik testi ve kütüphane kullanmadan WebGL ile yapılmış bir 3B avatarı var.",
+      },
+    },
     regla: {
       line: "Adet döngüsü takibi, baştan gizli",
       problem:

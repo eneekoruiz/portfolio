@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 /** Each project tells its story, with its site and its code within reach. */
 
-const REEL = ["recordatorios", "passwordmanager", "regla", "who-are-ya-backend", "tabs", "rides24ofiziala"];
+const REEL = ["recordatorios", "passwordmanager", "helen", "regla", "who-are-ya-backend", "tabs", "rides24ofiziala"];
 const CLIENTS = ["salon", "nutricion", "deportista", "eventos", "disenadora"];
 
 test("every project has its case study, and one leads to the next", async ({ page }) => {
@@ -16,10 +16,10 @@ test("every project has its case study, and one leads to the next", async ({ pag
       const own = ["recordatorios", "passwordmanager", "tabs"].includes(id);
       await expect(page.locator("main h2"), id).toHaveCount(own ? 5 : 4);
       await expect(page.locator(".case-detail code"), id).not.toBeEmpty();
-      // Rides24 is a desktop app; the clients' code belongs to them.
+      // Rides24 is a desktop app and Helen only opens for me; the clients' code belongs to them.
       const hero = page.locator(".case-hero-links");
       await expect(hero.locator('a[href^="https://github.com/eneekoruiz/"]'), id).toHaveCount(group === REEL ? 1 : 0);
-      await expect(hero.locator('a:not([href^="https://github.com"])'), id).toHaveCount(id === "rides24ofiziala" ? 0 : 1);
+      await expect(hero.locator('a:not([href^="https://github.com"])'), id).toHaveCount(["rides24ofiziala", "helen"].includes(id) ? 0 : 1);
       await expect(page.locator(".case-next"), id).toHaveAttribute("href", `/work/${group[(i + 1) % group.length]}`);
     }
   expect((await page.goto("/work/no-such-project")).status()).toBe(404);
