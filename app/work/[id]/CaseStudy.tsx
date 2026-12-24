@@ -3,8 +3,6 @@
 import { useRef, type ComponentType, type CSSProperties, type MouseEvent } from "react";
 import dynamic from "next/dynamic";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { LanguagePicker } from "../../components/navigation/LanguagePicker";
-import { ThemeToggle } from "../../components/navigation/ThemeToggle";
 import { CaseHero } from "../../components/showcase/CaseHero";
 import { Code } from "../../components/showcase/Code";
 import { DemoLink } from "../../components/showcase/Demo";
@@ -79,10 +77,6 @@ export function CaseStudy({ id }: { id: ProjectId }) {
           <ArrowLeft size={18} aria-hidden="true" className="flip-rtl" />
           <span>{t.ui.back}</span>
         </a>
-        <div className="navbar-tools">
-          <LanguagePicker />
-          <ThemeToggle />
-        </div>
       </header>
 
       <main id="main-content">

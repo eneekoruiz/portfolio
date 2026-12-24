@@ -973,9 +973,7 @@
   z-index: 100;
   top: max(12px, env(safe-area-inset-top));
   inset-inline: 0;
-  display: flex;
   max-width: 1360px;
-  justify-content: space-between;
   margin-inline: auto;
   padding-inline: 1.25rem;
   pointer-events: none;
@@ -984,21 +982,15 @@
 .case-bar[data-away]:not(:focus-within) {
   transform: translateY(-140%);
 }
-.case-bar > * {
-  border-radius: 999px;
+.case-bar > .tool {
+  min-height: 50px;
+  padding-inline: 1rem 1.35rem;
   background: color-mix(in srgb, var(--page) 86%, transparent);
   box-shadow: 0 10px 34px -16px rgb(0 0 0 / 0.5);
   color: var(--ink);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   pointer-events: auto;
-}
-.case-bar > .tool {
-  min-height: 50px;
-  padding-inline: 1rem 1.35rem;
-}
-.case-bar > .navbar-tools {
-  padding: 3px;
 }
 .case main > section:not(.case-hero) {
   max-width: 1360px;
