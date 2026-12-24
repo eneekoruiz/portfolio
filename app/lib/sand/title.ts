@@ -72,7 +72,7 @@ export function sandTitle(o: SandTitleOptions): () => void {
     bury(stage.letters);
     for (const { el } of stage.letters) el.style.opacity = "0";
     delete title.dataset.waiting;
-    addRise(tl, stage, stage.letters, 0.1, undefined, 0.75);
+    addRise(tl, stage, stage.letters, 0.1, { sweep: 0.75 });
   };
 
   void stage.setTitle(title, letters).then(() => {

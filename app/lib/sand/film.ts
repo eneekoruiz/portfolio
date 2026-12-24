@@ -2,17 +2,19 @@ import gsap from "gsap";
 import type { Letter, SandStage, StagedTitle } from "./stage";
 
 /**
- * The opening, about six seconds in a single shot over the sand. It says one
- * sentence, "Bienvenido, soy Eneko Ruiz", in three beats:
+ * The opening, a little over four seconds in a single shot over the sand. It
+ * says one sentence, "Bienvenido, soy Eneko Ruiz", and half of it is the name:
  *
  *   welcome — a low camera, almost at ground level, drifts over the dunes.
  *             The word is pressed into the bed; the wind crosses it and each
  *             letter breaks out of its mould and stands up like a tower, sand
  *             running down its sides. Then they go under again;
- *   soy     — the camera flies on across the bed, faster than the wind, and
- *             this one is up just in time to pass under it;
- *   name    — the letters rise the same way, under a camera that climbs over
- *             them until it looks straight down: the towers become the title.
+ *   soy     — the camera flies off across the bed, faster than the wind, and
+ *             this one goes by underneath, there and gone;
+ *   name    — it brakes in front of the largest stones. They come up slowly,
+ *             still covered, shaking the ground; the wind blows the sand off
+ *             their faces, and the camera climbs over them until it looks
+ *             straight down: the towers become the title, and land.
  *
  * Only plain numbers are tweened; the stage writes each frame at once to the
  * canvas and to the page. Where there is no GPU the same shot plays with
@@ -46,24 +48,29 @@ export function addRise(
   stage: SandStage,
   letters: Letter[],
   at: number,
-  onLetter?: (letter: Letter) => void,
-  sweep = SWEEP,
+  {
+    onLetter,
+    sweep = SWEEP,
+    time = 0.95,
+    /** How long the sand stays on a face after its letter starts to come up. */
+    covered = 0.12,
+    blow = 0.34,
+  }: { onLetter?: (letter: Letter) => void; sweep?: number; time?: number; covered?: number; blow?: number } = {},
 ) {
   const turn = order(letters);
   letters.forEach((letter, i) => {
     const t = at + turn[i] * sweep;
-    tl.to(letter, { drop: 0, duration: 0.95, ease: "power3.out" }, t)
-      .to(letter, { sand: 0, duration: 0.75, ease: "power1.inOut" }, t + 0.12)
+    tl.to(letter, { drop: 0, duration: time, ease: "power3.out" }, t)
+      .to(letter, { sand: 0, duration: 0.75, ease: "power1.inOut" }, t + covered)
       .add(() => {
-        stage.impactUnder(letter, 0.34);
+        stage.impactUnder(letter, blow);
         onLetter?.(letter);
       }, t + 0.03);
   });
   tl.to(stage.look, { pour: 1, duration: 0.2, ease: "none" }, at)
-    .to(stage.look, { pour: 0, duration: 0.9, ease: "power1.in" }, at + sweep + 0.35)
+    .to(stage.look, { pour: 0, duration: 0.9, ease: "power1.in" }, at + sweep + covered + 0.23)
     // Their moulds go with the last of them.
     .to(stage.look, { carve: 0, duration: 0.3, ease: "none" }, at + sweep + 0.3);
-  return at + sweep + 0.95;
 }
 
 export interface Film {
@@ -173,46 +180,50 @@ export function playFilm(film: Film): Playing {
     tl.to(look, { gust: k, duration: seconds * 0.4, ease: "power1.in" }, at)
       .to(look, { gust: 0, duration: seconds * 0.6, ease: "power1.out" }, at + seconds * 0.4);
 
-  // Bienvenido.
-  const RISE = 0.2;
-  tl.to(pan, { y: 0, duration: 1.55, ease: "none" }, 0)
-    .to(camera, { yaw: phone ? 1.5 : 2.5, duration: 2.8, ease: "sine.inOut" }, 0);
-  wind(0, 0.55, 1.3);
-  quake(RISE, 2.2, SWEEP);
-  const standing = addRise(tl, stage, welcome.letters, RISE, onLetter);
-  tl.add(() => onStanding?.(), standing - 0.25);
-  const SINK = 1.5;
+  // Bienvenido: up at once, and a second to read it.
+  const RISE = 0.08;
+  tl.to(pan, { y: 0, duration: 1.4, ease: "none" }, 0)
+    .to(camera, { yaw: phone ? 1.5 : 2.5, duration: 2.2, ease: "sine.inOut" }, 0);
+  wind(0, 0.55, 1.2);
+  quake(RISE, 2.2, 0.42);
+  addRise(tl, stage, welcome.letters, RISE, { onLetter, sweep: 0.42 });
+  tl.add(() => onStanding?.(), RISE + 0.95);
+  const FLY = 1.45;
   const turn = order(welcome.letters);
   welcome.letters.forEach((letter, i) => {
-    const t = SINK + turn[i] * 0.28;
-    tl.to(letter, { drop: 1, duration: 0.45, ease: "power2.in" }, t)
-      .to(letter, { sand: 1, duration: 0.32, ease: "power1.in" }, t)
-      .add(() => stage.impactUnder(letter, 0.3), t + 0.38);
+    const t = FLY - 0.08 + turn[i] * 0.2;
+    tl.to(letter, { drop: 1, duration: 0.4, ease: "power2.in" }, t)
+      .to(letter, { sand: 1, duration: 0.3, ease: "power1.in" }, t);
   });
-  tl.to(look, { pour: 0.8, duration: 0.2 }, SINK);
 
-  // Soy: up before the camera gets there, and left behind standing.
-  const FLY = SINK + 0.1;
-  const SOY = SINK + 0.75;
-  tl.to(pan, { y: IAM, duration: 1.25, ease: "power2.inOut" }, FLY)
-    .to(camera, { zoom: close(iam, phone ? 1.5 : 1.75), duration: 1.25, ease: "power2.inOut" }, FLY)
-    .add(() => enter(iam, IAM), SOY);
-  wind(FLY + 0.05, 0.95, 1.2);
-  quake(SOY + 0.05, 2.4, 0.3);
-  addRise(tl, stage, iam.letters, SOY + 0.05, undefined, 0.16);
+  // One flight all the way to the name, over "soy": each stands where the
+  // camera has not got to yet, once the one before is out of the picture.
+  const FLIGHT = 1.45;
+  tl.to(pan, { y: NAME, duration: FLIGHT, ease: "power1.inOut" }, FLY)
+    .to(camera, { zoom: close(iam, phone ? 1.6 : 1.9), duration: FLIGHT * 0.45, ease: "sine.inOut" }, FLY)
+    .add(() => enter(iam, IAM), FLY + FLIGHT * 0.33)
+    .to(iam.letters, { drop: 0, sand: 0, duration: 0.22, ease: "power2.out" }, FLY + FLIGHT * 0.33);
+  wind(FLY, 1, FLIGHT);
 
   // Eneko Ruiz.
-  const GO = SOY + 0.9;
-  const NAMED = GO + 0.6;
-  tl.to(pan, { y: NAME, duration: 1.3, ease: "power2.inOut" }, GO)
-    .to(camera, { zoom: close(name, 1.62), yaw: 0, duration: 1.3, ease: "power2.inOut" }, GO)
-    .add(() => enter(name, NAME), NAMED);
-  wind(GO + 0.05, 1, 1.2);
-  quake(NAMED + 0.1, phone ? 2 : 3, SWEEP * 0.8);
-  addRise(tl, stage, name.letters, NAMED + 0.1);
+  const NAMED = FLY + FLIGHT * 0.63;
+  tl.add(() => {
+    look.depth = phone ? 0.8 : 0.72;
+    enter(name, NAME);
+  }, NAMED)
+    // Their shadows reach the end of the bed: it melts away before that.
+    .to(stage.edge, { bottom: 0.18, duration: 0.5 }, NAMED)
+    // From edge to edge: seen from so low, a phone's two lines leave room for more.
+    .to(camera, { zoom: close(name, 1.9) * (phone ? 1.2 : 1.1), tilt: 60, yaw: 0, duration: 0.75, ease: "sine.out" }, NAMED);
+  quake(NAMED + 0.1, phone ? 3 : 4.5, 0.75);
+  addRise(tl, stage, name.letters, NAMED + 0.1, { sweep: 0.36, time: 1.15, covered: 0.5, blow: 0.5 });
   const CRANE = NAMED + 0.75;
+  wind(CRANE - 0.2, 0.7, 0.9);
   settle(tl, stage, CRANE, 1.35, "power3.inOut");
-  tl.to(ui, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.06 }, CRANE + 0.95);
+  // It lands: one last wave crosses the bed, and brings the rest of the page.
+  const LAND = CRANE + 0.95;
+  tl.add(() => stage.impact(stage.width / 2, stage.height * 0.5, 1.5), LAND)
+    .to(ui, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.06 }, LAND);
 
   return {
     skip() {

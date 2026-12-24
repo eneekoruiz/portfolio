@@ -78,6 +78,19 @@ const setHidden = (page, hidden) =>
 
 test.beforeEach(({ page }) => page.addInitScript(countTwoNames));
 
+test("the page does not show itself in the middle of the opening", async ({ page }) => {
+  await page.goto("/");
+  const playing = page.locator('.cinematic-overture[data-cinematic="on"]');
+  await expect(playing).toHaveCount(1);
+  // The way out for when there is no script has been called off.
+  expect(
+    await page.evaluate(() => document.getAnimations().map((a) => a.animationName).filter((name) => /failsafe|gone/.test(name))),
+  ).toEqual([]);
+  // It ends by itself, on time and with everything in place.
+  await expect(playing).toHaveCount(0, { timeout: 12000 });
+  await oneName(page);
+});
+
 test("coming in a hurry, without waiting for the opening", async ({ page }) => {
   await page.goto("/");
   await skip(page);

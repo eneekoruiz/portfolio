@@ -88,6 +88,13 @@ export function CinematicOverture({ onComplete }: { onComplete: () => void }) {
       onCompleteRef.current();
       return;
     }
+    // So late that the page is already showing without it (overture.css).
+    if (getComputedStyle(container).visibility === "hidden") {
+      onCompleteRef.current();
+      return;
+    }
+    const covered = document.querySelectorAll<HTMLElement>("[data-cinematic]");
+    for (const el of covered) el.dataset.cinematic = "on";
     const restoration = history.scrollRestoration;
     history.scrollRestoration = "manual";
     if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
@@ -105,8 +112,7 @@ export function CinematicOverture({ onComplete }: { onComplete: () => void }) {
       unlock();
       // The CSS keeps the name and the interface hidden while this is here
       // (React will find it gone a moment later).
-      for (const el of document.querySelectorAll("[data-cinematic]"))
-        el.removeAttribute("data-cinematic");
+      for (const el of covered) el.removeAttribute("data-cinematic");
       onCompleteRef.current();
     };
     const skip = () => {
@@ -155,7 +161,7 @@ export function CinematicOverture({ onComplete }: { onComplete: () => void }) {
           ),
         onDone: leave,
       });
-      gsap.to(sheet, { opacity: 0, duration: 0.6, ease: "power1.inOut" });
+      gsap.to(sheet, { opacity: 0, duration: 0.4, ease: "power1.inOut" });
     })();
 
     return () => {
@@ -177,6 +183,7 @@ export function CinematicOverture({ onComplete }: { onComplete: () => void }) {
       aria-live="polite"
       aria-label={`${welcome}, ${iam} Eneko Ruiz`}
       className="cinematic-overture"
+      data-cinematic=""
     >
       <div className="overture-sheet" aria-hidden="true" />
       {[welcome, iam].map((word) => (
