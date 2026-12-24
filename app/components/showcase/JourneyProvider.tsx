@@ -360,6 +360,9 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
   // The new page is in the document (its own effects have already run).
   useEffect(() => {
     if (arrival.current?.url === pathname) arrival.current.arrive();
+    // Nothing on top of it any more, or there never was: the product lands
+    // (showcase.css), whichever way one came to its case study.
+    if (!trip) document.querySelector<HTMLElement>("[data-umbral-destination]")?.setAttribute("data-landed", "");
   }, [pathname, trip]);
 
   const value = useMemo(() => ({ open, close }), [open, close]);

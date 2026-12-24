@@ -54,6 +54,8 @@ export function sandTitle(o: SandTitleOptions): () => void {
     stage.camera.tilt = lerp(HIGH.tilt, LOW.tilt, k);
     stage.camera.zoom = lerp(HIGH.zoom, LOW.zoom, k);
     stage.eye.y = animate ? (innerHeight * 0.6 - box.top) / box.height : 0.7;
+    // The faster it goes by, the more wind there is on the sand.
+    stage.look.gust = Math.min(1, Math.abs(climb.velocity) * 0.7);
     return !climb.settled;
   };
   stage.drive = look;
