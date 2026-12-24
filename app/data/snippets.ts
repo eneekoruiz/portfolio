@@ -79,6 +79,30 @@ export const isSlotAvailable = (req: RequestPhases, occupied: any[], buffer: num
   )
 }`,
 
+  helen: `/** She says something is done. Without a tool behind it, it is not true. */
+export const claimsDone = (text: string): boolean =>
+  text.split(/(?<=[.!?…\\n])\\s*/).some((sentence) =>
+    !sentence.includes('?') && /* … */ CLAIM.test(sentence));
+
+for (let step = 0; step < MAX_STEPS; step += 1) {
+  // …
+  if (held && !claims) claims = claimsDone(held);
+  if (held && !claims) yield* say(reply, held);
+  contents.push(answer.content);
+
+  if (!answer.calls.length) {
+    if (claims && !corrected) {
+      corrected = true;
+      contents.push({ role: 'user', parts: [{ text: NOT_DONE }] });
+      continue;
+    }
+    if (claims) yield* say(reply, 'Eso no lo he llegado a hacer. ¿Me lo dices de otra manera?');
+    // …
+    break;
+  }
+  // …
+}`,
+
   regla: `// Los ciclos atípicos aislados pesan menos sin borrar el historial.
 if (cycles.length >= 3 && !isIrregular) {
   const typical = cycles.filter(c => Math.abs(c.lengthDays - medianLength) <= 7);

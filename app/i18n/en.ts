@@ -147,6 +147,23 @@ const en: Dictionary = {
         text: "The crypto layer has its own Vitest tests, and the main flows are tested end to end with Playwright.",
       },
     },
+    helen: {
+      line: "My personal assistant: I say it, she does it",
+      problem:
+        "Booking an appointment, noting an expense, answering an email or giving an AI a job: that’s four different apps. I wanted to say it in one sentence, to my phone or a speaker, and have it done.",
+      how: {
+        title: "Nothing goes out without my say-so",
+        text: "A language model understands the sentence and picks the tools; the server checks what it asks for and runs them. If something is about to reach another person, it waits as a signed proposal until I say yes to that exact text.",
+      },
+      detail: {
+        title: "She doesn’t say “done” until it is",
+        text: "Models sometimes claim they’ve done something they haven’t. Before the reply is shown, the server checks whether it boasts of an action no tool has completed. If so, the sentence is held back and the model has to actually do it.",
+      },
+      result: {
+        title: "In production, with the code in the open",
+        text: "It holds my own life, so there’s no open demo, but the code is public. It has more than 400 automated tests and a 3D avatar made with WebGL, no libraries.",
+      },
+    },
     regla: {
       line: "Menstrual cycle tracking, private by default",
       problem:

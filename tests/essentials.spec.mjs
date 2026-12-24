@@ -6,8 +6,8 @@ import { test, expect } from "@playwright/test";
  */
 
 // The cards of the reel, in order. Rides24 is a Java desktop app: no site.
-const REEL = ["recordatorios", "passwordmanager", "regla", "who-are-ya-backend", "tabs", "rides24ofiziala"];
-const LIVE = REEL.slice(0, 5);
+const REEL = ["recordatorios", "passwordmanager", "helen", "regla", "who-are-ya-backend", "tabs", "rides24ofiziala"];
+const PICTURED = REEL.slice(0, 6);
 
 // Client work opens from Experience, with its real name and its published site.
 const CLIENTS = {
@@ -167,7 +167,7 @@ test("the cards are the real projects, with their real screens", async ({ page }
     const card = page.locator(`#work [data-project-card="${id}"]`);
     await expect(card.locator(`a[href="/work/${id}"]`).first()).toHaveText("Explorar proyecto");
     // Captures, or its code when there is nothing to photograph.
-    await expect(card.locator('.stage img[src*="projects"]'), id).not.toHaveCount(LIVE.includes(id) ? 0 : 1);
+    await expect(card.locator('.stage img[src*="projects"]'), id).not.toHaveCount(PICTURED.includes(id) ? 0 : 1);
   }
   await look(page, "#work .project-reel");
   await expect

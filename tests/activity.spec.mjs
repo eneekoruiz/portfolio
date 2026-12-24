@@ -80,6 +80,6 @@ for (const [name, answer] of [
     await visit(page, answer);
     await expect(page.locator(".repos-error")).toBeVisible();
     await expect(page.locator("#github .more-link")).toHaveAttribute("href", "https://github.com/eneekoruiz");
-    await expect(page.locator("#work [data-project-card]")).toHaveCount(6);
+    await expect(page.locator("#work [data-project-card]")).toHaveCount(7);
     await expect(page.locator("#contact .channel").first()).toBeVisible();
   });

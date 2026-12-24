@@ -147,6 +147,23 @@ const sv: Dictionary = {
         text: "Krypteringsdelen har egna tester med Vitest, och de viktigaste flödena testas från början till slut med Playwright.",
       },
     },
+    helen: {
+      line: "Min personliga assistent: jag säger det, hon gör det",
+      problem:
+        "Att boka en tid, anteckna en utgift, svara på ett mejl eller ge en AI en uppgift är fyra olika appar. Jag ville säga det i en mening, till mobilen eller en högtalare, och få det gjort.",
+      how: {
+        title: "Inget skickas utan mitt ja",
+        text: "En språkmodell förstår meningen och väljer verktygen; servern kontrollerar vad den ber om och kör dem. Ska något gå till en annan person väntar det som ett signerat förslag tills jag säger ja till exakt den texten.",
+      },
+      detail: {
+        title: "Hon säger inte ”klart” förrän det är klart",
+        text: "Modeller påstår ibland att de har gjort något som de inte har gjort. Innan svaret visas kollar servern om det skryter med något som inget verktyg har slutfört. I så fall hålls meningen tillbaka och modellen måste göra det på riktigt.",
+      },
+      result: {
+        title: "I drift, med koden öppen",
+        text: "Där finns mitt eget liv, så det finns ingen öppen demo, men koden är offentlig. Den har över 400 automatiska tester och en 3D-avatar gjord i WebGL, utan bibliotek.",
+      },
+    },
     regla: {
       line: "Följ menscykeln, privat från början",
       problem:

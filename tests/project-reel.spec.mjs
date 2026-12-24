@@ -18,8 +18,8 @@ test("each card fits the screen, closed and with its details open", async ({ pag
     await page.goto("/");
     await expect(page.locator(".cinematic-overture")).toHaveCount(0);
     const cards = page.locator("#work [data-project-card]");
-    await expect(cards).toHaveCount(6);
-    for (let i = 0; i < 6; i++) {
+    await expect(cards).toHaveCount(7);
+    for (let i = 0; i < 7; i++) {
       const card = cards.nth(i);
       const what = `${name}, card ${i + 1}`;
       await card.evaluate((el) => {

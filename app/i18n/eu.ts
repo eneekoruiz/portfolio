@@ -148,6 +148,23 @@ const eu: Dictionary = {
         text: "Atal kriptografikoak bere testak ditu Vitest-ekin, eta fluxu nagusiak muturretik muturrera probatzen dira Playwright-ekin.",
       },
     },
+    helen: {
+      line: "Nire laguntzaile pertsonala: esan, eta egin egiten du",
+      problem:
+        "Hitzordua eskatzea, gastu bat apuntatzea, mezu bati erantzutea edo adimen artifizial bati lan bat agintzea lau aplikazio desberdin dira. Esaldi bakarrean esan nahi nuen, mugikorretik edo bozgorailu batetik, eta eginda geratzea.",
+      how: {
+        title: "Ezer ez da ateratzen nire baimenik gabe",
+        text: "Hizkuntza-eredu batek esaldia ulertzen du eta tresnak aukeratzen ditu; zerbitzariak eskatutakoa egiaztatu eta exekutatu egiten du. Zerbait beste pertsona batengana badoa, sinatutako proposamen gisa geratzen da, testu zehatz horri baietz esan arte.",
+      },
+      detail: {
+        title: "Ez du «eginda» esaten egin gabe badago",
+        text: "Ereduek batzuetan egin ez duten zerbait egin dutela ziurtatzen dute. Erantzuna erakutsi aurretik, zerbitzariak begiratzen du ea inongo tresnak amaitu ez duen ekintza bat egintzat ematen duen. Hala bada, esaldia ez da ateratzen, eta ereduak benetan egin behar du.",
+      },
+      result: {
+        title: "Martxan, eta kodea agerian",
+        text: "Barruan nire gauzak daude, beraz ez dago demo irekirik; kodea, ordea, publikoa da. 400 proba automatiko baino gehiago ditu, eta 3Dko avatar bat, WebGLrekin egina, liburutegirik gabe.",
+      },
+    },
     regla: {
       line: "Hilekoaren zikloaren jarraipena, berez pribatua",
       problem:

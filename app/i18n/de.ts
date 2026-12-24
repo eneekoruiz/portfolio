@@ -147,6 +147,23 @@ const de: Dictionary = {
         text: "Der kryptografische Teil hat eigene Tests mit Vitest, und die wichtigsten Abläufe werden mit Playwright von Anfang bis Ende getestet.",
       },
     },
+    helen: {
+      line: "Meine persönliche Assistentin: Ich sage es, sie macht es",
+      problem:
+        "Einen Termin ausmachen, eine Ausgabe notieren, eine E-Mail beantworten oder einer KI eine Aufgabe geben: Das sind vier verschiedene Apps. Ich wollte es in einem Satz sagen, am Handy oder über einen Lautsprecher, und dann ist es erledigt.",
+      how: {
+        title: "Nichts geht ohne mein Ja hinaus",
+        text: "Ein Sprachmodell versteht den Satz und wählt die Werkzeuge; der Server prüft, was es verlangt, und führt sie aus. Soll etwas an eine andere Person gehen, wartet es als signierter Vorschlag, bis ich genau diesem Text zustimme.",
+      },
+      detail: {
+        title: "Sie sagt erst „erledigt“, wenn es stimmt",
+        text: "Modelle behaupten manchmal, etwas getan zu haben, was sie nicht getan haben. Bevor die Antwort erscheint, prüft der Server, ob sie mit einer Aktion prahlt, die kein Werkzeug abgeschlossen hat. Dann bleibt der Satz zurück, und das Modell muss es wirklich tun.",
+      },
+      result: {
+        title: "In Betrieb, mit offenem Code",
+        text: "Darin steckt mein Alltag, deshalb gibt es keine offene Demo; der Code ist aber öffentlich. Sie hat über 400 automatische Tests und einen 3D-Avatar in WebGL, ganz ohne Bibliotheken.",
+      },
+    },
     regla: {
       line: "Zyklus-Tracking, standardmäßig privat",
       problem:
