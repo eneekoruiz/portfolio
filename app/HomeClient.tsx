@@ -42,6 +42,7 @@ function useReturnPoint() {
     const point = getReturnPoint();
     if (!point) return;
     setReturnPoint(null);
+    history.scrollRestoration = "auto";
     if (point.scrollY !== null) window.scrollTo({ top: point.scrollY, behavior: "instant" });
     else
       document

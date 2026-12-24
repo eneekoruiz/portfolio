@@ -665,6 +665,33 @@
 .journey .case-hero-pin {
   background: none;
 }
+/* The way out: a curtain that hangs from the top, a little lower in the
+   middle, and carries the name to the page behind. Its hem ends below the
+   screen when it is down. */
+.journey-curtain {
+  --hem: 17lvh;
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100% + var(--hem));
+  border-radius: 0 0 50% 50% / 0 0 var(--hem) var(--hem);
+  box-shadow: 0 0 70px rgb(0 0 0 / 0.5);
+  will-change: transform;
+}
+.journey > .project-name {
+  --size: min(13.4vw, 25svh);
+  position: absolute;
+  top: 50svh;
+  inset-inline: 0;
+  padding-inline: 1.25rem;
+  color: #fff;
+  text-align: center;
+  translate: 0 -50%;
+}
+@media (max-width: 899px) {
+  .journey > .project-name {
+    --size: clamp(3.2rem, 16.6vw, 7.5rem);
+  }
+}
 
 /* ── The live product ── */
 .live-modal {
