@@ -54,6 +54,8 @@ export function sandTitle(o: SandTitleOptions): () => void {
     stage.camera.tilt = lerp(HIGH.tilt, LOW.tilt, k);
     stage.camera.zoom = lerp(HIGH.zoom, LOW.zoom, k);
     stage.eye.y = animate ? (innerHeight * 0.6 - box.top) / box.height : 0.7;
+    // The faster it goes by, the more wind there is on the sand.
+    stage.look.gust = Math.min(1, Math.abs(climb.velocity) * 0.7);
     return !climb.settled;
   };
   stage.drive = look;
@@ -67,10 +69,12 @@ export function sandTitle(o: SandTitleOptions): () => void {
   let dead = false;
   const enter = () => {
     tl = gsap.timeline({ onUpdate: () => stage.wake(80), onComplete: () => stage.wake() });
-    // Nothing shows before its turn, not even for the frame in between.
+    // Nothing shows before its turn, not even for the frame in between, or if
+    // the letters have been read again since (a turn of the phone).
+    bury(stage.letters);
     for (const { el } of stage.letters) el.style.opacity = "0";
     delete title.dataset.waiting;
-    addRise(tl, stage, stage.letters, 0.1, undefined, 0.75);
+    addRise(tl, stage, stage.letters, 0.1, { sweep: 0.75 });
   };
 
   void stage.setTitle(title, letters).then(() => {

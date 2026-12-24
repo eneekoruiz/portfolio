@@ -607,6 +607,69 @@
   html:not([data-motion="off"]) .journey .case-hero-head {
     animation: none;
   }
+  /* Once it is there the product hops and lands on the sand, which passes it
+     on: there is more of it further down. */
+  html:not([data-motion="off"]) [data-landed] .case-hero-stage .stage {
+    animation: case-hop 0.8s;
+  }
+  /* Only the far half of each wave: the near one is under the screen. They are
+     painted at their full size, so growing never costs a phone more memory. */
+  [data-landed] .case-hero-stage::before,
+  [data-landed] .case-hero-stage::after {
+    content: "";
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    width: min(240vw, 200svh);
+    aspect-ratio: 2;
+    background: radial-gradient(
+      50% 100% at 50% 100%,
+      transparent 74%,
+      rgb(0 0 0 / 0.26) 83%,
+      rgb(255 255 255 / 0.42) 90%,
+      transparent 98%
+    );
+    opacity: 0;
+    translate: -50% -100%;
+    transform-origin: 50% 100%;
+    pointer-events: none;
+    animation: case-wave 1.6s cubic-bezier(0.2, 0.5, 0.4, 1) 0.5s;
+  }
+  [data-landed] .case-hero-stage::after {
+    z-index: -1;
+    animation-delay: 0.66s;
+  }
+  @keyframes case-hop {
+    0%,
+    100% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    45% {
+      transform: translateY(-10%);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5);
+    }
+    72% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    85% {
+      transform: translateY(-1.2%);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5);
+    }
+  }
+  @keyframes case-wave {
+    0% {
+      opacity: 1;
+      transform: scale(0.16);
+    }
+    60% {
+      opacity: 0.55;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
   @keyframes case-rise {
     0% {
       translate: -50% calc(-50% + 58svh);
@@ -664,6 +727,33 @@
 }
 .journey .case-hero-pin {
   background: none;
+}
+/* The way out: a curtain that hangs from the top, a little lower in the
+   middle, and carries the name to the page behind. Its hem ends below the
+   screen when it is down. */
+.journey-curtain {
+  --hem: 17lvh;
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100% + var(--hem));
+  border-radius: 0 0 50% 50% / 0 0 var(--hem) var(--hem);
+  box-shadow: 0 0 70px rgb(0 0 0 / 0.5);
+  will-change: transform;
+}
+.journey > .project-name {
+  --size: min(13.4vw, 25svh);
+  position: absolute;
+  top: 50svh;
+  inset-inline: 0;
+  padding-inline: 1.25rem;
+  color: #fff;
+  text-align: center;
+  translate: 0 -50%;
+}
+@media (max-width: 899px) {
+  .journey > .project-name {
+    --size: clamp(3.2rem, 16.6vw, 7.5rem);
+  }
 }
 
 /* ── The live product ── */

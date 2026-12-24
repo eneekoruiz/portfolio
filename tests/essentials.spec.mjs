@@ -206,21 +206,44 @@ test("arrow keys move the projects reel", async ({ page, isMobile }) => {
   await expect(now).toHaveAccessibleName("Recordatorios Élite");
 });
 
-test("from the card to the case study and back to the same place", async ({ page }) => {
-  await home(page);
-  await look(page, "#work .project-reel");
-  const before = await page.evaluate(() => scrollY);
-  await page.locator('#work [data-project-card="recordatorios"] .project-card-link').click();
-  await expect(page).toHaveURL(/\/work\/recordatorios$/);
-  await expect(page.locator(".journey")).toHaveCount(0);
-  await expect(page.locator("main h1")).toBeInViewport();
+const WAYS_BACK = {
+  "its own button": (page) => page.locator(".case-bar a").click(),
+  "the browser's": (page) => page.goBack({ waitUntil: "commit" }),
+};
+for (const [button, back] of Object.entries(WAYS_BACK))
+  test(`from the card to the case study, and back to the same place with ${button}`, async ({ page }) => {
+    await home(page);
+    const card = await look(page, '#work [data-project-card="helen"]');
+    const place = () => card.evaluate((el) => [el.getBoundingClientRect().left, el.getBoundingClientRect().top]);
+    await page.waitForTimeout(500);
+    const [left, top] = await place();
+    await card.locator(".project-card-link").click();
+    await expect(page).toHaveURL(/\/work\/helen$/);
+    await expect(page.locator(".journey")).toHaveCount(0);
+    await expect(page.locator("main h1")).toBeInViewport();
+    await back(page);
+    // A curtain falls, and the page changes behind it.
+    await expect(page.locator(".journey-curtain")).toBeVisible();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator(".journey")).toHaveCount(0);
+    // No opening again, and the card is where it was.
+    await expect(page.locator(".cinematic-overture")).toHaveCount(0);
+    const now = await place();
+    expect(Math.abs(now[0] - left)).toBeLessThan(3);
+    expect(Math.abs(now[1] - top)).toBeLessThan(3);
+  });
+
+test("a curtain cut short still leads home", async ({ page }) => {
+  await page.goto("/work/regla");
+  await page.waitForLoadState("networkidle");
   await page.locator(".case-bar a").click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator(".journey-curtain")).toBeAttached();
+  await page.keyboard.press("Escape");
   await expect(page.locator(".journey")).toHaveCount(0);
-  // No opening again, and the reader is where they were.
-  await expect(page.locator(".cinematic-overture")).toHaveCount(0);
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 120);
-  expect(await page.evaluate(() => scrollY)).toBeLessThan(before + 120);
+  await expect(page).toHaveURL(/\/$/);
+  // Its card is the one in front, and the page can be used.
+  await expect(page.locator('#work [data-project-card="regla"]')).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("");
 });
 
 test("the contact channels lead where they say", async ({ page }) => {

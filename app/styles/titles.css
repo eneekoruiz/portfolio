@@ -49,6 +49,9 @@
   width: 100vw;
   margin-inline: calc(50% - 50vw);
   text-align: center;
+  /* Its camera never stops moving: a browser that held the page by it would
+     scroll by itself (it did, 16px, on the way back from a project). */
+  overflow-anchor: none;
 }
 .sand-still {
   position: absolute;

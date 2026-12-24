@@ -49,6 +49,8 @@ export interface StagedTitle {
   /** From its first letter to its last. */
   readonly width: number;
   readonly em: number;
+  /** What the type and the stage measured when it was read. */
+  readonly size: string;
   readonly field: LetterField | null;
 }
 
@@ -116,6 +118,8 @@ export class SandStage implements Holder {
   private dead = false;
 
   private job = 0;
+  /** What was asked to stand here, from that moment: it may still be on its way. */
+  private wanted: { plane: HTMLElement; chars: HTMLElement[] } | null = null;
   private written = new WeakMap<HTMLElement, string>();
   private calm: [number, number, number, number] = [0, 0, 0, 0];
 
@@ -227,6 +231,7 @@ export class SandStage implements Holder {
     );
     if (this.dead || chars.length === 0) return null;
     const used = chars.slice(0, MAX_LETTERS);
+    const size = this.sizeOf(plane);
     const { glyphs, x, y, width } = readGlyphs(used, this.o.stage, plane);
     const known = new Map(this.letters.map((letter) => [letter.el, letter]));
     const letters = used.map(
@@ -245,13 +250,24 @@ export class SandStage implements Holder {
     const field =
       this.mode === "bare" ? null : await buildField(glyphs, () => !this.dead);
     if (this.dead) return null;
-    return { plane, letters, feet, x, y, width, em: Math.max(...glyphs.map((g) => g.em)), field };
+    return { plane, letters, feet, x, y, width, em: Math.max(...glyphs.map((g) => g.em)), size, field };
+  }
+
+  private sizeOf(plane: HTMLElement) {
+    const { stage } = this.o;
+    return `${getComputedStyle(plane).fontSize}/${stage.clientWidth}x${stage.clientHeight}`;
   }
 
   /** Puts a prepared title on the sand, in place of the one that was there. */
-  use(title: StagedTitle) {
-    if (this.title && this.title.plane !== title.plane) this.release();
+  use(prepared: StagedTitle) {
+    if (this.title && this.title.plane !== prepared.plane) this.release();
     this.job++;
+    this.wanted = { plane: prepared.plane, chars: prepared.letters.map((letter) => letter.el) };
+    // The text has changed size since it was read (useNameFit): its walls
+    // would stand under it like a second, smaller name. Better none until
+    // they are worked out again.
+    const stale = prepared.size !== this.sizeOf(prepared.plane);
+    const title = stale ? { ...prepared, field: null } : prepared;
     this.title = title;
     title.feet.forEach(([x, y], i) => {
       title.letters[i].x = x;
@@ -261,6 +277,7 @@ export class SandStage implements Holder {
     this.measureCalm();
     this.showWalls();
     this.wake();
+    if (stale) void this.refresh();
   }
 
   /**
@@ -268,6 +285,7 @@ export class SandStage implements Holder {
    * until then (and without a GPU) the text shows as the CSS dresses it.
    */
   async setTitle(plane: HTMLElement, chars: HTMLElement[]): Promise<boolean> {
+    this.wanted = { plane, chars };
     const job = ++this.job;
     const title = await this.prepare(plane, chars);
     if (!title || job !== this.job) return false;
@@ -275,11 +293,12 @@ export class SandStage implements Holder {
     return this.ready;
   }
 
-  /** Reads the title again: it changed size, place or typeface. */
+  /**
+   * Reads the title again: it changed size, place or typeface. Also the one
+   * that is still being worked out, which was read before the change.
+   */
   async refresh(): Promise<boolean> {
-    const { title } = this;
-    if (!title) return false;
-    return this.setTitle(title.plane, title.letters.map((letter) => letter.el));
+    return this.wanted ? this.setTitle(this.wanted.plane, this.wanted.chars) : false;
   }
 
   /** The walls no longer match the text: it is about to change. */
@@ -294,6 +313,7 @@ export class SandStage implements Holder {
   /** Lets go of the title and leaves its text as the page wrote it. */
   release() {
     this.job++;
+    this.wanted = null;
     const { title } = this;
     if (!title) return;
     delete title.plane.dataset.relief;
@@ -730,10 +750,10 @@ export class SandStage implements Holder {
     this.height = h;
     this.drawnScale = 0;
     this.wake();
-    if (first || !this.title) return;
+    if (first || !this.wanted) return;
     // The text has moved already: the page's own extrusion stands in until
     // the walls are worked out again.
-    this.dropField();
+    if (this.title) this.dropField();
     clearTimeout(this.resizeTimer);
     this.resizeTimer = window.setTimeout(() => void this.refresh(), 140);
   }
