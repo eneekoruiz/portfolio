@@ -67,7 +67,9 @@ export function sandTitle(o: SandTitleOptions): () => void {
   let dead = false;
   const enter = () => {
     tl = gsap.timeline({ onUpdate: () => stage.wake(80), onComplete: () => stage.wake() });
-    // Nothing shows before its turn, not even for the frame in between.
+    // Nothing shows before its turn, not even for the frame in between, or if
+    // the letters have been read again since (a turn of the phone).
+    bury(stage.letters);
     for (const { el } of stage.letters) el.style.opacity = "0";
     delete title.dataset.waiting;
     addRise(tl, stage, stage.letters, 0.1, undefined, 0.75);

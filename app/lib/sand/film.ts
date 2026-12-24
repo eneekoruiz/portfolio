@@ -218,7 +218,7 @@ export function playFilm(film: Film): Playing {
     skip() {
       if (over) return;
       tl.kill();
-      if (stage.title !== name) {
+      if (stage.title?.plane !== name.plane) {
         pan.y = NAME;
         enter(name, NAME);
         look.carve = 0;

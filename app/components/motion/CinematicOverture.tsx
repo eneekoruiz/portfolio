@@ -21,7 +21,8 @@ const wordUnits = (word: string) =>
     ),
   );
 
-const WAYS_OUT = ["keydown", "pointerdown", "wheel", "touchmove"] as const;
+/** Leaving counts: whoever comes back finds the page, not half an opening. */
+const WAYS_OUT = ["keydown", "pointerdown", "wheel", "touchmove", "visibilitychange"] as const;
 
 /** How long the opening waits for the sand before it plays without it. */
 const PATIENCE_MS = 1500;
@@ -114,6 +115,7 @@ export function CinematicOverture({ onComplete }: { onComplete: () => void }) {
     };
     skipRef.current = skip;
     const onWayOut = (event: Event) => {
+      if (event.type === "visibilitychange" && !document.hidden) return;
       if (event instanceof KeyboardEvent) {
         if (["Tab", "Shift", "Alt", "Control", "Meta"].includes(event.key)) return;
         // The skip button answers for itself.
