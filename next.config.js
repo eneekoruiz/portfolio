@@ -21,7 +21,8 @@ const securityHeaders = [
   },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+    // Tabs & Chords listens while you tune or sing, also when opened from the showcase.
+    value: 'camera=(), microphone=(self "https://tabsandchords.vercel.app"), geolocation=(), interest-cohort=()',
   },
 ];
 
