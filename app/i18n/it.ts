@@ -56,6 +56,12 @@ const it: Dictionary = {
     title: "Prova a suonare",
     text: "Passa il dito o il mouse sulle corde, oppure scegli un accordo. Suona davvero.",
   },
+  redesign: {
+    title: "La stessa cassaforte, rifatta fuori",
+    text: "Contras è stato uno dei miei primi progetti. A dicembre 2026 ho rifatto tutta l’interfaccia come un portafoglio: ogni account è una carta che prende forma dal logo del suo marchio. Dentro non cambia nulla: stessi dati, stessa cifratura e stessa password principale.",
+    before: "Prima",
+    now: "Adesso",
+  },
   cipher: {
     title: "Cifra qualcosa",
     text: "Scrivi quello che vuoi. Viene cifrato qui, nel tuo browser, e non esce da questa pagina.",
@@ -148,7 +154,7 @@ const it: Dictionary = {
       },
       result: {
         title: "Testato dove conta di più",
-        text: "La parte crittografica ha i propri test con Vitest e i flussi principali sono testati da capo a fondo con Playwright.",
+        text: "La parte crittografica e il portafoglio hanno i propri test con Vitest, e l’accesso è testato da capo a fondo con Playwright.",
       },
     },
     helen: {

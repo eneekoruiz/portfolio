@@ -56,6 +56,12 @@ const en: Dictionary = {
     title: "Go on, play",
     text: "Run your finger or the mouse across the strings, or pick a chord. It makes sound.",
   },
+  redesign: {
+    title: "The same vault, rebuilt on the outside",
+    text: "Contras was one of my first projects. In December 2026 I redid the whole interface as a wallet: every account is a card shaped by its brand’s logo. Nothing changes inside: same data, same encryption and same master password.",
+    before: "Before",
+    now: "Now",
+  },
   cipher: {
     title: "Encrypt something",
     text: "Type anything. It is encrypted right here in your browser and never leaves this page.",
@@ -148,7 +154,7 @@ const en: Dictionary = {
       },
       result: {
         title: "Tested where it matters most",
-        text: "The crypto layer has its own Vitest tests, and the main flows are tested end to end with Playwright.",
+        text: "The crypto layer and the wallet have their own Vitest tests, and signing in is tested end to end with Playwright.",
       },
     },
     helen: {

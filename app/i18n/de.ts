@@ -56,6 +56,12 @@ const de: Dictionary = {
     title: "Spiel mal",
     text: "Streich mit dem Finger oder der Maus über die Saiten oder wähle einen Akkord. Man hört es.",
   },
+  redesign: {
+    title: "Derselbe Tresor, außen neu gebaut",
+    text: "Contras war eines meiner ersten Projekte. Im Dezember 2026 habe ich die gesamte Oberfläche als Brieftasche neu gebaut: Jedes Konto ist eine Karte, die aus dem Logo der Marke entsteht. Innen ändert sich nichts: dieselben Daten, dieselbe Verschlüsselung und dasselbe Master-Passwort.",
+    before: "Vorher",
+    now: "Jetzt",
+  },
   cipher: {
     title: "Verschlüssle etwas",
     text: "Schreib, was du willst. Es wird hier in deinem Browser verschlüsselt und verlässt diese Seite nicht.",
@@ -148,7 +154,7 @@ const de: Dictionary = {
       },
       result: {
         title: "Getestet, wo es darauf ankommt",
-        text: "Der kryptografische Teil hat eigene Tests mit Vitest, und die wichtigsten Abläufe werden mit Playwright von Anfang bis Ende getestet.",
+        text: "Der kryptografische Teil und die Brieftasche haben eigene Tests mit Vitest, und die Anmeldung wird mit Playwright von Anfang bis Ende getestet.",
       },
     },
     helen: {

@@ -1065,6 +1065,7 @@
   padding-top: 0;
 }
 .case-how p,
+.case-redesign p,
 .case-detail p,
 .case-result > div:first-child p {
   max-width: 46ch;
@@ -1072,6 +1073,116 @@
   font-size: clamp(1.15rem, 1.55vw, 1.4rem);
   line-height: 1.55;
   text-wrap: pretty;
+}
+/* Contras before and after: one version over the other, and a line to drag. */
+@property --cut {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;
+}
+.case main > .case-redesign {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.55fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-top: 0;
+}
+.versions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 1.1rem;
+  transition: --cut 1.2s var(--out);
+}
+.versions[data-held] {
+  transition: none;
+}
+.versions-screen {
+  --rim: 9px;
+  position: relative;
+  grid-column: 1 / -1;
+  margin: var(--rim);
+  overflow: clip;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 var(--rim) #08080a,
+    0 0 0 calc(var(--rim) + 2px) #b9b4aa,
+    0 50px 80px -34px rgb(0 0 0 / 0.65);
+  cursor: ew-resize;
+  /* Up and down is still the page. */
+  touch-action: pan-y;
+  user-select: none;
+}
+.versions-screen img {
+  width: 100%;
+  height: auto;
+}
+.versions-screen img + img {
+  display: none;
+}
+.versions-screen > div + div {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc((1 - var(--cut)) * 100%) 0 0);
+}
+.versions-line {
+  position: absolute;
+  inset: 0;
+  color: var(--grain);
+}
+.versions-line::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--cut) * 100%);
+  width: 4px;
+  margin-left: -2px;
+  background: currentColor;
+}
+.versions-line svg {
+  position: absolute;
+  top: 62%;
+  /* Whole, even at the very edge. */
+  left: clamp(32px, calc(var(--cut) * 100%), calc(100% - 32px));
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  padding: 14px;
+  background: currentColor;
+  box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.6);
+  stroke: #1c1206;
+  translate: -50% -50%;
+}
+.versions button {
+  justify-self: start;
+  min-height: 48px;
+  padding-inline: 0.7rem;
+  font-family: var(--face-mono);
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  opacity: calc(0.62 + 0.38 * var(--cut));
+}
+.versions button:last-child {
+  justify-self: end;
+  opacity: calc(1 - 0.38 * var(--cut));
+}
+@media (max-width: 899px) {
+  .case main > .case-redesign {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .versions {
+    width: min(76vw, 330px);
+    margin-inline: auto;
+  }
+  .versions-screen {
+    border-radius: 34px;
+  }
+  .versions-screen img {
+    display: none;
+  }
+  .versions-screen img + img {
+    display: block;
+  }
 }
 /* The way something takes through the code, one stone after another. */
 .case-how ol {

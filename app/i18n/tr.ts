@@ -56,6 +56,12 @@ const tr: Dictionary = {
     title: "Çalmayı deneyin",
     text: "Parmağınızı ya da fareyi tellerin üzerinde gezdirin veya bir akor seçin. Ses çıkar.",
   },
+  redesign: {
+    title: "Aynı kasa, dışı yeniden yapıldı",
+    text: "Contras ilk projelerimden biriydi. Aralık 2026’da tüm arayüzü bir cüzdan gibi yeniden yaptım: her hesap, markasının logosundan oluşan bir kart. İçeride hiçbir şey değişmiyor: aynı veriler, aynı şifreleme ve aynı ana parola.",
+    before: "Önce",
+    now: "Şimdi",
+  },
   cipher: {
     title: "Bir şey şifreleyin",
     text: "İstediğinizi yazın. Burada, tarayıcınızda şifrelenir ve bu sayfadan çıkmaz.",
@@ -148,7 +154,7 @@ const tr: Dictionary = {
       },
       result: {
         title: "En önemli yerde test edildi",
-        text: "Kriptografi kısmının Vitest ile kendi testleri var; ana akışlar da Playwright ile baştan sona test ediliyor.",
+        text: "Kriptografi kısmının ve cüzdanın Vitest ile kendi testleri var; giriş de Playwright ile baştan sona test ediliyor.",
       },
     },
     helen: {

@@ -56,6 +56,12 @@ const nl: Dictionary = {
     title: "Speel maar",
     text: "Ga met je vinger of muis over de snaren, of kies een akkoord. Je hoort het echt.",
   },
+  redesign: {
+    title: "Dezelfde kluis, vanbuiten vernieuwd",
+    text: "Contras was een van mijn eerste projecten. In december 2026 heb ik de hele interface opnieuw gemaakt als een portemonnee: elk account is een kaart die wordt gevormd door het logo van het merk. Vanbinnen verandert er niets: dezelfde gegevens, dezelfde versleuteling en hetzelfde hoofdwachtwoord.",
+    before: "Eerst",
+    now: "Nu",
+  },
   cipher: {
     title: "Versleutel iets",
     text: "Typ wat je wilt. Het wordt hier in je browser versleuteld en verlaat deze pagina niet.",
@@ -148,7 +154,7 @@ const nl: Dictionary = {
       },
       result: {
         title: "Getest waar het telt",
-        text: "Het cryptografische deel heeft eigen tests met Vitest, en de belangrijkste stappen worden van begin tot eind getest met Playwright.",
+        text: "Het cryptografische deel en de portemonnee hebben eigen tests met Vitest, en het inloggen wordt van begin tot eind getest met Playwright.",
       },
     },
     helen: {

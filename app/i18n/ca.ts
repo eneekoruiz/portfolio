@@ -56,6 +56,12 @@ const ca: Dictionary = {
     title: "Prova de tocar",
     text: "Passa el dit o el ratolí per les cordes, o tria un acord. Sona.",
   },
+  redesign: {
+    title: "La mateixa caixa forta, refeta per fora",
+    text: "Contras va ser un dels meus primers projectes. El desembre de 2026 en vaig refer tota la interfície com una cartera: cada compte és una targeta que es forma amb el logotip de la seva marca. Per dins no canvia res: les mateixes dades, el mateix xifratge i la mateixa contrasenya mestra.",
+    before: "Abans",
+    now: "Ara",
+  },
   cipher: {
     title: "Xifra alguna cosa",
     text: "Escriu el que vulguis. Es xifra aquí, al teu navegador, i no surt d’aquesta pàgina.",
@@ -148,7 +154,7 @@ const ca: Dictionary = {
       },
       result: {
         title: "Provat on més importa",
-        text: "La part criptogràfica té els seus propis tests amb Vitest, i els fluxos principals es proven de cap a cap amb Playwright.",
+        text: "La part criptogràfica i la cartera tenen els seus propis tests amb Vitest, i l’accés es prova de cap a cap amb Playwright.",
       },
     },
     helen: {

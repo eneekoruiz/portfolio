@@ -56,6 +56,8 @@ export interface Dictionary {
   };
   /** What every change to Recordatorios goes through, in its case study. */
   strings: { title: string; text: string };
+  /** Contras, before and after its redesign. */
+  redesign: Passage & { before: string; now: string };
   cipher: { title: string; text: string; label: string };
   checks: {
     title: string;

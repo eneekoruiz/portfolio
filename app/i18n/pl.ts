@@ -56,6 +56,12 @@ const pl: Dictionary = {
     title: "Zagraj",
     text: "Przesuń palcem lub myszą po strunach albo wybierz akord. Naprawdę gra.",
   },
+  redesign: {
+    title: "Ten sam sejf, przebudowany z zewnątrz",
+    text: "Contras to jeden z moich pierwszych projektów. W grudniu 2026 cały interfejs zmienił się w portfel: każde konto to karta, która powstaje z logo swojej marki. W środku nic się nie zmienia: te same dane, to samo szyfrowanie i to samo hasło główne.",
+    before: "Wcześniej",
+    now: "Teraz",
+  },
   cipher: {
     title: "Zaszyfruj coś",
     text: "Napisz, co chcesz. Tekst jest szyfrowany tutaj, w przeglądarce, i nie opuszcza tej strony.",
@@ -148,7 +154,7 @@ const pl: Dictionary = {
       },
       result: {
         title: "Przetestowany tam, gdzie to najważniejsze",
-        text: "Część kryptograficzna ma własne testy w Vitest, a główne ścieżki są sprawdzane od początku do końca w Playwright.",
+        text: "Część kryptograficzna i portfel mają własne testy w Vitest, a logowanie jest sprawdzane od początku do końca w Playwright.",
       },
     },
     helen: {

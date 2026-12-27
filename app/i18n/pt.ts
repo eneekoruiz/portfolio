@@ -56,6 +56,12 @@ const pt: Dictionary = {
     title: "Experimente tocar",
     text: "Passe o dedo ou o rato pelas cordas, ou escolha um acorde. Tem som.",
   },
+  redesign: {
+    title: "O mesmo cofre, refeito por fora",
+    text: "O Contras foi um dos meus primeiros projetos. Em dezembro de 2026 refiz toda a interface como uma carteira: cada conta é um cartão que se forma com o logótipo da sua marca. Por dentro nada muda: os mesmos dados, a mesma cifragem e a mesma palavra-passe mestra.",
+    before: "Antes",
+    now: "Agora",
+  },
   cipher: {
     title: "Cifre alguma coisa",
     text: "Escreva o que quiser. É cifrado aqui, no seu navegador, e não sai desta página.",
@@ -148,7 +154,7 @@ const pt: Dictionary = {
       },
       result: {
         title: "Testado onde mais importa",
-        text: "A parte criptográfica tem os seus próprios testes com Vitest, e os fluxos principais são testados de ponta a ponta com Playwright.",
+        text: "A parte criptográfica e a carteira têm os seus próprios testes com Vitest, e o acesso é testado de ponta a ponta com Playwright.",
       },
     },
     helen: {
