@@ -143,8 +143,8 @@ const sv: Dictionary = {
         text: "Med WebAuthn PRF låser enhetens passkey upp valvet utan att du skriver huvudlösenordet. Den skapar också koder för tvåstegsverifiering.",
       },
       result: {
-        title: "Testad där det betyder mest",
-        text: "Krypteringsdelen har egna tester med Vitest, och de viktigaste flödena testas från början till slut med Playwright.",
+        title: "Omdesignad som en plånbok",
+        text: "Efter ett tag, med mer erfarenhet, designade jag om den helt: Contras 2 liknar mer Apple Wallet, modernare och mer dynamisk, med varje konto som ett kort. Samma backend och valv som Contras; bara gränssnittet ändras. Prova på contras-2.vercel.app.",
       },
     },
     helen: {

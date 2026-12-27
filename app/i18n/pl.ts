@@ -143,8 +143,8 @@ const pl: Dictionary = {
         text: "Dzięki WebAuthn PRF klucz dostępu urządzenia odblokowuje sejf bez wpisywania hasła głównego. Generuje też kody weryfikacji dwuetapowej.",
       },
       result: {
-        title: "Przetestowany tam, gdzie to najważniejsze",
-        text: "Część kryptograficzna ma własne testy w Vitest, a główne ścieżki są sprawdzane od początku do końca w Playwright.",
+        title: "Przeprojektowany jak portfel",
+        text: "Po pewnym czasie, z większym doświadczeniem, przeprojektowałem go całkowicie: Contras 2 bardziej przypomina Apple Wallet, jest nowocześniejszy i bardziej dynamiczny, a każde konto to karta. Ten sam backend i sejf co Contras; zmienia się tylko interfejs. Wypróbuj na contras-2.vercel.app.",
       },
     },
     helen: {

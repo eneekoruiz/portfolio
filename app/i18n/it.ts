@@ -143,8 +143,8 @@ const it: Dictionary = {
         text: "Con WebAuthn PRF, la passkey del dispositivo sblocca la cassaforte senza digitare la password principale. Genera anche i codici di verifica in due passaggi.",
       },
       result: {
-        title: "Testato dove conta di più",
-        text: "La parte crittografica ha i propri test con Vitest e i flussi principali sono testati da capo a fondo con Playwright.",
+        title: "Ridisegnato come un portafoglio",
+        text: "Dopo un po' di tempo, con più esperienza, l'ho ridisegnato completamente: Contras 2 somiglia di più al portafoglio Apple, più moderno e dinamico, con ogni account come una carta. Stesso backend e stessa cassaforte di Contras; cambia solo l'interfaccia. Provalo su contras-2.vercel.app.",
       },
     },
     helen: {

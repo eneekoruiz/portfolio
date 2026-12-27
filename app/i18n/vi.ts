@@ -135,8 +135,8 @@ const vi: Dictionary = {
         text: "Nhờ WebAuthn PRF, passkey của thiết bị mở két mà không cần gõ mật khẩu chính. Ứng dụng cũng tạo mã xác minh hai bước.",
       },
       result: {
-        title: "Kiểm thử ở nơi quan trọng nhất",
-        text: "Phần mật mã có bộ kiểm thử riêng bằng Vitest, còn các luồng chính được kiểm thử từ đầu đến cuối bằng Playwright.",
+        title: "Thiết kế lại như một chiếc ví",
+        text: "Sau một thời gian, với nhiều kinh nghiệm hơn, tôi đã thiết kế lại hoàn toàn: Contras 2 giống Ví Apple hơn, hiện đại và năng động hơn, mỗi tài khoản như một thẻ. Cùng backend và két như Contras; chỉ giao diện thay đổi. Hãy thử tại contras-2.vercel.app.",
       },
     },
     helen: {

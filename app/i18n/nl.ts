@@ -143,8 +143,8 @@ const nl: Dictionary = {
         text: "Met WebAuthn PRF ontgrendelt de passkey van het apparaat de kluis zonder dat je het hoofdwachtwoord typt. Hij maakt ook de codes voor tweestapsverificatie.",
       },
       result: {
-        title: "Getest waar het telt",
-        text: "Het cryptografische deel heeft eigen tests met Vitest, en de belangrijkste stappen worden van begin tot eind getest met Playwright.",
+        title: "Opnieuw ontworpen als een portemonnee",
+        text: "Na een tijdje, met meer ervaring, heb ik het volledig opnieuw ontworpen: Contras 2 lijkt meer op Apple Wallet, moderner en dynamischer, met elk account als een kaart. Dezelfde backend en kluis als Contras; alleen de interface verandert. Probeer het op contras-2.vercel.app.",
       },
     },
     helen: {

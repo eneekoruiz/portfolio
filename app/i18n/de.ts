@@ -143,8 +143,8 @@ const de: Dictionary = {
         text: "Mit WebAuthn PRF entsperrt der Passkey des Geräts den Tresor, ohne dass man das Master-Passwort eintippt. Er erzeugt auch die Codes für die Zwei-Faktor-Anmeldung.",
       },
       result: {
-        title: "Getestet, wo es darauf ankommt",
-        text: "Der kryptografische Teil hat eigene Tests mit Vitest, und die wichtigsten Abläufe werden mit Playwright von Anfang bis Ende getestet.",
+        title: "Wie eine Wallet neu gestaltet",
+        text: "Nach einiger Zeit, mit mehr Erfahrung, habe ich es komplett neu gestaltet: Contras 2 wirkt mehr wie Apple Wallet, moderner und dynamischer, jedes Konto als Karte. Gleiches Backend und gleicher Tresor wie Contras; nur die Oberfläche ändert sich. Ausprobieren unter contras-2.vercel.app.",
       },
     },
     helen: {

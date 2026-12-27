@@ -143,8 +143,8 @@ const ko: Dictionary = {
         text: "WebAuthn PRF 덕분에 기기의 패스키가 마스터 비밀번호를 입력하지 않아도 보관함을 엽니다. 2단계 인증 코드도 만들어 줍니다.",
       },
       result: {
-        title: "가장 중요한 곳을 테스트",
-        text: "암호화 부분에는 Vitest로 만든 별도 테스트가 있고, 주요 흐름은 Playwright로 처음부터 끝까지 테스트합니다.",
+        title: "지갑처럼 다시 디자인",
+        text: "시간이 지나 경험이 쌓인 뒤 완전히 다시 디자인했습니다. Contras 2는 Apple 지갑에 더 가깝고, 더 현대적이고 역동적이며, 각 계정이 카드처럼 보입니다. Contras와 같은 백엔드와 보관함을 쓰고 인터페이스만 바뀝니다. contras-2.vercel.app에서 써 보세요.",
       },
     },
     helen: {

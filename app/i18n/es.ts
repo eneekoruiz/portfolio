@@ -143,8 +143,8 @@ const es: Dictionary = {
         text: "Con WebAuthn PRF, la passkey del dispositivo desbloquea la bóveda sin escribir la contraseña maestra. También genera los códigos de verificación en dos pasos.",
       },
       result: {
-        title: "Probado donde más importa",
-        text: "La parte criptográfica tiene sus propios tests con Vitest, y los flujos principales se prueban de punta a punta con Playwright.",
+        title: "Rediseñado como una cartera",
+        text: "Después de un tiempo, con más sabiduría, lo rediseñé por completo: Contras 2 se parece más a la cartera de Apple, más moderna y dinámica, con cada cuenta como una tarjeta. Mismo backend y misma bóveda que Contras; solo cambia la interfaz. Pruébalo en contras-2.vercel.app.",
       },
     },
     helen: {

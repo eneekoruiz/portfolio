@@ -143,8 +143,8 @@ const tr: Dictionary = {
         text: "WebAuthn PRF sayesinde cihazın geçiş anahtarı, ana parola yazılmadan kasayı açar. İki adımlı doğrulama kodlarını da üretir.",
       },
       result: {
-        title: "En önemli yerde test edildi",
-        text: "Kriptografi kısmının Vitest ile kendi testleri var; ana akışlar da Playwright ile baştan sona test ediliyor.",
+        title: "Cüzdan gibi yeniden tasarlandı",
+        text: "Bir süre sonra, daha fazla deneyimle onu tamamen yeniden tasarladım: Contras 2, Apple Cüzdan'a daha çok benziyor, daha modern ve dinamik, her hesap bir kart gibi. Contras ile aynı arka uç ve kasa; yalnızca arayüz değişiyor. contras-2.vercel.app adresinde deneyin.",
       },
     },
     helen: {

@@ -143,8 +143,8 @@ const en: Dictionary = {
         text: "With WebAuthn PRF, the device’s passkey unlocks the vault without typing the master password. It also generates two-step verification codes.",
       },
       result: {
-        title: "Tested where it matters most",
-        text: "The crypto layer has its own Vitest tests, and the main flows are tested end to end with Playwright.",
+        title: "Redesigned like a wallet",
+        text: "After a while, with more experience, I redesigned it completely: Contras 2 feels closer to Apple Wallet, more modern and dynamic, with every account as a card. Same backend and vault as Contras; only the interface changes. Try it at contras-2.vercel.app.",
       },
     },
     helen: {

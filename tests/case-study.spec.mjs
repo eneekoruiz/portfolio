@@ -49,7 +49,7 @@ test("the next case study arrives with its own colour and from its top", async (
   await next.click();
   await expect(page).toHaveURL(/\/work\/passwordmanager$/);
   await expect(page.locator(".journey")).toHaveCount(0);
-  await expect(page.locator("h1")).toHaveText("Contras");
+  await expect(page.locator("h1")).toHaveText("Contras 2");
   await expect(page.locator("h1")).toBeInViewport();
   expect(await page.evaluate(() => scrollY)).toBeLessThan(5);
 });

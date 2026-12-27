@@ -143,8 +143,8 @@ const pt: Dictionary = {
         text: "Com WebAuthn PRF, a passkey do dispositivo desbloqueia o cofre sem escrever a palavra-passe mestra. Também gera os códigos de verificação em dois passos.",
       },
       result: {
-        title: "Testado onde mais importa",
-        text: "A parte criptográfica tem os seus próprios testes com Vitest, e os fluxos principais são testados de ponta a ponta com Playwright.",
+        title: "Redesenhado como uma carteira",
+        text: "Depois de algum tempo, com mais sabedoria, redesenhei-o por completo: o Contras 2 parece-se mais com a carteira da Apple, mais moderna e dinâmica, com cada conta como um cartão. Mesmo backend e mesmo cofre que o Contras; só muda a interface. Experimenta em contras-2.vercel.app.",
       },
     },
     helen: {

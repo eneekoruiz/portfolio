@@ -144,8 +144,8 @@ const eu: Dictionary = {
         text: "WebAuthn PRFri esker, gailuaren passkey-ak kutxa irekitzen du pasahitz nagusia idatzi gabe. Bi urratseko egiaztapen-kodeak ere sortzen ditu.",
       },
       result: {
-        title: "Gehien axola duen lekuan probatuta",
-        text: "Atal kriptografikoak bere testak ditu Vitest-ekin, eta fluxu nagusiak muturretik muturrera probatzen dira Playwright-ekin.",
+        title: "Zorro baten moduan birdiseinatuta",
+        text: "Denbora baten ondoren, jakinduria gehiagorekin, osorik birdiseinatu nuen: Contras 2 Apple-ren zorroaren antzekoagoa da, modernoagoa eta dinamikoagoa, kontu bakoitza txartel bat dela. Backend eta kutxa berak Contras-ekin; interfazea bakarrik aldatzen da. Probatu contras-2.vercel.app helbidean.",
       },
     },
     helen: {

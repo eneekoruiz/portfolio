@@ -143,8 +143,8 @@ const fr: Dictionary = {
         text: "Avec WebAuthn PRF, la passkey de l’appareil déverrouille le coffre sans saisir le mot de passe maître. Il génère aussi les codes de validation en deux étapes.",
       },
       result: {
-        title: "Testé là où ça compte",
-        text: "La partie cryptographique a ses propres tests avec Vitest, et les parcours principaux sont testés de bout en bout avec Playwright.",
+        title: "Repensé comme un portefeuille",
+        text: "Après quelque temps, avec plus d'expérience, je l'ai entièrement repensé : Contras 2 ressemble davantage au portefeuille Apple, plus moderne et dynamique, chaque compte comme une carte. Même backend et même coffre que Contras ; seule l'interface change. Essayez-le sur contras-2.vercel.app.",
       },
     },
     helen: {

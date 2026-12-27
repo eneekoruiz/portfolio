@@ -143,8 +143,8 @@ const gl: Dictionary = {
         text: "Con WebAuthn PRF, a passkey do dispositivo desbloquea a caixa forte sen escribir o contrasinal mestre. Tamén xera os códigos de verificación en dous pasos.",
       },
       result: {
-        title: "Probado onde máis importa",
-        text: "A parte criptográfica ten as súas propias probas con Vitest, e os fluxos principais próbanse de punta a punta con Playwright.",
+        title: "Redeseñado como unha carteira",
+        text: "Despois dun tempo, con máis sabedoría, redeseñeino por completo: Contras 2 parécese máis á carteira de Apple, máis moderna e dinámica, con cada conta como unha tarxeta. Mesmo backend e mesma caixa ca Contras; só cambia a interface. Próbao en contras-2.vercel.app.",
       },
     },
     helen: {

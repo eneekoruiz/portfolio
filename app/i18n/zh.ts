@@ -134,8 +134,8 @@ const zh: Dictionary = {
         text: "借助 WebAuthn PRF，设备的通行密钥无需输入主密码就能解锁保险库。它还能生成两步验证码。",
       },
       result: {
-        title: "在最关键的地方做了测试",
-        text: "加密部分有自己的 Vitest 测试，主要流程用 Playwright 做端到端测试。",
+        title: "像钱包一样重新设计",
+        text: "过了一段时间，经验更多之后，我把它彻底重新设计了：Contras 2 更像 Apple 钱包，更现代、更动态，每个账户都是一张卡片。与 Contras 相同的后端和保险库；只是界面变了。在 contras-2.vercel.app 试试。",
       },
     },
     helen: {

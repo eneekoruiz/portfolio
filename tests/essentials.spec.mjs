@@ -190,7 +190,7 @@ test("the reel goes from project to project", async ({ page }) => {
   await expect(back).toBeDisabled();
   await expect(now).toHaveAccessibleName("Recordatorios Élite");
   await next.click();
-  await expect(now).toHaveAccessibleName("Contras");
+  await expect(now).toHaveAccessibleName("Contras 2");
   await back.click();
   await expect(now).toHaveAccessibleName("Recordatorios Élite");
 });
@@ -201,7 +201,7 @@ test("arrow keys move the projects reel", async ({ page, isMobile }) => {
   await look(page, "#work .project-reel");
   const now = page.locator('.project-pager [aria-current="true"]');
   await page.keyboard.press("ArrowRight");
-  await expect(now).toHaveAccessibleName("Contras");
+  await expect(now).toHaveAccessibleName("Contras 2");
   await page.keyboard.press("ArrowLeft");
   await expect(now).toHaveAccessibleName("Recordatorios Élite");
 });
