@@ -56,6 +56,12 @@ const gl: Dictionary = {
     title: "Proba a tocar",
     text: "Pasa o dedo ou o rato polas cordas, ou escolle un acorde. Soa.",
   },
+  redesign: {
+    title: "A mesma caixa forte, refeita por fóra",
+    text: "Contras foi un dos meus primeiros proxectos. En decembro de 2026 refixen a interface enteira como unha carteira: cada conta é unha tarxeta que se forma co logotipo da súa marca. Por dentro non cambia nada: os mesmos datos, o mesmo cifrado e o mesmo contrasinal mestre.",
+    before: "Antes",
+    now: "Agora",
+  },
   cipher: {
     title: "Cifra algo",
     text: "Escribe o que queiras. Cífrase aquí, no teu navegador, e non sae desta páxina.",
@@ -148,7 +154,7 @@ const gl: Dictionary = {
       },
       result: {
         title: "Probado onde máis importa",
-        text: "A parte criptográfica ten as súas propias probas con Vitest, e os fluxos principais próbanse de punta a punta con Playwright.",
+        text: "A parte criptográfica e a carteira teñen as súas propias probas con Vitest, e o acceso próbase de punta a punta con Playwright.",
       },
     },
     helen: {

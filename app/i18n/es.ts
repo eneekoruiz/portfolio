@@ -56,6 +56,12 @@ const es: Dictionary = {
     title: "Prueba a tocar",
     text: "Pasa el dedo o el ratón por las cuerdas, o elige un acorde. Suena.",
   },
+  redesign: {
+    title: "La misma bóveda, rehecha por fuera",
+    text: "Contras fue uno de mis primeros proyectos. En diciembre de 2026 rehíce la interfaz entera como una cartera: cada cuenta es una tarjeta que se forma con el logotipo de su marca. Por dentro no cambia nada: mismos datos, mismo cifrado y misma contraseña maestra.",
+    before: "Antes",
+    now: "Ahora",
+  },
   cipher: {
     title: "Cifra algo",
     text: "Escribe lo que quieras. Se cifra aquí, en tu navegador, y no sale de esta página.",
@@ -148,7 +154,7 @@ const es: Dictionary = {
       },
       result: {
         title: "Probado donde más importa",
-        text: "La parte criptográfica tiene sus propios tests con Vitest, y los flujos principales se prueban de punta a punta con Playwright.",
+        text: "La parte criptográfica y la cartera tienen sus propios tests con Vitest, y el acceso se prueba de punta a punta con Playwright.",
       },
     },
     helen: {

@@ -16,11 +16,18 @@ import { SNIPPETS } from "../../data/snippets";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { plainClick } from "../../lib/plain-click";
 
+type Pieces = Partial<Record<ProjectId, ComponentType>>;
+
 /** What only one project has to show. Its code comes with its page alone. */
-const OWN: Partial<Record<ProjectId, ComponentType>> = {
+const OWN: Pieces = {
   recordatorios: dynamic(() => import("../../components/showcase/Checks").then((own) => own.Checks)),
   passwordmanager: dynamic(() => import("../../components/showcase/Cipher").then((own) => own.Cipher)),
   tabs: dynamic(() => import("../../components/showcase/Strings").then((own) => own.Strings)),
+};
+
+/** Why there is a second version, before how it works. */
+const SECOND: Pieces = {
+  passwordmanager: dynamic(() => import("../../components/showcase/Redesign").then((own) => own.Redesign)),
 };
 
 /** The way on: the next case study, waiting on its own sand. */
@@ -64,6 +71,7 @@ export function CaseStudy({ id }: { id: ProjectId }) {
   const { flow, file, kind, repo, stack, tone } = PROJECTS[id];
   const { problem, how, detail, result } = t.cases[id];
   const Own = OWN[id];
+  const Second = SECOND[id];
   const back = (event: MouseEvent) => {
     if (!plainClick(event)) return;
     event.preventDefault();
@@ -86,6 +94,8 @@ export function CaseStudy({ id }: { id: ProjectId }) {
           <h2>{t.projects.problem}</h2>
           <p>{problem}</p>
         </section>
+
+        {Second && <Second />}
 
         <section className="case-how">
           <div>

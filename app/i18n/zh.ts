@@ -56,6 +56,12 @@ const zh: Dictionary = {
     title: "弹一下试试",
     text: "用手指或鼠标划过琴弦，或选一个和弦。会发出声音。",
   },
+  redesign: {
+    title: "同一个保险库，换了全新外观",
+    text: "Contras 是我最早的项目之一。2026 年 12 月，我把整个界面重做成了卡包：每个账户都是一张卡片，由品牌标志勾勒而成。内部没有任何变化：同样的数据、同样的加密、同样的主密码。",
+    before: "以前",
+    now: "现在",
+  },
   cipher: {
     title: "加密点什么",
     text: "随便输入什么。内容就在你的浏览器里加密，不会离开此页面。",
@@ -139,7 +145,7 @@ const zh: Dictionary = {
       },
       result: {
         title: "在最关键的地方做了测试",
-        text: "加密部分有自己的 Vitest 测试，主要流程用 Playwright 做端到端测试。",
+        text: "加密部分和卡包都有自己的 Vitest 测试，登录流程用 Playwright 做端到端测试。",
       },
     },
     helen: {

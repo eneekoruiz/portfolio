@@ -56,6 +56,12 @@ const sv: Dictionary = {
     title: "Prova att spela",
     text: "Dra fingret eller musen över strängarna, eller välj ett ackord. Det låter.",
   },
+  redesign: {
+    title: "Samma valv, ombyggt på utsidan",
+    text: "Contras var ett av mina första projekt. I december 2026 gjorde jag om hela gränssnittet till en plånbok: varje konto är ett kort som formas av varumärkets logotyp. Inuti ändras ingenting: samma data, samma kryptering och samma huvudlösenord.",
+    before: "Förr",
+    now: "Nu",
+  },
   cipher: {
     title: "Kryptera något",
     text: "Skriv vad du vill. Det krypteras här i din webbläsare och lämnar aldrig sidan.",
@@ -148,7 +154,7 @@ const sv: Dictionary = {
       },
       result: {
         title: "Testad där det betyder mest",
-        text: "Krypteringsdelen har egna tester med Vitest, och de viktigaste flödena testas från början till slut med Playwright.",
+        text: "Krypteringsdelen och plånboken har egna tester med Vitest, och inloggningen testas från början till slut med Playwright.",
       },
     },
     helen: {

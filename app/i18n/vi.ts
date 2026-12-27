@@ -56,6 +56,12 @@ const vi: Dictionary = {
     title: "Thử gảy đàn",
     text: "Lướt ngón tay hoặc chuột qua dây đàn, hoặc chọn một hợp âm. Có âm thanh thật.",
   },
+  redesign: {
+    title: "Vẫn chiếc két ấy, làm mới bên ngoài",
+    text: "Contras là một trong những dự án đầu tiên của tôi. Tháng 12 năm 2026, tôi làm lại toàn bộ giao diện thành một chiếc ví: mỗi tài khoản là một tấm thẻ được tạo nên từ logo của thương hiệu. Bên trong không có gì thay đổi: vẫn dữ liệu đó, vẫn cách mã hóa đó và vẫn mật khẩu chính đó.",
+    before: "Trước",
+    now: "Bây giờ",
+  },
   cipher: {
     title: "Mã hóa thử gì đó",
     text: "Viết bất cứ điều gì. Nội dung được mã hóa ngay trong trình duyệt và không rời khỏi trang này.",
@@ -140,7 +146,7 @@ const vi: Dictionary = {
       },
       result: {
         title: "Kiểm thử ở nơi quan trọng nhất",
-        text: "Phần mật mã có bộ kiểm thử riêng bằng Vitest, còn các luồng chính được kiểm thử từ đầu đến cuối bằng Playwright.",
+        text: "Phần mật mã và chiếc ví đều có bộ kiểm thử riêng bằng Vitest, còn việc đăng nhập được kiểm thử từ đầu đến cuối bằng Playwright.",
       },
     },
     helen: {
