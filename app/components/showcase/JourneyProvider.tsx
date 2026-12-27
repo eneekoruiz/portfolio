@@ -26,6 +26,8 @@ interface Shot {
   words: DOMRect[];
   stage: DOMRect | null;
   scene: string | null;
+  /** How open its laptop is. */
+  hinge: string | null;
 }
 
 interface Trip {
@@ -72,12 +74,16 @@ const boxes = (within: Element) =>
 
 function shoot(card: HTMLElement): Shot {
   const stage = card.querySelector<HTMLElement>(".stage");
-  const scene = card.querySelector<HTMLElement>(".stage-scene");
+  const pose = (part: string) => {
+    const el = card.querySelector<HTMLElement>(part);
+    return el ? getComputedStyle(el).transform : null;
+  };
   return {
     card: card.getBoundingClientRect(),
     words: boxes(card),
     stage: stage && stage.offsetWidth ? stage.getBoundingClientRect() : null,
-    scene: scene ? getComputedStyle(scene).transform : null,
+    scene: pose(".stage-scene"),
+    hinge: pose(".laptop-base"),
   };
 }
 
@@ -144,9 +150,13 @@ function fly(shell: HTMLElement, shot: Shot): Animation[] {
       },
       pose,
     );
-    const scene = holder.querySelector<HTMLElement>(".stage-scene");
-    if (scene && shot.scene)
-      run(scene, { transform: shot.scene }, { transform: getComputedStyle(scene).transform });
+    for (const [part, was] of [
+      [".stage-scene", shot.scene],
+      [".laptop-base", shot.hinge],
+    ] as const) {
+      const el = holder.querySelector<HTMLElement>(part);
+      if (el && was) run(el, { transform: was }, { transform: getComputedStyle(el).transform });
+    }
   }
 
   shell.querySelectorAll<HTMLElement>("[data-enter]").forEach((el, i) => {

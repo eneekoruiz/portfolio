@@ -112,6 +112,10 @@ const es: Dictionary = {
     fallback: "Puedes abrir el currículum en una pestaña nueva con el botón de arriba.",
   },
   lost: { title: "Esta página se ha salido del mapa.", home: "Volver al inicio" },
+  names: {
+    nutricion: "Web para nutricionista",
+    disenadora: "Portfolio para diseñadora gráfica",
+  },
   cases: {
     recordatorios: {
       line: "La app con la que organizo mi día, con o sin conexión",
@@ -250,7 +254,7 @@ const es: Dictionary = {
       },
     },
     nutricion: {
-      line: "Web de una nutricionista, con panel y pagos con Stripe",
+      line: "Con un panel para editarla ella misma y pagos con Stripe",
       problem:
         "Una nutricionista quería captar clientes desde su web, vender sus planes en línea y cambiar textos, servicios y testimonios sin pedírselo a nadie.",
       how: {
@@ -301,7 +305,7 @@ const es: Dictionary = {
       },
     },
     disenadora: {
-      line: "Portfolio visual de una diseñadora gráfica",
+      line: "Su trabajo es lo primero que se ve, con una sección por disciplina",
       problem:
         "Una diseñadora gráfica necesitaba un portfolio donde su trabajo fuera lo primero: branding, packaging, editorial, fotografía, merchandising e ilustración.",
       how: {

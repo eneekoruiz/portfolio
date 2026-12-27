@@ -112,6 +112,10 @@ const pt: Dictionary = {
     fallback: "Use o botão acima para abrir o currículo num novo separador.",
   },
   lost: { title: "Esta página saiu do mapa.", home: "Voltar ao início" },
+  names: {
+    nutricion: "Site para nutricionista",
+    disenadora: "Portfólio para designer gráfica",
+  },
   cases: {
     recordatorios: {
       line: "A app com que organizo o meu dia, com ou sem ligação",
@@ -250,7 +254,7 @@ const pt: Dictionary = {
       },
     },
     nutricion: {
-      line: "O site de uma nutricionista, com painel de administração e pagamentos Stripe",
+      line: "Com um painel para ela própria o editar e pagamentos com Stripe",
       problem:
         "Uma nutricionista queria que o seu site lhe trouxesse clientes, vendesse os seus planos online e lhe permitisse mudar textos, serviços e testemunhos sem pedir a ninguém.",
       how: {
@@ -301,7 +305,7 @@ const pt: Dictionary = {
       },
     },
     disenadora: {
-      line: "O portfólio visual de uma designer gráfica",
+      line: "O trabalho dela é a primeira coisa que se vê, com uma secção por disciplina",
       problem:
         "Uma designer gráfica precisava de um portfólio onde o seu trabalho viesse primeiro: branding, packaging, editorial, fotografia, merchandising e ilustração.",
       how: {

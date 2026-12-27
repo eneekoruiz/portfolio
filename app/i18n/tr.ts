@@ -112,6 +112,10 @@ const tr: Dictionary = {
     fallback: "Özgeçmişi yeni sekmede açmak için yukarıdaki düğmeyi kullanın.",
   },
   lost: { title: "Bu sayfa haritanın dışına çıkmış.", home: "Ana sayfaya dön" },
+  names: {
+    nutricion: "Diyetisyen web sitesi",
+    disenadora: "Grafik tasarımcı portfolyosu",
+  },
   cases: {
     recordatorios: {
       line: "Günümü planladığım uygulama, internet olsa da olmasa da",
@@ -250,7 +254,7 @@ const tr: Dictionary = {
       },
     },
     nutricion: {
-      line: "Yönetim paneli ve Stripe ödemeleriyle bir diyetisyenin web sitesi",
+      line: "Kendisinin düzenlediği bir panel ve Stripe ödemeleriyle",
       problem:
         "Bir diyetisyen, sitesinin ona danışan getirmesini, planlarını online satmasını ve kimseye sormadan metinleri, hizmetleri ve yorumları değiştirebilmesini istiyordu.",
       how: {
@@ -301,7 +305,7 @@ const tr: Dictionary = {
       },
     },
     disenadora: {
-      line: "Bir grafik tasarımcının görsel portfolyosu",
+      line: "Önce işleri görünür, her disiplinin kendi bölümü var",
       problem:
         "Bir grafik tasarımcının, işinin ön planda olduğu bir portfolyoya ihtiyacı vardı: marka kimliği, ambalaj, editoryal, fotoğraf, ürün ve illüstrasyon.",
       how: {

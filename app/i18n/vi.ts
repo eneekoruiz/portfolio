@@ -104,6 +104,10 @@ const vi: Dictionary = {
     title: "Chơi với cát", word: "Viết lên cát", write: "Viết", wind: "Gió", hint: "Kéo để rạch rãnh, chạm để tạo gợn sóng" },
   cv: { unavailable: "Không thể hiển thị CV", fallback: "Dùng nút phía trên để mở CV trong thẻ mới." },
   lost: { title: "Không tìm thấy trang này.", home: "Về trang chủ" },
+  names: {
+    nutricion: "Website cho chuyên gia dinh dưỡng",
+    disenadora: "Portfolio cho nhà thiết kế đồ họa",
+  },
   cases: {
     recordatorios: {
       line: "Ứng dụng tôi dùng để sắp xếp mỗi ngày, có mạng hay không",
@@ -242,7 +246,7 @@ const vi: Dictionary = {
       },
     },
     nutricion: {
-      line: "Website của một chuyên gia dinh dưỡng, có bảng quản trị và thanh toán Stripe",
+      line: "Có bảng quản trị để tự chỉnh sửa và thanh toán qua Stripe",
       problem:
         "Một chuyên gia dinh dưỡng muốn website mang khách đến, bán các gói của cô trực tuyến và cho cô tự sửa nội dung, dịch vụ và đánh giá mà không phải nhờ ai.",
       how: {
@@ -293,7 +297,7 @@ const vi: Dictionary = {
       },
     },
     disenadora: {
-      line: "Portfolio hình ảnh của một nhà thiết kế đồ họa",
+      line: "Tác phẩm của cô ấy hiện ra đầu tiên, mỗi lĩnh vực một phần riêng",
       problem:
         "Một nhà thiết kế đồ họa cần một portfolio đặt tác phẩm lên hàng đầu: nhận diện thương hiệu, bao bì, dàn trang, nhiếp ảnh, merchandise và minh họa.",
       how: {

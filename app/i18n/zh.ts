@@ -104,6 +104,10 @@ const zh: Dictionary = {
     title: "玩一玩沙子", word: "在沙上写字", write: "书写", wind: "起风", hint: "拖动划出沟痕，轻点泛起涟漪" },
   cv: { unavailable: "无法显示简历", fallback: "请使用上方按钮在新标签页中打开简历。" },
   lost: { title: "这个页面迷路了。", home: "返回首页" },
+  names: {
+    nutricion: "营养师网站",
+    disenadora: "平面设计师作品集",
+  },
   cases: {
     recordatorios: {
       line: "我用来安排每一天的应用，联网或离线都能用",
@@ -234,7 +238,7 @@ const zh: Dictionary = {
       },
     },
     nutricion: {
-      line: "营养师的网站，带管理后台和 Stripe 支付",
+      line: "自带管理后台，可自行编辑，并支持 Stripe 支付",
       problem:
         "一位营养师希望网站能为她带来客户、在线销售她的方案，并且能自己修改文案、服务和评价，而不必求人。",
       how: {
@@ -278,7 +282,7 @@ const zh: Dictionary = {
       result: { title: "团队自己发布", text: "内容从 Sanity 发布，无需写代码，也无需重新部署。" },
     },
     disenadora: {
-      line: "平面设计师的视觉作品集",
+      line: "作品优先，每个领域都有自己的版块",
       problem: "一位平面设计师需要一个以作品为先的作品集：品牌、包装、编辑设计、摄影、周边和插画。",
       how: {
         title: "每个领域一个板块",

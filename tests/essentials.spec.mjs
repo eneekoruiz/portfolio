@@ -9,13 +9,13 @@ import { test, expect } from "@playwright/test";
 const REEL = ["recordatorios", "passwordmanager", "helen", "regla", "who-are-ya-backend", "tabs", "rides24ofiziala"];
 const PICTURED = REEL.slice(0, 6);
 
-// Client work opens from Experience, with its real name and its published site.
+// Client work opens from Experience, with the name of the business (or what it is, when that would be a person's name) and its published site.
 const CLIENTS = {
   salon: ["AGL Beauty Salon", "https://agpeluqueria.vercel.app"],
-  nutricion: ["Alba Rogado", "https://albarogado.vercel.app"],
+  nutricion: ["Web para nutricionista", "https://albarogado.vercel.app"],
   deportista: ["Mugituzfit", "https://mugituzfit.vercel.app"],
   eventos: ["RAK$ CLUB", "https://revista-omega.vercel.app"],
-  disenadora: ["Nayla Aguado", "https://portfolio-nayla-one.vercel.app"],
+  disenadora: ["Portfolio para diseñadora gráfica", "https://portfolio-nayla-one.vercel.app"],
 };
 
 async function home(page) {

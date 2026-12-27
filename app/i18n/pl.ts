@@ -112,6 +112,10 @@ const pl: Dictionary = {
     fallback: "Użyj przycisku powyżej, aby otworzyć CV w nowej karcie.",
   },
   lost: { title: "Ta strona zgubiła drogę.", home: "Wróć na stronę główną" },
+  names: {
+    nutricion: "Strona dla dietetyczki",
+    disenadora: "Portfolio dla graficzki",
+  },
   cases: {
     recordatorios: {
       line: "Aplikacja, którą organizuję swój dzień, online i offline",
@@ -250,7 +254,7 @@ const pl: Dictionary = {
       },
     },
     nutricion: {
-      line: "Strona dietetyczki z panelem administracyjnym i płatnościami Stripe",
+      line: "Z panelem, w którym sama ją edytuje, i płatnościami Stripe",
       problem:
         "Dietetyczka chciała, żeby strona przyprowadzała jej klientów, sprzedawała jej plany online i pozwalała zmieniać teksty, usługi i opinie bez proszenia kogokolwiek.",
       how: {
@@ -301,7 +305,7 @@ const pl: Dictionary = {
       },
     },
     disenadora: {
-      line: "Wizualne portfolio graficzki",
+      line: "Najpierw widać jej prace, z osobną sekcją dla każdej dziedziny",
       problem:
         "Graficzka potrzebowała portfolio, w którym jej praca jest na pierwszym miejscu: branding, opakowania, edytorstwo, fotografia, merch i ilustracja.",
       how: {

@@ -400,6 +400,7 @@
   box-shadow: 0 0 46px rgb(0 0 0 / 0.42);
 }
 .panel-spine {
+  --room: clamp(400px, 64svh - 40px, 580px);
   position: absolute;
   z-index: 3;
   inset-block: 0;
@@ -436,9 +437,14 @@
   font-size: 1.75rem;
   line-height: 1;
 }
+/* These are read downwards standing up, not lying on their side. */
+:is(:lang(ja), :lang(zh), :lang(ko)) .panel-spine [data-told] {
+  rotate: none;
+}
 .panel-spine [data-face="serif"] {
   font-family: var(--face-serif);
-  font-size: 2.1rem;
+  /* On one line, whatever its length. */
+  font-size: min(2.1rem, calc(var(--room) / (var(--long) * var(--glyph))));
   font-style: italic;
 }
 .panel-spine [data-face="stone"] {
@@ -450,6 +456,8 @@
   height: 100%;
 }
 .panel-text {
+  --room: 100cqi;
+  container-type: inline-size;
   position: relative;
   z-index: 2;
   display: flex;
@@ -516,6 +524,10 @@
     inset-inline: 0;
     width: auto;
     height: var(--spine);
+    container-type: inline-size;
+  }
+  .panel-spine span {
+    --room: calc(100cqi - 3rem);
   }
   .panel-spine button {
     padding-inline: 1.5rem;
@@ -540,6 +552,10 @@
     width: min(58%, 260px);
     margin: 1.7rem auto 0;
     translate: none;
+  }
+  .panel .stage[data-lead="laptop"] {
+    width: 104%;
+    margin-inline-start: 7%;
   }
   .panel .stage-scene {
     transform: rotateX(9deg) rotateY(-12deg);
@@ -1016,6 +1032,9 @@
   margin-inline: auto;
   padding: clamp(4rem, 14svh, 9rem) clamp(1.25rem, 3.4vw, 3rem);
 }
+.case main > section:is(.case-checks, .case-result) {
+  padding-block: clamp(3rem, 9svh, 5.5rem);
+}
 .case h2 {
   font-family: var(--face-serif);
   font-size: clamp(2.3rem, 4.6vw, 4.2rem);
@@ -1151,7 +1170,8 @@
 }
 /* What a change goes through: an hourglass, and the checks it times. */
 .case main > .case-checks {
-  --tall: clamp(420px, 64svh, 660px);
+  /* No taller than what it times. */
+  --tall: clamp(380px, 54svh, 520px);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -1262,13 +1282,24 @@
 }
 @media (max-width: 899px) {
   .case main > .case-checks {
-    --tall: clamp(330px, 50svh, 560px);
+    /* As tall as it can be and still leave the longest name its place. */
+    --tall: clamp(300px, min(46svh, 94vw), 560px);
     grid-template: "title title" auto "list glass" auto / minmax(0, 1fr) calc(var(--tall) * 0.47);
-    gap: 2rem clamp(1rem, 5vw, 4rem);
+    gap: 2rem clamp(0.75rem, 4vw, 4rem);
   }
   .case-checks ol {
     align-self: center;
     margin: 0;
+  }
+  .case-checks li {
+    grid-template-columns: 1.6rem 1fr;
+    column-gap: 0.8rem;
+  }
+  .case-checks strong {
+    font-size: 1.12rem;
+  }
+  .case-checks span {
+    font-size: 1rem;
   }
 }
 .case-result {
@@ -1281,7 +1312,8 @@
 }
 /* What it is made of: a rung of the helix next to each name. */
 .helix {
-  --row: 46px;
+  /* The more names, the closer together: it never takes a screen of its own. */
+  --row: clamp(33px, calc(500px / var(--names)), 44px);
   display: grid;
   grid-template-columns: clamp(170px, 19vw, 270px) minmax(0, 1fr);
   gap: clamp(1rem, 3vw, 3rem);
@@ -1429,6 +1461,7 @@
 }
 .case-next {
   --size: clamp(3.4rem, 9.6vw, 9.5rem);
+  --room: 52vw;
   position: relative;
   display: flex;
   min-height: min(74svh, 640px);
@@ -1487,6 +1520,7 @@
     flex-direction: column;
     align-items: stretch;
     --size: clamp(3.2rem, 16vw, 7rem);
+    --room: calc(100vw - 2.5rem);
   }
   .case-next-text {
     max-width: 100%;
@@ -1498,8 +1532,12 @@
     margin: 2.2rem auto 0;
     translate: none;
   }
-  .case-next .stage[data-code] {
-    width: min(88%, 520px);
+  .case-next .stage[data-lead="tablet"] {
+    width: min(74%, 380px);
+  }
+  .case-next .stage[data-lead="laptop"] {
+    width: min(104%, 620px);
+    margin-inline-start: 8%;
   }
 }
 

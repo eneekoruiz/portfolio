@@ -112,6 +112,10 @@ const en: Dictionary = {
     fallback: "Use the button above to open the résumé in a new tab.",
   },
   lost: { title: "This page has wandered off the map.", home: "Back to home" },
+  names: {
+    nutricion: "Nutritionist website",
+    disenadora: "Graphic designer portfolio",
+  },
   cases: {
     recordatorios: {
       line: "The app I run my day with, online or off",
@@ -250,7 +254,7 @@ const en: Dictionary = {
       },
     },
     nutricion: {
-      line: "A nutritionist’s website, with admin panel and Stripe payments",
+      line: "With an admin panel she runs herself and Stripe payments",
       problem:
         "A nutritionist wanted her website to bring in clients, sell her plans online and let her change copy, services and testimonials without asking anyone.",
       how: {
@@ -301,7 +305,7 @@ const en: Dictionary = {
       },
     },
     disenadora: {
-      line: "A graphic designer’s visual portfolio",
+      line: "Her work comes first, with a section for each discipline",
       problem:
         "A graphic designer needed a portfolio where her work comes first: branding, packaging, editorial, photography, merchandise and illustration.",
       how: {

@@ -112,6 +112,10 @@ const sv: Dictionary = {
     fallback: "Använd knappen ovan för att öppna CV:t i en ny flik.",
   },
   lost: { title: "Den här sidan har gått vilse.", home: "Till startsidan" },
+  names: {
+    nutricion: "Webbplats för dietist",
+    disenadora: "Portfolio för grafisk formgivare",
+  },
   cases: {
     recordatorios: {
       line: "Appen som jag planerar min dag med, online eller offline",
@@ -250,7 +254,7 @@ const sv: Dictionary = {
       },
     },
     nutricion: {
-      line: "En dietists webbplats, med adminpanel och betalningar via Stripe",
+      line: "Med en adminpanel som hon sköter själv och betalningar via Stripe",
       problem:
         "En dietist ville att webbplatsen skulle ge henne kunder, sälja hennes upplägg online och låta henne ändra texter, tjänster och omdömen utan att fråga någon.",
       how: {
@@ -301,7 +305,7 @@ const sv: Dictionary = {
       },
     },
     disenadora: {
-      line: "En grafisk formgivares visuella portfolio",
+      line: "Hennes arbete kommer först, med en sektion per disciplin",
       problem:
         "En grafisk formgivare behövde en portfolio där hennes arbete kommer först: varumärken, förpackningar, redaktionellt, foto, merch och illustration.",
       how: {
