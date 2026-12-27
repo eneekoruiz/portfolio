@@ -112,6 +112,10 @@ const fr: Dictionary = {
     fallback: "Utilisez le bouton ci-dessus pour ouvrir le CV dans un nouvel onglet.",
   },
   lost: { title: "Cette page s’est égarée.", home: "Retour à l’accueil" },
+  names: {
+    nutricion: "Site pour nutritionniste",
+    disenadora: "Portfolio pour graphiste",
+  },
   cases: {
     recordatorios: {
       line: "L’appli avec laquelle j’organise mes journées, avec ou sans connexion",
@@ -250,7 +254,7 @@ const fr: Dictionary = {
       },
     },
     nutricion: {
-      line: "Le site d’une nutritionniste, avec panneau d’administration et paiements Stripe",
+      line: "Avec un panneau pour le modifier elle-même et des paiements Stripe",
       problem:
         "Une nutritionniste voulait que son site lui amène des clients, vende ses programmes en ligne et lui permette de modifier textes, services et témoignages sans rien demander à personne.",
       how: {
@@ -301,7 +305,7 @@ const fr: Dictionary = {
       },
     },
     disenadora: {
-      line: "Le portfolio visuel d’une graphiste",
+      line: "Son travail d’abord, avec une section par discipline",
       problem:
         "Une graphiste avait besoin d’un portfolio où son travail passe en premier : identité visuelle, packaging, édition, photographie, merchandising et illustration.",
       how: {

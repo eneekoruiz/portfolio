@@ -112,6 +112,10 @@ const nl: Dictionary = {
     fallback: "Gebruik de knop hierboven om het cv in een nieuw tabblad te openen.",
   },
   lost: { title: "Deze pagina is verdwaald.", home: "Terug naar de startpagina" },
+  names: {
+    nutricion: "Website voor diëtist",
+    disenadora: "Portfolio voor grafisch ontwerper",
+  },
   cases: {
     recordatorios: {
       line: "De app waarmee ik mijn dag plan, online en offline",
@@ -250,7 +254,7 @@ const nl: Dictionary = {
       },
     },
     nutricion: {
-      line: "De website van een diëtist, met beheerpaneel en Stripe-betalingen",
+      line: "Met een beheerpaneel dat ze zelf gebruikt en Stripe-betalingen",
       problem:
         "Een diëtist wilde dat haar website klanten opleverde, haar plannen online verkocht en dat ze teksten, diensten en reviews kon aanpassen zonder iemand te vragen.",
       how: {
@@ -301,7 +305,7 @@ const nl: Dictionary = {
       },
     },
     disenadora: {
-      line: "Het visuele portfolio van een grafisch ontwerper",
+      line: "Haar werk staat voorop, met een sectie per discipline",
       problem:
         "Een grafisch ontwerper had een portfolio nodig waarin haar werk voorop staat: branding, verpakking, editorial, fotografie, merchandise en illustratie.",
       how: {

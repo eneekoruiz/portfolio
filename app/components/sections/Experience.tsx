@@ -4,6 +4,7 @@ import { useId, useRef, useState, type CSSProperties, type MouseEvent } from "re
 import { CLIENTS, PROJECTS, type ProjectId } from "../../data/showcase";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { plainClick } from "../../lib/plain-click";
+import { projectName } from "../../lib/project-name";
 import { getReturnPoint } from "../../lib/return-point";
 import { useJourney } from "../showcase/JourneyProvider";
 import { ProjectName } from "../showcase/ProjectName";
@@ -19,7 +20,8 @@ function Panel({ id, i, open, onOpen }: { id: ProjectId; i: number; open: boolea
   const journey = useJourney();
   const panel = useRef<HTMLElement>(null);
   const body = useId();
-  const { name, face, tone } = PROJECTS[id];
+  const { face, tone } = PROJECTS[id];
+  const name = projectName(id, t);
   const explore = (event: MouseEvent) => {
     if (!plainClick(event) || !panel.current) return;
     event.preventDefault();
@@ -35,7 +37,12 @@ function Panel({ id, i, open, onOpen }: { id: ProjectId; i: number; open: boolea
     >
       <h4 className="panel-spine">
         <button type="button" aria-expanded={open} aria-controls={body} onClick={() => onOpen(i)}>
-          <span data-face={face} dir="ltr">
+          <span
+            data-face={face}
+            data-told={PROJECTS[id].name ? undefined : ""}
+            dir="auto"
+            style={{ "--long": name.length } as CSSProperties}
+          >
             {name}
           </span>
         </button>

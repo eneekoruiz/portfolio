@@ -1,6 +1,6 @@
 # Capturas de los proyectos
 
-Cada proyecto publicado tiene dos capturas en `public/projects/`: `<id>.jpg` (ordenador, 1440 × 900) e `<id>-mobile.jpg` (móvil, 585 × 1266). `ProductStage` las coloca en una pantalla y un teléfono en 3D. Enseñan la aplicación por dentro, no su pantalla de acceso, y los datos que aparecen son inventados.
+Cada proyecto publicado tiene dos capturas en `public/projects/`: `<id>.jpg` (ordenador, 1440 × 900) e `<id>-mobile.jpg` (móvil, 585 × 1266). `ProductStage` las coloca en un portátil, una tablet o un teléfono en 3D, según lo que diga `devices` en `app/data/showcase.ts` (el primero es el que se ve solo en el móvil). Si el primero es una tablet hace falta también `<id>-tablet.jpg` (800 × 1280), y si son dos teléfonos, `<id>-mobile-2.jpg`. Enseñan la aplicación por dentro, no su pantalla de acceso, y los datos que aparecen son inventados.
 
 | Proyecto | De dónde sale |
 | --- | --- |

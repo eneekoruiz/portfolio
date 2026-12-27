@@ -1,4 +1,4 @@
-import type { ProjectId } from "../data/showcase";
+import type { OwnedId, ProjectId } from "../data/showcase";
 
 /** A heading and the short paragraph under it. */
 export interface Passage {
@@ -95,5 +95,7 @@ export interface Dictionary {
   lab: { title: string; word: string; write: string; wind: string; hint: string };
   cv: { unavailable: string; fallback: string };
   lost: { title: string; home: string };
+  /** Projects called by what they are: the name on them is their owner's. */
+  names: Record<OwnedId, string>;
   cases: Record<ProjectId, CaseText>;
 }

@@ -112,6 +112,10 @@ const ca: Dictionary = {
     fallback: "Fes servir el botó de dalt per obrir el currículum en una pestanya nova.",
   },
   lost: { title: "Aquesta pàgina ha sortit del mapa.", home: "Torna a l’inici" },
+  names: {
+    nutricion: "Web per a nutricionista",
+    disenadora: "Portfoli per a dissenyadora gràfica",
+  },
   cases: {
     recordatorios: {
       line: "L’app amb què organitzo el dia, amb connexió o sense",
@@ -250,7 +254,7 @@ const ca: Dictionary = {
       },
     },
     nutricion: {
-      line: "El web d’una nutricionista, amb tauler d’administració i pagaments amb Stripe",
+      line: "Amb un tauler per editar-la ella mateixa i pagaments amb Stripe",
       problem:
         "Una nutricionista volia que el seu web li portés clients, vengués els seus plans en línia i li permetés canviar textos, serveis i testimonis sense demanar-ho a ningú.",
       how: {
@@ -301,7 +305,7 @@ const ca: Dictionary = {
       },
     },
     disenadora: {
-      line: "El portfoli visual d’una dissenyadora gràfica",
+      line: "La seva feina és el primer que es veu, amb una secció per disciplina",
       problem:
         "Una dissenyadora gràfica necessitava un portfoli on la seva feina anés primer: branding, packaging, editorial, fotografia, marxandatge i il·lustració.",
       how: {

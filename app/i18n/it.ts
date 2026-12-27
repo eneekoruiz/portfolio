@@ -112,6 +112,10 @@ const it: Dictionary = {
     fallback: "Usa il pulsante qui sopra per aprire il curriculum in una nuova scheda.",
   },
   lost: { title: "Questa pagina è fuori mappa.", home: "Torna alla home" },
+  names: {
+    nutricion: "Sito per nutrizionista",
+    disenadora: "Portfolio per graphic designer",
+  },
   cases: {
     recordatorios: {
       line: "L’app con cui organizzo le mie giornate, online o offline",
@@ -250,7 +254,7 @@ const it: Dictionary = {
       },
     },
     nutricion: {
-      line: "Il sito di una nutrizionista, con pannello di amministrazione e pagamenti Stripe",
+      line: "Con un pannello per modificarlo da sola e pagamenti con Stripe",
       problem:
         "Una nutrizionista voleva che il suo sito le portasse clienti, vendesse i suoi piani online e le permettesse di cambiare testi, servizi e testimonianze senza chiedere a nessuno.",
       how: {
@@ -301,7 +305,7 @@ const it: Dictionary = {
       },
     },
     disenadora: {
-      line: "Il portfolio visivo di una graphic designer",
+      line: "Il suo lavoro prima di tutto, con una sezione per disciplina",
       problem:
         "Una graphic designer aveva bisogno di un portfolio in cui il suo lavoro venisse prima di tutto: branding, packaging, editoria, fotografia, merchandising e illustrazione.",
       how: {

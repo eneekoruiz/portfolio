@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PROJECTS, REEL, wakeGame, type ProjectId } from "../../data/showcase";
+import { projectName } from "../../lib/project-name";
 import { useReel } from "../../hooks/useReel";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { getReturnPoint } from "../../lib/return-point";
@@ -55,10 +56,10 @@ export function Projects() {
               type="button"
               data-face={PROJECTS[id].face}
               aria-current={i === index ? "true" : undefined}
-              aria-label={PROJECTS[id].name}
+              aria-label={projectName(id, t)}
               onClick={() => slide(i)}
             >
-              <span>{PROJECTS[id].name}</span>
+              <span>{projectName(id, t)}</span>
             </button>
           ))}
         </div>

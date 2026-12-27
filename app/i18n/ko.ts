@@ -112,6 +112,10 @@ const ko: Dictionary = {
     fallback: "위 버튼을 눌러 새 탭에서 이력서를 열어 주세요.",
   },
   lost: { title: "이 페이지를 찾을 수 없습니다.", home: "홈으로 돌아가기" },
+  names: {
+    nutricion: "영양사 웹사이트",
+    disenadora: "그래픽 디자이너 포트폴리오",
+  },
   cases: {
     recordatorios: {
       line: "제 하루를 정리하는 앱, 오프라인에서도 됩니다",
@@ -246,7 +250,7 @@ const ko: Dictionary = {
       },
     },
     nutricion: {
-      line: "관리자 패널과 Stripe 결제를 갖춘 영양사 웹사이트",
+      line: "직접 편집하는 관리자 패널과 Stripe 결제",
       problem:
         "한 영양사는 웹사이트가 고객을 데려오고, 플랜을 온라인으로 판매하고, 누구에게 부탁하지 않고도 문구·서비스·후기를 바꿀 수 있기를 원했습니다.",
       how: {
@@ -297,7 +301,7 @@ const ko: Dictionary = {
       },
     },
     disenadora: {
-      line: "그래픽 디자이너의 비주얼 포트폴리오",
+      line: "작품이 가장 먼저 보이고, 분야마다 섹션을 따로 둔 사이트",
       problem:
         "한 그래픽 디자이너에게는 작업이 가장 먼저 보이는 포트폴리오가 필요했습니다. 브랜딩, 패키지, 편집, 사진, 굿즈, 일러스트레이션입니다.",
       how: {

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { SECTIONS } from "../../data/sections";
 import { CLIENTS, PROJECTS, REEL } from "../../data/showcase";
+import { projectName } from "../../lib/project-name";
 import { useScrollLock } from "../../hooks/useScrollLock";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 import { LANG_LABELS, LANGS } from "../../i18n/config";
@@ -57,7 +58,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
         label: t.nav.work,
         entries: [...REEL, ...CLIENTS].map((id) => ({
           id,
-          label: PROJECTS[id].name,
+          label: projectName(id, t),
           words: `${PROJECTS[id].stack.join(" ")} ${t.cases[id].line}`,
           run: () => {
             setReturnPoint({ id, scrollY });
