@@ -62,6 +62,8 @@
 :is(:lang(ja), :lang(zh), :lang(ko), :lang(hi), :lang(ar)) [data-told][data-face] {
   font-style: normal;
   letter-spacing: 0;
+  /* Its letters fill their whole height. */
+  --full: 0.78;
   line-height: 1.15;
 }
 /* The serif has no Vietnamese: better one other face than two in a word.

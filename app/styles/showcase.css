@@ -52,7 +52,7 @@
   font-family: var(--face-serif);
   font-style: italic;
   /* As large as its place asks for, or as its longest word lets it. */
-  font-size: min(var(--size), calc(var(--room, calc(100vw - 2.5rem)) / (var(--long) * var(--glyph))));
+  font-size: min(calc(var(--size) * var(--full, 1)), calc(var(--room, calc(100vw - 2.5rem)) / (var(--long) * var(--glyph))));
   line-height: 0.92;
   letter-spacing: -0.015em;
 }
@@ -420,6 +420,13 @@
   width: 61%;
   translate: 0 -50%;
 }
+/* A tablet is seen whole; a laptop may leave the card by its side. */
+@media (min-width: 900px) {
+  .project-card .stage[data-lead="tablet"] {
+    inset-inline-end: 1.5%;
+    width: 57%;
+  }
+}
 .project-card .stage-scene {
   --turn: -17deg;
   transform: rotateX(calc(5deg + var(--ty) * -4deg)) rotateY(calc(var(--turn) + var(--tx) * 7deg));
@@ -626,6 +633,12 @@
   flex-direction: column;
   align-items: center;
 }
+/* In one line on a wide screen: the product is already waiting under it. */
+@media (min-width: 900px), (max-height: 599px) and (orientation: landscape) {
+  .case-hero-head > .project-name[data-face="serif"] {
+    font-size: min(calc(var(--size) * var(--full, 1)), calc(86vw / (var(--letters) * var(--glyph))));
+  }
+}
 .case-hero-line {
   margin: clamp(1rem, 2.4svh, 1.6rem) 0 0;
   max-width: 34ch;
@@ -731,7 +744,7 @@ html:not([data-motion="off"]) .case-hero-demo:is(:hover, :focus-within) > .pill 
 @media (max-width: 899px) {
   .case-hero-pin {
     padding-top: clamp(6rem, 15svh, 8rem);
-    --size: clamp(3.2rem, 16.6vw, 7.5rem);
+    --size: min(clamp(3.2rem, 16.6vw, 7.5rem), 8.6svh);
   }
   .case-hero-stage {
     width: min(66vw, 36svh);
@@ -760,8 +773,20 @@ html:not([data-motion="off"]) .case-hero-demo:is(:hover, :focus-within) > .pill 
     top: 0;
     height: 100lvh;
     min-height: 0;
+    /* The words share what is above the product, however many lines the name
+       takes, so the product is seen from the start. */
+    --meet: 57svh;
+    justify-content: safe center;
+    padding-top: 5.5rem;
+    padding-bottom: calc(100lvh - var(--meet));
     perspective: 1500px;
     perspective-origin: 50% 40svh;
+  }
+  @media (max-height: 599px) {
+    html:not([data-motion="off"]) .case-hero-pin {
+      --meet: 90svh;
+      --size: min(13.4vw, 25svh);
+    }
   }
   html:not([data-motion="off"]) .case-hero-stage {
     /* Standing: in the middle of what the browser's bars leave to see. */
@@ -769,6 +794,9 @@ html:not([data-motion="off"]) .case-hero-demo:is(:hover, :focus-within) > .pill 
     top: 50svh;
     left: 50%;
     translate: -50% -50%;
+    /* Lying down: its far edge just below the words. Tilted and further away it
+       takes less than half of its height, hence the percentage. */
+    --lying: calc(var(--meet) - 45svh - 25.6%);
     animation: case-rise linear both;
     animation-timeline: --case;
     animation-range: contain 0% contain 78%;
@@ -780,7 +808,11 @@ html:not([data-motion="off"]) .case-hero-demo:is(:hover, :focus-within) > .pill 
   html:not([data-motion="off"]) .case-hero-head > :is(.project-name, .case-hero-line) {
     animation: case-recede linear both;
     animation-timeline: --case;
-    animation-range: contain 0% contain 46%;
+    animation-range: contain 0% contain 38%;
+  }
+  /* It is the first one the product reaches. */
+  html:not([data-motion="off"]) .case-hero-head > .case-hero-line {
+    animation-range: contain 0% contain 28%;
   }
   html:not([data-motion="off"]) .case-hero-code {
     animation: case-leave linear both;
@@ -825,7 +857,7 @@ html:not([data-motion="off"]) .case-hero-demo:is(:hover, :focus-within) > .pill 
   /* The copy that flies in has no scroll of its own: it is always at the start. */
   html:not([data-motion="off"]) .journey .case-hero-stage {
     animation: none;
-    translate: -50% calc(-50% + 58svh);
+    translate: -50% var(--lying);
     rotate: x 58deg;
     scale: 0.92;
   }
@@ -911,7 +943,7 @@ html:not([data-motion="off"]) .case-hero-demo:is(:hover, :focus-within) > .pill 
   }
   @keyframes case-rise {
     0% {
-      translate: -50% calc(-50% + 58svh);
+      translate: -50% var(--lying);
       rotate: x 58deg;
       scale: 0.92;
       animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
