@@ -4,12 +4,12 @@ Cada proyecto publicado tiene dos capturas en `public/projects/`: `<id>.jpg` (or
 
 | Proyecto | De dónde sale |
 | --- | --- |
-| Recordatorios (`recordatorios`) | La web publicada, con la API simulada en el navegador de pruebas y tareas de ejemplo. No se crea ninguna cuenta. |
+| Recordatorios (`recordatorios`) | El repositorio en local, sin cuenta y con tareas de ejemplo: la primera pantalla en el móvil y el calendario en el ordenador. |
 | Contras 2 (`passwordmanager`) | Su demo (`contras-2.vercel.app/demo/`), que trae una cartera inventada; en el ordenador, con una tarjeta abierta. Las de la primera versión (`passwordmanager-v1`, para el antes y el ahora de su página) salieron del repositorio en local, con Firebase sustituido por una versión en memoria. |
-| Helen (`helen`) | El repositorio en local (`npm run start` en `web/`), con su modo de prueba de datos inventados y la respuesta del modelo simulada en el navegador de pruebas. |
-| Ayudándonos (`regla`) | La web publicada, con la cuenta simulada de sus propias pruebas (`tests/e2e/helpers.ts`). |
+| Helen (`helen`) | El repositorio en local (`HELEN_DEMO=1 npm run start` en `web/`), que trae datos inventados, con la respuesta del modelo simulada en el navegador de pruebas. |
+| Ayudándonos (`regla`) | El repositorio en local, con la cuenta simulada de sus propias pruebas (`tests/e2e/helpers.ts`): el diario en un móvil y el calendario en el otro. |
 | Who Are Ya? (`who-are-ya-backend`) | La web publicada, con cuatro intentos hechos. |
-| Tabs & Chords (`tabs`) | La web publicada. |
+| Tabs & Chords (`tabs`) | El repositorio en local, con «Noche de paz», que es de dominio público. No se enseñan letras con derechos de autor. |
 | Clientes (`salon`, `nutricion`, `deportista`, `eventos`, `disenadora`) | La portada de cada web publicada, como la ve un visitante. |
 
 Rides24 es una aplicación de escritorio en Java: en su lugar se enseña un fragmento de su código (`app/data/snippets.ts`).

@@ -18,14 +18,15 @@ export function ProjectName({
 }) {
   const { t } = useLocale();
   const { name, face } = PROJECTS[id];
-  const words = projectName(id, t).split(" ");
+  const said = projectName(id, t);
+  const words = said.split(" ");
   return (
     <Tag
       className={`project-name ${className}`}
       data-face={face}
       data-told={name ? undefined : ""}
       dir="auto"
-      style={{ "--long": Math.max(...words.map((word) => word.length)) } as CSSProperties}
+      style={{ "--long": Math.max(...words.map((word) => word.length)), "--letters": said.length } as CSSProperties}
     >
       {words.map((word, i) => (
         <span key={i}>
