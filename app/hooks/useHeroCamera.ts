@@ -37,6 +37,8 @@ export function useHeroCamera(heroRef: RefObject<HTMLElement | null>, enabled: b
       stage.eye.z = lerp(1300, 1100, k);
       stage.look.depth = lerp(0.2, 0.5, k);
       stage.edge.top = lerp(0.16, 0.3, k);
+      // The faster one leaves, the more wind.
+      stage.look.gust = Math.min(1, Math.abs(away.velocity) * 0.8);
       const opacity = Math.max(0, 1 - p * 2.6);
       if (Math.abs(opacity - shown) > 0.004 || (opacity !== shown && (opacity === 0 || opacity === 1))) {
         shown = opacity;

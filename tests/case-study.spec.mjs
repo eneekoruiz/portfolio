@@ -12,9 +12,9 @@ test("every project has its case study, and one leads to the next", async ({ pag
       expect(response.status(), id).toBe(200);
       expect(await page.title(), id).toContain(await page.locator("h1").textContent());
       // The problem, how it works, the detail with its code and how it ended.
-      // Three of them have a piece of their own as well.
-      const own = ["recordatorios", "passwordmanager", "tabs"].includes(id);
-      await expect(page.locator("main h2"), id).toHaveCount(own ? 5 : 4);
+      // Three of them have pieces of their own as well.
+      const own = { recordatorios: 1, passwordmanager: 2, tabs: 1 }[id] ?? 0;
+      await expect(page.locator("main h2"), id).toHaveCount(4 + own);
       await expect(page.locator(".case-detail code"), id).not.toBeEmpty();
       // Rides24 is a desktop app and Helen only opens for me; the clients' code belongs to them.
       const hero = page.locator(".case-hero-links");
@@ -49,7 +49,7 @@ test("the next case study arrives with its own colour and from its top", async (
   await next.click();
   await expect(page).toHaveURL(/\/work\/passwordmanager$/);
   await expect(page.locator(".journey")).toHaveCount(0);
-  await expect(page.locator("h1")).toHaveText("Contras");
+  await expect(page.locator("h1")).toHaveText("Contras 2");
   await expect(page.locator("h1")).toBeInViewport();
   expect(await page.evaluate(() => scrollY)).toBeLessThan(5);
 });
@@ -65,6 +65,27 @@ test("each case study shows what it is made of, and its own piece", async ({ pag
   await glass.scrollIntoViewIfNeeded();
   await expect(glass).toHaveAccessibleName("Dar la vuelta al reloj de arena");
   await expect(glass).toBeEnabled();
+});
+
+test("the first Contras and the new one, with a line to drag", async ({ page }) => {
+  await page.goto("/work/passwordmanager");
+  const box = page.locator(".versions");
+  const screen = box.locator(".versions-screen");
+  const cut = async () => Number(await box.evaluate((el) => el.style.getPropertyValue("--cut")));
+  await screen.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await expect.poll(cut).toBe(0.5);
+  await page.getByRole("button", { name: "Antes" }).click();
+  expect(await cut()).toBe(1);
+  await page.getByRole("button", { name: "Ahora" }).click();
+  expect(await cut()).toBe(0);
+  const { x, y, width, height } = await screen.boundingBox();
+  await page.mouse.move(x + 20, y + height / 2);
+  await page.mouse.down();
+  await page.mouse.move(x + width * 0.7, y + height / 2, { steps: 5 });
+  await page.mouse.up();
+  expect(await cut()).toBeCloseTo(0.7, 1);
+  await page.mouse.move(x + width * 0.2, y + height / 2);
+  expect(await cut()).toBeCloseTo(0.7, 1);
 });
 
 test("Contras encrypts what one types, each time differently", async ({ page }) => {

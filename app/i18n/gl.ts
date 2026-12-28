@@ -56,6 +56,12 @@ const gl: Dictionary = {
     title: "Proba a tocar",
     text: "Pasa o dedo ou o rato polas cordas, ou escolle un acorde. Soa.",
   },
+  redesign: {
+    title: "A mesma caixa forte, refeita por fóra",
+    text: "Contras foi un dos meus primeiros proxectos. En decembro de 2026 refixen a interface enteira como unha carteira: cada conta é unha tarxeta que se forma co logotipo da súa marca. Por dentro non cambia nada: os mesmos datos, o mesmo cifrado e o mesmo contrasinal mestre.",
+    before: "Antes",
+    now: "Agora",
+  },
   cipher: {
     title: "Cifra algo",
     text: "Escribe o que queiras. Cífrase aquí, no teu navegador, e non sae desta páxina.",
@@ -112,6 +118,10 @@ const gl: Dictionary = {
     fallback: "Usa o botón de arriba para abrir o currículo nunha lapela nova.",
   },
   lost: { title: "Esta páxina saíu do mapa.", home: "Volver ao inicio" },
+  names: {
+    nutricion: "Web para nutricionista",
+    disenadora: "Portfolio para deseñadora gráfica",
+  },
   cases: {
     recordatorios: {
       line: "A app coa que organizo o meu día, con ou sen conexión",
@@ -144,7 +154,7 @@ const gl: Dictionary = {
       },
       result: {
         title: "Probado onde máis importa",
-        text: "A parte criptográfica ten as súas propias probas con Vitest, e os fluxos principais próbanse de punta a punta con Playwright.",
+        text: "A parte criptográfica e a carteira teñen as súas propias probas con Vitest, e o acceso próbase de punta a punta con Playwright.",
       },
     },
     helen: {
@@ -250,7 +260,7 @@ const gl: Dictionary = {
       },
     },
     nutricion: {
-      line: "A web dunha nutricionista, con panel de administración e pagamentos con Stripe",
+      line: "Cun panel para editala ela mesma e pagamentos con Stripe",
       problem:
         "Unha nutricionista quería que a súa web lle trouxese clientes, vendese os seus plans en liña e lle permitise cambiar textos, servizos e testemuños sen pedirllo a ninguén.",
       how: {
@@ -301,7 +311,7 @@ const gl: Dictionary = {
       },
     },
     disenadora: {
-      line: "O portfolio visual dunha deseñadora gráfica",
+      line: "O seu traballo é o primeiro que se ve, cunha sección por disciplina",
       problem:
         "Unha deseñadora gráfica necesitaba un portfolio onde o seu traballo fose primeiro: branding, packaging, editorial, fotografía, merchandising e ilustración.",
       how: {

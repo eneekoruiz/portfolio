@@ -48,12 +48,32 @@
   --face-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --face-stone: "Rubik Dirt", "Materia Sans", var(--font-sans), sans-serif;
   --face-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* How wide a letter of the serif is, on average: names use it to fit. */
+  --glyph: 0.41;
+}
+/* The scripts it does not have are set in the system's, which is wider and
+   stands taller. Only the Latin and the Cyrillic lean. */
+:is(:lang(ru), :lang(hi), :lang(ar), :lang(vi)) [data-told] {
+  --glyph: 0.56;
+}
+:is(:lang(ja), :lang(zh), :lang(ko)) [data-told] {
+  --glyph: 1;
+}
+:is(:lang(ja), :lang(zh), :lang(ko), :lang(hi), :lang(ar)) [data-told][data-face] {
+  font-style: normal;
+  letter-spacing: 0;
+  /* Its letters fill their whole height. */
+  --full: 0.78;
+  line-height: 1.15;
 }
 /* The serif has no Vietnamese: better one other face than two in a word.
-   Names are the same in every language, so they keep theirs. */
+   Names that are the same in every language keep theirs. */
 :lang(vi) {
   --face-serif: "Times New Roman", Georgia, serif;
 }
 :lang(vi) :is(.sand-letter, .navbar-brand, .project-name, .panel-spine *, .contact-hello *, .footer span) {
   --face-serif: "Instrument Serif", Georgia, serif;
+}
+:lang(vi) [data-told][data-told] {
+  --face-serif: "Times New Roman", Georgia, serif;
 }

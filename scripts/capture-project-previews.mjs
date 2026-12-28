@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { addStatusBar, BAR } from "./status-bar.mjs";
 
 const SITES = {
+  passwordmanager: "https://contras-2.vercel.app/demo/",
   salon: "https://agpeluqueria.vercel.app",
   nutricion: "https://albarogado.vercel.app",
   deportista: "https://mugituzfit.vercel.app",
@@ -33,6 +34,11 @@ try {
       const necessary = page.getByRole("button", { name: /solo necesarias|rechazar/i }).first();
       if (await necessary.isVisible().catch(() => false)) await necessary.click();
       await page.waitForTimeout(4000);
+      // On a computer there is room for a card next to the wallet.
+      if (id === "passwordmanager" && !screen.isMobile) {
+        await page.getByRole("button", { name: /^Amazon/ }).click({ position: { x: 90, y: 20 } });
+        await page.waitForTimeout(2000);
+      }
       const path = fileURLToPath(new URL(`../public/projects/${id}${suffix}.jpg`, import.meta.url));
       if (screen.isMobile) await writeFile(path, await addStatusBar(browser, await page.screenshot()));
       else await page.screenshot({ path, type: "jpeg", quality: 86 });

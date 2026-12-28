@@ -3,8 +3,6 @@
 import { useRef, type ComponentType, type CSSProperties, type MouseEvent } from "react";
 import dynamic from "next/dynamic";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { LanguagePicker } from "../../components/navigation/LanguagePicker";
-import { ThemeToggle } from "../../components/navigation/ThemeToggle";
 import { CaseHero } from "../../components/showcase/CaseHero";
 import { Code } from "../../components/showcase/Code";
 import { DemoLink } from "../../components/showcase/Demo";
@@ -18,11 +16,18 @@ import { SNIPPETS } from "../../data/snippets";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { plainClick } from "../../lib/plain-click";
 
+type Pieces = Partial<Record<ProjectId, ComponentType>>;
+
 /** What only one project has to show. Its code comes with its page alone. */
-const OWN: Partial<Record<ProjectId, ComponentType>> = {
+const OWN: Pieces = {
   recordatorios: dynamic(() => import("../../components/showcase/Checks").then((own) => own.Checks)),
   passwordmanager: dynamic(() => import("../../components/showcase/Cipher").then((own) => own.Cipher)),
   tabs: dynamic(() => import("../../components/showcase/Strings").then((own) => own.Strings)),
+};
+
+/** Why there is a second version, before how it works. */
+const SECOND: Pieces = {
+  passwordmanager: dynamic(() => import("../../components/showcase/Redesign").then((own) => own.Redesign)),
 };
 
 /** The way on: the next case study, waiting on its own sand. */
@@ -66,6 +71,7 @@ export function CaseStudy({ id }: { id: ProjectId }) {
   const { flow, file, kind, repo, stack, tone } = PROJECTS[id];
   const { problem, how, detail, result } = t.cases[id];
   const Own = OWN[id];
+  const Second = SECOND[id];
   const back = (event: MouseEvent) => {
     if (!plainClick(event)) return;
     event.preventDefault();
@@ -79,10 +85,6 @@ export function CaseStudy({ id }: { id: ProjectId }) {
           <ArrowLeft size={18} aria-hidden="true" className="flip-rtl" />
           <span>{t.ui.back}</span>
         </a>
-        <div className="navbar-tools">
-          <LanguagePicker />
-          <ThemeToggle />
-        </div>
       </header>
 
       <main id="main-content">
@@ -92,6 +94,8 @@ export function CaseStudy({ id }: { id: ProjectId }) {
           <h2>{t.projects.problem}</h2>
           <p>{problem}</p>
         </section>
+
+        {Second && <Second />}
 
         <section className="case-how">
           <div>

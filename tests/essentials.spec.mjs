@@ -9,13 +9,13 @@ import { test, expect } from "@playwright/test";
 const REEL = ["recordatorios", "passwordmanager", "helen", "regla", "who-are-ya-backend", "tabs", "rides24ofiziala"];
 const PICTURED = REEL.slice(0, 6);
 
-// Client work opens from Experience, with its real name and its published site.
+// Client work opens from Experience, with the name of the business (or what it is, when that would be a person's name) and its published site.
 const CLIENTS = {
   salon: ["AGL Beauty Salon", "https://agpeluqueria.vercel.app"],
-  nutricion: ["Alba Rogado", "https://albarogado.vercel.app"],
+  nutricion: ["Web para nutricionista", "https://albarogado.vercel.app"],
   deportista: ["Mugituzfit", "https://mugituzfit.vercel.app"],
   eventos: ["RAK$ CLUB", "https://revista-omega.vercel.app"],
-  disenadora: ["Nayla Aguado", "https://portfolio-nayla-one.vercel.app"],
+  disenadora: ["Portfolio para diseñadora gráfica", "https://portfolio-nayla-one.vercel.app"],
 };
 
 async function home(page) {
@@ -190,7 +190,7 @@ test("the reel goes from project to project", async ({ page }) => {
   await expect(back).toBeDisabled();
   await expect(now).toHaveAccessibleName("Recordatorios Élite");
   await next.click();
-  await expect(now).toHaveAccessibleName("Contras");
+  await expect(now).toHaveAccessibleName("Contras 2");
   await back.click();
   await expect(now).toHaveAccessibleName("Recordatorios Élite");
 });
@@ -201,26 +201,49 @@ test("arrow keys move the projects reel", async ({ page, isMobile }) => {
   await look(page, "#work .project-reel");
   const now = page.locator('.project-pager [aria-current="true"]');
   await page.keyboard.press("ArrowRight");
-  await expect(now).toHaveAccessibleName("Contras");
+  await expect(now).toHaveAccessibleName("Contras 2");
   await page.keyboard.press("ArrowLeft");
   await expect(now).toHaveAccessibleName("Recordatorios Élite");
 });
 
-test("from the card to the case study and back to the same place", async ({ page }) => {
-  await home(page);
-  await look(page, "#work .project-reel");
-  const before = await page.evaluate(() => scrollY);
-  await page.locator('#work [data-project-card="recordatorios"] .project-card-link').click();
-  await expect(page).toHaveURL(/\/work\/recordatorios$/);
-  await expect(page.locator(".journey")).toHaveCount(0);
-  await expect(page.locator("main h1")).toBeInViewport();
+const WAYS_BACK = {
+  "its own button": (page) => page.locator(".case-bar a").click(),
+  "the browser's": (page) => page.goBack({ waitUntil: "commit" }),
+};
+for (const [button, back] of Object.entries(WAYS_BACK))
+  test(`from the card to the case study, and back to the same place with ${button}`, async ({ page }) => {
+    await home(page);
+    const card = await look(page, '#work [data-project-card="helen"]');
+    const place = () => card.evaluate((el) => [el.getBoundingClientRect().left, el.getBoundingClientRect().top]);
+    await page.waitForTimeout(500);
+    const [left, top] = await place();
+    await card.locator(".project-card-link").click();
+    await expect(page).toHaveURL(/\/work\/helen$/);
+    await expect(page.locator(".journey")).toHaveCount(0);
+    await expect(page.locator("main h1")).toBeInViewport();
+    await back(page);
+    // A curtain falls, and the page changes behind it.
+    await expect(page.locator(".journey-curtain")).toBeVisible();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator(".journey")).toHaveCount(0);
+    // No opening again, and the card is where it was.
+    await expect(page.locator(".cinematic-overture")).toHaveCount(0);
+    const now = await place();
+    expect(Math.abs(now[0] - left)).toBeLessThan(3);
+    expect(Math.abs(now[1] - top)).toBeLessThan(3);
+  });
+
+test("a curtain cut short still leads home", async ({ page }) => {
+  await page.goto("/work/regla");
+  await page.waitForLoadState("networkidle");
   await page.locator(".case-bar a").click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator(".journey-curtain")).toBeAttached();
+  await page.keyboard.press("Escape");
   await expect(page.locator(".journey")).toHaveCount(0);
-  // No opening again, and the reader is where they were.
-  await expect(page.locator(".cinematic-overture")).toHaveCount(0);
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 120);
-  expect(await page.evaluate(() => scrollY)).toBeLessThan(before + 120);
+  await expect(page).toHaveURL(/\/$/);
+  // Its card is the one in front, and the page can be used.
+  await expect(page.locator('#work [data-project-card="regla"]')).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("");
 });
 
 test("the contact channels lead where they say", async ({ page }) => {

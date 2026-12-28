@@ -100,7 +100,8 @@ export function useOrbit(ringRef: RefObject<HTMLElement | null>, on: boolean, ru
       pose.open = 1;
       ring.style.removeProperty("--open");
     };
-    const stopSight = onFirstSight(ring, 0.72, () => {
+    // As soon as it peeks in: by the time the reader gets there it is arriving.
+    const stopSight = onFirstSight(ring, 1, () => {
       // One turn at a time: the ring may have been taken, or be about to turn, before this.
       if (!live.current || focused || following) return opened();
       auto?.kill();
@@ -110,7 +111,7 @@ export function useOrbit(ringRef: RefObject<HTMLElement | null>, on: boolean, ru
       auto = gsap.to(pose, {
         spin: 0,
         open: 1,
-        duration: 2.1,
+        duration: 1.8,
         ease: "power3.out",
         onUpdate: () => {
           ring.style.setProperty("--open", pose.open.toFixed(3));

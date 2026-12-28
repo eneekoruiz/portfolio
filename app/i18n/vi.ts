@@ -56,6 +56,12 @@ const vi: Dictionary = {
     title: "Thử gảy đàn",
     text: "Lướt ngón tay hoặc chuột qua dây đàn, hoặc chọn một hợp âm. Có âm thanh thật.",
   },
+  redesign: {
+    title: "Vẫn chiếc két ấy, làm mới bên ngoài",
+    text: "Contras là một trong những dự án đầu tiên của tôi. Tháng 12 năm 2026, tôi làm lại toàn bộ giao diện thành một chiếc ví: mỗi tài khoản là một tấm thẻ được tạo nên từ logo của thương hiệu. Bên trong không có gì thay đổi: vẫn dữ liệu đó, vẫn cách mã hóa đó và vẫn mật khẩu chính đó.",
+    before: "Trước",
+    now: "Bây giờ",
+  },
   cipher: {
     title: "Mã hóa thử gì đó",
     text: "Viết bất cứ điều gì. Nội dung được mã hóa ngay trong trình duyệt và không rời khỏi trang này.",
@@ -104,6 +110,10 @@ const vi: Dictionary = {
     title: "Chơi với cát", word: "Viết lên cát", write: "Viết", wind: "Gió", hint: "Kéo để rạch rãnh, chạm để tạo gợn sóng" },
   cv: { unavailable: "Không thể hiển thị CV", fallback: "Dùng nút phía trên để mở CV trong thẻ mới." },
   lost: { title: "Không tìm thấy trang này.", home: "Về trang chủ" },
+  names: {
+    nutricion: "Website cho chuyên gia dinh dưỡng",
+    disenadora: "Portfolio cho nhà thiết kế đồ họa",
+  },
   cases: {
     recordatorios: {
       line: "Ứng dụng tôi dùng để sắp xếp mỗi ngày, có mạng hay không",
@@ -136,7 +146,7 @@ const vi: Dictionary = {
       },
       result: {
         title: "Kiểm thử ở nơi quan trọng nhất",
-        text: "Phần mật mã có bộ kiểm thử riêng bằng Vitest, còn các luồng chính được kiểm thử từ đầu đến cuối bằng Playwright.",
+        text: "Phần mật mã và chiếc ví đều có bộ kiểm thử riêng bằng Vitest, còn việc đăng nhập được kiểm thử từ đầu đến cuối bằng Playwright.",
       },
     },
     helen: {
@@ -242,7 +252,7 @@ const vi: Dictionary = {
       },
     },
     nutricion: {
-      line: "Website của một chuyên gia dinh dưỡng, có bảng quản trị và thanh toán Stripe",
+      line: "Có bảng quản trị để tự chỉnh sửa và thanh toán qua Stripe",
       problem:
         "Một chuyên gia dinh dưỡng muốn website mang khách đến, bán các gói của cô trực tuyến và cho cô tự sửa nội dung, dịch vụ và đánh giá mà không phải nhờ ai.",
       how: {
@@ -293,7 +303,7 @@ const vi: Dictionary = {
       },
     },
     disenadora: {
-      line: "Portfolio hình ảnh của một nhà thiết kế đồ họa",
+      line: "Tác phẩm của cô ấy hiện ra đầu tiên, mỗi lĩnh vực một phần riêng",
       problem:
         "Một nhà thiết kế đồ họa cần một portfolio đặt tác phẩm lên hàng đầu: nhận diện thương hiệu, bao bì, dàn trang, nhiếp ảnh, merchandise và minh họa.",
       how: {

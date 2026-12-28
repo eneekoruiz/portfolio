@@ -56,6 +56,12 @@ const fr: Dictionary = {
     title: "Essayez d’en jouer",
     text: "Passez le doigt ou la souris sur les cordes, ou choisissez un accord. Le son est réel.",
   },
+  redesign: {
+    title: "Le même coffre, refait de l’extérieur",
+    text: "Contras a été l’un de mes premiers projets. En décembre 2026, j’ai refait toute l’interface comme un portefeuille : chaque compte est une carte dessinée à partir du logo de sa marque. À l’intérieur, rien ne change : mêmes données, même chiffrement et même mot de passe maître.",
+    before: "Avant",
+    now: "Maintenant",
+  },
   cipher: {
     title: "Chiffrez quelque chose",
     text: "Écrivez ce que vous voulez. Tout est chiffré ici, dans votre navigateur, et ne quitte pas cette page.",
@@ -112,6 +118,10 @@ const fr: Dictionary = {
     fallback: "Utilisez le bouton ci-dessus pour ouvrir le CV dans un nouvel onglet.",
   },
   lost: { title: "Cette page s’est égarée.", home: "Retour à l’accueil" },
+  names: {
+    nutricion: "Site pour nutritionniste",
+    disenadora: "Portfolio pour graphiste",
+  },
   cases: {
     recordatorios: {
       line: "L’appli avec laquelle j’organise mes journées, avec ou sans connexion",
@@ -144,7 +154,7 @@ const fr: Dictionary = {
       },
       result: {
         title: "Testé là où ça compte",
-        text: "La partie cryptographique a ses propres tests avec Vitest, et les parcours principaux sont testés de bout en bout avec Playwright.",
+        text: "La partie cryptographique et le portefeuille ont leurs propres tests avec Vitest, et la connexion est testée de bout en bout avec Playwright.",
       },
     },
     helen: {
@@ -250,7 +260,7 @@ const fr: Dictionary = {
       },
     },
     nutricion: {
-      line: "Le site d’une nutritionniste, avec panneau d’administration et paiements Stripe",
+      line: "Avec un panneau pour le modifier elle-même et des paiements Stripe",
       problem:
         "Une nutritionniste voulait que son site lui amène des clients, vende ses programmes en ligne et lui permette de modifier textes, services et témoignages sans rien demander à personne.",
       how: {
@@ -301,7 +311,7 @@ const fr: Dictionary = {
       },
     },
     disenadora: {
-      line: "Le portfolio visuel d’une graphiste",
+      line: "Son travail d’abord, avec une section par discipline",
       problem:
         "Une graphiste avait besoin d’un portfolio où son travail passe en premier : identité visuelle, packaging, édition, photographie, merchandising et illustration.",
       how: {

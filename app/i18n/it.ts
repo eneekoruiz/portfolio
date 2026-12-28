@@ -56,6 +56,12 @@ const it: Dictionary = {
     title: "Prova a suonare",
     text: "Passa il dito o il mouse sulle corde, oppure scegli un accordo. Suona davvero.",
   },
+  redesign: {
+    title: "La stessa cassaforte, rifatta fuori",
+    text: "Contras è stato uno dei miei primi progetti. A dicembre 2026 ho rifatto tutta l’interfaccia come un portafoglio: ogni account è una carta che prende forma dal logo del suo marchio. Dentro non cambia nulla: stessi dati, stessa cifratura e stessa password principale.",
+    before: "Prima",
+    now: "Adesso",
+  },
   cipher: {
     title: "Cifra qualcosa",
     text: "Scrivi quello che vuoi. Viene cifrato qui, nel tuo browser, e non esce da questa pagina.",
@@ -112,6 +118,10 @@ const it: Dictionary = {
     fallback: "Usa il pulsante qui sopra per aprire il curriculum in una nuova scheda.",
   },
   lost: { title: "Questa pagina è fuori mappa.", home: "Torna alla home" },
+  names: {
+    nutricion: "Sito per nutrizionista",
+    disenadora: "Portfolio per graphic designer",
+  },
   cases: {
     recordatorios: {
       line: "L’app con cui organizzo le mie giornate, online o offline",
@@ -144,7 +154,7 @@ const it: Dictionary = {
       },
       result: {
         title: "Testato dove conta di più",
-        text: "La parte crittografica ha i propri test con Vitest e i flussi principali sono testati da capo a fondo con Playwright.",
+        text: "La parte crittografica e il portafoglio hanno i propri test con Vitest, e l’accesso è testato da capo a fondo con Playwright.",
       },
     },
     helen: {
@@ -250,7 +260,7 @@ const it: Dictionary = {
       },
     },
     nutricion: {
-      line: "Il sito di una nutrizionista, con pannello di amministrazione e pagamenti Stripe",
+      line: "Con un pannello per modificarlo da sola e pagamenti con Stripe",
       problem:
         "Una nutrizionista voleva che il suo sito le portasse clienti, vendesse i suoi piani online e le permettesse di cambiare testi, servizi e testimonianze senza chiedere a nessuno.",
       how: {
@@ -301,7 +311,7 @@ const it: Dictionary = {
       },
     },
     disenadora: {
-      line: "Il portfolio visivo di una graphic designer",
+      line: "Il suo lavoro prima di tutto, con una sezione per disciplina",
       problem:
         "Una graphic designer aveva bisogno di un portfolio in cui il suo lavoro venisse prima di tutto: branding, packaging, editoria, fotografia, merchandising e illustrazione.",
       how: {

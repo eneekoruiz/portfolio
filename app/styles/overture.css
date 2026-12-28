@@ -12,6 +12,16 @@
   -webkit-user-select: none;
   user-select: none;
 }
+/* Nobody lifted the sheet: it goes, with what it covers (hero.css). */
+.cinematic-overture[data-cinematic=""] {
+  animation: overture-gone 0.4s ease 12s forwards;
+}
+@keyframes overture-gone {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
 .overture-sheet {
   position: absolute;
   inset: 0;

@@ -52,6 +52,7 @@ test("scrolling never writes to the root element's style", async ({ page }) => {
 });
 
 test("an open panel holds the page still", async ({ page, isMobile }) => {
+  await page.route(/^https:\/\/[^/]+\.vercel\.app\//, (route) => route.fulfill({ contentType: "text/html", body: "demo" }));
   await page.goto("/work/recordatorios");
   await page.waitForLoadState("networkidle");
   await page.evaluate(() => scrollTo({ top: innerHeight / 2, behavior: "instant" }));
@@ -63,7 +64,7 @@ test("an open panel holds the page still", async ({ page, isMobile }) => {
       getComputedStyle(document.querySelector(".case-hero-stage")).translate,
     ]);
   const before = await state();
-  await page.evaluate(() => document.querySelector("[data-language-trigger]").click());
+  await page.evaluate(() => document.querySelector(".case-hero-links a").click());
   await expect(page.getByRole("dialog")).toBeVisible();
   if (!isMobile) {
     await page.mouse.move(200, 500);

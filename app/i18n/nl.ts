@@ -56,6 +56,12 @@ const nl: Dictionary = {
     title: "Speel maar",
     text: "Ga met je vinger of muis over de snaren, of kies een akkoord. Je hoort het echt.",
   },
+  redesign: {
+    title: "Dezelfde kluis, vanbuiten vernieuwd",
+    text: "Contras was een van mijn eerste projecten. In december 2026 heb ik de hele interface opnieuw gemaakt als een portemonnee: elk account is een kaart die wordt gevormd door het logo van het merk. Vanbinnen verandert er niets: dezelfde gegevens, dezelfde versleuteling en hetzelfde hoofdwachtwoord.",
+    before: "Eerst",
+    now: "Nu",
+  },
   cipher: {
     title: "Versleutel iets",
     text: "Typ wat je wilt. Het wordt hier in je browser versleuteld en verlaat deze pagina niet.",
@@ -112,6 +118,10 @@ const nl: Dictionary = {
     fallback: "Gebruik de knop hierboven om het cv in een nieuw tabblad te openen.",
   },
   lost: { title: "Deze pagina is verdwaald.", home: "Terug naar de startpagina" },
+  names: {
+    nutricion: "Website voor diëtist",
+    disenadora: "Portfolio voor grafisch ontwerper",
+  },
   cases: {
     recordatorios: {
       line: "De app waarmee ik mijn dag plan, online en offline",
@@ -144,7 +154,7 @@ const nl: Dictionary = {
       },
       result: {
         title: "Getest waar het telt",
-        text: "Het cryptografische deel heeft eigen tests met Vitest, en de belangrijkste stappen worden van begin tot eind getest met Playwright.",
+        text: "Het cryptografische deel en de portemonnee hebben eigen tests met Vitest, en het inloggen wordt van begin tot eind getest met Playwright.",
       },
     },
     helen: {
@@ -250,7 +260,7 @@ const nl: Dictionary = {
       },
     },
     nutricion: {
-      line: "De website van een diëtist, met beheerpaneel en Stripe-betalingen",
+      line: "Met een beheerpaneel dat ze zelf gebruikt en Stripe-betalingen",
       problem:
         "Een diëtist wilde dat haar website klanten opleverde, haar plannen online verkocht en dat ze teksten, diensten en reviews kon aanpassen zonder iemand te vragen.",
       how: {
@@ -301,7 +311,7 @@ const nl: Dictionary = {
       },
     },
     disenadora: {
-      line: "Het visuele portfolio van een grafisch ontwerper",
+      line: "Haar werk staat voorop, met een sectie per discipline",
       problem:
         "Een grafisch ontwerper had een portfolio nodig waarin haar werk voorop staat: branding, verpakking, editorial, fotografie, merchandise en illustratie.",
       how: {

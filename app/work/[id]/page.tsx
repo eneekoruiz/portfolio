@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isProjectId, PROJECTS } from "../../data/showcase";
 import { getLocale } from "../../i18n/server";
+import { projectName } from "../../lib/project-name";
 import { CaseStudy } from "./CaseStudy";
 
 interface Props {
@@ -12,7 +13,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   if (!isProjectId(id)) return {};
   const { t } = await getLocale();
-  const { name, media } = PROJECTS[id];
+  const { media } = PROJECTS[id];
+  const name = projectName(id, t);
   const description = t.cases[id].line;
   const url = `/work/${id}`;
   const images = [media ? `/projects/${id}.jpg` : "/og.jpg"];

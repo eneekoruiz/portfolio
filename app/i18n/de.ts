@@ -56,6 +56,12 @@ const de: Dictionary = {
     title: "Spiel mal",
     text: "Streich mit dem Finger oder der Maus über die Saiten oder wähle einen Akkord. Man hört es.",
   },
+  redesign: {
+    title: "Derselbe Tresor, außen neu gebaut",
+    text: "Contras war eines meiner ersten Projekte. Im Dezember 2026 habe ich die gesamte Oberfläche als Brieftasche neu gebaut: Jedes Konto ist eine Karte, die aus dem Logo der Marke entsteht. Innen ändert sich nichts: dieselben Daten, dieselbe Verschlüsselung und dasselbe Master-Passwort.",
+    before: "Vorher",
+    now: "Jetzt",
+  },
   cipher: {
     title: "Verschlüssle etwas",
     text: "Schreib, was du willst. Es wird hier in deinem Browser verschlüsselt und verlässt diese Seite nicht.",
@@ -112,6 +118,10 @@ const de: Dictionary = {
     fallback: "Öffnen Sie den Lebenslauf über die Schaltfläche oben in einem neuen Tab.",
   },
   lost: { title: "Diese Seite ist vom Weg abgekommen.", home: "Zur Startseite" },
+  names: {
+    nutricion: "Website für Ernährungsberaterin",
+    disenadora: "Portfolio für Grafikdesignerin",
+  },
   cases: {
     recordatorios: {
       line: "Die App, mit der ich meinen Tag organisiere, online wie offline",
@@ -144,7 +154,7 @@ const de: Dictionary = {
       },
       result: {
         title: "Getestet, wo es darauf ankommt",
-        text: "Der kryptografische Teil hat eigene Tests mit Vitest, und die wichtigsten Abläufe werden mit Playwright von Anfang bis Ende getestet.",
+        text: "Der kryptografische Teil und die Brieftasche haben eigene Tests mit Vitest, und die Anmeldung wird mit Playwright von Anfang bis Ende getestet.",
       },
     },
     helen: {
@@ -250,7 +260,7 @@ const de: Dictionary = {
       },
     },
     nutricion: {
-      line: "Die Website einer Ernährungsberaterin, mit Admin-Bereich und Stripe-Zahlungen",
+      line: "Mit einem Admin-Bereich, den sie selbst pflegt, und Stripe-Zahlungen",
       problem:
         "Eine Ernährungsberaterin wollte, dass ihre Website Kundschaft bringt, ihre Pläne online verkauft und sie Texte, Leistungen und Kundenstimmen ändern kann, ohne jemanden zu fragen.",
       how: {
@@ -301,7 +311,7 @@ const de: Dictionary = {
       },
     },
     disenadora: {
-      line: "Das visuelle Portfolio einer Grafikdesignerin",
+      line: "Ihre Arbeit steht vorn, mit einem Bereich pro Disziplin",
       problem:
         "Eine Grafikdesignerin brauchte ein Portfolio, in dem ihre Arbeit an erster Stelle steht: Branding, Verpackung, Editorial, Fotografie, Merchandise und Illustration.",
       how: {

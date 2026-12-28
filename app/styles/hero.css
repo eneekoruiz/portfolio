@@ -150,11 +150,15 @@
 .hero-line + .hero-line {
   margin-top: 0.02em;
 }
-/* Under the welcome until the opening raises it (lib/sand/film). If the
-   script never takes over, everything shows by itself. */
+/* Under the welcome until the opening raises it (lib/sand/film). */
 :root:not([data-opening="off"]) [data-cinematic] .hero-title .sand-letter,
 :root:not([data-opening="off"]) [data-cinematic] [data-cine-ui] {
   opacity: 0;
+}
+/* If the script never takes over ("on"), everything shows by itself. Only
+   then: in a tab left behind it would show in the middle of the opening. */
+:root:not([data-opening="off"]) [data-cinematic=""] .hero-title .sand-letter,
+:root:not([data-opening="off"]) [data-cinematic=""] [data-cine-ui] {
   animation: cine-failsafe 0.4s ease 12s forwards;
 }
 @keyframes cine-failsafe {

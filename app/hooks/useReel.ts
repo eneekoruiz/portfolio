@@ -30,8 +30,9 @@ export function useReel(trackRef: RefObject<HTMLElement | null>, first = 0) {
       const card = row.children[next].getBoundingClientRect();
       goal.current = next;
       busyUntil.current = performance.now() + (behavior === "smooth" ? SLIDE_MS : 0);
-      row.scrollBy({
-        left: style.direction === "rtl" ? card.right - box.right + pad : card.left - box.left - pad,
+      // To a place, not by a distance: that would stop at the first card it passes.
+      row.scrollTo({
+        left: row.scrollLeft + (style.direction === "rtl" ? card.right - box.right + pad : card.left - box.left - pad),
         behavior,
       });
     },

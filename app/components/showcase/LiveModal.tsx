@@ -8,6 +8,7 @@ import { useScrollLock } from "../../hooks/useScrollLock";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 import { useMotionEnabled } from "../../hooks/useMotionEnabled";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { projectName } from "../../lib/project-name";
 import { ProjectName } from "./ProjectName";
 
 /** How long a product may take before we say why it is slow. */
@@ -30,7 +31,8 @@ export function LiveModal({
   onClose: () => void;
 }) {
   const { t } = useLocale();
-  const { name, site, tone } = PROJECTS[id];
+  const { site, tone } = PROJECTS[id];
+  const name = projectName(id, t);
   const motion = useMotionEnabled();
   const dialog = useFocusTrap(true);
   const [loaded, setLoaded] = useState(false);

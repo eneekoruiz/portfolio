@@ -51,7 +51,8 @@
 .project-name[data-face="serif"] {
   font-family: var(--face-serif);
   font-style: italic;
-  font-size: var(--size);
+  /* As large as its place asks for, or as its longest word lets it. */
+  font-size: min(calc(var(--size) * var(--full, 1)), calc(var(--room, calc(100vw - 2.5rem)) / (var(--long) * var(--glyph))));
   line-height: 0.92;
   letter-spacing: -0.015em;
 }
@@ -75,12 +76,15 @@
 }
 
 /* ── The product, standing in space ─────────────────────────────────────────
-   Sizes are in cqw of the stage, so the whole thing scales as one piece. */
+   On the thing it is used on: a phone, a tablet or a laptop, and on a large
+   screen two of them. Each is measured in hundredths of its own width (--u),
+   which is a share of the stage, so the whole thing scales as one piece. */
 .stage {
   position: relative;
   container-type: inline-size;
   aspect-ratio: 16 / 10.4;
-  perspective: 1500px;
+  /* As far away as it is large: a big one must not look distorted. */
+  perspective: var(--far, 2200px);
   --tx: 0;
   --ty: 0;
 }
@@ -91,62 +95,41 @@
   transform: rotateX(calc(var(--ty) * -3deg)) rotateY(calc(var(--tx) * 5deg));
   transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1);
 }
-.stage-window {
-  position: absolute;
-  inset-block-start: 0;
-  left: 9%;
-  width: 91%;
-  aspect-ratio: 16 / 10;
+.screen {
+  position: relative;
   overflow: clip;
-  border-radius: 1.5cqw;
   background: #0e0f13;
-  box-shadow:
-    0 0 0 0.14cqw rgb(255 255 255 / 0.2),
-    0 1cqw 2cqw rgb(0 0 0 / 0.24),
-    0 5cqw 9cqw -1.5cqw rgb(0 0 0 / 0.55);
 }
-/* In its case study it lies down first, and there its edge shows. */
-.window-body {
-  display: none;
-}
-.case-hero-stage .window-body {
-  position: absolute;
-  inset-block-start: 0;
-  left: 9%;
-  display: block;
-  width: 91%;
-  aspect-ratio: 16 / 10;
-  border-radius: 1.5cqw;
-  background: linear-gradient(#e4e0d7, #8b877f);
-  transform: translateZ(-1.5cqw);
-}
-.stage-window img {
+.screen img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top;
 }
+.phone,
+.tablet,
+.laptop {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
 /* A phone has a body: behind its face, the outline of its middle and of its
-   back. Seen from the side they add up to the metal of the edge. Its measures
-   are in hundredths of its width (--u). */
-.stage-phone {
+   back. Seen from the side they add up to the metal of the edge. */
+.phone {
   --u: 0.21cqw;
   --deep: calc(var(--u) * 15);
-  --round: calc(var(--u) * 16.5);
-  position: absolute;
   left: 0;
   bottom: -3%;
-  width: 21%;
+  width: calc(var(--u) * 100);
   aspect-ratio: 585 / 1218;
-  transform-style: preserve-3d;
   transform: translateZ(9cqw) rotateY(-11deg);
 }
 .phone-face,
 .phone-body {
   position: absolute;
   inset: 0;
-  border-radius: var(--round);
+  border-radius: calc(var(--u) * 16.5);
 }
 .phone-body {
   background: linear-gradient(#a39f96, #6f6b64 30%, #57544e);
@@ -186,7 +169,8 @@
   box-shadow: none;
 }
 /* Its face: a rim of metal, the black of the glass and the screen. */
-.phone-face {
+.phone-face,
+.tablet-face {
   overflow: clip;
   border: calc(var(--u) * 1.1) solid transparent;
   padding: calc(var(--u) * 2.4);
@@ -194,41 +178,166 @@
     linear-gradient(#060607, #060607) padding-box,
     linear-gradient(150deg, #fbf8f1, #a39f97 22%, #e4e0d7 48%, #8d8982 74%, #d5d1c8) border-box;
 }
-.phone-face img {
-  display: block;
-  width: 100%;
+.phone .screen {
   height: 100%;
   border-radius: calc(var(--u) * 13);
-  object-fit: cover;
-  object-position: top;
 }
-.stage[data-code] .stage-window {
+
+/* A tablet: the same, thinner for its size, with an even frame. */
+.tablet {
+  --u: 0.8cqw;
+  top: 3cqw;
+  left: 17%;
+  width: calc(var(--u) * 100);
+}
+.tablet-face {
+  position: relative;
+  border-width: calc(var(--u) * 0.45);
+  border-radius: calc(var(--u) * 4.2);
+  padding: calc(var(--u) * 2.5);
+}
+.tablet-body {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--u) * 4.2);
+  background: linear-gradient(#e9e5dc, #99958d);
+  transform: translateZ(calc(var(--u) * -1.7));
+  box-shadow:
+    0 1cqw 2cqw rgb(0 0 0 / 0.24),
+    0 5cqw 9cqw -1.5cqw rgb(0 0 0 / 0.6);
+}
+.tablet .screen {
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--u) * 1.9);
+}
+/* Upright it shows its own capture (small screens). */
+.tablet img + img {
+  display: none;
+}
+
+/* A laptop: the lid, its back, and a base that folds at the hinge. */
+.laptop {
+  --hinge: 71deg;
+  --u: 0.78cqw;
+  top: 0;
+  left: 18%;
+  width: calc(var(--u) * 100);
+}
+.laptop-lid {
+  position: relative;
+  border: calc(var(--u) * 0.35) solid #8e8a82;
+  border-bottom-width: 0;
+  border-radius: calc(var(--u) * 2.2) calc(var(--u) * 2.2) 0 0;
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 1.2) calc(var(--u) * 2);
+  background: #09090b;
+}
+.laptop .screen {
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--u) * 0.8);
+}
+.laptop-back {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--u) * 2.2) calc(var(--u) * 2.2) 0 0;
+  background: linear-gradient(#efebe2, #a8a49b);
+  transform: translateZ(calc(var(--u) * -1.3));
+  box-shadow: 0 4cqw 9cqw rgb(0 0 0 / 0.42);
+}
+.laptop-base {
+  position: absolute;
+  top: 100%;
   left: 0;
   width: 100%;
+  height: calc(var(--u) * 60);
+  border-radius: calc(var(--u) * 0.6) calc(var(--u) * 0.6) calc(var(--u) * 2.6) calc(var(--u) * 2.6);
+  background: linear-gradient(#a9a59c, #cfcbc1 12%, #e6e2d9);
+  /* The thickness of its front edge, and its shadow. */
+  box-shadow:
+    0 calc(var(--u) * 1.2) 0 #f6f3ec,
+    0 calc(var(--u) * 5) 0 #a19d94,
+    0 calc(var(--u) * 14) calc(var(--u) * 14) rgb(0 0 0 / 0.5);
+  transform-origin: 50% 0;
+  transform: rotateX(var(--hinge));
 }
+.laptop-keys {
+  position: absolute;
+  inset: 7% 7% 47%;
+  overflow: clip;
+  border-radius: calc(var(--u) * 0.9);
+  /* Space, and rows of keys with a gap between them. */
+  background:
+    linear-gradient(#25262a, #25262a) 47% 97% / 38% 15% no-repeat,
+    linear-gradient(#0d0d0f 12%, transparent 12%) 0 0 / 100% 20%,
+    linear-gradient(90deg, #0d0d0f 9%, transparent 9%) 0 0 / 7.14% 100%,
+    #25262a;
+  box-shadow: 0 0 0 calc(var(--u) * 0.35) #0d0d0f;
+}
+.laptop-pad {
+  position: absolute;
+  inset: 58% 33% 6%;
+  border-radius: calc(var(--u) * 0.9);
+  background: #d6d2c8;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16);
+}
+/* In front of a laptop, past its keyboard. */
+.laptop + .phone {
+  --u: 0.18cqw;
+  left: 9.5%;
+  bottom: 6%;
+  transform: translateZ(46cqw) rotateY(-9deg);
+}
+/* Two phones, one behind the other. */
+.phone:first-child {
+  --u: 0.285cqw;
+  left: 22%;
+  bottom: auto;
+  top: 1cqw;
+}
+.phone + .phone {
+  --u: 0.265cqw;
+  left: 56%;
+  bottom: auto;
+  top: 6cqw;
+  transform: translateZ(-7cqw) rotateY(-11deg);
+}
+
 @media (max-width: 899px) {
   .stage {
     aspect-ratio: 585 / 1218;
-    perspective: 1100px;
+    --far: 1100px;
   }
-  .stage-window,
-  .case-hero-stage .window-body {
+  .stage[data-lead="tablet"] {
+    aspect-ratio: 10 / 15.6;
+  }
+  .stage[data-lead="laptop"] {
+    aspect-ratio: 10 / 8.6;
+  }
+  /* One of them, alone. */
+  .stage-scene > :not([data-leads]) {
     display: none;
   }
-  .stage-phone {
+  .stage-scene > [data-leads] {
     --u: 1cqw;
-    inset: 0;
-    width: 100%;
+    inset: 0 auto auto 0;
     transform: none;
   }
-  .stage[data-code] {
-    aspect-ratio: 1 / 1.15;
+  .tablet-face,
+  .tablet-body {
+    border-radius: calc(var(--u) * 6.4);
   }
-  .stage[data-code] .stage-window {
+  .tablet-face {
+    border-width: calc(var(--u) * 0.7);
+    padding: calc(var(--u) * 3.6);
+  }
+  .tablet .screen {
+    aspect-ratio: 10 / 16;
+    border-radius: calc(var(--u) * 3);
+  }
+  .tablet img:first-child:not(:only-child) {
+    display: none;
+  }
+  .tablet img + img {
     display: block;
-    height: 100%;
-    aspect-ratio: auto;
-    border-radius: 5cqw;
   }
 }
 
@@ -310,6 +419,13 @@
   inset-inline-end: -7%;
   width: 61%;
   translate: 0 -50%;
+}
+/* A tablet is seen whole; a laptop may leave the card by its side. */
+@media (min-width: 900px) {
+  .project-card .stage[data-lead="tablet"] {
+    inset-inline-end: 1.5%;
+    width: 57%;
+  }
 }
 .project-card .stage-scene {
   --turn: -17deg;
@@ -448,8 +564,13 @@
     margin: 1.9rem auto 0;
     translate: none;
   }
-  .project-card .stage[data-code] {
-    width: 86%;
+  .project-card .stage[data-lead="tablet"] {
+    width: min(72%, 340px);
+  }
+  /* Too wide to stand in the middle: it leaves by the side. */
+  .project-card .stage[data-lead="laptop"] {
+    width: 108%;
+    margin: auto 0 auto 9%;
   }
   .project-card .stage-scene {
     --turn: -12deg;
@@ -512,6 +633,12 @@
   flex-direction: column;
   align-items: center;
 }
+/* In one line on a wide screen: the product is already waiting under it. */
+@media (min-width: 900px), (max-height: 599px) and (orientation: landscape) {
+  .case-hero-head > .project-name[data-face="serif"] {
+    font-size: min(calc(var(--size) * var(--full, 1)), calc(86vw / (var(--letters) * var(--glyph))));
+  }
+}
 .case-hero-line {
   margin: clamp(1rem, 2.4svh, 1.6rem) 0 0;
   max-width: 34ch;
@@ -531,33 +658,105 @@
   position: relative;
   width: min(86vw, 118svh, 1180px);
 }
+.case-hero-stage:has(.laptop) {
+  width: min(84vw, 108svh, 1120px);
+}
 .case-hero-stage .stage {
+  --far: 3600px;
   width: 100%;
 }
-.case-hero-play {
+.case-hero-hit {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  border: 0;
-  background: none;
-  cursor: pointer;
 }
-.case-hero-play .pill {
-  padding: 1rem 1.9rem;
-  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.5);
-  font-size: 1.05rem;
+/* It beats like a heart, twice and a rest, and each beat goes out as a wave.
+   White on the sand of the project; in the colour of that sand once it is on
+   the grey screen. */
+@property --call {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fff;
+}
+@property --call-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #14120f;
+}
+.case-hero-demo {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+}
+.case-hero-demo .pill {
+  background: var(--call);
+  color: var(--call-ink);
+}
+.case-hero-demo::before,
+.case-hero-demo::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--call);
+  opacity: 0;
+}
+html:not([data-motion="off"]) .case-hero-demo .pill {
+  animation: case-beat 2s infinite;
+}
+html:not([data-motion="off"]) .case-hero-demo::before {
+  animation: case-pulse 2s cubic-bezier(0.1, 0.6, 0.4, 1) infinite;
+}
+html:not([data-motion="off"]) .case-hero-demo::after {
+  animation: case-pulse 2s cubic-bezier(0.1, 0.6, 0.4, 1) 0.32s infinite;
+}
+html:not([data-motion="off"]) .case-hero-demo:is(:hover, :focus-within) > .pill {
+  animation-play-state: paused;
+}
+@keyframes case-beat {
+  0%,
+  16%,
+  34%,
+  100% {
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  6% {
+    scale: 1.1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  22% {
+    scale: 1.07;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+}
+@keyframes case-pulse {
+  0% {
+    opacity: 0.55;
+    transform: none;
+  }
+  45%,
+  100% {
+    opacity: 0;
+    transform: scale(1.42, 2.2);
+  }
 }
 @media (max-width: 899px) {
   .case-hero-pin {
     padding-top: clamp(6rem, 15svh, 8rem);
-    --size: clamp(3.2rem, 16.6vw, 7.5rem);
+    --size: min(clamp(3.2rem, 16.6vw, 7.5rem), 8.6svh);
   }
   .case-hero-stage {
     width: min(66vw, 36svh);
   }
-  .case-hero-stage:has(.stage[data-code]) {
-    width: min(88vw, 60svh);
+  .case-hero-stage:has([data-lead="tablet"]) {
+    width: min(78vw, 46svh);
+  }
+  .case-hero-stage:has([data-lead="laptop"]) {
+    width: min(86vw, 60svh);
+  }
+  .case-hero-stage .stage {
+    --far: 1100px;
   }
 }
 /* With the scroll at hand: the name sinks into the distance while the product
@@ -574,8 +773,20 @@
     top: 0;
     height: 100lvh;
     min-height: 0;
+    /* The words share what is above the product, however many lines the name
+       takes, so the product is seen from the start. */
+    --meet: 57svh;
+    justify-content: safe center;
+    padding-top: 5.5rem;
+    padding-bottom: calc(100lvh - var(--meet));
     perspective: 1500px;
     perspective-origin: 50% 40svh;
+  }
+  @media (max-height: 599px) {
+    html:not([data-motion="off"]) .case-hero-pin {
+      --meet: 90svh;
+      --size: min(13.4vw, 25svh);
+    }
   }
   html:not([data-motion="off"]) .case-hero-stage {
     /* Standing: in the middle of what the browser's bars leave to see. */
@@ -583,33 +794,156 @@
     top: 50svh;
     left: 50%;
     translate: -50% -50%;
+    /* Lying down: its far edge just below the words. Tilted and further away it
+       takes less than half of its height, hence the percentage. */
+    --lying: calc(var(--meet) - 45svh - 25.6%);
     animation: case-rise linear both;
     animation-timeline: --case;
     animation-range: contain 0% contain 78%;
   }
   html:not([data-motion="off"]) .case-hero-head {
+    perspective: 1500px;
+    perspective-origin: 50% 40svh;
+  }
+  html:not([data-motion="off"]) .case-hero-head > :is(.project-name, .case-hero-line) {
     animation: case-recede linear both;
     animation-timeline: --case;
-    animation-range: contain 0% contain 46%;
+    animation-range: contain 0% contain 38%;
   }
-  html:not([data-motion="off"]) .case-hero-play {
-    animation: case-play linear both;
+  /* It is the first one the product reaches. */
+  html:not([data-motion="off"]) .case-hero-head > .case-hero-line {
+    animation-range: contain 0% contain 28%;
+  }
+  html:not([data-motion="off"]) .case-hero-code {
+    animation: case-leave linear both;
     animation-timeline: --case;
-    animation-range: contain 66% contain 80%;
+    animation-range: contain 0% contain 26%;
+  }
+  /* The button stays: the product comes up behind it, and it goes to the
+     middle of the screen, which turns grey under it. */
+  html:not([data-motion="off"]) .case-hero-demo {
+    animation: case-land linear both;
+    animation-timeline: --case;
+    animation-range: contain 0% contain 78%;
+  }
+  /* The colour it calls with. It comes from around it: two animations on one
+     element are written out by the compiler with a duration of nothing. */
+  html:not([data-motion="off"]) .case-hero:not([data-night]) .case-hero-links {
+    animation: case-call linear both;
+    animation-timeline: --case;
+    animation-range: contain 62% contain 74%;
+  }
+  html:not([data-motion="off"]) .case-hero-head {
+    pointer-events: none;
+  }
+  html:not([data-motion="off"]) .case-hero-head a {
+    pointer-events: auto;
+  }
+  html:not([data-motion="off"]) [data-demo] .screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(34 35 41 / 0.6);
+    animation: case-dim linear both;
+    animation-timeline: --case;
+    /* Not before the product has been seen as it is. */
+    animation-range: contain 54% contain 82%;
+  }
+  @media (hover: hover) {
+    .case-hero-pin:has(.case-hero-hit:hover) .case-hero-demo .pill {
+      scale: 1.07;
+    }
   }
   /* The copy that flies in has no scroll of its own: it is always at the start. */
   html:not([data-motion="off"]) .journey .case-hero-stage {
     animation: none;
-    translate: -50% calc(-50% + 58svh);
+    translate: -50% var(--lying);
     rotate: x 58deg;
     scale: 0.92;
   }
-  html:not([data-motion="off"]) .journey .case-hero-head {
+  html:not([data-motion="off"]) .journey .case-hero-head :is(*, ::before, ::after) {
     animation: none;
+  }
+  /* Lying down it is open flat; as it stands up its keyboard folds out. */
+  html:not([data-motion="off"]) .case-hero .laptop-base {
+    animation: case-unfold linear both;
+    animation-timeline: --case;
+    animation-range: contain 0% contain 78%;
+  }
+  html:not([data-motion="off"]) .journey .laptop-base {
+    animation: none;
+    transform: none;
+  }
+  html:not([data-motion="off"]) .journey .case-hero-stage .screen::after {
+    content: none;
+  }
+  /* Once it is there the product hops and lands on the sand, which passes it
+     on: there is more of it further down. */
+  html:not([data-motion="off"]) [data-landed] .case-hero-stage .stage {
+    animation: case-hop 0.8s;
+  }
+  /* Only the far half of each wave, lost in the sand towards its ends. They are
+     painted at their full size, so growing never costs a phone more memory. */
+  [data-landed] .case-hero-stage::before,
+  [data-landed] .case-hero-stage::after {
+    content: "";
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    width: min(240vw, 200svh);
+    aspect-ratio: 2;
+    background: radial-gradient(
+      50% 100% at 50% 100%,
+      transparent 74%,
+      rgb(0 0 0 / 0.26) 83%,
+      rgb(255 255 255 / 0.42) 90%,
+      transparent 98%
+    );
+    mask-image: linear-gradient(#000 45%, transparent 96%);
+    opacity: 0;
+    translate: -50% -100%;
+    transform-origin: 50% 100%;
+    pointer-events: none;
+    animation: case-wave 1.6s cubic-bezier(0.2, 0.5, 0.4, 1) 0.5s;
+  }
+  [data-landed] .case-hero-stage::after {
+    z-index: -1;
+    animation-delay: 0.66s;
+  }
+  @keyframes case-hop {
+    0%,
+    100% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    45% {
+      transform: translateY(-10%);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5);
+    }
+    72% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    85% {
+      transform: translateY(-1.2%);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5);
+    }
+  }
+  @keyframes case-wave {
+    0% {
+      opacity: 1;
+      transform: scale(0.16);
+    }
+    60% {
+      opacity: 0.55;
+    }
+    100% {
+      opacity: 0;
+    }
   }
   @keyframes case-rise {
     0% {
-      translate: -50% calc(-50% + 58svh);
+      translate: -50% var(--lying);
       rotate: x 58deg;
       scale: 0.92;
       animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
@@ -618,6 +952,15 @@
       translate: -50% -50%;
       rotate: x 0deg;
       scale: 1;
+    }
+  }
+  @keyframes case-unfold {
+    0% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+    }
+    100% {
+      transform: rotateX(var(--hinge));
     }
   }
   @keyframes case-recede {
@@ -632,16 +975,31 @@
       transform: translateY(-9svh) translateZ(-520px) rotateX(24deg);
     }
   }
-  @keyframes case-play {
-    0% {
+  @keyframes case-leave {
+    100% {
       visibility: hidden;
       opacity: 0;
-      transform: scale(0.8);
+      transform: translateY(10px);
+    }
+  }
+  @keyframes case-land {
+    0% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
     }
     100% {
-      visibility: visible;
-      opacity: 1;
-      transform: none;
+      transform: translate(var(--to-x, 0), calc(50svh + var(--to-y, -50svh))) scale(1.18);
+    }
+  }
+  @keyframes case-call {
+    100% {
+      --call: var(--tone);
+      --call-ink: #fff;
+    }
+  }
+  @keyframes case-dim {
+    0% {
+      opacity: 0;
     }
   }
 }
@@ -664,6 +1022,33 @@
 }
 .journey .case-hero-pin {
   background: none;
+}
+/* The way out: a curtain that hangs from the top, a little lower in the
+   middle, and carries the name to the page behind. Its hem ends below the
+   screen when it is down. */
+.journey-curtain {
+  --hem: 17lvh;
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100% + var(--hem));
+  border-radius: 0 0 50% 50% / 0 0 var(--hem) var(--hem);
+  box-shadow: 0 0 70px rgb(0 0 0 / 0.5);
+  will-change: transform;
+}
+.journey > .project-name {
+  --size: min(13.4vw, 25svh);
+  position: absolute;
+  top: 50svh;
+  inset-inline: 0;
+  padding-inline: 1.25rem;
+  color: #fff;
+  text-align: center;
+  translate: 0 -50%;
+}
+@media (max-width: 899px) {
+  .journey > .project-name {
+    --size: clamp(3.2rem, 16.6vw, 7.5rem);
+  }
 }
 
 /* ── The live product ── */

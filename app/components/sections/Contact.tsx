@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check, Copy, FileText, Github, Linkedin, Mail, type LucideIcon } from "lucide-react";
 import { EMAIL, GITHUB, LINKEDIN, SOURCE } from "../../data/links";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { onFirstSight } from "../../lib/first-sight";
 import { SandTitle } from "../motion/SandTitle";
 
 interface ChannelProps {
@@ -22,12 +23,20 @@ interface ChannelProps {
   children?: ReactNode;
 }
 
-/** One way to reach me, a whole line of the page wide. */
+/**
+ * One way to reach me, a whole line of the page wide. It comes in under a
+ * curtain of its own colour, the first time it is seen.
+ */
 function Channel({ name, value, href, icon: Icon, color, on = "#fff", label = name, children }: ChannelProps) {
   const address = value === EMAIL;
   const away = href.startsWith("https:");
+  const line = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    const el = line.current;
+    if (el) return onFirstSight(el, 0.97, () => el.setAttribute("data-seen", ""));
+  }, []);
   return (
-    <li className="channel" style={{ "--channel": color, "--on": on } as CSSProperties}>
+    <li ref={line} className="channel" style={{ "--channel": color, "--on": on } as CSSProperties}>
       <Link
         href={href}
         className="channel-link"

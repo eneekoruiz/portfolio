@@ -56,6 +56,12 @@ const tr: Dictionary = {
     title: "Çalmayı deneyin",
     text: "Parmağınızı ya da fareyi tellerin üzerinde gezdirin veya bir akor seçin. Ses çıkar.",
   },
+  redesign: {
+    title: "Aynı kasa, dışı yeniden yapıldı",
+    text: "Contras ilk projelerimden biriydi. Aralık 2026’da tüm arayüzü bir cüzdan gibi yeniden yaptım: her hesap, markasının logosundan oluşan bir kart. İçeride hiçbir şey değişmiyor: aynı veriler, aynı şifreleme ve aynı ana parola.",
+    before: "Önce",
+    now: "Şimdi",
+  },
   cipher: {
     title: "Bir şey şifreleyin",
     text: "İstediğinizi yazın. Burada, tarayıcınızda şifrelenir ve bu sayfadan çıkmaz.",
@@ -112,6 +118,10 @@ const tr: Dictionary = {
     fallback: "Özgeçmişi yeni sekmede açmak için yukarıdaki düğmeyi kullanın.",
   },
   lost: { title: "Bu sayfa haritanın dışına çıkmış.", home: "Ana sayfaya dön" },
+  names: {
+    nutricion: "Diyetisyen web sitesi",
+    disenadora: "Grafik tasarımcı portfolyosu",
+  },
   cases: {
     recordatorios: {
       line: "Günümü planladığım uygulama, internet olsa da olmasa da",
@@ -144,7 +154,7 @@ const tr: Dictionary = {
       },
       result: {
         title: "En önemli yerde test edildi",
-        text: "Kriptografi kısmının Vitest ile kendi testleri var; ana akışlar da Playwright ile baştan sona test ediliyor.",
+        text: "Kriptografi kısmının ve cüzdanın Vitest ile kendi testleri var; giriş de Playwright ile baştan sona test ediliyor.",
       },
     },
     helen: {
@@ -250,7 +260,7 @@ const tr: Dictionary = {
       },
     },
     nutricion: {
-      line: "Yönetim paneli ve Stripe ödemeleriyle bir diyetisyenin web sitesi",
+      line: "Kendisinin düzenlediği bir panel ve Stripe ödemeleriyle",
       problem:
         "Bir diyetisyen, sitesinin ona danışan getirmesini, planlarını online satmasını ve kimseye sormadan metinleri, hizmetleri ve yorumları değiştirebilmesini istiyordu.",
       how: {
@@ -301,7 +311,7 @@ const tr: Dictionary = {
       },
     },
     disenadora: {
-      line: "Bir grafik tasarımcının görsel portfolyosu",
+      line: "Önce işleri görünür, her disiplinin kendi bölümü var",
       problem:
         "Bir grafik tasarımcının, işinin ön planda olduğu bir portfolyoya ihtiyacı vardı: marka kimliği, ambalaj, editoryal, fotoğraf, ürün ve illüstrasyon.",
       how: {

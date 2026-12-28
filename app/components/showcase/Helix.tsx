@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { useMotionPolicy } from "../../hooks/useMotionEnabled";
 import { HelixPainter } from "../../lib/helix";
 import { isOverlayOpen } from "../../lib/scroll-lock";
@@ -207,7 +207,7 @@ export function Helix({ names, tone }: { names: readonly string[]; tone: string 
   }, [names, tone]);
 
   return (
-    <div ref={boxRef} className="helix" dir="ltr">
+    <div ref={boxRef} className="helix" dir="ltr" style={{ "--names": names.length } as CSSProperties}>
       <div ref={holderRef} className="helix-glass" aria-hidden="true" />
       <ul ref={listRef}>
         {names.map((name) => (

@@ -57,6 +57,12 @@ const eu: Dictionary = {
     title: "Jo ezazu",
     text: "Pasatu hatza edo sagua sokei, edo aukeratu akorde bat. Soinua du.",
   },
+  redesign: {
+    title: "Kutxa bera, kanpotik berregina",
+    text: "Contras nire lehen proiektuetako bat izan zen. 2026ko abenduan interfaze osoa berregin nuen, diru-zorro baten moduan: kontu bakoitza bere markaren logotipoarekin osatzen den txartel bat da. Barrutik ez da ezer aldatzen: datu berak, zifratze bera eta pasahitz nagusi bera.",
+    before: "Lehen",
+    now: "Orain",
+  },
   cipher: {
     title: "Zifratu zerbait",
     text: "Idatzi nahi duzuna. Hemen zifratzen da, zure nabigatzailean, eta ez da orri honetatik ateratzen.",
@@ -113,6 +119,10 @@ const eu: Dictionary = {
     fallback: "Erabili goiko botoia curriculuma fitxa berri batean irekitzeko.",
   },
   lost: { title: "Orrialde hau mapatik kanpo geratu da.", home: "Itzuli hasierara" },
+  names: {
+    nutricion: "Nutrizionistaren webgunea",
+    disenadora: "Diseinatzaile grafikoaren portfolioa",
+  },
   cases: {
     recordatorios: {
       line: "Nire eguna antolatzeko erabiltzen dudan aplikazioa, konexioarekin zein gabe",
@@ -145,7 +155,7 @@ const eu: Dictionary = {
       },
       result: {
         title: "Gehien axola duen lekuan probatuta",
-        text: "Atal kriptografikoak bere testak ditu Vitest-ekin, eta fluxu nagusiak muturretik muturrera probatzen dira Playwright-ekin.",
+        text: "Atal kriptografikoak eta diru-zorroak beren testak dituzte Vitest-ekin, eta sarbidea muturretik muturrera probatzen da Playwright-ekin.",
       },
     },
     helen: {
@@ -251,7 +261,7 @@ const eu: Dictionary = {
       },
     },
     nutricion: {
-      line: "Nutrizionista baten webgunea, panela eta Stripe ordainketak",
+      line: "Berak editatzeko panela eta Stripe ordainketak",
       problem:
         "Nutrizionista batek bere webgunetik bezeroak erakarri, bere planak online saldu eta testuak, zerbitzuak eta testigantzak inori eskatu gabe aldatu nahi zituen.",
       how: {
@@ -302,7 +312,7 @@ const eu: Dictionary = {
       },
     },
     disenadora: {
-      line: "Diseinatzaile grafiko baten portfolio bisuala",
+      line: "Bere lana da ikusten den lehena, diziplina bakoitzeko atal batekin",
       problem:
         "Diseinatzaile grafiko batek bere lana lehenik ageri zen portfolio bat behar zuen: branding-a, packaging-a, editoriala, argazkigintza, merchandisinga eta ilustrazioa.",
       how: {
