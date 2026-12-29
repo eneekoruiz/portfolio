@@ -31,6 +31,11 @@ export interface Project {
   name: string | null;
   /** Which of the cover's faces it is set in. */
   face: "serif" | "stone" | "mono";
+  /**
+   * How wide its longest word is in that face, in ems: it is what lets the name
+   * fit any place. tests/names.spec.mjs measures it. Null when the name is.
+   */
+  wide: number | null;
   kind: "personal" | "university" | "client";
   /** The colour of its sand, unlike any other. White text on it passes 4.5:1. */
   tone: string;
@@ -57,6 +62,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
   recordatorios: {
     name: "Recordatorios Élite",
     face: "serif",
+    wide: 4.82,
     kind: "personal",
     tone: "#2859c6",
     stack: ["React", "TypeScript", "PWA", "IndexedDB", "Zustand", "Node.js", "Express", "Prisma", "PostgreSQL", "Server-Sent Events", "JWT", "MCP", "Gemini"],
@@ -70,6 +76,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
   passwordmanager: {
     name: "Contras 2",
     face: "mono",
+    wide: 3.87,
     kind: "personal",
     tone: "#005a44",
     stack: ["React", "TypeScript", "Web Crypto", "AES-256-GCM", "PBKDF2", "WebAuthn PRF", "IndexedDB", "Firebase", "Framer Motion", "Vitest", "Playwright"],
@@ -83,6 +90,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
   helen: {
     name: "Helen",
     face: "stone",
+    wide: 3.48,
     kind: "personal",
     tone: "#946c12",
     stack: ["Next.js", "React", "TypeScript", "Gemini", "WebGL", "Zod", "PWA", "Server-Sent Events", "Node.js", "Vitest", "Playwright"],
@@ -96,6 +104,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
   regla: {
     name: "Ayudándonos",
     face: "serif",
+    wide: 4.82,
     kind: "personal",
     tone: "#bb3576",
     stack: ["React", "TypeScript", "Tailwind CSS", "Capacitor", "Node.js", "Express", "PostgreSQL", "JWT"],
@@ -109,6 +118,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
   "who-are-ya-backend": {
     name: "Who Are Ya?",
     face: "stone",
+    wide: 2.38,
     kind: "university",
     tone: "#462a8e",
     stack: ["Node.js", "Express", "MongoDB", "Mongoose", "EJS", "GitHub Actions"],
@@ -122,6 +132,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
   tabs: {
     name: "Tabs & Chords",
     face: "serif",
+    wide: 2.42,
     kind: "personal",
     tone: "#b63e0c",
     stack: ["JavaScript", "Web Audio API", "AlphaTab", "PWA", "Service Worker", "Tauri", "Playwright", "axe-core"],
@@ -135,6 +146,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
   rides24ofiziala: {
     name: "Rides24",
     face: "mono",
+    wide: 3.87,
     kind: "university",
     tone: "#2f7287",
     stack: ["Java", "Swing", "JAX-WS", "JPA", "ObjectDB", "JUnit", "Mockito"],
@@ -148,6 +160,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
   salon: {
     name: "AGL Beauty Salon",
     face: "serif",
+    wide: 2.41,
     kind: "client",
     tone: "#715049",
     stack: ["Next.js", "React", "TypeScript", "Firebase", "Google Calendar API", "Resend"],
@@ -161,6 +174,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
   nutricion: {
     name: null,
     face: "serif",
+    wide: null,
     kind: "client",
     tone: "#466f19",
     stack: ["Next.js", "TypeScript", "Firebase", "Stripe", "Zod", "Tailwind CSS"],
@@ -174,6 +188,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
   deportista: {
     name: "Mugituzfit",
     face: "stone",
+    wide: 6.53,
     kind: "client",
     tone: "#861276",
     stack: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS", "Framer Motion"],
@@ -187,6 +202,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
   eventos: {
     name: "RAK$ CLUB",
     face: "stone",
+    wide: 2.91,
     kind: "client",
     tone: "#990a17",
     stack: ["Next.js", "TypeScript", "Sanity", "Three.js", "React Three Fiber", "GSAP"],
@@ -200,6 +216,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
   disenadora: {
     name: null,
     face: "serif",
+    wide: null,
     kind: "client",
     tone: "#1d1d21",
     night: true,

@@ -61,12 +61,16 @@ jobs:
         run: npm run lint
 
   e2e:
-    name: Browser tests (${{ matrix.device }})
+    name: Browser tests (${{ matrix.project }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        device: [desktop, mobile]
+        project: [desktop, mobile, names]
+        include:
+          # They measure and share nothing: several at a time.
+          - project: names
+            options: --workers 4
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -89,13 +93,13 @@ jobs:
         run: npm run build
 
       - name: Browser tests
-        run: npm run test:e2e -- --project ${{ matrix.device }} --trace off
+        run: npm run test:e2e -- --project ${{ matrix.project }} --trace off ${{ matrix.options }}
 
       - name: Upload report on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report-${{ matrix.device }}
+          name: playwright-report-${{ matrix.project }}
           path: playwright-report
           retention-days: 7
 

@@ -57,8 +57,12 @@ body {
 ::selection {
   background: color-mix(in srgb, var(--brand) 32%, transparent);
 }
-/* Joined scripts break when their letters are spaced out. */
-:is(:lang(ar), :lang(hi)) :is(h1, h2, h3, h4, p, a, button, span) {
+/* Joined scripts break when their letters are spaced out. The names of the
+   projects see to themselves: most stay in Latin letters. */
+:is(:lang(ar), :lang(hi))
+  :is(h1, h2, h3, h4, p, a, button, span):where(
+    :not(.project-name, .project-name *)
+  ) {
   letter-spacing: normal;
 }
 .skip-link {

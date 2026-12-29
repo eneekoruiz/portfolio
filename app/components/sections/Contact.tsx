@@ -103,7 +103,7 @@ export function Contact() {
             {HELLO.map(({ word, lang, face }, i) => (
               <li key={lang}>
                 <span lang={lang} dir="ltr" className="project-name" data-face={face}>
-                  {word}
+                  <span>{word}</span>
                 </span>
                 {t.contact.spoken[i]}
               </li>
