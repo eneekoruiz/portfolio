@@ -256,7 +256,9 @@ test.describe("standing still", () => {
     });
 
   test("each name knows how wide it is", async ({ page, context, baseURL }) => {
-    const { inside } = await gather({ page, context, baseURL, lang: "es" });
+    const { inside, look } = await gather({ page, context, baseURL, lang: "es" });
+    // As large as they get: Linux rounds each letter to whole pixels, which on a small one is a lot.
+    await look([], [1920, 1080]);
     const names = await inside.evaluate(() =>
       [...document.querySelectorAll(".case-hero .project-name:not([data-told])")].map((name) => {
         const words = [...name.querySelectorAll("[data-word]")];
@@ -265,8 +267,7 @@ test.describe("standing still", () => {
       }),
     );
     expect(names).toHaveLength(10);
-    // `wide` in data/showcase.ts. Less and the name comes out of its place, more and it is smaller
-    // than it could be. Its place leaves it 2 %, because Linux rounds each letter to whole pixels.
+    // `wide` in data/showcase.ts. Less and the name comes out of its place, more and it is smaller than it could be.
     const wrong = names.filter(({ said, is }) => Math.abs(is / said - 1) > 0.015);
     expect(wrong.map(({ name, said, is }) => `${name} is ${is.toFixed(2)} em wide, not ${said}`)).toEqual([]);
   });
