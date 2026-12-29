@@ -265,11 +265,10 @@ test.describe("standing still", () => {
       }),
     );
     expect(names).toHaveLength(10);
-    // `wide` in data/showcase.ts: less and the name comes out of its place, more and it is smaller than it could be.
-    for (const { name, said, is } of names) {
-      expect(said, `${name} is ${is.toFixed(3)} em wide`).toBeGreaterThanOrEqual(is - 0.005);
-      expect(said, `${name} is ${is.toFixed(3)} em wide`).toBeLessThan(is + 0.05);
-    }
+    // `wide` in data/showcase.ts. Less and the name comes out of its place, more and it is smaller
+    // than it could be. Its place leaves it 2 %, because Linux rounds each letter to whole pixels.
+    const wrong = names.filter(({ said, is }) => Math.abs(is / said - 1) > 0.015);
+    expect(wrong.map(({ name, said, is }) => `${name} is ${is.toFixed(2)} em wide, not ${said}`)).toEqual([]);
   });
 });
 
