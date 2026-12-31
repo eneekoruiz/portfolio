@@ -42,37 +42,54 @@
   transform: scaleX(-1);
 }
 
-/* ── Names ── */
+/* ── Names ──
+   Each one measures the room it stands in (it is a container) and is as large
+   as its place asks for (--size) or as its longest word lets it (--wide). So a
+   long name is set smaller: never cut, hidden or on top of what is next to it. */
 .project-name {
+  display: block;
+  container-type: inline-size;
+  width: 100%;
   margin: 0;
   font-weight: 400;
+  line-height: 1;
+  /* On the side the text around it starts from, whichever way it is written. */
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+}
+.project-name > span {
+  display: block;
+  font-size: min(calc(var(--size) * var(--scale, 1)), calc(98cqi / var(--wide, 1)));
+  letter-spacing: var(--track, 0);
   text-wrap: balance;
 }
 .project-name[data-face="serif"] {
+  --track: -0.015em;
   font-family: var(--face-serif);
   font-style: italic;
-  /* As large as its place asks for, or as its longest word lets it. */
-  font-size: min(calc(var(--size) * var(--full, 1)), calc(var(--room, calc(100vw - 2.5rem)) / (var(--long) * var(--glyph))));
-  line-height: 0.92;
-  letter-spacing: -0.015em;
 }
 .project-name[data-face="stone"] {
+  --scale: 0.72;
   font-family: var(--face-stone);
-  font-size: calc(var(--size) * 0.72);
-  line-height: 0.98;
   text-transform: uppercase;
 }
 .project-name[data-face="mono"] {
+  --scale: 0.76;
+  --track: -0.06em;
   font-family: var(--face-mono);
   font-weight: 700;
-  font-size: calc(var(--size) * 0.76);
-  line-height: 1;
-  letter-spacing: -0.06em;
   text-transform: lowercase;
 }
 [data-word] {
   display: inline-block;
   transform-origin: 0 0;
+}
+/* How wide a system's letters are is only an estimate: if it falls short, a
+   word may turn. */
+[data-told] [data-word] {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
 }
 
 /* ── The product, standing in space ─────────────────────────────────────────
@@ -380,11 +397,12 @@
   border-radius: 28px;
   --size: clamp(3.4rem, 6.1vw, 6.2rem);
 }
+/* It ends where the nearest product starts, turned as far as it goes. */
 .project-card-text {
   position: relative;
   z-index: 2;
   display: flex;
-  width: 44%;
+  width: 39%;
   height: 100%;
   flex-direction: column;
   justify-content: space-between;
@@ -520,6 +538,15 @@
   cursor: pointer;
 }
 
+/* Both buttons still share a line. */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .project-card-actions .pill {
+    padding-inline: 1.1rem;
+  }
+  .project-card-actions svg {
+    display: none;
+  }
+}
 @media (max-width: 899px) {
   .project-card {
     display: flex;
@@ -570,11 +597,16 @@
   /* Too wide to stand in the middle: it leaves by the side. */
   .project-card .stage[data-lead="laptop"] {
     width: 108%;
-    margin: auto 0 auto 9%;
+    margin-block: auto;
+    margin-inline: 9% 0;
   }
+  /* Its low side under the buttons. */
   .project-card .stage-scene {
     --turn: -12deg;
     transform: rotateX(9deg) rotateY(var(--turn));
+  }
+  [dir="rtl"] .project-card .stage-scene {
+    --turn: 12deg;
   }
   .project-sheet {
     inset-block: auto 0;
@@ -591,11 +623,15 @@
   }
 }
 
-/* The product turns as its card goes by. */
+/* The product turns as its card goes by. Not from right to left: Chromium
+   counts that way backwards and would leave it turned away. */
 @supports (animation-timeline: view()) {
-  html:not([data-motion="off"]) .project-reel .stage-scene {
+  .project-reel .project-card {
+    view-timeline: --card inline;
+  }
+  html:not([data-motion="off"], [dir="rtl"]) .project-reel .stage-scene {
     animation: stage-pass linear both;
-    animation-timeline: view(inline);
+    animation-timeline: --card;
   }
   @keyframes stage-pass {
     0% {
@@ -630,13 +666,15 @@
   position: relative;
   z-index: 1;
   display: flex;
+  width: 100%;
   flex-direction: column;
   align-items: center;
 }
-/* In one line on a wide screen: the product is already waiting under it. */
+/* In one line on a wide screen: the product is already waiting under it. The
+   curtain that leaves carries it as it was. */
 @media (min-width: 900px), (max-height: 599px) and (orientation: landscape) {
-  .case-hero-head > .project-name[data-face="serif"] {
-    font-size: min(calc(var(--size) * var(--full, 1)), calc(86vw / (var(--letters) * var(--glyph))));
+  :is(.case-hero-head, .journey) > .project-name[data-face="serif"] > span {
+    font-size: min(calc(var(--size) * var(--scale, 1)), calc(98cqi / (var(--letters) * var(--glyph))));
   }
 }
 .case-hero-line {
@@ -1071,10 +1109,8 @@ html:not([data-motion="off"]) .case-hero-demo:is(:hover, :focus-within) > .pill 
 .live-modal-bar p {
   margin: 0;
   margin-inline-end: auto;
-  overflow: hidden;
   font-weight: 650;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.2;
 }
 .live-modal-bar a,
 .live-modal-bar button {

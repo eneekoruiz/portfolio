@@ -79,13 +79,14 @@
   display: flex;
   min-width: 0;
   flex: 1;
+  flex-wrap: wrap;
   align-items: center;
 }
 .project-tabs button {
   min-height: 44px;
-  padding-inline: 0.9rem;
+  padding-inline: clamp(0.5rem, 1.25vw, 0.9rem);
   color: var(--lead);
-  font-size: 1.05rem;
+  font-size: clamp(0.95rem, 1.65vw, 1.05rem);
   font-weight: 550;
   white-space: nowrap;
   transition: color 0.25s;
@@ -455,13 +456,12 @@
 .panel-body {
   height: 100%;
 }
+/* It ends where the nearest product starts. */
 .panel-text {
-  --room: 100cqi;
-  container-type: inline-size;
   position: relative;
   z-index: 2;
   display: flex;
-  width: 46%;
+  width: 43%;
   height: 100%;
   flex-direction: column;
   align-items: start;
@@ -754,6 +754,9 @@
 }
 .contact-hello .project-name {
   --size: clamp(2rem, 3.1vw, 2.75rem);
+  /* A short word, as wide as it is. */
+  container-type: normal;
+  width: auto;
   color: var(--ink);
 }
 /* Every line has the same size: the largest at which the address, the longest
@@ -1572,20 +1575,23 @@
 }
 .case-next {
   --size: clamp(3.4rem, 9.6vw, 9.5rem);
-  --room: 52vw;
+  --edge: clamp(1.25rem, 6vw, 6rem);
+  --stage: min(54%, 760px);
   position: relative;
   display: flex;
   min-height: min(74svh, 640px);
   align-items: center;
   overflow: clip;
-  padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 6vw, 6rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
 }
+/* It ends where the product starts, which leans out of its stage. */
 .case-next-text {
   position: relative;
   z-index: 2;
   display: grid;
-  max-width: 60%;
+  width: calc(108% - 1.11 * var(--stage));
   gap: 1.2rem;
+  padding-inline-start: var(--edge);
 }
 .case-next-label {
   display: inline-flex;
@@ -1594,14 +1600,15 @@
   font-size: 1.25rem;
   font-weight: 600;
 }
-.case-next .project-name {
-  display: block;
+/* What a site is takes several words: smaller, for fewer lines. */
+.case-next .project-name[data-told] {
+  --scale: 0.8;
 }
 .case-next .stage {
   position: absolute;
   top: 50%;
   inset-inline-end: -8%;
-  width: min(54%, 760px);
+  width: var(--stage);
   translate: 0 -50%;
 }
 .case-next .stage-scene {
@@ -1630,11 +1637,12 @@
     height: 600px;
     flex-direction: column;
     align-items: stretch;
+    padding-inline: var(--edge);
     --size: clamp(3.2rem, 16vw, 7rem);
-    --room: calc(100vw - 2.5rem);
   }
   .case-next-text {
-    max-width: 100%;
+    width: 100%;
+    padding: 0;
   }
   .case-next .stage {
     position: relative;

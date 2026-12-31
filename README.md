@@ -20,7 +20,7 @@ Las letras de la portada, la arena y el reloj son 3D en tiempo real programado d
 | Tipos, lint y compilación | Que el código está bien |
 | `npm test` | La ruta de GitHub con respuestas raras y la física de los muelles |
 | `npm run check-i18n` | Que los 20 idiomas están completos |
-| `npm run test:e2e` | El recorrido de un visitante en ordenador y en móvil, con teclado, sin movimiento y sin JavaScript, y que no vuelvan los tirones ya corregidos |
+| `npm run test:e2e` | El recorrido de un visitante en ordenador y en móvil, con teclado, sin movimiento y sin JavaScript, y que no vuelvan los tirones ya corregidos. Los nombres de los proyectos se miden aparte, en todos los idiomas y tamaños: `npm run test:e2e -- --project names --workers 4` |
 | Lighthouse | Accesibilidad, SEO y buenas prácticas |
 
 Nada entra en `main` si falla alguno.

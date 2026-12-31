@@ -20,6 +20,7 @@ export default defineConfig({
   projects: [
     {
       name: "desktop",
+      testIgnore: "names.spec.mjs",
       use: {
         ...devices["Desktop Chrome"],
         viewport: { width: 1440, height: 1000 },
@@ -27,7 +28,19 @@ export default defineConfig({
     },
     {
       name: "mobile",
+      testIgnore: "names.spec.mjs",
       use: { ...devices["iPhone 13"], defaultBrowserType: "chromium" },
+    },
+    // It goes through the sizes itself, a language at a time: `--workers 4`.
+    {
+      name: "names",
+      testMatch: "names.spec.mjs",
+      fullyParallel: true,
+      timeout: 180000,
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 1440, height: 1000 },
+      },
     },
   ],
   webServer: {
